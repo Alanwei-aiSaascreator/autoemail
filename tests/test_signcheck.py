@@ -147,3 +147,72 @@ def test_enforce_signatures_without_asset_keeps_file_but_reports(session, world,
     assert entry["stamped"] is False
     assert "签名图样" in entry["reason"]
     assert pdf_path.read_bytes() == before
+
+
+def _articles_pdf_bytes() -> bytes:
+    """构造无签名域的章程副本（Organizer Signature 为平面文本的官方格式）。"""
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf, pagesize=(612, 792))
+    c.setFont("Helvetica", 10)
+    c.drawString(50, 750, "Articles of Organization")
+    c.drawString(50, 210, "Organizer Signature: ____________________")
+    c.drawString(50, 195, "Typed name: ALEXANDRA DOUGLAS")
+    c.save()
+    return buf.getvalue()
+
+
+def test_articles_copy_stamped_when_unsigned(session, world, tmp_path: Path):
+    """章程副本未盖章 → 发送前兜底补盖 Organizer 手写签名。"""
+    from autoemail.signcheck import _articles_signature_present
+
+    pdf_path = tmp_path / "BOND-2026-0977_supporting_articles.pdf"
+    pdf_path.write_bytes(_articles_pdf_bytes())
+    session.add(
+        SignatureAsset(
+            commission_id=world["commission"].id,
+            filename="sig.png",
+            mime="image/png",
+            size=len(PNG_SIG),
+            sha256="hash",
+            content=PNG_SIG,
+            authorization_note="客户本人授权",
+            uploaded_by="human",
+        )
+    )
+    draft = _make_draft(session, world, pdf_path)
+
+    report = enforce_signatures(session, draft)
+    entry = report["BOND-2026-0977_supporting_articles.pdf"]
+    assert entry["stamped"] is True
+    assert "补盖" in entry["reason"]
+    assert _articles_signature_present(pdf_path.read_bytes()) is True
+
+
+def test_articles_copy_not_double_stamped(session, world, tmp_path: Path):
+    """章程副本已含手写签名 → 不重复盖，字节不变。"""
+    from autoemail.documents import stamp_articles_signature
+    from autoemail.signcheck import _articles_signature_present
+
+    pdf_path = tmp_path / "BOND-2026-0977_supporting_articles.pdf"
+    pdf_path.write_bytes(stamp_articles_signature(_articles_pdf_bytes(), PNG_SIG))
+    before = pdf_path.read_bytes()
+    session.add(
+        SignatureAsset(
+            commission_id=world["commission"].id,
+            filename="sig.png",
+            mime="image/png",
+            size=len(PNG_SIG),
+            sha256="hash",
+            content=PNG_SIG,
+            authorization_note="客户本人授权",
+            uploaded_by="human",
+        )
+    )
+    draft = _make_draft(session, world, pdf_path)
+
+    report = enforce_signatures(session, draft)
+    entry = report["BOND-2026-0977_supporting_articles.pdf"]
+    assert entry["stamped"] is False
+    assert "已含手写签名" in entry["reason"]
+    assert pdf_path.read_bytes() == before
+    assert _articles_signature_present(pdf_path.read_bytes()) is True

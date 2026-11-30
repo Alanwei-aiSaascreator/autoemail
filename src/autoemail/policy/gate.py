@@ -1,6 +1,16 @@
 """发送闸门：所有出站消息的唯一出口（V0.2 §7）。
 
 顺序固定，首个失败即降级。notices 只作提示，不影响 action。
+
+【S0 签名编排——系统最高优先级，用户既定决策】
+签名处理在所有发送路径中以最高优先级强制执行（outbound.send_draft 在调
+evaluate 之前先跑 signcheck.enforce_signatures）：
+  1. 落盘期：documents.stage_supporting_documents 给章程出站副本盖
+     Organizer 手写签名（备案原件入库不动，出站副本必盖——委托方已授权）；
+  2. 发送期：signcheck.enforce_signatures 兜底——出站 PDF 有空签名域一律
+     补盖委托方签名图样，章程副本未盖则按坐标锚点补盖，已盖不重复盖；
+  3. 红线：任何路径（自动/人工批准/重放）都不允许无手写签名的文件出站。
+本闸门规则链（R01-R14）在其之后运行，不得以任何规则回退签名编排。
 """
 
 from dataclasses import dataclass, field

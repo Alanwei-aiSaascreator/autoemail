@@ -12,6 +12,7 @@
 """
 
 import io
+import re
 from pathlib import Path
 
 from sqlalchemy.orm import Session
@@ -21,6 +22,25 @@ from .models import SignatureAsset
 
 # 签名域字段名特征（大小写不敏感）
 SIGN_FIELD_TOKENS = ("sign", "sig_", "_sig", "signature")
+
+# 出站章程副本文件名特征（documents.stage_supporting_documents 的命名）
+SUPPORTING_ARTICLES_PATTERN = re.compile(r"_supporting_articles\.pdf$", re.IGNORECASE)
+
+
+def _articles_signature_present(pdf_bytes: bytes) -> bool:
+    """检测章程副本首页是否已有手写签名图样（盖章去重，防止重复覆盖）。"""
+    import fitz
+
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    try:
+        # 签名栏位置附近（顶部原点 y 480-560，x 30-260）出现图像即视为已盖
+        for info in doc[0].get_image_info():
+            x0, y0, x1, y1 = info["bbox"]
+            if y0 > 440 and y1 < 600 and x0 < 300:
+                return True
+        return False
+    finally:
+        doc.close()
 
 
 def find_empty_signature_fields(pdf_bytes: bytes) -> list[str]:
@@ -52,7 +72,13 @@ def enforce_signatures(session: Session, draft) -> dict:
 
     逐份处理：有空签名域 → 取委托签名图样 → stamp_signature 覆盖原文件。
     报告 {文件名: {"empty_fields": [...], "stamped": bool, "reason": str}}。
+
+    另含章程副本兜底（SUPPORTING_ARTICLES_PATTERN）：stage_supporting_documents
+    落盘时已盖 Organizer Signature 栏，但若该环节被跳过或失败，这里在发送前
+    最后补盖一次——签名处理在系统里以最高优先级编排，任何路径都不允许
+    无手写签名的章程副本出站。
     """
+    from .documents import stamp_articles_signature
     from .signature import stamp_signature
 
     report: dict[str, dict] = {}
@@ -68,12 +94,17 @@ def enforce_signatures(session: Session, draft) -> dict:
         case = session.get(Case, draft.case_id)
         commission_id = case.commission_id if case else None
     asset = None
+    commission_name = None
     if commission_id is not None:
+        from .models import Commission
+
         asset = session.scalar(
             select(SignatureAsset)
             .where(SignatureAsset.commission_id == commission_id)
             .order_by(SignatureAsset.id.desc())
         )
+        commission_row = session.get(Commission, commission_id)
+        commission_name = commission_row.legal_name if commission_row else None
     png_bytes = asset.content if asset is not None else None
 
     for path in pdfs:
@@ -83,6 +114,22 @@ def enforce_signatures(session: Session, draft) -> dict:
         except Exception:  # noqa: BLE001 - 损坏 PDF 不阻塞发送流程
             report[path.name] = {"empty_fields": [], "stamped": False, "reason": "PDF 解析失败，跳过检查"}
             continue
+
+        # 章程副本兜底：无签名域的官方格式（Organizer Signature 是平面文本）
+        # 用坐标锚点补盖手写签名（委托方已授权），已盖过的不重复盖
+        if SUPPORTING_ARTICLES_PATTERN.search(path.name) and png_bytes:
+            try:
+                already = _articles_signature_present(pdf_bytes)
+                if already:
+                    report[path.name] = {"empty_fields": [], "stamped": False, "reason": "章程副本已含手写签名"}
+                else:
+                    new_bytes = stamp_articles_signature(pdf_bytes, png_bytes)
+                    path.write_bytes(new_bytes)
+                    report[path.name] = {"empty_fields": [], "stamped": True, "reason": "发送前兜底：章程副本已补盖 Organizer 手写签名"}
+            except Exception as exc:  # noqa: BLE001
+                report[path.name] = {"empty_fields": [], "stamped": False, "reason": f"章程盖章兜底失败：{exc}"}
+            continue
+
         if not empty_fields:
             continue
         entry = {"empty_fields": empty_fields, "stamped": False, "reason": ""}
