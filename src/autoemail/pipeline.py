@@ -481,20 +481,39 @@ def _process_stored(
         else None
     )
     if intent.label != "invoice" and _quote_amount is not None:
-        _recorded_amount = intent.slots.get("amount") if intent.label == "quote_reply" else _quote_amount
+        # LLM 改判 quote_reply 时其 slots 里没有金额（classify_with_llm 不提取
+        # 金额），必须回退确定性金额，否则 evaluate_quote(None) 会抛
+        # decimal.ConversionSyntax（案例 BOND-2026-1280：CBS 报价 $700 重跑炸库）。
+        _recorded_amount = (
+            intent.slots.get("amount")
+            if intent.label == "quote_reply" and intent.slots.get("amount") is not None
+            else _quote_amount
+        )
         record_quote(
             session,
             case=case,
             message=stored,
             amount=_recorded_amount,
             currency=str(
-                (intent.slots.get("currency") if intent.label == "quote_reply" else deterministic_intent.slots.get("currency"))
+                (
+                    intent.slots.get("currency")
+                    if intent.label == "quote_reply" and intent.slots.get("currency")
+                    else deterministic_intent.slots.get("currency")
+                )
                 or "USD"
             ),
         )
         session.commit()
         # 报价即推群：人工横向对比各代理商价格（不议价，低者得，付款人工执行）
         commission, agent = _case_context(session, case)
+        _quote_currency = str(
+            (
+                intent.slots.get("currency")
+                if intent.label == "quote_reply" and intent.slots.get("currency")
+                else deterministic_intent.slots.get("currency")
+            )
+            or "USD"
+        )
         if notify:
             notify_wecom(
                 settings.wecom_webhook,
@@ -503,10 +522,7 @@ def _process_stored(
                     agent_name=agent.name,
                     case_no=case.case_no,
                     amount=_recorded_amount,
-                    currency=str(
-                        (intent.slots.get("currency") if intent.label == "quote_reply" else deterministic_intent.slots.get("currency"))
-                        or "USD"
-                    ),
+                    currency=_quote_currency,
                 ),
             )
             notify_feishu(
@@ -516,10 +532,7 @@ def _process_stored(
                     agent_name=agent.name,
                     case_no=case.case_no,
                     amount=_recorded_amount,
-                    currency=str(
-                        (intent.slots.get("currency") if intent.label == "quote_reply" else deterministic_intent.slots.get("currency"))
-                        or "USD"
-                    ),
+                    currency=_quote_currency,
                 ),
             )
 
