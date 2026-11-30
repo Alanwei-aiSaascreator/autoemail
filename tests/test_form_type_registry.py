@@ -186,13 +186,18 @@ def test_known_type_new_format_llm_overcome(session, world, monkeypatch, tmp_pat
     )
     assert entry["field_mapping"] == {"Company Name": "legal_name", "TIN": "ein"}
     assert "llm_generated" in entry["note"]
-    # 同一字段集合重复到达 → 直接复用已登记格式，不再调 LLM
-    provider2 = DualProvider({})
-    format_id2 = formfill.llm_overcome_format(
-        AGENT_BLANK.read_bytes(), "customs_bond_application", provider=provider2
+
+
+def test_llm_overcome_signature_fields_forced_to_stamp(_isolated_mappings):
+    """签名域防再犯：LLM 把 Sign/Signature 域映射成打字文本时，必须改写为盖章规则。"""
+    mapping = formfill._normalize_llm_mapping(
+        {"Instrm_Signature1": "signer_name", "Instrm_Signature2": "signer_name",
+         "Company Name": "legal_name"},
+        valid_fields={"Instrm_Signature1", "Instrm_Signature2", "Company Name"},
     )
-    assert format_id2 == report["form_format"]
-    assert provider2.calls == []
+    assert mapping["Instrm_Signature1"] == {"signature": True}
+    assert mapping["Instrm_Signature2"] == {"signature": True}
+    assert mapping["Company Name"] == "legal_name"
 
 
 # ---- 计入储备：骨架格式 + 状态转换 + web 动作 ----

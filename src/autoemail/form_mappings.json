@@ -1361,12 +1361,24 @@
         "Instrm_Date": {
           "today": "%m/%d/%Y"
         },
+        "PrincipalName": "principal_full_name",
         "Instrm_SSN": "ssn",
+        "Instrm_Spouse": {
+          "const": "N/A"
+        },
         "Instrm_SSN2": "ssn",
-        "Instrm_Signature1": "signer_name",
-        "Instrm_Signature2": "signer_name"
+        "PolAdd": {
+          "template": "{addr_line1}, {addr_city}, {addr_state} {addr_zip}"
+        },
+        "Instrm_Occupation": "signer_title",
+        "Instrm_Signature1": {
+          "signature": true
+        },
+        "Instrm_Signature2": {
+          "signature": true
+        }
       },
-      "note": "llm_generated：LLM 为已知类型的新格式自动生成的字段映射，以填表报告的 skipped/unmapped_fields 为线索人工校对"
+      "note": "人工校对版（原 llm_generated 映射仅 5 项致签名域被当文本填）。头部：日期/姓名/SSN/地址/职业；Signature1/2 为 acroform 签名域，标 signature 规则由系统盖客户签名图样。财务明细（ASSETS/LIABILITIES 各行、三道 Yes/No 复选框）为委托特定财务数据，档案无对应来源，留空待人工。"
     }
   ],
   "flat_forms": [

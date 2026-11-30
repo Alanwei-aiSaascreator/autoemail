@@ -128,7 +128,9 @@ def test_mapping_config_loadable_and_consistent():
             if isinstance(spec, str):
                 assert spec in archive_columns, f"{pdf_field} 引用的档案列 {spec} 不存在"
             elif isinstance(spec, dict):
-                assert set(spec) & {"const", "today", "template", "client"}, f"{pdf_field} 规则不合法: {spec}"
+                assert set(spec) & {"const", "today", "template", "client", "signature"}, f"{pdf_field} 规则不合法: {spec}"
+                if spec.get("signature") is True:
+                    continue
                 if "template" in spec:
                     for placeholder in _placeholders(spec["template"]):
                         # client_ 前缀占位符来自客户需求采集表，非档案列

@@ -853,6 +853,19 @@ def _append_format_entry(entry: dict, *, mappings_path: Path | None = None) -> N
         )
 
 
+def _normalize_llm_mapping(raw: dict, valid_fields: set[str]) -> dict:
+    """清洗 LLM 生成的字段映射：过滤非法键 + 签名域强制盖章规则。
+
+    防再犯：LLM 曾把签名域映射成打字文本（"signer_name"）导致盖不上手写章。
+    字段名含 Sign/Signature 的一律改写为 {"signature": true}，由填表流程盖章。
+    """
+    mapping = {k: v for k, v in raw.items() if k in valid_fields}
+    for field_name in list(mapping):
+        if "sign" in field_name.lower():
+            mapping[field_name] = {"signature": True}
+    return mapping
+
+
 def llm_overcome_format(
     pdf_bytes: bytes,
     type_id: str,
@@ -910,10 +923,9 @@ def llm_overcome_format(
     )
     if result.error is not None or result.parsed is None:
         return None
-    valid_fields = set(field_names)
-    mapping = {
-        k: v for k, v in result.parsed.field_mapping.items() if k in valid_fields
-    }
+    mapping = _normalize_llm_mapping(
+        result.parsed.field_mapping, valid_fields=set(field_names)
+    )
     if not mapping:
         return None
     try:
