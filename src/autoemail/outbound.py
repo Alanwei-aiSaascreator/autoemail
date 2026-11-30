@@ -184,6 +184,17 @@ def _consecutive_failures(session: Session, case: Case) -> int:
 
 
 def send_draft(session: Session, draft: Draft, *, channel: MessageChannel, actor: str, manual_approval: bool = False, assignment_auto_eligible: bool = True, source_message: Message | None = None) -> OutboundResult:
+    # 签名强制检查（最高优先级）：任何路径发送前，出站 PDF 有空签名域一律补盖客户签名
+    from .signcheck import enforce_signatures
+
+    sign_report = enforce_signatures(session, draft)
+    if sign_report:
+        stamped_names = [name for name, info in sign_report.items() if info.get("stamped")]
+        if stamped_names:
+            draft.notices = list(draft.notices or []) + [
+                f"发送前签名强制检查：{', '.join(stamped_names)} 已补盖客户手写签名"
+            ]
+
     case = session.get(Case, draft.case_id)
     thread = session.get(Thread, draft.thread_id)
     source = resolve_reply_source(session, draft, source_message)
