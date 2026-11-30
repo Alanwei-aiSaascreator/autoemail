@@ -29,6 +29,13 @@ Key rule: if the body asks us to complete, sign, or provide forms/documents, the
 label is form_request regardless of attachments. If the body merely attaches an \
 executed bond for our records, the label is bond_delivered.
 
+Direction rule: distinguish WHO provides the materials. If the sender states the \
+materials are already completed/signed and enclosed/attached BY THEM (e.g. \
+"completed application enclosed", "attached is the completed application", \
+"please find attached"), they are SUBMITTING documents to us — that is not \
+form_request; use unclear unless another label fits. form_request only applies \
+when the sender asks US to provide/complete/return something.
+
 For form_request, also extract `materials`: the specific items the sender asks us \
 to provide. Allowed keys:
 - application: a bond/application form to complete and return

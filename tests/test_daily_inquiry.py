@@ -226,3 +226,73 @@ def test_batch_with_no_ready_commissions_records_audit(session):
     assert summary["ran"] is True
     assert summary["commissions"] == []
     assert session.scalars(select(Case.id)).first() is None
+
+
+def test_batch_throttle_uses_ny_business_date_not_utc(session):
+    """回归 f1：节流必须按纽约日期（发送窗口时区），不能按 UTC 日期。
+
+    2026-11-28 事故：北京 29 日凌晨（UTC 已换日、纽约还是 28 日）守护再次
+    触发批次，UTC 节流认为是"新的一天"，导致纽约同一天跑了两轮、重复发信
+    1402 封。修复后审计节流键 = 纽约日历日。
+    """
+    from zoneinfo import ZoneInfo
+
+    from autoemail import audit
+    from autoemail.config import settings
+    from autoemail.models import AuditEvent
+
+    _make_agents(session, 3)
+    _make_ready_commission(session, "Alpha LLC")
+
+    # 模拟 UTC 已换日、纽约仍是"昨天"的时刻：北京 2026-11-29 01:00 = 纽约 28 日 12:00
+    fake_now = datetime(2026, 11, 29, 1, 0, tzinfo=ZoneInfo("Asia/Shanghai"))
+
+    class _FakeDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return fake_now.astimezone(tz) if tz else fake_now.replace(tzinfo=None)
+
+    import autoemail.daily_inquiry as di
+
+    orig_datetime = di.datetime
+    di.datetime = _FakeDateTime
+    try:
+        first = run_daily_batch(session, batch_size=2, actor="cli")
+        assert first["ran"] is True
+        # 记录的审计 decision 必须是纽约日期 2026-11-28，而非 UTC 的 2026-11-28 之后换日值
+        recorded = session.scalar(
+            select(AuditEvent.decision).where(AuditEvent.action == "daily_inquiry.batch")
+        )
+        assert recorded == "2026-11-28", f"审计日期应为纽约日期，实际 {recorded}"
+
+        # 同一纽约日（UTC 已进入 29 日）再次触发：必须被节流拦下
+        second = run_daily_batch(session, batch_size=2, actor="cli")
+        assert second["ran"] is False
+    finally:
+        di.datetime = orig_datetime
+
+
+def test_batch_second_rung_blocks_reinquiry_same_day(session):
+    """回归 f1：每委托每天至多一轮（二道保险）。
+
+    守护路径（force=False）即使审计节流失效，同一委托当天已建过询价 case
+    就必须整委托跳过，杜绝 2026-11-28 双批次重发。force=True 是人工补选
+    语义，不受保险拦截（由既有"不重复已询过的"逻辑保证不重复）。
+    """
+    _make_agents(session, 6)
+    commission = _make_ready_commission(session, "Alpha LLC")
+
+    first = run_daily_batch(session, batch_size=3, actor="cli")
+    assert first["ran"] is True
+    assert len(_pairs(session, commission.id)) == 3
+
+    # 模拟审计节流失效：删掉审计记录后按守护路径再跑（force=False）
+    from autoemail.models import AuditEvent
+
+    session.query(AuditEvent).filter(AuditEvent.action == "daily_inquiry.batch").delete()
+    session.commit()
+
+    second = run_daily_batch(session, batch_size=3, force=False, actor="cli")
+    # 委托级保险生效：整委托跳过，不再建任何新 case
+    assert len(_pairs(session, commission.id)) == 3
+    assert any(item.get("skipped") for item in second["commissions"])

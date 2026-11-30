@@ -281,3 +281,52 @@ def send_draft(session: Session, draft: Draft, *, channel: MessageChannel, actor
     session.commit()
     audit.record(session, action="draft.sent", case_id=case.id, thread_id=thread.id, message_id=source.id, draft_id=draft.id, actor=actor, decision=DRAFT_SENT, reasons=["通过发送闸门并发送"])
     return OutboundResult(draft, AUTO_SEND, result)
+
+
+def retry_window_blocked_drafts(session: Session, *, channel: MessageChannel, limit: int = 50) -> int:
+    """把因「未到自动发送时间窗」被拦的草稿重新过闸门尝试发送。
+
+    背景：pipeline 收到代理商回复即生成草稿并立即尝试自动发送；若此刻不在
+    纽约 09:00–17:00 窗口（R11），草稿被打成 blocked 后再无人重试——草稿
+    从此永久滞留（案例 #922/#938）。本函数在守护每轮轮询时重放这类草稿：
+    重新走完整闸门评估，窗口已开且其余条件满足则发出；仍不满足则保持原状。
+
+    只重放 rule_hits 为纯 R11 的草稿；R03（收件人域名不符）/R04（串户）等
+    实质风险不做自动重试，必须人工处理。
+    返回实际发出的草稿数。
+    """
+    candidates = session.scalars(
+        select(Draft)
+        .where(
+            Draft.status == DRAFT_BLOCKED,
+            Draft.rule_hits == ["R11"],
+            Draft.intent.in_(("quote_reply", "form_request", "bond_delivered")),
+        )
+        .order_by(Draft.created_at.asc())
+        .limit(limit)
+    ).all()
+    sent_count = 0
+    for draft in candidates:
+        result = send_draft(
+            session,
+            draft,
+            channel=channel,
+            actor="agent",
+            manual_approval=False,
+            assignment_auto_eligible=True,
+        )
+        if result.decision == AUTO_SEND:
+            sent_count += 1
+            audit.record(
+                session,
+                action="draft.window_retry",
+                case_id=draft.case_id,
+                thread_id=draft.thread_id,
+                draft_id=draft.id,
+                actor="agent",
+                decision=DRAFT_SENT,
+                reasons=["时间窗已开，重放此前因 R11 被拦的草稿"],
+            )
+    if candidates:
+        session.commit()
+    return sent_count

@@ -31,6 +31,7 @@ from .invoices import mark_paid
 from .mailcheck import check_imap, check_smtp
 from .followups import scan_followups
 from .models import Agent, AgentPolicy, Case, Commission, Draft, Invoice, Thread
+from .outbound import retry_window_blocked_drafts
 from .pipeline import process_message
 from .state import set_auto_mode
 from .textutil import normalize_text
@@ -413,6 +414,12 @@ def cmd_mail_watch(args: argparse.Namespace) -> int:
                 if sweep_summary is not None and sweep_summary.get("total"):
                     log.info("Case 清扫 %s", json.dumps(sweep_summary, ensure_ascii=False))
                     print(json.dumps(sweep_summary, ensure_ascii=False, indent=2))
+                # 时间窗重放：把此前因「未到纽约发送窗口」被拦的草稿重新过闸门。
+                # 窗口已开则补发，仍不开窗则原状保留（每天窗口外的轮询都是空转，开销可忽略）。
+                if args.allow_auto_send:
+                    retried = retry_window_blocked_drafts(session, channel=ImapSmtpChannel())
+                    if retried:
+                        log.info("时间窗重放补发 %s 封", retried)
                 # 轮询全局收件箱 + 各委托自有邮箱，收到的回复都走同一处理管线
                 processed_total = 0
                 for mail_channel in inbound_channels(session):

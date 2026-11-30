@@ -173,3 +173,73 @@ def test_daily_inquiry_batch_runs_after_window(session, world, monkeypatch):
 
     summary = maybe_run_daily_batch(session, channel=FakeChannel())
     assert summary is not None and summary.get("ran") is not None
+
+
+# ---- 时间窗重放（f2c）：R11 blocked 草稿在窗开后补发 ----
+
+def test_retry_window_blocked_sends_after_window_reopens(session, world, monkeypatch):
+    """回归：草稿在窗口外生成时被 R11 拦成 blocked 后，此前再无人重试，
+    永久滞留（#922/#938）。修复后 retry_window_blocked_drafts 应在窗开后补发。"""
+    from autoemail.outbound import retry_window_blocked_drafts
+
+    _turn_auto_on(session, world)
+    # 窗口未开时生成草稿 → 被 R11 拦成 blocked
+    monkeypatch.setattr(
+        "autoemail.outbound.auto_send_window_open",
+        lambda: (False, "纽约时间每天 09:00 起"),
+    )
+    draft = _create_draft_pending(session, world)
+    send_draft(session, draft, channel=FakeChannel(), actor="agent", manual_approval=False)
+    assert draft.status == DRAFT_BLOCKED and draft.rule_hits == ["R11"]
+
+    # 窗口重开：重放补发
+    monkeypatch.setattr(
+        "autoemail.outbound.auto_send_window_open",
+        lambda: (True, "纽约时间每天 09:00 起"),
+    )
+    channel = FakeChannel()
+    sent = retry_window_blocked_drafts(session, channel=channel)
+    assert sent == 1
+    assert draft.status == "sent"
+
+
+def test_retry_skips_non_r11_blocked_drafts(session, world, monkeypatch):
+    """实质风险（R03/R04 等）blocked 草稿绝不自动重试，必须人工处理。"""
+    from autoemail.outbound import retry_window_blocked_drafts
+
+    draft = Draft(
+        case_id=world["case"].id,
+        thread_id=1,
+        intent="quote_reply",
+        subject="Re: test",
+        to_addrs=["toni@a1surety.com"],
+        body="test",
+        status=DRAFT_BLOCKED,
+        rule_hits=["R11", "R03"],  # 混合命中：有人工必审理由
+    )
+    session.add(draft)
+    session.commit()
+
+    channel = FakeChannel()
+    assert retry_window_blocked_drafts(session, channel=channel) == 0
+    assert channel.calls == []
+    assert draft.status == DRAFT_BLOCKED
+
+
+def test_retry_stays_blocked_while_window_closed(session, world, monkeypatch):
+    """窗口未开时重放是无害空转：草稿保持 blocked，不会重复发送。"""
+    from autoemail.outbound import retry_window_blocked_drafts
+
+    _turn_auto_on(session, world)
+    monkeypatch.setattr(
+        "autoemail.outbound.auto_send_window_open",
+        lambda: (False, "纽约时间每天 09:00 起"),
+    )
+    draft = _create_draft_pending(session, world)
+    send_draft(session, draft, channel=FakeChannel(), actor="agent", manual_approval=False)
+    assert draft.status == DRAFT_BLOCKED
+
+    channel = FakeChannel()
+    assert retry_window_blocked_drafts(session, channel=channel) == 0
+    assert channel.calls == []
+    assert draft.status == DRAFT_BLOCKED

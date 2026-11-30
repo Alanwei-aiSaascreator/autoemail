@@ -12,7 +12,8 @@ from __future__ import annotations
 
 import logging
 import random
-from datetime import date
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -31,8 +32,19 @@ BATCH_ACTION = "daily_inquiry.batch"
 TERMINAL_STATES = ("closed", "lost", "paid")
 
 
+def _business_today() -> str:
+    """批次所属的业务日期：纽约日历日（与自动发送窗口同一时区）。
+
+    历史教训：曾用 UTC 日期做节流，纽约日期换天后 UTC 还是同一天（或反之），
+    导致纽约同一天跑了两轮批次（2026-11-28 实际发出 1402 封）。节流基准必须
+    与发送窗口时区一致。
+    """
+    tz = ZoneInfo(settings.auto_send_timezone)
+    return datetime.now(tz=tz).date().isoformat()
+
+
 def _already_ran_today(session: Session) -> bool:
-    today = date.today().isoformat()
+    today = _business_today()
     return (
         session.scalar(
             select(AuditEvent.id).where(
@@ -76,6 +88,27 @@ def _inquired_agent_ids(session: Session, commission_id: int) -> set[int]:
     )
 
 
+def _commission_inquired_today(session: Session, commission_id: int) -> bool:
+    """该委托今天（纽约日期）是否已建过询价 case——每委托每天至多一轮。
+
+    二道保险：即使审计节流被绕过（如手动 CLI 调用），同一天也不会对
+    同一委托发起第二轮询价（2026-11-28 曾对同批代理商重复发信 1402 封）。
+    注意 created_at 存的是 UTC 时刻，需换算成纽约当天起点的 UTC 边界再比较。
+    """
+    tz = ZoneInfo(settings.auto_send_timezone)
+    start_local = datetime.now(tz=tz).replace(hour=0, minute=0, second=0, microsecond=0)
+    start_utc = start_local.astimezone(timezone.utc)
+    return (
+        session.scalar(
+            select(Case.id).where(
+                Case.commission_id == commission_id,
+                Case.created_at >= start_utc,
+            )
+        )
+        is not None
+    )
+
+
 def run_daily_batch(
     session: Session,
     *,
@@ -103,7 +136,7 @@ def run_daily_batch(
             session,
             action=BATCH_ACTION,
             actor=actor,
-            decision=f"{date.today().isoformat()}-dry-run-no-send",
+            decision=f"{_business_today()}-dry-run-no-send",
             reasons=["警告：守护批次未启用发送渠道，仅生成草稿未真实发出（检查 watch 是否带 --allow-auto-send）"],
         )
         session.commit()
@@ -115,7 +148,7 @@ def run_daily_batch(
             session,
             action=BATCH_ACTION,
             actor=actor,
-            decision=date.today().isoformat(),
+            decision=_business_today(),
             reasons=["今日无可询价委托（无文件齐全且未付款的委托）"],
         )
         session.commit()
@@ -143,6 +176,11 @@ def run_daily_batch(
     sent = planned = failed = 0
     for commission in commissions:
         if channel is not None and commission.id not in verified_ids:
+            continue
+        # force=True 是「同日补选/重跑」语义：只绕过审计节流，不绕委托级保险。
+        # 保险只拦"今天已建过询价 case 的再次自动轮询"（守护路径 force=False）。
+        if not force and _commission_inquired_today(session, commission.id):
+            summary.append({"commission": commission.legal_name, "ok": 0, "failed": [], "skipped": "今日已发过一轮，跳过"})
             continue
         inquired = _inquired_agent_ids(session, commission.id)
         picked = []
@@ -205,7 +243,7 @@ def run_daily_batch(
             session,
             action=BATCH_ACTION,
             actor=actor,
-            decision=date.today().isoformat(),
+            decision=_business_today(),
             reasons=reasons or ["无新增"],
         )
     session.commit()

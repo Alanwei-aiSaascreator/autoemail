@@ -454,3 +454,52 @@ def test_link_form_manual_not_auto_sent():
     from autoemail.drafts import SUPPORTED_INTENTS
 
     assert "link_form_manual" in SUPPORTED_INTENTS
+
+
+def test_materials_already_provided_by_agent_is_not_form_request():
+    """回归 f2a：对方在邮件里说"表格已填好随函附回"（他们交材料给我们），
+    绝不能反向判成"我们要求对方填表"（form_request）。
+
+    事故根因（草稿 #937/#938）：_FORM_REQUEST_BODY_RE 只看"材料关键词"，
+    不区分"谁交材料"，导致把代理商交回的完整材料误判成我们索要材料，
+    生成一封反向索要的复读草稿。
+    """
+    # 场景 1：completed and enclosed —— 对方已填好并附上
+    result = classify_message(
+        message(
+            "Please find the completed application enclosed. "
+            "We have also attached the signed POA.",
+            subject="Re: [BOND-2026-0142] Bond application",
+            attachments=[_a("Bond_Application_filled.pdf", "application")],
+        )
+    )
+    assert result.label != "form_request", f"对方已交材料却被判成 {result.label}"
+
+    # 场景 2：attached the completed application
+    result = classify_message(
+        message(
+            "Attached is the completed application form for your review.",
+            subject="Re: [BOND-2026-0142] Bond application",
+        )
+    )
+    assert result.label != "form_request"
+
+    # 场景 3：find attached + 空白申请表附件（无填表要求正文）→ 不判 form_request
+    result = classify_message(
+        message(
+            "Please find attached.",
+            subject="Re: [BOND-2026-0142] Bond application",
+            attachments=[_a("Bond_Application.pdf", "application")],
+        )
+    )
+    assert result.label != "form_request"
+
+    # 反向保障：对方"要求我们填表"的正常 form_request 不受影响
+    result = classify_message(
+        message(
+            "Please complete and return the attached application.",
+            subject="Re: [BOND-2026-0142] Bond application",
+            attachments=[_a("Bond_Application_blank.pdf", "application")],
+        )
+    )
+    assert result.label == "form_request"

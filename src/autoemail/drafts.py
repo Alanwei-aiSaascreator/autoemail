@@ -7,9 +7,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from decimal import Decimal
+from difflib import SequenceMatcher
 from typing import Any
 
 from sqlalchemy import Select, select
@@ -459,6 +461,77 @@ def _validate_llm_draft(session: Session, *, case: Case, agent: Agent, subject: 
     return reasons
 
 
+def _last_sent_reply(session: Session, thread_id: int, source_message_id: int) -> Draft | None:
+    """同线程里最近一封自动回复草稿（不含本次来源消息）。
+
+    复读检测的基准：案例 #938 曾把 #937 刚发出的问题清单原样再发一遍，
+    原因是生成新草稿时从不回看上一封已发内容。取 sent（已发出）与 pending
+    （已生成待发/窗口外暂存）两种状态：无论上一封回复是否已实际发出，
+    只要线程里已有同内容回复，再生成一模一样的一封都是刷屏。
+    """
+    return session.scalar(
+        select(Draft)
+        .where(
+            Draft.thread_id == thread_id,
+            Draft.status.in_((DRAFT_SENT, DRAFT_PENDING)),
+            Draft.source_message_id != source_message_id,
+            Draft.intent.in_(SUPPORTED_INTENTS),
+        )
+        .order_by(Draft.sent_at.desc().nullslast(), Draft.id.desc())
+        .limit(1)
+    )
+
+
+# 草稿正文里的「确定性信息行」：材料清单条目、随附/待补说明、报价确认。
+# 这些行由模板逐字生成、不含 humanize 变化，两封回复里逐字相同即内容无增量。
+# humanize 生成的寒暄/开场/落款每封都变，不参与对比。
+_INFO_LINE_RE = re.compile(
+    r"^\s*-\s|"
+    r"Completed and enclosed:|The following items|to follow in our next email|"
+    r"Please confirm whether the following items|quoted amount of|bond copy",
+    re.IGNORECASE,
+)
+
+
+def _info_lines(body: str) -> list[str]:
+    return [line.strip() for line in (body or "").splitlines() if _INFO_LINE_RE.search(line)]
+
+
+def _normalized_text(text: str) -> str:
+    return " ".join((text or "").lower().split())
+
+
+def _reply_repeats_previous(
+    session: Session, source: NormalizedMessage, new_body: str, previous: Draft | None
+) -> bool:
+    """判断本次是否在复读上一封已回复的内容。两层信号，命中其一即复读：
+
+    1) 消息级：对方这条消息与触发上一封回复的消息近似重复（对方原样重发
+       催问）——我方模板回复必然与上一封雷同（案例 #937→#938）。
+    2) 信息级：新草稿的确定性信息行（材料清单/待补说明/报价确认）全部已在
+       上一封草稿里出现过——回复没有携带任何新信息。
+    """
+    if previous is None:
+        return False
+
+    # 消息级：对方重复发信（SequenceMatcher 比对去空白小写后的正文）
+    if previous.source_message_id:
+        prev_msg = session.get(Message, previous.source_message_id)
+        if prev_msg is not None:
+            ratio = SequenceMatcher(
+                None, _normalized_text(source.body_text), _normalized_text(prev_msg.body_text)
+            ).ratio()
+            if ratio >= 0.85:
+                return True
+
+    # 信息级：新草稿信息行 ⊆ 上一封草稿信息行
+    new_info = _info_lines(new_body)
+    if not new_info:
+        return False
+    old_info = set(_info_lines(previous.body or ""))
+    return all(line in old_info for line in new_info)
+
+
 def generate_draft(
     session: Session,
     *,
@@ -594,6 +667,24 @@ def generate_draft(
     fields["content_source"] = content_source
     if rag_doc_ids:
         fields["rag_doc_ids"] = rag_doc_ids
+
+    # 复读检测：本条回复与同线程上一封已发自动回复实质内容重合时不再新建
+    # 重复草稿——对方上一条消息已经得到过同样内容的答复，重发只会刷屏
+    # （案例 #937→#938 曾把同一份材料确认清单连发两遍）。
+    if intent.label in {"quote_reply", "form_request", "bond_delivered"} and content_source != "llm_suggestion":
+        previous = _last_sent_reply(session, thread.id, source_message.id)
+        if _reply_repeats_previous(session, source, body, previous):
+            audit.record(
+                session,
+                action="draft.duplicate_reply_suppressed",
+                case_id=case.id,
+                thread_id=thread.id,
+                message_id=source_message.id,
+                draft_id=previous.id,
+                decision="skipped",
+                reasons=[f"与已发送草稿 #{previous.id} 实质内容重复，不再重复回复"],
+            )
+            return DraftResult(None, False, "duplicate_reply")
 
     to_addrs = _recipient_from_source(source_message, agent)
 

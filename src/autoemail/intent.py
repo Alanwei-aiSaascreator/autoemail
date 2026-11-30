@@ -471,7 +471,30 @@ def classify_message(message: NormalizedMessage) -> IntentResult:
         r"申请表|请填写",
         re.IGNORECASE,
     )
-    if _FORM_REQUEST_BODY_RE.search(message.body_text) and not detect_link_form_requirement(message.body_text, message.subject):
+    # 「对方已交材料」负向排除（2026-11-30 教训：Progyny/Ordinary 把填好的申请表
+    # 和财务表发回来，正文写 "completed and enclosed / filled and attached"，
+    # 系统却回了"请附上材料"复读信）。命中下列任一模式说明材料已随邮件提交，
+    # 属于材料接收确认，不得再判 form_request。
+    # 收紧原则：裸 "the attached application"（请对方填所附表格）、
+    # "Please return the thoroughly completed and signed documents"（请对方
+    # 交回填签好的文件）都是请求方向，绝不能命中——排除表只认
+    # 「完成动作 + 附上动作」的组合或明确的 find/attached/enclosed + 完成态。
+    _MATERIALS_PROVIDED_RE = re.compile(
+        r"(?:completed|filled(?:\s+(?:out|in))?)\s+(?:application|forms?|documents?|paperwork|financial\s+(?:statement|s))\s+(?:is|are|was|were)?\s*(?:and\s+)?(?:enclosed|attached|submitted|provided|returned)|"
+        r"(?:completed|filled(?:\s+(?:out|in))?)\s+and\s+(?:enclosed|attached)|"
+        r"enclos(?:e|ed|ing)\s+(?:the\s+|our\s+)?(?:completed|signed|requested|application|forms?|documents?)|"
+        r"attach(?:ed|ing)\s+(?:the\s+|our\s+)?(?:completed|signed|requested)\s+(?:application|forms?|documents?|poa)|"
+        r"(?:attached|enclosed)\s+(?:is|are)\s+(?:the\s+|our\s+)?(?:completed|signed|requested|application|forms?|documents?)|"
+        r"(?:please\s+)?find\s+(?:attached|enclosed)|"
+        r"(?:forms?|application|documents?)\s+(?:are|is|were|was)\s+(?:attached|enclosed|completed)|"
+        r"已填写|已附上|已提交|随函附上",
+        re.IGNORECASE,
+    )
+    if (
+        _FORM_REQUEST_BODY_RE.search(message.body_text)
+        and not detect_link_form_requirement(message.body_text, message.subject)
+        and not _MATERIALS_PROVIDED_RE.search(f"{message.subject}\n{message.body_text}")
+    ):
         return IntentResult(
             "form_request", 0.85, {
                 "attachments": sorted(attachment_types),
@@ -482,8 +505,16 @@ def classify_message(message: NormalizedMessage) -> IntentResult:
     if "bond" in attachment_types and _BOND_DELIVERED_BODY_RE.search(f"{message.subject}\n{message.body_text}"):
         return IntentResult("bond_delivered", 0.9, {"bond_ref": message.subject}, evidence=["附件识别为 Bond 且正文有已签发信号"])
     if attachment_types & {"application", "poa", "articles"}:
+        # 对方随邮件交回填好的材料（completed/filled/signed + attached/enclosed）
+        # 属于材料提交确认，不是"对方向我们要材料"，不得判 form_request。
+        if _MATERIALS_PROVIDED_RE.search(f"{message.subject}\n{message.body_text}"):
+            return IntentResult(
+                "unclear", 0.55,
+                {"attachments": sorted(attachment_types)},
+                evidence=["附件含申请材料但正文表明材料已由对方交回，转人工确认"],
+            )
         return IntentResult("form_request", 0.85, {"attachments": sorted(attachment_types)}, evidence=["附件包含申请材料"])
-    if any(word in message.body_text.lower() for word in ("please complete", "application form", "申请表")):
+    if any(word in message.body_text.lower() for word in ("please complete", "application form", "申请表")) and not _MATERIALS_PROVIDED_RE.search(f"{message.subject}\n{message.body_text}"):
         return IntentResult("form_request", 0.8, evidence=["正文请求填写申请表"])
     if any(word in f"{message.subject}\n{message.body_text}".lower() for word in ("quote", "premium", "price", "报价", "价格", "fee", "cost", "charge", "service for", "non-refundable")):
         amount, currency = _find_quote_amount(f"{message.subject}\n{message.body_text}")
