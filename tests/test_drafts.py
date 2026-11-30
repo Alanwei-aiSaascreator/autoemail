@@ -40,6 +40,13 @@ def test_same_source_and_intent_reuses_draft(session, world):
 
 
 def test_material_draft_uses_agent_policy(session, world):
+    """policy 配置了材料清单时优先使用（而非 POA 反向确认兜底）。"""
+    from autoemail.models import AgentPolicy
+
+    policy = session.query(AgentPolicy).one()
+    policy.material_checklist = ["application", "financial_statement"]
+    session.commit()
+
     message = NormalizedMessage(
         channel="eml",
         channel_msg_id="material-1",
@@ -51,8 +58,35 @@ def test_material_draft_uses_agent_policy(session, world):
     result = process_message(session, message)
     draft = session.get(Draft, result.draft_id)
     assert result.intent.label == "form_request"
-    assert "POA" in draft.body
-    assert draft.controlled_fields["requested_materials"]
+    assert "Completed bond application form" in draft.body
+    assert draft.controlled_fields["material_keys"] == ["application", "financial_statement"]
+
+
+def test_material_draft_empty_checklist_needs_manual(session, world):
+    """空清单兜底：不再反向确认默认清单，开放式回应且必须人工审核（R14）。"""
+    from autoemail.policy.gate import GateContext, evaluate
+
+    message = NormalizedMessage(
+        channel="eml",
+        channel_msg_id="material-1",
+        from_addr="toni@a1surety.com",
+        subject="Re: [BOND-2026-0142] Application",
+        body_text="Please return the thoroughly completed and signed documents.",
+        dedupe_hash="material-hash",
+    )
+    result = process_message(session, message)
+    draft = session.get(Draft, result.draft_id)
+    assert result.intent.label == "form_request"
+    # 绝不出现"请确认是否需要 POA/Commercial Invoice"式的反向确认（案例 2705）
+    assert "POA" not in draft.body
+    assert "Commercial Invoice" not in draft.body
+    assert "Could you let us know" in draft.body
+    assert draft.controlled_fields["requested_materials"] == []
+    # R14 强制人工：草稿不带人工批准过不了发送闸门
+    ctx = GateContext(case_state="quoted_out", auto_mode="on", form_request_needs_manual=True)
+    decision = evaluate(ctx)
+    assert decision.action == "draft"
+    assert "R14" in decision.rule_ids
 
 
 def test_material_draft_uses_extracted_checklist(session, world):

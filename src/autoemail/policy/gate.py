@@ -58,6 +58,10 @@ class GateContext:
     # 全局邮箱黑名单（DSN 退信拒收的地址）：命中即一律拦截，含人工发送
     blocked_recipients: list[str] = field(default_factory=list)
 
+    # form_request 无法判定材料清单（对方提要求、系统不知道该交什么）：
+    # 兜底模板是开放式回应，必须人工确认内容方向后才可发。
+    form_request_needs_manual: bool = False
+
 
 @dataclass
 class Decision:
@@ -157,6 +161,12 @@ def evaluate(ctx: GateContext) -> Decision:
             "R11",
             f"未到自动发送时间窗（{ctx.auto_send_window_desc}），草稿待发送",
         )
+
+    # R14 空清单 form_request：对方提要求但系统不知道该交什么，兜底回复
+    # 是开放式确认，内容方向必须人工把关（案例 BOND-2026-2705：自动发出的
+    # 反向确认信答非所问）。
+    if ctx.form_request_needs_manual and not ctx.manual_approval:
+        return stop(DRAFT, "R14", "form_request 无法判定材料清单，回复内容需人工确认后发送")
 
     # R12 幂等抢占
     if not ctx.ledger_claimed:

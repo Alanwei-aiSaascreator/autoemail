@@ -83,7 +83,11 @@ def test_invoice_intent_never_calls_llm(session, world):
 
 
 def test_llm_disagreement_recorded_with_both_labels(session, world):
-    """LLM 与关键词判定不一致时，审计必须同时记录两者便于复盘。"""
+    """LLM 与关键词判定不一致时，审计必须同时记录两者便于复盘。
+
+    案例 BOND-2026-2705 后的铁律：确定性判 quote_reply 且对方给了金额时，
+    LLM 改判被否决（intent.quote_guard），最终意图仍是 quote_reply。
+    """
     provider = FakeLLMProvider(LLMIntentOutput(label="form_request", confidence=0.9))
     message = NormalizedMessage(
         channel="eml",
@@ -96,11 +100,15 @@ def test_llm_disagreement_recorded_with_both_labels(session, world):
 
     result = process_message(session, message, llm_provider=provider)
 
-    assert result.intent.label == "form_request"
+    # 报价优先铁律：LLM 的 form_request 改判被否决，仍按 quote_reply 走
+    assert result.intent.label == "quote_reply"
     event = session.query(AuditEvent).filter(AuditEvent.action == "llm.intent.classify").one()
     assert event.decision == "form_request"
     assert "deterministic=quote_reply" in event.reasons
     assert "agree=False" in event.reasons
+    guard = session.query(AuditEvent).filter(AuditEvent.action == "intent.quote_guard").one()
+    assert guard.decision == "quote_reply"
+    assert "blocked=form_request" in guard.reasons
 
 
 def test_unconfigured_provider_keeps_deterministic(session, world, monkeypatch):

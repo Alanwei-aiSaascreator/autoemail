@@ -234,20 +234,22 @@ def _template(
                 + f"{commission.signer_name or 'Bond Operations'}\n"
             )
         else:
-            # 无法判定清单时退回确认式模板，并列出默认材料请对方确认
-            materials = ["POA", "Commercial Invoice"]
-            fields["requested_materials"] = materials
-            material_text = "\n".join(f"- {item}" for item in materials)
+            # 无法判定清单时（对方提要求但系统提取不到"我们该交什么"）：
+            # 绝不自作主张列默认清单反问对方——那是把我们该做的事甩回给对方
+            # （案例 BOND-2026-2705：对方已给出完整材料清单并要求我们提供
+            # 核验信息，系统却回"请确认是否需要 POA/Commercial Invoice"）。
+            # 改为开放式确认收到 + 请对方明确所缺项，且强制转人工跟进。
+            fields["requested_materials"] = []
             body = (
                 greeting
-                + "We are preparing the application package. Please confirm whether the "
-                "following items are required for this case:\n\n"
-                f"{material_text}\n\n"
-                "We will provide the completed documents after our internal review.\n\n"
+                + "Thank you for outlining your requirements. Could you let us know "
+                "if anything else is needed from our side beyond what you have "
+                "already listed? We will prepare the requested items accordingly.\n\n"
                 + _closing
                 + "Best regards,\n"
                 + f"{commission.signer_name or 'Bond Operations'}\n"
             )
+            fields["manual_review"] = True
         return "form_request", subject, body, fields
 
     if intent.label == "bond_delivered":
@@ -410,6 +412,7 @@ def _preview_gate(
     agent: Agent,
     assignment: Assignment,
     quote: QuoteEval | None = None,
+    form_request_needs_manual: bool = False,
 ) -> tuple[str, list[str], list[str], list[str]]:
     ctx = GateContext(
         case_state=case.state,
@@ -423,6 +426,7 @@ def _preview_gate(
         state_allows_auto=False,
         ledger_claimed=True,
         quote=quote,
+        form_request_needs_manual=form_request_needs_manual,
     )
     decision = evaluate(ctx)
     status = DRAFT_BLOCKED if decision.action == BLOCK else DRAFT_PENDING
@@ -882,6 +886,7 @@ def generate_draft(
         agent=agent,
         assignment=assignment,
         quote=quote_eval_for_case(session, case),
+        form_request_needs_manual=bool(fields.get("manual_review")),
     )
     notices = notices + reasons + gate_notices
     draft = Draft(

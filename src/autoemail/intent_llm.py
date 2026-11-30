@@ -36,6 +36,13 @@ materials are already completed/signed and enclosed/attached BY THEM (e.g. \
 form_request; use unclear unless another label fits. form_request only applies \
 when the sender asks US to provide/complete/return something.
 
+Priority rule: when the sender BOTH states a price/fee for the bond AND asks us \
+for information or documents, the label is quote_reply — a stated price/fee for \
+the requested service is the strongest signal ("our fee is $600", "the premium \
+is $500", "we charge $X"). Their document/information requests are follow-up \
+conditions, not the primary intent. Never convert a priced offer into \
+form_request. quote_reply without any dollar amount stays quote_reply too.
+
 For form_request, also extract `materials`: the specific items the sender asks us \
 to provide. Allowed keys:
 - application: a bond/application form to complete and return

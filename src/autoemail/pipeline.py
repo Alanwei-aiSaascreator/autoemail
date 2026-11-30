@@ -281,6 +281,30 @@ def _process_stored(
     if deterministic_intent.label == "link_form_manual":
         intent = deterministic_intent
 
+    # 报价优先铁律：确定性分类已判 quote_reply 且提出金额（对方给价）时，
+    # LLM/规划器不得改判成其他意图（案例 BOND-2026-2705：LLM 把"报价$600+
+    # 索要材料"改判 form_request，导致报价没落库、回信答非所问）。
+    # 对方的材料/信息诉求由 form_request 分支与规划器在本意图内处理。
+    if (
+        deterministic_intent.label == "quote_reply"
+        and deterministic_intent.slots.get("amount") is not None
+        and intent.label != "quote_reply"
+    ):
+        audit.record(
+            session,
+            action="intent.quote_guard",
+            thread_id=thread.id,
+            message_id=stored.id,
+            case_id=assignment.case_id,
+            decision="quote_reply",
+            reasons=[
+                f"blocked={intent.label}",
+                f"amount={deterministic_intent.slots.get('amount')}",
+                "确定性报价信号（金额）优先，LLM 改判被否决",
+            ],
+        )
+        intent = deterministic_intent
+
     # 回复全量规划：LLM 读全文+附件文本，在框架枚举内决策意图/材料/正文回答/
     # 附件处置/状态迁移；低置信或不可用时为 None，走确定性链路。
     reply_plan = None
@@ -446,13 +470,27 @@ def _process_stored(
             )
 
 
-    if intent.label == "quote_reply" and intent.slots.get("amount") is not None:
+    # 报价落库不依赖最终意图标签：只要确定性层提出了报价金额（对方给价语境），
+    # 即使 LLM 把复合信改判成 form_request/bond_delivered，报价也必须进 quotes
+    # 表并推群（案例 BOND-2026-2705：$600 报价因意图改判而丢失）。
+    # 铁律守卫已把此类复合信拦回 quote_reply；此处再兜底"金额在、意图被改"的
+    # 残余场景，避免报价丢失。
+    _quote_amount = (
+        deterministic_intent.slots.get("amount")
+        if deterministic_intent.label == "quote_reply"
+        else None
+    )
+    if intent.label != "invoice" and _quote_amount is not None:
+        _recorded_amount = intent.slots.get("amount") if intent.label == "quote_reply" else _quote_amount
         record_quote(
             session,
             case=case,
             message=stored,
-            amount=intent.slots["amount"],
-            currency=str(intent.slots.get("currency") or "USD"),
+            amount=_recorded_amount,
+            currency=str(
+                (intent.slots.get("currency") if intent.label == "quote_reply" else deterministic_intent.slots.get("currency"))
+                or "USD"
+            ),
         )
         session.commit()
         # 报价即推群：人工横向对比各代理商价格（不议价，低者得，付款人工执行）
@@ -464,8 +502,11 @@ def _process_stored(
                     commission_name=commission.legal_name,
                     agent_name=agent.name,
                     case_no=case.case_no,
-                    amount=intent.slots["amount"],
-                    currency=str(intent.slots.get("currency") or "USD"),
+                    amount=_recorded_amount,
+                    currency=str(
+                        (intent.slots.get("currency") if intent.label == "quote_reply" else deterministic_intent.slots.get("currency"))
+                        or "USD"
+                    ),
                 ),
             )
             notify_feishu(
@@ -474,8 +515,11 @@ def _process_stored(
                     commission_name=commission.legal_name,
                     agent_name=agent.name,
                     case_no=case.case_no,
-                    amount=intent.slots["amount"],
-                    currency=str(intent.slots.get("currency") or "USD"),
+                    amount=_recorded_amount,
+                    currency=str(
+                        (intent.slots.get("currency") if intent.label == "quote_reply" else deterministic_intent.slots.get("currency"))
+                        or "USD"
+                    ),
                 ),
             )
 
