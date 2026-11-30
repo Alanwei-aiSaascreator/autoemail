@@ -50,8 +50,31 @@ def test_foreign_domain_blocks():
     )
     assert decision.action == AUTO_SEND  # a1surety.com 合法
 
-    decision = evaluate(_ctx(agent_domains=["borderbuddy.com"]))
+    # 陌生收件人（不在参与者里）+ 域名未登记 → 拦截（域名白名单对陌生人生效）
+    decision = evaluate(
+        _ctx(
+            recipients=["newcontact@somewhere.com"],
+            thread_participants=["toni@a1surety.com", "ops@example.com"],
+            agent_domains=["borderbuddy.com"],
+        )
+    )
     assert decision.action == BLOCK
+
+
+def test_participant_from_unregistered_domain_allowed():
+    """收件人是线程参与者时，即使域名未登记在代理商档案也放行。
+
+    案例 BOND-2026-0977：回复担保公司来函地址 staffunderwriters@suretyone.com，
+    该域名不在代理商（JAV International）档案里，旧逻辑硬拦 R03 属误拦。
+    """
+    decision = evaluate(
+        _ctx(
+            recipients=["staffunderwriters@suretyone.com"],
+            thread_participants=["ops@example.com", "staffunderwriters@suretyone.com"],
+            agent_domains=["itcgroupusa.com"],
+        )
+    )
+    assert decision.action == AUTO_SEND
 
 
 def test_cross_case_leak_blocks():

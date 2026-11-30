@@ -104,15 +104,24 @@ def evaluate(ctx: GateContext) -> Decision:
         return stop(DRAFT, "R02", "归属置信度不足，只能人工确认后发送")
 
     # R03 收件人校验（防改址/防钓鱼）
+    # 参与者校验是硬防线：收件人必须出现在本线程参与者里（对方来函地址天然
+    # 在参与者中，回复给来函人是合法行为）。域名白名单只对"不在参与者里的
+    # 陌生收件人"加验——担保公司/第三方发件域未必登记在代理商档案里
+    # （案例 BOND-2026-0977：回复 staffunderwriters@suretyone.com 被误拦）。
     recipients = {addr.lower() for addr in ctx.recipients}
     allowed = {addr.lower() for addr in ctx.thread_participants}
     domains = {d.lower() for d in ctx.agent_domains}
-    if not recipients <= allowed:
-        return stop(BLOCK, "R03", f"收件人不在本线程参与者内：{sorted(recipients - allowed)}")
-    for addr in recipients:
-        domain = addr.split("@")[-1] if "@" in addr else ""
-        if domains and domain not in domains:
-            return stop(BLOCK, "R03", f"收件域名 {domain} 不属于代理商档案")
+    strangers = recipients - allowed
+    if strangers:
+        return stop(BLOCK, "R03", f"收件人不在本线程参与者内：{sorted(strangers)}")
+    if domains:
+        unknown_domain = [
+            addr
+            for addr in recipients
+            if addr.split("@")[-1] not in domains and addr not in allowed
+        ]
+        if unknown_domain:
+            return stop(BLOCK, "R03", f"收件域名不属于代理商档案：{sorted(unknown_domain)}")
 
     # R04 跨案件隔离
     lowered = ctx.body_text.lower()
