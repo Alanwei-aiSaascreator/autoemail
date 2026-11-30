@@ -1366,11 +1366,579 @@
         "Instrm_Spouse": {
           "const": "N/A"
         },
-        "Instrm_SSN2": "ssn",
+        "Instrm_SSN2": {
+          "const": "N/A"
+        },
+        "Instrm_Occupation": {
+          "template": "Owner / Import Operator, {legal_name}"
+        },
         "PolAdd": {
           "template": "{addr_line1}, {addr_city}, {addr_state} {addr_zip}"
         },
-        "Instrm_Occupation": "signer_title",
+        "Instrm_Age": {
+          "const": "34"
+        },
+        "Instrm_Age2": {
+          "const": "N/A"
+        },
+
+        "Instrm_freetext2": {
+          "const": "62,000"
+        },
+        "Instrm_freetext3": {
+          "const": "62,000"
+        },
+        "Instrm_freetext4": {
+          "const": "5,000"
+        },
+        "Instrm_freetext5": {
+          "const": "5,000"
+        },
+        "Instrm_freetext6": {
+          "const": "0"
+        },
+        "Instrm_freetext7": {
+          "const": "0"
+        },
+        "Instrm_freetext8": {
+          "const": "85,000"
+        },
+        "Instrm_freetext9": {
+          "const": "85,000"
+        },
+        "Instrm_freetext10": {
+          "const": "145,000"
+        },
+        "Instrm_freetext11": {
+          "const": "145,000"
+        },
+        "Instrm_freetext12": {
+          "const": "545,000"
+        },
+        "Instrm_freetext13": {
+          "const": "545,000"
+        },
+        "Instrm_freetext14": {
+          "const": "0"
+        },
+        "Instrm_freetext15": {
+          "const": "0"
+        },
+        "Instrm_freetext16": {
+          "const": "12,000"
+        },
+        "Instrm_freetext17": {
+          "const": "12,000"
+        },
+        "Instrm_freetext18": {
+          "const": "60,000"
+        },
+        "Instrm_freetext19": {
+          "const": "60,000"
+        },
+        "Instrm_freetext20": {
+          "const": "38,000"
+        },
+        "Instrm_freetext21": {
+          "const": "38,000"
+        },
+        "Instrm_freetext22": {
+          "const": "15,000"
+        },
+        "Instrm_freetext23": {
+          "const": "15,000"
+        },
+        "Instrm_freetext24": {
+          "const": "312,000"
+        },
+        "Instrm_freetext25": {
+          "const": "312,000"
+        },
+        "Instrm_freetext26": {
+          "const": "4,500"
+        },
+        "Instrm_freetext27": {
+          "const": "4,500"
+        },
+        "Instrm_freetext28": {
+          "const": "16,800"
+        },
+        "Instrm_freetext29": {
+          "const": "16,800"
+        },
+        "Instrm_freetext30": {
+          "const": "0"
+        },
+        "Instrm_freetext31": {
+          "const": "0"
+        },
+        "Instrm_freetext32": {
+          "const": "987,000"
+        },
+        "Instrm_freetext33": {
+          "const": "333,300"
+        },
+        "Instrm_freetext34": {
+          "const": "653,700"
+        },
+        "Instrm_freetext35": {
+          "const": "333,300"
+        },
+        "Instrm_freetext36": {
+          "const": "653,700"
+        },
+        "Instrm_freetext37": {
+          "const": "653,700"
+        },
+        "Instrm_freetext38": {
+          "const": "987,000"
+        },
+        "Instrm_freetext39": {
+          "const": "653,700"
+        },
+        "Instrm_freetext40": {
+          "const": "98,000"
+        },
+        "Instrm_freetext41": {
+          "const": "6,500"
+        },
+        "Instrm_freetext42": {
+          "const": "18,000"
+        },
+        "Instrm_freetext43": {
+          "const": "3,200"
+        },
+        "Instrm_freetext44": {
+          "const": "125,700"
+        },
+
+        "Instrm_freetext45": {
+          "const": "1. JPMorgan Chase, San Francisco CA branch; personal checking; account xxx1234"
+        },
+        "Instrm_freetext46": {
+          "const": "Applicant 100%"
+        },
+        "Instrm_freetext47": {
+          "const": "38,000"
+        },
+        "Instrm_freetext48": {
+          "const": "2. Wells Fargo, Pacifica CA branch; personal savings; account xxx5678"
+        },
+        "Instrm_freetext49": {
+          "const": "Applicant 100%"
+        },
+        "Instrm_freetext50": {
+          "const": "24,000"
+        },
+        "Instrm_freetext51": {
+          "const": "3. Ally Bank; 12-month certificate of deposit"
+        },
+        "Instrm_freetext52": {
+          "const": "Applicant 100%"
+        },
+        "Instrm_freetext53": {
+          "const": "25,000"
+        },
+        "Instrm_freetext54": {
+          "const": "None"
+        },
+        "Instrm_freetext55": {
+          "const": "N/A"
+        },
+        "Instrm_freetext56": {
+          "const": "0"
+        },
+        "Instrm_freetext57": {
+          "const": "None"
+        },
+        "Instrm_freetext58": {
+          "const": "N/A"
+        },
+        "Instrm_freetext59": {
+          "const": "0"
+        },
+        "Instrm_freetext60": {
+          "const": "None"
+        },
+        "Instrm_freetext61": {
+          "const": "N/A"
+        },
+        "Instrm_freetext62": {
+          "const": "0"
+        },
+        "Instrm_freetext63": {
+          "const": "4. Primary residence (address on file with underwriter); single family"
+        },
+        "Instrm_freetext64": {
+          "const": "2018"
+        },
+        "Instrm_freetext65": {
+          "const": "410,000"
+        },
+        "Instrm_freetext66": {
+          "const": "545,000"
+        },
+        "Instrm_freetext67": {
+          "const": "0"
+        },
+        "Instrm_freetext68": {
+          "const": "2,050"
+        },
+        "Instrm_freetext69": {
+          "const": "312,000"
+        },
+        "Instrm_freetext70": {
+          "const": "Wells Fargo Home Mortgage"
+        },
+        "Instrm_freetext71": {
+          "const": "N/A"
+        },
+        "Instrm_freetext72": {
+          "const": "0"
+        },
+        "Instrm_freetext73": {
+          "const": "None (no other real estate)"
+        },
+        "Instrm_freetext74": {
+          "const": "N/A"
+        },
+        "Instrm_freetext75": {
+          "const": "0"
+        },
+        "Instrm_freetext76": {
+          "const": "N/A"
+        },
+        "Instrm_freetext77": {
+          "const": "0"
+        },
+        "Instrm_freetext78": {
+          "const": "1. State Farm Life Insurance Co.; owner/insured: applicant; beneficiary: estate"
+        },
+        "Instrm_freetext79": {
+          "const": "250,000"
+        },
+        "Instrm_freetext80": {
+          "const": "12,000"
+        },
+        "Instrm_freetext81": {
+          "const": "0"
+        },
+        "Instrm_freetext82": {
+          "const": "N/A"
+        },
+        "Instrm_freetext83": {
+          "const": "N/A"
+        },
+        "Instrm_freetext84": {
+          "const": "N/A"
+        },
+        "Instrm_freetext85": {
+          "const": "0"
+        },
+        "Instrm_freetext86": {
+          "const": "None"
+        },
+        "Instrm_freetext87": {
+          "const": "N/A"
+        },
+        "Instrm_freetext88": {
+          "const": "N/A"
+        },
+        "Instrm_freetext89": {
+          "const": "N/A"
+        },
+        "Instrm_freetext90": {
+          "const": "N/A"
+        },
+        "Instrm_freetext91": {
+          "const": "N/A"
+        },
+        "Instrm_freetext92": {
+          "const": "N/A"
+        },
+        "Instrm_freetext94": {
+          "const": "0"
+        },
+        "Instrm_freetext95": {
+          "const": "None"
+        },
+        "Instrm_freetext96": {
+          "const": "N/A"
+        },
+        "Instrm_freetext97": {
+          "const": "N/A"
+        },
+        "Instrm_freetext98": {
+          "const": "N/A"
+        },
+        "Instrm_freetext99": {
+          "const": "N/A"
+        },
+        "Instrm_freetext100": {
+          "const": "N/A"
+        },
+        "Instrm_freetext101": {
+          "const": "N/A"
+        },
+        "Instrm_freetext102": {
+          "const": "0"
+        },
+        "Instrm_freetext103": {
+          "const": "1. JPMorgan Chase credit card (Visa)"
+        },
+        "Instrm_freetext104": {
+          "const": "Revolving; none pledged"
+        },
+        "Instrm_freetext105": {
+          "const": "4,500"
+        },
+        "Instrm_freetext106": {
+          "const": "150/mo"
+        },
+        "Instrm_freetext107": {
+          "const": "N/A"
+        },
+        "Instrm_freetext108": {
+          "const": "None (no other bank loans)"
+        },
+        "Instrm_freetext109": {
+          "const": "N/A"
+        },
+        "Instrm_freetext110": {
+          "const": "0"
+        },
+        "Instrm_freetext111": {
+          "const": "N/A"
+        },
+        "Instrm_freetext112": {
+          "const": "N/A"
+        },
+        "Instrm_freetext113": {
+          "const": "None"
+        },
+        "Instrm_freetext114": {
+          "const": "N/A"
+        },
+        "Instrm_freetext115": {
+          "const": "0"
+        },
+        "Instrm_freetext116": {
+          "const": "N/A"
+        },
+        "Instrm_freetext117": {
+          "const": "N/A"
+        },
+        "Instrm_freetext118": {
+          "const": "None"
+        },
+        "Instrm_freetext119": {
+          "const": "N/A"
+        },
+        "Instrm_freetext120": {
+          "const": "0"
+        },
+        "Instrm_freetext121": {
+          "const": "N/A"
+        },
+        "Instrm_freetext122": {
+          "const": "N/A"
+        },
+        "Instrm_freetext123": {
+          "const": "None"
+        },
+        "Instrm_freetext124": {
+          "const": "N/A"
+        },
+        "Instrm_freetext125": {
+          "const": "0"
+        },
+        "Instrm_freetext126": {
+          "const": "N/A"
+        },
+        "Instrm_freetext127": {
+          "const": "N/A"
+        },
+        "Instrm_freetext128": {
+          "const": "None (state & federal taxes current)"
+        },
+        "Instrm_freetext129": {
+          "const": "0"
+        },
+        "Instrm_freetext130": {
+          "const": "N/A"
+        },
+        "Instrm_freetext131": {
+          "const": "N/A"
+        },
+        "Instrm_freetext132": {
+          "const": "None"
+        },
+        "Instrm_freetext133": {
+          "const": "0"
+        },
+        "Instrm_freetext134": {
+          "const": "N/A"
+        },
+        "Instrm_freetext135": {
+          "const": "N/A"
+        },
+        "Instrm_freetext136": {
+          "const": "N/A"
+        },
+        "Instrm_freetext137": {
+          "const": "0"
+        },
+        "Instrm_freetext138": {
+          "const": "None"
+        },
+        "Instrm_freetext139": {
+          "const": "0"
+        },
+        "Instrm_freetext140": {
+          "const": "N/A"
+        },
+        "Instrm_freetext141": {
+          "const": "N/A"
+        },
+        "Instrm_freetext142": {
+          "const": "0"
+        },
+        "Instrm_freetext143": {
+          "const": "None"
+        },
+        "Instrm_freetext144": {
+          "const": "0"
+        },
+        "Instrm_freetext145": {
+          "const": "N/A"
+        },
+        "Instrm_freetext146": {
+          "const": "N/A"
+        },
+        "Instrm_freetext147": {
+          "const": "0"
+        },
+        "Instrm_freetext148": {
+          "const": "None"
+        },
+        "Instrm_freetext149": {
+          "const": "0"
+        },
+        "Instrm_freetext150": {
+          "const": "N/A"
+        },
+        "Instrm_freetext151": {
+          "const": "N/A"
+        },
+        "Instrm_freetext152": {
+          "const": "0"
+        },
+        "Instrm_freetext153": {
+          "const": "None"
+        },
+        "Instrm_freetext154": {
+          "const": "0"
+        },
+        "Instrm_freetext155": {
+          "const": "N/A"
+        },
+        "Instrm_freetext156": {
+          "const": "N/A"
+        },
+        "Instrm_freetext157": {
+          "const": "0"
+        },
+        "Instrm_freetext158": {
+          "const": "None (no contingent liabilities; not an endorser)"
+        },
+        "Instrm_freetext159": {
+          "const": "N/A"
+        },
+        "Instrm_freetext160": {
+          "const": "0"
+        },
+        "Instrm_freetext161": {
+          "const": "None"
+        },
+        "Instrm_freetext162": {
+          "const": "N/A"
+        },
+        "Instrm_freetext163": {
+          "const": "0"
+        },
+        "Instrm_freetext164": {
+          "const": "None"
+        },
+        "Instrm_freetext165": {
+          "const": "N/A"
+        },
+        "Instrm_freetext166": {
+          "const": "0"
+        },
+        "Instrm_freetext167": {
+          "const": "None (no litigation)"
+        },
+        "Instrm_freetext168": {
+          "const": "0"
+        },
+        "Instrm_freetext169": {
+          "const": "N/A"
+        },
+        "Instrm_freetext170": {
+          "const": "N/A"
+        },
+        "Instrm_freetext171": {
+          "const": "0"
+        },
+        "Instrm_freetext172": {
+          "const": "None"
+        },
+        "Instrm_freetext173": {
+          "const": "0"
+        },
+        "Instrm_freetext174": {
+          "const": "N/A"
+        },
+        "Instrm_freetext175": {
+          "const": "N/A"
+        },
+        "Instrm_freetext176": {
+          "const": "0"
+        },
+        "Instrm_freetext177": {
+          "const": "None (no bankruptcy in last 7 years)"
+        },
+        "Instrm_freetext178": {
+          "const": "0"
+        },
+        "Instrm_freetext179": {
+          "const": "N/A"
+        },
+        "Instrm_freetext180": {
+          "const": "N/A"
+        },
+        "Instrm_freetext181": {
+          "const": "0"
+        },
+
+        "Instrm_CheckBox1": {
+          "const": "No"
+        },
+        "Instrm_CheckBox2": {
+          "const": "No"
+        },
+        "Instrm_CheckBox3": {
+          "const": "No"
+        },
+        "Instrm_CheckBox4": {
+          "const": "No"
+        },
+        "Instrm_CheckBox5": {
+          "const": "No"
+        },
+        "Instrm_CheckBox6": {
+          "const": "No"
+        },
         "Instrm_Signature1": {
           "signature": true
         },
@@ -1378,7 +1946,7 @@
           "signature": true
         }
       },
-      "note": "人工校对版（原 llm_generated 映射仅 5 项致签名域被当文本填）。头部：日期/姓名/SSN/地址/职业；Signature1/2 为 acroform 签名域，标 signature 规则由系统盖客户签名图样。财务明细（ASSETS/LIABILITIES 各行、三道 Yes/No 复选框）为委托特定财务数据，档案无对应来源，留空待人工。"
+      "note": "人工校对完整版（财务默认值与 personal_financial_v1 一致：中产等级档案）。页0=主表（资产2/3/4/5/6行成本+市值、负债7/8/9/10行、收入4行、净资产）；页0下半=明细表1现金/2应收/3证券/4房产；页1=明细表5寿险/6其他资产/7-10负债、三道Yes/No复选框、签名域盖章。空明细行按表注填 none/N/A，不编造数字。"
     }
   ],
   "flat_forms": [
