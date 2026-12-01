@@ -29,6 +29,12 @@ _DOC_TYPE_RULES = (
     ("shipment", ("shipment", "bol", "packing list", "运单")),
 )
 
+# 图片文件不可能是 Bond/Invoice/申请表/POA 这类"文档材料"（已签发的保函是 PDF），
+# 只可能是证件扫描件。对图片仅放行证件类规则，避免营销图/签名图（如
+# "...bonds-all-activity-codes....png"）被文件名里的 "bond" 误标成 bond。
+_IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tif", ".tiff")
+_ID_DOC_TYPES = frozenset({"driver_license", "passport", "state_id"})
+
 
 class _HTMLTextExtractor(HTMLParser):
     def __init__(self) -> None:
@@ -62,7 +68,10 @@ def html_to_text(html: str) -> str:
 
 def infer_doc_type(filename: str) -> str:
     lowered = filename.lower()
+    is_image = lowered.endswith(_IMAGE_EXTS)
     for doc_type, keywords in _DOC_TYPE_RULES:
+        if is_image and doc_type not in _ID_DOC_TYPES:
+            continue
         if any(keyword in lowered for keyword in keywords):
             return doc_type
     return "unknown"

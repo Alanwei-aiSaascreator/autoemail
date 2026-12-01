@@ -46,3 +46,10 @@ def test_doc_type_inference():
 def test_doc_type_bond_application_is_application_not_bond():
     assert infer_doc_type("ECC - Continuous Bond Application + Guide (EN) 2026.pdf") == "application"
     assert infer_doc_type("Customs Bond.pdf") == "bond"
+
+
+def test_doc_type_image_with_bond_name_is_not_bond():
+    # 营销图/对照表图片（非文档）不得因文件名含 "bond" 被判成 bond；证件扫描件仍按证件识别
+    assert infer_doc_type("us-customs-surety-bonds-all-activity-codes-customs-bonds.png") == "unknown"
+    assert infer_doc_type("Customs Bond.png") == "unknown"
+    assert infer_doc_type("drivers-license.jpg") == "driver_license"
