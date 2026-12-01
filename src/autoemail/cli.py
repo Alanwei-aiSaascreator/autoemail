@@ -392,7 +392,7 @@ def cmd_mail_watch(args: argparse.Namespace) -> int:
         print(json.dumps({"ok": False, "error": "IMAP 未配置"}, ensure_ascii=False, indent=2))
         return 1
     # 单实例锁：双守护并发会撞 case_no、重复发送询价（2026-12-01 实际发生）
-    from .watchlock import acquire_lock, release_lock
+    from .watchlock import acquire_lock, holds_lock, release_lock
 
     lock_path = Path(getattr(args, "log", None) or "logs/watch.log").with_suffix(".lock")
     if not acquire_lock(lock_path):
@@ -409,6 +409,11 @@ def cmd_mail_watch(args: argparse.Namespace) -> int:
     log.info("守护启动 %s", json.dumps(startup, ensure_ascii=False))
     print(json.dumps(startup, ensure_ascii=False, indent=2))
     while True:
+        # 每轮自检锁归属：异常出现双实例时，落败者据此自行退出
+        if not holds_lock(lock_path):
+            log.error("守护锁已不在本实例，退出（防双实例并发跑批）")
+            print(json.dumps({"watching": False, "reason": "锁已易主"}, ensure_ascii=False))
+            return 0
         try:
             session = get_session()
             try:
