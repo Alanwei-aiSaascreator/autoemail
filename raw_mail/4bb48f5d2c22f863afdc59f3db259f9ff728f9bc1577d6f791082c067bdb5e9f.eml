@@ -1,0 +1,180 @@
+Return-Path: <>
+Delivered-To: brianamartin@flywirecompany.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id 2HieC2FSDGtMoTAAQ1DlOA
+	(envelope-from <>)
+	for <brianamartin@flywirecompany.online>; Sun, 29 Nov 2026 11:27:13 -0500
+X-Original-To: brianamartin@flywirecompany.online
+Received: from outbound-ip1b.ess.barracuda.com (outbound-ip1b.ess.barracuda.com [209.222.82.183])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 71792114A78
+	for <brianamartin@flywirecompany.online>; Sun, 29 Nov 2026 11:27:12 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=dubinassociates.com header.s=selector1 header.b=AEbKvapE;
+	dmarc=pass (policy=reject) header.from=dubinassociates.com;
+	spf=none (mail.pony-it.com: domain of outbound-ip1b.ess.barracuda.com has no SPF policy when checking 209.222.82.183) smtp.helo=outbound-ip1b.ess.barracuda.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=flywirecompany.online; s=dkim; cv=pass;
+	t=1795969632;
+	b=ftVuHyQQOGR2vyjvguoS6YhcWrVRz+R6Q7TZxmnwPfEFfQSFpVBTzeJfHCTJWIZEKF3vy6
+	2PhyG2WtZr3/MDkxW5UzLRihI3bvR+v89H1XtNtJpm9uHp98taXq63pdFgY74s71EKR9QK
+	6ktFrlnQJIJ0lk8JjjrLAU4s8Xo/RE9TKd/RJr8N/Pfay0tiVuODj0LgXjk81a6cV9Q41D
+	jnAT6pMDIVLMOipjgDMSZIStsCztzJ38r8kPe8/TpwgSh5LhA5X++coirGB0aThOzpAPMJ
+	H3XnHRqprWUzwPFVqicXf1bTPw+XgJId4GWJ5EMGonQViMTdgz4xCcfgrBvvZA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=flywirecompany.online; s=dkim; t=1795969632;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=KOXcS1iOQJtAx4rM+omXfVSi6O8iMYr4Xbhw7ZOYjX4=;
+	b=Iuptmp/V41a+TPe/zZzAqbuiojZrEVHip7wolI6HdpR7CtnDtR/DkBnKuEoHHYjXhfE93K
+	ieoDQqNpXn1XVu8kZdmZcmnjYk+5fNZG2DswlDdAcqIZ/gzbHmVI+Ws79w+X7+dRTSJX1z
+	fT26nor57kCn96wme+amYTUXqcq9hDbKtvzZA69STJn2MlmQsf5PYfeYKXrV+C0EepF/2B
+	8+pS0PGR+7fGDF6UZrDvdCLT0slf+ikHvhsOSYllAFjGJcCNb99ESQ/e89RYaInMXWigdH
+	haoB1JD/uNBYHZQ7MDsdhuSF8a7AkdGKVk+I1VTVYS+7WOkoX4e/xixQ4r0qqw==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=dubinassociates.com header.s=selector1 header.b=AEbKvapE;
+	dmarc=pass (policy=reject) header.from=dubinassociates.com;
+	spf=none (mail.pony-it.com: domain of outbound-ip1b.ess.barracuda.com has no SPF policy when checking 209.222.82.183) smtp.helo=outbound-ip1b.ess.barracuda.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azhn15010017.outbound.protection.outlook.com [52.102.138.17]) by mx-outbound-ea20-141.us-east-2b.ess.aws.cudaops.com (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO); Sun, 29 Nov 2026 16:27:08 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mUf6wcw7vqnTttQkNX9fT3e3I4dqzZT9WBRS1xG1u0AUpByi0cEP8RRFuY1LfGEQTGRxEm15v+Sf8h03qObGGlOCLl/p3aZXoSYf2Y3MK9vI13MstcOhcPn47JKQ7DE04T7LrkcEpMFPqPtBHCQbJmEe81oHsAQCYJMMXKB0nduoPD3fzk+nt7cPNEfuW/V3BWxurXLF9J6VL7I1S+WCH9GpFGhNJcDUT/uZDvzGObfoIg6vrNdyk5iyk3c5wOYYUq/ZFw8571AdlQTgiOab0fwD07WfR5fw6DkmSu8Zu5L322wIWK4ea/rcNh7X2H2VjdmVMBba5P+E/DnVWwTkDA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KOXcS1iOQJtAx4rM+omXfVSi6O8iMYr4Xbhw7ZOYjX4=;
+ b=rlltrLyfbLhZdRiiOoGXv8TTLptKXpVHHBi1bDPr83xpB1Ti4OoQWfmE5wP7a+DrDY6dln6QlvHT7Kx06BIVmQ6hkoLB6QU8yC0sxEtenfZzILJDtCPPQ2ZCz/QekRUjjUuwoFP4eWSS0YN7X8gjskYlKoOB9sMMF6jlo9el8Ss/pJDUGvc9cCoqR1g7g6ccXErBIX5dAKIy3Z+2nYclOB5PVfwzU/7yynUXX0pLQAUsTxJSlHvnZY2zcXxyEhnqe43t784OBHDWsYmWH5aWdikeIEY0dXf8YZBMtz+MqiUEDSU8GF93WRx01qg84toXEp0CY5VijwPnWk1/B+FpMw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=pass
+ action=none header.from=dubinassociates.com; dkim=pass
+ header.d=dubinassociates.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dubinassociates.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KOXcS1iOQJtAx4rM+omXfVSi6O8iMYr4Xbhw7ZOYjX4=;
+ b=AEbKvapECBw6Nwxw3JCGn7Bj+HfDdSdHmrqDnkjhxuWm6bUJm/OKH1D50yZqCkNcyiCx2BZRtV68ptJmOm/uGAD8FVk5+wHrdnrFCSRpRZb/J0togUCBhNTfC0J4GP5L0z1BaT1N6lz+R07yk0GeL4WsGWmp780csVz1LGRkHjD8gAsLVRixFAoKzXaVhHCan1YV/FKyVeyTU1aXtGtZnj95Vruq9oC+dJkqOoeW5CiYbMHDJXjHoY2TweLZgOnqLX6aGh4ADXjN5bUzCNrkc4k6SKY/jmHiaBnVDOwsmNub7A5pB4hvVR7mjyS+ALjkvOxnzb9i/csCvtsIl9PBHA==
+Received: from IA4P221MB1719.NAMP221.PROD.OUTLOOK.COM (2603:10b6:208:568::13)
+ by DM8P221MB0437.NAMP221.PROD.OUTLOOK.COM (2603:10b6:8:16::19) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.11; Sun, 29 Nov 2026 16:27:06 +0000
+Received: from IA4P221MB1719.NAMP221.PROD.OUTLOOK.COM ([::1]) by
+ IA4P221MB1719.NAMP221.PROD.OUTLOOK.COM ([fe80::f351:bae:9b4c:e7e1%6]) with
+ Microsoft SMTP Server id 15.21.0662.007; Sun, 29 Nov 2026 16:27:06 +0000
+From: Michael Dubin <Michael@dubinassociates.com>
+To: "brianamartin@flywirecompany.online" <brianamartin@flywirecompany.online>
+Subject: Automatic reply: [BOND-2026-2940] Inquiry - Continuous Customs Bond
+Thread-Topic: [BOND-2026-2940] Inquiry - Continuous Customs Bond
+Thread-Index: AQHdgB53zIYQFGb4CEuI6YdWsn6q9bdFPLaE
+Date: Sun, 29 Nov 2026 16:27:06 +0000
+Message-ID:
+ <c94a5fcf8eda4bfebbebdd895973d2b0@IA4P221MB1719.NAMP221.PROD.OUTLOOK.COM>
+References:
+ <010f01a228219468-c68798e3-4682-4866-98bf-7c414c86fae5-000000@us-east-2.amazonses.com>
+In-Reply-To:
+ <010f01a228219468-c68798e3-4682-4866-98bf-7c414c86fae5-000000@us-east-2.amazonses.com>
+X-MS-Has-Attach:
+X-Auto-Response-Suppress: All
+X-MS-Exchange-Inbox-Rules-Loop: michael@dubinassociates.com
+X-MS-TNEF-Correlator:
+x-ms-exchange-parent-message-id:
+ <010f01a228219468-c68798e3-4682-4866-98bf-7c414c86fae5-000000@us-east-2.amazonses.com>
+auto-submitted: auto-generated
+x-ms-exchange-generated-message-source: Mailbox Rules Agent
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: IA4P221MB1719:EE_|DM8P221MB0437:EE_
+x-ms-office365-filtering-correlation-id: b72d595b-f7f4-4c2f-ed81-08df4e359c14
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|50650200027|376014|10070799003|366016|1800799024|5133699003|18002099003|22082099003|8096899003|12063799003|3613699012|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003|261022075727099003|80100003;
+x-microsoft-antispam-message-info:
+ KnJVqN/vkxBatQomauU1Rs/67a6b+KlesWv3pl8vd0uq8DBfYqger2ZXXloJIWAVx2ZEgHPyLiyeKobsXWS+aSjPoaKE6M6Nf73BbtSdKqfA8YLEI2rskUnbELitifzXc2voS70hkKmYrLQAjPTwLSFkia7XE5fKk3GkMte20aRWwIksz7t/XY9WGzOmtEi599PEPx98TD3R5ZrqNjmwN+hsjnyZ5gm1echdjiXjy7hz8Wb7o6ev6fEiFubR1rn1mdDflxwXiJPz7Cqeg8cEl9IyETq8b0gzRCDSC1D8YnWR2F+4TxziQF0CGJ05HA940NhBfVjM14AJAri0pkV7pJdDSOwUFKoc3Gco/uEGwy5jjf9U500kqeXxlODCDAWd9ip0iV8dGAvqfiD3/RCHw3/eDZxdu+fToSN2G5iGPKxrx7t+ThhI7cw5PPc6OG8Z8ttQQQ1aaQ7b74eXF2YlOGcrsVE+GV/IFBTrw08iGO8qPNCeIkE0we3Npr2ZZdLG8huOEjdJMFLprJpu3+Idf3l7riWkNIMAyIjx9SYJsjBhm0tlJ81UbxNQmeOcHVaoWO/8Hw4C1gyUSKGe8Q3mMLdkIbH7x9X0R6wsykjVDRt+eZB/qSWLL///+L4DcMB0MSCe174z/bADVG4xwIXemp4KhzXeqo5Gtx+XMVizPOwU22jPvWnAM/fn6XOX5OK36j/a91zutt7nR29CFGjspizHzc5V4H1N0Bj7OKDtCc8=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4P221MB1719.NAMP221.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(50650200027)(376014)(10070799003)(366016)(1800799024)(5133699003)(18002099003)(22082099003)(8096899003)(12063799003)(3613699012)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(261022075727099003)(80100003);DIR:OUT;SFP:1501;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ 7AbaNYVKjrFY4PrC8BD0qi+h7iLzi55umBLfS8qZEFkW311qGrwn1UwsBS6OEULfMcGqIwxbCCGmxrhc17uW51RezDES3OL+9zQsTzjHVNFWVhsNmrKDJwMYQ1N20our4sfOdplyacxM09CsMjYgofzNh5Kb8QpCx3xJOWNHYJY9tXch5HiK6CgaxjA1Kze8jrcebpAxhQ7TIEWRpGu86MJBKODt0TUdvjtgxPtLetwvlPcSr2oFuZOYBCeutI2aea77/wGOmIEvInxC1/xstbBiTXygaGLBACrp/Cxc3/H0q398AG9kro+pNGFkv6sE3MeO6m+Zxrf/Enc8vq1tJUYYEbRgdaOnKD1ubb9EDX+xC23j2YLsVyLQ4LQ5PHwuKH0HevBLGt/dQQgeSb+OVMx4h+AQobHUhm8gwJaOljnPUY9wI8opskiKlIVLCK97
+Content-Type: multipart/alternative;
+	boundary="_000_c94a5fcf8eda4bfebbebdd895973d2b0IA4P221MB1719NAMP221PRO_"
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked:
+	UpVHTWhaaTvhoUMveXmg+r1MdvVBIYQI5vj8DqCXge+metk0mC3zZ+M9g4Ss5Bk+ZglINJs7juU90mugQcXddPltlSX96JG/rUNRvXMNT2daQYKCet3LPRMjXTg6fv8wWtXeY7/1C4llDPIA0Z4jWTYLlSH67kHn9U4AVl2KArd/flYQk5GACXj4p5CLHlPzQCzY8gCwFXgRHcXs+Cc6K8UV6wr694/6CZsZgx73mjoByENDrpXz+8ZVin4hum7h00hPHFqXmkOBIFe43Ns0Tx5/dvkLZYZV6HitCTpHrQ/xh4PPwvFMtT9cPC7+2VsgyGZdMVtVDe+zhkbMDhPCrg==
+X-OriginatorOrg: dubinassociates.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: IA4P221MB1719.NAMP221.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: b72d595b-f7f4-4c2f-ed81-08df4e359c14
+X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Nov 2026 16:27:06.8599
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: bc3dca29-be04-4c63-9f94-6b522614237c
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM8P221MB0437
+X-BESS-ID: 1795969628-105261-28054-22727-1
+X-BESS-VER: 2019.3_20261116.1548
+X-BESS-Apparent-Source-IP: 52.102.138.17
+X-BESS-Parts: H4sIAAAAAAACAzXLMQ6EMAxE0bu4pogdx3a4CtrCCUQ0iGJTrIS4+6aAZvQ10l
+	su2H4dZuhjJzi/MCOlEfv4iAlTS+queXXJLZJLYkNTqdZWuKeX7/14ODE+XEr2wMbVm2
+	BFFSOrJUYKxUy3APfnD0Zmn0l/AAAA
+X-BESS-Outbound-Spam-Score: 0.00
+X-BESS-Outbound-Spam-Report: Code version 3.2, rules version 3.2.2.277934 [from 
+	cloudscan17-49.us-east-2b.ess.aws.cudaops.com]
+	Rule breakdown below
+	 pts rule name              description
+	---- ---------------------- --------------------------------
+	0.00 EMPTY_ENV_FROM         HEADER: Empty Envelope From Address 
+	0.00 HTML_MESSAGE           BODY: HTML included in message 
+	0.00 BSF_BESS_OUTBOUND      META: BESS Outbound 
+X-BESS-Outbound-Spam-Status: SCORE=0.00 using account:ESS17642 scores of KILL_LEVEL=7.0 tests=EMPTY_ENV_FROM, HTML_MESSAGE, BSF_BESS_OUTBOUND
+X-BESS-BRTS-Status:1
+X-Last-TLS-Session-Version: TLSv1.2
+X-Spamd-Result: default: False [-2.92 / 15.00];
+	ARC_ALLOW(-1.00)[microsoft.com:s=arcselector10001:i=1];
+	DMARC_POLICY_ALLOW(-0.50)[dubinassociates.com,reject];
+	RWL_MAILSPIKE_EXCELLENT(-0.40)[209.222.82.183:from];
+	IP_REPUTATION_HAM(-0.32)[asn: 16509(-0.31), country: US(-0.01), ip: 209.222.82.183(0.00)];
+	R_DKIM_ALLOW(-0.20)[dubinassociates.com:s=selector1];
+	BAYES_HAM(-0.19)[65.77%];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	RCVD_IN_DNSWL_LOW(-0.10)[209.222.82.183:from];
+	MIME_FROM_MX_GOOD(-0.10)[d297439a.ess.barracudanetworks.com];
+	MISSING_XM_UA(0.00)[];
+	R_SPF_NA(0.00)[no SPF record];
+	ARC_SIGNED(0.00)[flywirecompany.online:s=dkim:i=2];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	ASN(0.00)[asn:16509, ipnet:209.222.82.0/24, country:US];
+	RCPT_MAILCOW_DOMAIN(0.00)[flywirecompany.online];
+	RCVD_IN_DNSWL_NONE(0.00)[52.102.138.17:received];
+	TO_DN_EQ_ADDR_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	RCVD_TLS_LAST(0.00)[];
+	DKIM_TRACE(0.00)[dubinassociates.com:+]
+X-Rspamd-Queue-Id: 71792114A78
+
+--_000_c94a5fcf8eda4bfebbebdd895973d2b0IA4P221MB1719NAMP221PRO_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+Thank you for your Email. Please note that I am on a temporary leave of abs=
+ence. Please email Operations@dubinassociates.com
+
+--_000_c94a5fcf8eda4bfebbebdd895973d2b0IA4P221MB1719NAMP221PRO_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+</head>
+<body>
+Thank you for your Email. Please note that I am on a temporary leave of abs=
+ence. Please email Operations@dubinassociates.com
+</body>
+</html>
+
+--_000_c94a5fcf8eda4bfebbebdd895973d2b0IA4P221MB1719NAMP221PRO_--

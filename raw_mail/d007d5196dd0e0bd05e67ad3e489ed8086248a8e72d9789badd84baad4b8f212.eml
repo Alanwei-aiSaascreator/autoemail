@@ -1,0 +1,140 @@
+Return-Path: <shinghoyam.jfk@asonic-logistics.com>
+Delivered-To: chanrathanachouk@ordinaryusa.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id 8FpBN6NfDGtOlz0AQ1DlOA
+	(envelope-from <shinghoyam.jfk@asonic-logistics.com>)
+	for <chanrathanachouk@ordinaryusa.online>; Sun, 29 Nov 2026 12:23:47 -0500
+X-Original-To: chanrathanachouk@ordinaryusa.online
+Received: from aqua.banana.relay.mailchannels.net (aqua.banana.relay.mailchannels.net [23.83.217.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 933C7117A98
+	for <chanrathanachouk@ordinaryusa.online>; Sun, 29 Nov 2026 12:23:46 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=asonic-logistics.com header.s=default header.b=DSj+wbJc;
+	dmarc=pass (policy=reject) header.from=asonic-logistics.com;
+	spf=pass (mail.pony-it.com: domain of shinghoyam.jfk@asonic-logistics.com designates 23.83.217.5 as permitted sender) smtp.mailfrom=shinghoyam.jfk@asonic-logistics.com
+ARC-Seal: i=1; a=rsa-sha256; d=ordinaryusa.online; s=dkim; cv=none;
+	t=1795973027;
+	b=p7+3iEJAsVS1Sn9lBk5meeZxWtBEHXXDA+dzItM0KbrnzkFK5AGDGofSl0Ro/wXsQGntjL
+	aMUyg55pzcOR44yc6rqw+JCrPRJBa9jMTqunzt4ryTrAnnsPuWZy4OSOzZZeD5lLQJAvFC
+	eWpT0CRbhVGNnh3eDRn5sCiJv98NF1pXa387JCg6m0+60V+Emjxc8mROGQJ5etpsNjFITR
+	yBTvUSuU8p5sJ4KDKkin2FnXdzGKMvu55o0tEh/Q3MjQGI+nv+sAh1S3hiiVC/svlYLxXe
+	Kyg79KFVVOSwqrnYrpJO8iARpX6kc4fNtQA6MwuT9ktAKXedxTb+77wUrth87A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=ordinaryusa.online; s=dkim; t=1795973027;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=0sx+GuVPhqTVbkzdsPVT8X3cDwjekaRc4i3Tcl/UftQ=;
+	b=nfz9HsShl05i1ffpiT0rkg/7I63KOALN2Tfjb6tqf9A9MuF5AFZWj+5e6MN9cWYASP1VLA
+	s9r1bxdi+QA3gGwqC7Q4hgPTtXJHyNxTjA6FfiqtI9FfFh+gKIGgy8tEYzESWPUZBMqOja
+	nmFcL5lan4grmfdvFRDpMeg+joHWF8LmJ3CdClxzGKLrz4GiYTV8Mg5SxtbN5T+YMLRcZn
+	V1wnwYw6W55OAfXTyFK7XUnVZELQT6od+IoZWcuiCkKYlnPDHb/UxWBlzVkquRHHuZo1lb
+	8Fu5h9Q3ey1gd9+wzKWd9u8ZSt7bAatRyWqGsNPcQHPdwioI5VFNVKPHfsf34w==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=asonic-logistics.com header.s=default header.b=DSj+wbJc;
+	dmarc=pass (policy=reject) header.from=asonic-logistics.com;
+	spf=pass (mail.pony-it.com: domain of shinghoyam.jfk@asonic-logistics.com designates 23.83.217.5 as permitted sender) smtp.mailfrom=shinghoyam.jfk@asonic-logistics.com
+X-Sender-Id:
+ gocloudeasypteltd|x-authuser|asoniclog@srv9106032401.gocloudserver.com
+Received: from relay.mailchannels.net (localhost [127.0.0.1])
+	by relay.mailchannels.net (Postfix) with ESMTP id 961E67E13A8
+	for <chanrathanachouk@ordinaryusa.online>; Sun, 29 Nov 2026 17:23:41 +0000 (UTC)
+Received: from srv9106032401.gocloudserver.com (100-96-2-160.trex-nlb.outbound.svc.cluster.local [100.96.2.160])
+	(Authenticated sender: gocloudeasypteltd)
+	by relay.mailchannels.net (Postfix) with ESMTPA id 06EDD7E13AA
+	for <chanrathanachouk@ordinaryusa.online>; Sun, 29 Nov 2026 17:23:36 +0000 (UTC)
+X-Sender-Id:
+ gocloudeasypteltd|x-authuser|asoniclog@srv9106032401.gocloudserver.com
+X-MC-Relay: Bad
+X-MailChannels-SenderId:
+ gocloudeasypteltd|x-authuser|asoniclog@srv9106032401.gocloudserver.com
+X-MailChannels-Auth-Id: gocloudeasypteltd
+X-Supply-White: 56d0789d4753498c_1795973021530_1623538136
+X-MC-Loop-Signature: 1795973021530:3583798435
+X-MC-Ingress-Time: 1795973021530
+Received: from srv9106032401.gocloudserver.com
+ (srv9106032401.gocloudserver.com [146.235.18.118])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
+	by 100.96.2.160 (trex/8.0.2);
+	Sun, 29 Nov 2026 17:23:41 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=asonic-logistics.com; s=default; h=Content-Transfer-Encoding:Content-Type:
+	Mime-Version:To:Subject:Message-Id:From:Date:Sender:Reply-To:Cc:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=0sx+GuVPhqTVbkzdsPVT8X3cDwjekaRc4i3Tcl/UftQ=; b=DSj+wbJcTDsqR91Xt8rM7tlPqG
+	XN1lnG9TA3lQM6LzyhpZK8XIKkj8SXz1LDPV4HtAqXuEXdxgKp9/Vh72dW8hcPXgZCfQFeQf3K9cB
+	P7ZDtvQBCVwxEn8AETm06yMsI+Ji4TnZ5mTG5dNLdhJm6K96KzehDx98unZt2NpNhm4STewaPmoyg
+	LWtcYq7Bm3DpCB40hXfSCNIeuNuQDe5VGiNwBLHGg1BuC8dqx/3omi6/rJPlEKaYxNP074N/0slVY
+	PPtzaZtcKfDThVA1kfMZ+tWbkCz/RN5BOyCCuhOjYW9wfjns8qxlsQxIOzGI4/KiqsNyo7eJDwxA1
+	2xufz8kg==;
+Received: from asoniclog by srv9106032401.gocloudserver.com with local (Exim 4.100.2)
+	(envelope-from <shinghoyam.jfk@asonic-logistics.com>)
+	id 1xXicg-00000008InZ-2oCW
+	for chanrathanachouk@ordinaryusa.online;
+	Mon, 30 Nov 2026 01:23:34 +0800
+Date: Sun, 29 Nov 2026 17:23:34 GMT
+From: "shinghoyam.jfk@asonic-logistics.com" <shinghoyam.jfk@asonic-logistics.com>
+Message-Id: <1795973014.AU3EIwQtPmZLdUtr@srv9106032401.gocloudserver.com>
+Precedence: auto_reply
+Subject: =?UTF-8?B?T3V0IG9mIHRoZSBPZmZpY2UgLy8gT2ZmaWNlIENsb3N1cmUg4oCT?= =?UTF-8?B?IFRoYW5rc2dpdmluZyBIb2xpZGF5?=
+To: chanrathanachouk@ordinaryusa.online
+X-Autorespond: [BOND-2026-3276] Inquiry - Continuous Customs Bond
+X-Loop: chanrathanachouk@ordinaryusa.online
+X-Precedence: auto_reply
+Mime-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-AuthUser: asoniclog@srv9106032401.gocloudserver.com
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-4.54 / 15.00];
+	BAYES_HAM(-5.50)[99.99%];
+	FROM_DN_EQ_ADDR(1.00)[];
+	IP_REPUTATION_SPAM(0.55)[asn: 63213(0.14), country: CA(-0.01), ip: 23.83.217.5(0.00)];
+	MV_CASE(0.50)[];
+	DMARC_POLICY_ALLOW(-0.50)[asonic-logistics.com,reject];
+	R_SPF_ALLOW(-0.20)[+ip4:23.83.208.0/20];
+	R_DKIM_ALLOW(-0.20)[asonic-logistics.com:s=default];
+	MX_GOOD(-0.10)[mx1.mailchannels.net];
+	MIME_GOOD(-0.10)[text/plain];
+	ASN(0.00)[asn:63213, ipnet:23.83.216.0/22, country:CA];
+	PREVIOUSLY_DELIVERED(0.00)[chanrathanachouk@ordinaryusa.online];
+	RCPT_COUNT_ONE(0.00)[1];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TO_DN_NONE(0.00)[];
+	ARC_SIGNED(0.00)[ordinaryusa.online:s=dkim:i=1];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_THREE(0.00)[4];
+	RCPT_MAILCOW_DOMAIN(0.00)[ordinaryusa.online];
+	RCVD_IN_DNSWL_NONE(0.00)[23.83.217.5:from];
+	DKIM_TRACE(0.00)[asonic-logistics.com:+]
+X-Rspamd-Queue-Id: 933C7117A98
+
+Thank you for your email.=0D
+=0D
+Please be advised that our office will be closed on Thursday, November 26, =
+and Friday, November 27, in observance of the Thanksgiving holiday.=0D
+=0D
+We will resume normal business operations on Monday, November 30.=0D
+=0D
+During this period, responses may be delayed. We will get back to you as so=
+on as possible upon our return.=0D
+=0D
+Thank you for your understanding.=0D
+=0D
+Wishing you and your family a Happy Thanksgiving!=0D
+=0D
+=0D
+Best Regards,=0D
+Shing Ho Yam=0D

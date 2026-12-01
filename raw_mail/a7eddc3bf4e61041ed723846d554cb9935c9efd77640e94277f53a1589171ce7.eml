@@ -1,0 +1,129 @@
+Return-Path: <>
+Delivered-To: dinishafaulkner@donibrico.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id UOwpOgEVC2vuQDkAQ1DlOA
+	(envelope-from <>)
+	for <dinishafaulkner@donibrico.online>; Sat, 28 Nov 2026 12:53:05 -0500
+X-Original-To: dinishafaulkner@donibrico.online
+Received: from e226-240.smtp-out.us-east-2.amazonses.com (e226-240.smtp-out.us-east-2.amazonses.com [23.251.226.240])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 61BCF117B8B
+	for <dinishafaulkner@donibrico.online>; Sat, 28 Nov 2026 12:53:05 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=P6r5JesR;
+	dkim=fail ("headers rsa verify failed") header.d=emdcustoms.com header.s=google header.b=cEPJGWcr;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-240.smtp-out.us-east-2.amazonses.com designates 23.251.226.240 as permitted sender) smtp.helo=e226-240.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=donibrico.online; s=dkim; cv=none; t=1795888385;
+	b=Z49eccIjW7LSDQRhsnnYKK33fOw8rbK5qDP/qH77TEvayNC/MP/uTjjy/2hXjMM/hI9FV2
+	B6okpT8+pM/wKUKDvG79qL9rpfA6Cr0K62JdB4YozQLFa7mvKxPyAUIWpNOe6dO5zpXik9
+	G2u8p8ldtv654K8J9J9VYXF4vK6lqpXAPVAVytfFMhdEYgPYTHbvAkv/7W6wR2tn1ieuYe
+	3ol16yyGpcw/rAX5gNVZTe5t8735wbfYSKJltgvsyo3a4Gq0/TqwkfpZjNXYL/jLBypW92
+	hGadZHJmxK2g6N1nb6TVcUwlJsPWsZWT1sYjmSd5A4u+WwJauyOY9kdQPK3jtg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=donibrico.online;
+	s=dkim; t=1795888385;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=xAM777zywpNStMaDr+usnplgRMetb3LzPRGq9SJ/GJ8=;
+	b=ZaF1TUukAyQb/DVyzLHUA0MMqiY8a3Wi4TzbxwN/CiYgK5BBzhAOeLRf1qSH59EYQiTkEK
+	H7IEKs+bbpN45TyZPS0Ype8Xf4HMMDBYLGUeM2cqSJZcNHSr3mM6ITfTtouauCUsCT0+8F
+	kS5APy4j3O7wNbAZIxl226FqMtOUytIClzSJVtwPNO1AGNSGWwVEaHufuAjEyV4d+t29YI
+	X+o89OZ5Ltzz8t81cbBCBoxVcge8kOKsL2fZVOEvimY8ByD+VWYfyXevTSDVGFlJXILHFB
+	UmFu//fZ2gx11HbgJ7rUHV68MQYkGVW6gUVo+IHm8shQVVjGHwwSMBQmNYjp+w==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=P6r5JesR;
+	dkim=fail ("headers rsa verify failed") header.d=emdcustoms.com header.s=google header.b=cEPJGWcr;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-240.smtp-out.us-east-2.amazonses.com designates 23.251.226.240 as permitted sender) smtp.helo=e226-240.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795888385;
+	h=MIME-Version:In-Reply-To:References:From:To:Subject:Message-ID:Date:Content-Type:Feedback-ID;
+	bh=dwkedkkJ/gkaPpQugMBoK34Z6iJPFez3F4Qqorsk0XM=;
+	b=P6r5JesRE1WdLEn0/vv3rrCSPNUGdla5uYNlJAl2HFanJScQKUbTEyiF57g21Y7Z
+	1chISy0gytMBuqmKy5xjjzstsQzl/ht4IgUgbQcpyfLYPdMItYSpMsc2oxL0xqjyNmB
+	m+EgH9tlNhNqXj0cFzF25z4fJkGPaGawiylb+deo=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=emdcustoms.com; s=google; t=1795888384; x=1796493184; darn=ses.donibrico.online;
+        h=content-type:date:message-id:subject:to:from:references:in-reply-to
+         :auto-submitted:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xAM777zywpNStMaDr+usnplgRMetb3LzPRGq9SJ/GJ8=;
+        b=cEPJGWcrXBGDiD9qGOTgsVUEDcjl3J1U8azlf6fCAxCCyNTVs7cwbFj37UzVIuMM44
+         BuATFzEOKOQnVgUhm0a+4ov/8K1V0xFRxeZ+H2c9wejyfvWjRhKXUg4mQFqV0+dDBEzs
+         QgrLElgbsIg+MMbu/pD8JyaufAsHjo5BnHFBEYkDhW8TMNjdq1cEs2FbjVVBGpe2N0Vb
+         TW/s7YNNK4BPsHug3ok7FqOmcMEkK08aQ+7HFjpUhuWCJ2kracqbdrhobZPt2ryfSQVS
+         /sYA6Pdy5e57oHo9WT9kCfa+phbeA9pSXPzUspb8eYXmoY73Yjo//qold3VC9020ta2G
+         8Ufw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795888384; x=1796493184;
+        h=content-type:date:message-id:subject:to:from:references:in-reply-to
+         :auto-submitted:mime-version:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xAM777zywpNStMaDr+usnplgRMetb3LzPRGq9SJ/GJ8=;
+        b=d1ZbVQS9hz+eW87Yx1SXN01yQ33rPJ+DL7r8dHQRb0d3myU2Qka/pA8WZmIEgEmGYN
+         Ekxx+c8N4sUfQDdlGnS2p63K6r3Bu9LGJuVAp1Q2HalVOAfKIiW4lDYj1ih9ro8Xs6RO
+         ulQKjG4GFSaBclHPY8NfyCABPXPzMErUKcj68Zx2fyn4hE98nyvOZNEjhFcoHGlB0NzT
+         6hvXEXc1O0uV7H0vLcKHTuaL8tVg/jmvVeyZz/H8OH+La/dgPQtq7208VghV4bdF39vK
+         2J5GPlWnz2UWhDrYElz/XWQn20OU0VyB5r3pbtF3vhsVEvQBppELQeFRKhsXS1xgqrXT
+         uxnA==
+X-Gm-Message-State: APuU4Z+uk2dMdSqWY4pe+vyqYtpDsB+tRwokA9i9yz6noUCezFNHLDFg
+	MLK9FmvkdrjeZOn6nQ89bGTS/R86UtO5J+A8pBJHuZUWRsucT7jWufhPyJRenCBWh0ZL9l2owq4
+	jNzNNqW2b0Iy23FRWu+a7Lwgn0VV2GRBVtVZXhQD/te3KgTLVu7FgGKT68jZs9MHJhA==
+X-Received: by 2002:a05:6871:ed0c:10b0:4b6:6f0a:7d30 with SMTP id 586e51a60fabf-4c9f5fde3b3mr8404085fac.61.1795888383960;
+        Sat, 28 Nov 2026 09:53:03 -0800 (PST)
+MIME-Version: 1.0
+Auto-Submitted: auto-replied
+In-Reply-To: <010f01a223498bfb-53afc84a-4358-4c6e-b44a-bfb12de6bd47-000000@us-east-2.amazonses.com>
+References: <010f01a223498bfb-53afc84a-4358-4c6e-b44a-bfb12de6bd47-000000@us-east-2.amazonses.com>
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: dinishafaulkner@donibrico.online
+Subject: Re: [BOND-2026-2636] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a2234a0aff-ebbb1eee-4a4c-4eb9-84fe-af1e53ab5401-000000@us-east-2.amazonses.com>
+Date: Sat, 28 Nov 2026 17:53:04 +0000
+Content-Type: text/plain; charset="UTF-8"
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.240
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-3.85 / 15.00];
+	BAYES_HAM(-1.68)[86.21%];
+	IP_REPUTATION_HAM(-1.17)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.240(-0.85)];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(-0.50)[];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	R_SPF_ALLOW(-0.20)[+ip4:23.251.226.240:c];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	MIME_GOOD(-0.10)[text/plain];
+	ONCE_RECEIVED(0.10)[];
+	TO_DN_NONE(0.00)[];
+	URIBL_BLOCKED(0.00)[us-east-2.amazonses.com:from_mime,us-east-2.amazonses.com:mid,e226-240.smtp-out.us-east-2.amazonses.com:rdns,e226-240.smtp-out.us-east-2.amazonses.com:helo,amazonses.com:dkim];
+	RCPT_MAILCOW_DOMAIN(0.00)[donibrico.online];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_ONE(0.00)[1];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	R_DKIM_REJECT(0.00)[emdcustoms.com:s=google];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	RCVD_COUNT_ZERO(0.00)[0];
+	MID_RHS_MATCH_FROM(0.00)[];
+	ARC_SIGNED(0.00)[donibrico.online:s=dkim:i=1];
+	FROM_NO_DN(0.00)[];
+	DKIM_MIXED(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	DKIM_TRACE(0.00)[amazonses.com:+,emdcustoms.com:-];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.240:from]
+X-Rspamd-Queue-Id: 61BCF117B8B
+
+Thank you for reaching out to EMD Customs Broker & Logistics! We have received your inquiry and our customer service team is reviewing your message.
+
+You can expect a response soon.
+
+In the meantime, if you have any urgent questions, feel free to call us at  +1 (714) 455 9109
+
+We appreciate your patience and look forward to assisting you!
+EMD Customs Broker & Logistics

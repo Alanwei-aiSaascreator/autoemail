@@ -1,0 +1,231 @@
+Return-Path: <>
+Delivered-To: amanuelafeworktiku@enproinc.live
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id WDB8Cv/8Cmtk1TUAQ1DlOA
+	(envelope-from <>)
+	for <amanuelafeworktiku@enproinc.live>; Sat, 28 Nov 2026 11:10:39 -0500
+X-Original-To: amanuelafeworktiku@enproinc.live
+Received: from e226-241.smtp-out.us-east-2.amazonses.com (e226-241.smtp-out.us-east-2.amazonses.com [23.251.226.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 7F71F1176BC
+	for <amanuelafeworktiku@enproinc.live>; Sat, 28 Nov 2026 11:10:38 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=XskTkNqA;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-241.smtp-out.us-east-2.amazonses.com designates 23.251.226.241 as permitted sender) smtp.helo=e226-241.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=enproinc.live; s=dkim; cv=none; t=1795882238;
+	b=cU8imgLP+ugXFibr3BJIapNTo+gLu1zZdjEx8LsSt9ASTUVXs6YTvvHo1xnXs28tiz+Z2T
+	27r/Js9KlTdhtbDlcC+mrEEHFuNGDDqVKqdgWcapOG/hIcJwPWGyDo1qI3x4hvbATHSiSB
+	OTkQwF9g0GAXDjEB414jaqMmdAkBGnGmrthjD5Mu3L+eZMVrJ1Hk/bEnXR1TDNAWqbGTvY
+	wTdFLZGUwed/VlPiX/s+T9ESg5gNaWJSx56ksn0mFne3TX6BjM3Xo1c/x9Yfiu0q9q1QJQ
+	SM2AGLgycWPC/BoiJDN3Wp/oY09PZiosU0fgbuiESSNTPwhMv1FeJ7pCUL5sow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=enproinc.live;
+	s=dkim; t=1795882238;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 references:references:dkim-signature;
+	bh=58Ov74Mtf4XAx3DBH/dTVJBYov9hGzuytdyMKSjIMOI=;
+	b=Z4rSofm9moPgibLhcb86vt61RdAvOsvFFzxEd0z5+Oh5JF6Blhnx7U1JsThWEux/Ut6C/N
+	injNxVdV9bcsbH5rmfFzl3gpN6IsAD9bYlYiOOApfm8YdOjy7CCJU+EsxYn0QEnwiTseC5
+	Iv8lHSymm18L8BdtKPKyUVULcNDaO04m4/wEaxTwgOFDZJTx+SA9ejloADc8yzSHVu199q
+	M6i0QGGxL2x7TojxzQVhjIacdYIQgveyWlR7JvmHbq3ARvnGO7AR9LoELztUjkoBTqLCNz
+	rKYvl3bPxZLSF/vNwHdoUMXEX+J8gnjxdAPB4RkORC8MJ+p+81Vfd4h2S1EVGA==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=XskTkNqA;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-241.smtp-out.us-east-2.amazonses.com designates 23.251.226.241 as permitted sender) smtp.helo=e226-241.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795882238;
+	h=From:To:References:Content-Type:MIME-Version:Subject:Message-Id:Date:Feedback-ID;
+	bh=m02MLmWA8i4YYYBeNd9W6C3MSH6WiqhfO3NX5jrSClc=;
+	b=XskTkNqAW/lS9OoqdNzawSh2UEOvA5HMFgNleCoIaleMnaUN0tWUxa42JktQFdYa
+	BqfTrrSfJKLS6qNOMN6Zb4pqp426afhKM0PUJx8iLNhosdJrqii9eO8UidwA4Ng5eNH
+	G9pReociiogayhK3S9+wmWIPpUq1gYbvfEBC9uMw=
+X-Failed-Recipients: info@wamcginty.com
+Auto-Submitted: auto-replied
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: amanuelafeworktiku@enproinc.live
+References: <010f01a222eb8cfb-7963c12e-5c5d-4697-bc7c-adcf20862050-000000@us-east-2.amazonses.com>
+Content-Type: multipart/report; report-type=delivery-status; boundary=1795882237-eximdsn-378985466
+MIME-Version: 1.0
+Subject: Mail delivery failed: returning message to sender
+Message-ID: <010f01a222ec402d-0cd48bcc-5480-4eaf-9535-67a6b409ac6f-000000@us-east-2.amazonses.com>
+Date: Sat, 28 Nov 2026 16:10:38 +0000
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - server.jrlenterprises.com
+X-AntiAbuse: Original Domain - ses.enproinc.live
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - 
+X-Get-Message-Sender-Via: server.jrlenterprises.com: sender_ident via received_protocol == local: mailnull/primary_hostname/system user
+X-Authenticated-Sender: server.jrlenterprises.com: mailnull
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.241
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-7.77 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	IP_REPUTATION_HAM(-1.17)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.241(-0.85)];
+	DMARC_POLICY_ALLOW(-0.50)[amazonses.com,quarantine];
+	R_SPF_ALLOW(-0.20)[+ip4:23.251.226.241:c];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	ONCE_RECEIVED(0.10)[];
+	BOUNCE(-0.10)[DSN];
+	MIME_GOOD(-0.10)[text/plain];
+	FROM_NO_DN(0.00)[];
+	HAS_X_GMSV(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[enproinc.live];
+	HAS_X_AS(0.00)[mailnull];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:~,1:+,2:~,3:~,4:+];
+	RCPT_COUNT_ONE(0.00)[1];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	TO_DN_NONE(0.00)[];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	MID_RHS_MATCH_FROM(0.00)[];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	DKIM_TRACE(0.00)[amazonses.com:+];
+	HAS_X_ANTIABUSE(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	URIBL_BLOCKED(0.00)[amazonses.com:dkim,enproinc.live:email,us-east-2.amazonses.com:from_mime,us-east-2.amazonses.com:mid,e226-241.smtp-out.us-east-2.amazonses.com:rdns,e226-241.smtp-out.us-east-2.amazonses.com:helo,jrlenterprises.com:url,wamcginty.com:email];
+	RCVD_COUNT_ZERO(0.00)[0];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.241:from];
+	HAS_X_SOURCE(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	ARC_SIGNED(0.00)[enproinc.live:s=dkim:i=1]
+X-Rspamd-Queue-Id: 7F71F1176BC
+
+--1795882237-eximdsn-378985466
+Content-type: text/plain; charset=us-ascii
+
+This message was created automatically by mail delivery software.
+
+A message that you sent could not be delivered to one or more of its
+recipients. This is a permanent error. The following address(es) failed:
+
+  info@wamcginty.com
+    LMTP error after RCPT TO:<info@wamcginty.com>:
+    552 5.2.2 <info@wamcginty.com> Mailbox is full / Blocks limit exceeded / Inode limit exceeded
+
+--1795882237-eximdsn-378985466
+Content-type: message/delivery-status
+
+Reporting-MTA: dns; server.jrlenterprises.com
+
+Action: failed
+Final-Recipient: rfc822;info@wamcginty.com
+Status: 5.0.0
+
+--1795882237-eximdsn-378985466
+Content-type: message/rfc822
+
+Return-path: <010f01a222eb8cfb-7963c12e-5c5d-4697-bc7c-adcf20862050-000000@ses.enproinc.live>
+Received: from e226-3.smtp-out.us-east-2.amazonses.com ([23.251.226.3]:54623)
+	by server.jrlenterprises.com with esmtps  (TLS1.2) tls TLS_RSA_WITH_AES_128_CBC_SHA256
+	(Exim 4.100.2)
+	(envelope-from <010f01a222eb8cfb-7963c12e-5c5d-4697-bc7c-adcf20862050-000000@ses.enproinc.live>)
+	id 1xXL0T-000000001UZ-1vkc
+	for info@wamcginty.com;
+	Sat, 28 Nov 2026 16:10:37 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=r4wjrqmvj7c7i3qqm3u5abt4binxyy4v; d=enproinc.live; t=1795882192;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date;
+	bh=Xrey1ux8qCnhfcr5wXOBcMKVmnT83+b9cAyiw2UiZGA=;
+	b=uXXesV43o5n8e9dgHpishabm9YYL595kXjPLIHppEeN1PON1R+eIE8U9y+O6iiKt
+	9OzVgB5VAG8VHrJ4xzoQd5BM/wpDvuCra9aAO+JYa8xdhE2DzKrOptnBAuac+SEd2ci
+	OMANyBM/6IiTv7+GZQIVtic5OOS+qhyI0dmrnUlH3CWQ+BBQFrA7V1WLXhJNzecsQBG
+	/wAObHx+iyN8WOVhqIfMqfCMgfy4foKyyK38GyWjoSiNhshjwF9bxVqEmKdx4AGn6wX
+	5bLYgYpReeXkHr9img6tcrsFlhT58mEqkgx3mGsRSSg1PNNwgWTM7FjZd+50Ikpmjnm
+	4VVxOOn20Q==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795882192;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:Feedback-ID;
+	bh=Xrey1ux8qCnhfcr5wXOBcMKVmnT83+b9cAyiw2UiZGA=;
+	b=NqGKFB30p+w2Bed2FY2K+4ugHgwVlKX87myLLfbTXwiosx7iqrQJKgZC5lKPtLrn
+	V2pcnn6b1aqHvCCMYWSYfLE9k9LBVWA7DySFJvEy5x3daAWMSDxB2COZfIyT6GCUnuG
+	rl6fuIUl2LoPzd0qpJa9+TfQM4j6gb/hqbowaYRA=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=enproinc.live;
+	s=dkim; t=1795882191; h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=Xrey1ux8qCnhfcr5wXOBcMKVmnT83+b9cAyiw2UiZGA=;
+	b=TpjX/jTNACri7BuqRj5mxydrnZoLLZAPECWBXZTFFsZTzqnqNtpSp1UQOsn8y3wd9OkPkw
+	SjdTwmji7INWBqWQlKivWtNqluKaFDHrgfr7aVfFQVGbPCefNkJ32AVoSyHilNbdEXdQXK
+	TSTSwp5/zzkrSdaKWcL5x32LoQ/uqMWj3qC5msJn/NwwtttW7ENFY/Oc+rCI5pM+tCIn6h
+	G88+iGjcSBCiBMbitDhg4YDJ29iXsSj8glvdkyabDovNy5GpeDgduU4HJrKMjiIwo3AYRF
+	gXRrfM/Jf4eruflJBYa1QEG2cF2eKjtTAKSO8lVnsIcDM3R7xkqiGBrAVDW0zA==
+From: amanuelafeworktiku@enproinc.live
+To: info@wamcginty.com
+Subject: [BOND-2026-2130] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a222eb8cfb-7963c12e-5c5d-4697-bc7c-adcf20862050-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sat, 28 Nov 2026 16:09:52 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=:AmazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.3
+X-Spam-Status: No, score=0.6
+X-Spam-Score: 6
+X-Spam-Bar: /
+X-Ham-Report: Spam detection software, running on the system "server.jrlenterprises.com",
+ has NOT identified this incoming email as spam.  The original
+ message has been attached to this so you can view it or label
+ similar future email.  If you have any questions, see
+ root\@localhost for details.
+ Content preview:  Good morning, I'm writing to ask whether your agency could
+    quote a customs bond for Enpro LLC. Details below per our client application:
+    01 / BOND REQUEST - Service requested: New bond - Bond coverage: Continuous
+    Customs Bond - Activity code: 1 - Importer - Requested bond limit: USD 50,000
+    
+ Content analysis details:   (0.6 points, 5.0 required)
+  pts rule name              description
+ ---- ---------------------- --------------------------------------------------
+  0.8 BAYES_50               BODY: Bayes spam probability is 40 to 60%
+                             [score: 0.5000]
+  0.0 URIBL_DBL_BLOCKED_OPENDNS ADMINISTRATOR NOTICE: The query to
+   <trunc>
+X-Spam-Flag: NO
+
+Good morning,
+
+I'm writing to ask whether your agency could quote a customs bond for Enpro L=
+LC. Details below per our client application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: Enpro LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2207391
+- Principal address: 833 S SPRING ST STE 200, LOS ANGELES, CA, 90014
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: AMANUEL AFEWORK TIKU (Organizer)
+- Contact email: amanuelafeworktiku@enproinc.live
+- Phone: 2097764668
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Let us know if you have any questions in the meantime.
+
+Kind regards,
+AMANUEL AFEWORK TIKU
+Enpro LLC
+
+--1795882237-eximdsn-378985466--

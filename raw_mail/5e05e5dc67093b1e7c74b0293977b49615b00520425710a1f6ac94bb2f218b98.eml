@@ -1,0 +1,319 @@
+Return-Path: <kevinhowden@barinco.com>
+Delivered-To: dinishafaulkner@donibrico.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id eLGSOR94DmvVZxEAQ1DlOA
+	(envelope-from <kevinhowden@barinco.com>)
+	for <dinishafaulkner@donibrico.online>; Tue, 01 Dec 2026 02:32:47 -0500
+X-Original-To: dinishafaulkner@donibrico.online
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id A90E111869C
+	for <dinishafaulkner@donibrico.online>; Tue, 01 Dec 2026 02:32:46 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=barinco.com header.s=google header.b=L1sYtVTY;
+	spf=pass (mail.pony-it.com: domain of kevinhowden@barinco.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=kevinhowden@barinco.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=donibrico.online; s=dkim; cv=pass; t=1796110367;
+	b=sIcJBS+1HEsLEJvY6XCUHz3Bk5vdZOOqjg+Md1ZIcnf0gqnaUMQq1yjVAonEo686yGrJqa
+	5hVKAUSLLv1hVcpdbJmQInahTwx1eunPb2IJu04cW1uns6t+SftYPpj7SrhF/YYoCpxdv8
+	CU/l6BRq027OGfkmARSGnUEjme0+SocXzmjGW6bEbvA3eEM1YvPYDGMgveB+yQbAl3LtdW
+	8uFtnY4XbZtDMYwtYZrM2kSFbSOsswEEATzPWAsauReocGHEgfxXfNg9K/ZLDF+9QyAchI
+	8caopwxP5cXsf/fO60e0QzN/1N21cLjoEoLPs7HXX/E4VQxnpB/Yu+/z4m9Zxw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=donibrico.online;
+	s=dkim; t=1796110367;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=YAOAvPr0Yx4VmmZJtZNnUD9E1O9wWga+/6LOrJ9YxjA=;
+	b=0Z4JOeU0g5XZrl/XsinGNxZLQ7G42rPhD9PGzL4Kt/a2B+Juk3N+MPM7npv7GRkikk2o9J
+	YK/06eZdhXLkEK3EFRskO5Af+8pdU8WLMqTky/FXsDziVJHWhwNdTWsBx/qha7CE3XqXPq
+	BryMvvkndrjQBQSvQH10t9SRtdU2eNTwAFhx3Xa9tfAO1fHTHpYDMCBhk4p0jK0CZnK9QO
+	UHdtFrSy0uYdPDcEmpHswoLJ9X2VpT0aVQo63ivFhl2YRnez/ysWafIm9rZCLRREk1t06U
+	AVMeiE18aYcsIUmbItQmANSvD6sv8ECCsD4yTJxYuJPQiQrqL4w0+jWwTJhbxA==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=barinco.com header.s=google header.b=L1sYtVTY;
+	spf=pass (mail.pony-it.com: domain of kevinhowden@barinco.com designates 209.85.128.51 as permitted sender) smtp.mailfrom=kevinhowden@barinco.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so79452405e9.0
+        for <dinishafaulkner@donibrico.online>; Mon, 30 Nov 2026 23:32:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796110365; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OYfRTm7YVu5ywnZwmy+5h0yjpeEV0TBhBtV4qy2hnGvP/2klO66AQWOKlOF6WqwVOW
+         7FTkcQN+cqcz7n9o82R2SGF9LR+KdwkjaL9PsQkXkDQthXwX6fCNp0Bg78vd7jAVPmTu
+         CRoRPUF5cuFEozoUYYRbAPs7FbGKQ4M41c4IpOsD297xo+pB+c7/Tl2UWZ2QoNNSRl3Y
+         cZFSQpXQyvsjSJvRbb0z+W2Jnu1aC9EvE/8J6Nm47rvwXCFdMo5Cr8VC3i/WyuWzKSRx
+         Dxr2epBYz4ijimx98yiW0BvyyKYJhibphh11RSg9gRFJ/IxF2Z5f+eIQM5qWxRqkzimO
+         wxGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=YAOAvPr0Yx4VmmZJtZNnUD9E1O9wWga+/6LOrJ9YxjA=;
+        fh=OKSjzgb7tYRO6zwA18K2H34vMWNq7V/hKUsCwm0ik5Y=;
+        b=g7mt/swpOsyhkHW02ouuontv1++vnJlHJViV1/6lRvDwTk612cBj/vNVN6pLcsArPD
+         km77G1CKTt/xhOqtMEoIEbr3pte0ikC7loJezPl36s+8Enq9GhSAUpYT4Y74n1Hb/cgh
+         SbUQ9h57SQ92OWvB+FPaVfqOHQxQwrYpoO37HTmCOxOyN34FJS5Q/IPi4UlwgG/Pir3k
+         4gHtmE7H+DJ4QnPLjbvKhUyU+XfW46mSV38vapLJ6+fDHE4t/9pW3WsZPpybWv6gOh38
+         +gJNYj+6MeJNBNjSypNvMD706MuFeK3OmFLi3jP99bM8YQkuJvOGtL4L++eZsUbfNl8P
+         bO9A==;
+        darn=donibrico.online
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=barinco.com; s=google; t=1796110365; x=1796715165; darn=donibrico.online;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YAOAvPr0Yx4VmmZJtZNnUD9E1O9wWga+/6LOrJ9YxjA=;
+        b=L1sYtVTYnQd78GGtY8uOE82GbyupFFw8RI6F3yBsOI6oaJWE8cRwGwmbPmDTcOWuX0
+         AbJ4O83hGWpRgHiCYGAU19iO/Fa0LNPG13uxzIAIswvF0ZdHTFri0zxmZL8RX0Usjq7H
+         dqNLCYM33Zuk4UKjiDzgOr5x1Gy7FYCgsj64qvTn4iB63LaRpbsMOxtuAQD2H2EhqvuM
+         6cxTuY7IevF9rbpbqe2ObPHI53aC6f6uMjfdy7dMYSC/n6SmQL+dxj98sZBoLEBz2nPl
+         bSvSYiGC3txYvtMHeAaiDpKbRlLdmMpmSsjj6gkTjq/CISyn2OFXiDoCggRzBOQzmCO9
+         fm5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796110365; x=1796715165;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=YAOAvPr0Yx4VmmZJtZNnUD9E1O9wWga+/6LOrJ9YxjA=;
+        b=X1ws9zs788iEP0HF5Um5Hrly2TxcIBtF3L8HOC1b0BFfL9Pjcqxvve1NEj8Lu5xvnY
+         OwGGjDQ+Dpa1UbUOUBVOAN7pLIosfp3q0Z1zFHqEDUTveOdo3hyz4+JoaEU9qpj3VcP8
+         jHDD7daCbYyO/j5tqxjepilWY1pllHYgQ6HA5LXPZc1ZDXvBQYY45bF/UyRGPw31q3h0
+         P9WyFu+RR9kOQLbDLNHbXtsjRyvIeNS9MxSBizrPnaEMse04h4/xjeTV5xto0XI2OGhD
+         Kb0guz6aRwMwb9q/oaJuZlnTAgnLdSdJ7xrh8prNPKP462+JJ8tsr9jTjga0VaBVIXes
+         m2FQ==
+X-Gm-Message-State: APuU4Z9M3OYGF+O6hxYOG8MXo17FMo1M57NVszRw7QpKzSYI8yu/3/Eo
+	wRMoY7q6KGhG5f5dve496JTnVSiCnDeiz37pEOvpyQmKQglQ7qUtFhI5jei6pYZOy+cZHldWf4B
+	29DBxvkPqZYEEpXj5Z4TJ8KfVX1Z/xvmE5R2IL7q3WTx1ljRs3czIOieakQ==
+X-Gm-Gg: AZFdTZcnW/6iTghkLUqme4ENJ453bk5eSWZuuyrxYEdvPzI9jp1QO+zbv4SDPmUoZOz
+	AL7mojP//dWEpeCCak0a65KTlhXeW0SuJNXReTmidMi2gd2zhBb0H/qGQyNu5YgrrrbCTFnQoun
+	cZajGHkRrt/J/uG3IbLh9eoRbUhC34fmoCSSUIB/aI6DPmPQkuyvpc/a+Jp4rw4PSLK2bC41PS5
+	mB3B1Ww/u69Zg5RWW6zhoMFHAbuIcvBIv59NDYRYrNKrut11pnz5LRubkFFgGvEFbX9X7rdgAMO
+	6q22SDlbEAT2AU0wzilWT+0W7j1EbPJrNXMhBSlTSgj3baSG9UE0Nv5EoJLfs/84s+jePrz747J
+	IsDRFPPXdTXDED/RURlbIDXNxCEfXjBq9mDn7XBRM+zKm2OF3tZqZkCdJ70O3c4v10d5FpSUKuI
+	9y0KJQhgYBrBohAwDqJ6c/iKDRO7mi2Z+LXjwDGUvTWqW2Qvf/IaPM/cH1H937Js9rSq79En7F
+X-Received: by 2002:a05:600c:4f42:b0:4bb:5c5c:8130 with SMTP id
+ 5b1f17b1804b1-4bb8881c726mr911974995e9.5.1796110365292; Mon, 30 Nov 2026
+ 23:32:45 -0800 (PST)
+MIME-Version: 1.0
+References: <010f01a21beda978-a009b4ea-c13b-43fb-bea8-4b8ed98fd3fd-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a21beda978-a009b4ea-c13b-43fb-bea8-4b8ed98fd3fd-000000@us-east-2.amazonses.com>
+From: Kevin Howden <kevinhowden@barinco.com>
+Date: Mon, 30 Nov 2026 23:32:09 -0800
+X-Gm-Features: Aa3M54pgADpIPSAaJTc-0qVUhLTHHytJg3bhx-ZjdBYJVdJLMGgoVUZ3urXsa6A
+Message-ID: <CA+SPOMXYtjQtcrd1xvoFKTnpxxBaRY9BHs+uy0s2hRTv1zieXQ@mail.gmail.com>
+Subject: Re: [Admin] [BOND-2026-1204] Inquiry - Continuous Customs Bond
+To: dinishafaulkner@donibrico.online
+Cc: admin@barinco.com
+Content-Type: multipart/alternative; boundary="0000000000004d0e1e06618d880c"
+X-Last-TLS-Session-Version: TLSv1.3
+X-Rspamd-Queue-Id: A90E111869C
+X-Spamd-Result: default: False [-0.97 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[donibrico.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-0.27)[asn: 15169(-0.26), country: US(-0.01), ip: 209.85.128.51(0.00)];
+	MX_GOOD(-0.10)[smtp.google.com];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	DKIM_TRACE(0.00)[barinco.com:+];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	DMARC_NA(0.00)[barinco.com];
+	RCPT_COUNT_TWO(0.00)[2];
+	RCPT_MAILCOW_DOMAIN(0.00)[donibrico.online];
+	RCVD_TLS_LAST(0.00)[];
+	R_DKIM_ALLOW(0.00)[barinco.com:s=google];
+	MISSING_XM_UA(0.00)[];
+	RCVD_COUNT_ONE(0.00)[1];
+	TO_DN_NONE(0.00)[];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	ARC_SIGNED(0.00)[donibrico.online:s=dkim:i=2];
+	PREVIOUSLY_DELIVERED(0.00)[dinishafaulkner@donibrico.online];
+	R_SPF_ALLOW(0.00)[+ip4:209.85.128.0/17];
+	RWL_MAILSPIKE_POSSIBLE(0.00)[209.85.128.51:from];
+	ASN(0.00)[asn:15169, ipnet:209.85.128.0/17, country:US];
+	ARC_ALLOW(0.00)[google.com:s=arc-20260327:i=1];
+	RCVD_IN_DNSWL_NONE(0.00)[209.85.128.51:from]
+
+--0000000000004d0e1e06618d880c
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello, are you also inquiring about brokerage services? We only provide
+bonding to our clients. If you are looking for customs clearance services
+as well we just have a few starting questions:
+
+   -
+
+   Do you require a continuous bond?
+   -
+
+   Is this for a single entry or do you have multiple entries planned?
+   -
+
+   What is your anticipated volume for 2026-2027?
+   -
+
+   Do you require FDA, USDA, EPA or other specialized clearances?
+
+Please let me know if you have any questions or if you would like to set up
+some time to discuss.
+
+I hope you have a great day.
+
+Best, Kevin Howden Director of Operations Barinco International Corp
+kevinhowden@barinco.com (323) 776-7212 (424) 243-6944
+
+
+On Mon, Nov 30, 2026 at 9:25=E2=80=AFPM <dinishafaulkner@donibrico.online> =
+wrote:
+
+> Hello,
+>
+> Don Ibrico LLC is looking to purchase a customs bond and would like to
+> request a quote from your agency. Details below per our client applicatio=
+n:
+>
+> 01 / BOND REQUEST
+> - Service requested: New bond
+> - Bond coverage: Continuous Customs Bond
+> - Activity code: 1 - Importer
+> - Requested bond limit: USD 50,000
+>
+> 02 / LEGAL ENTITY & IMPORTER ID
+> - Exact legal entity: Don Ibrico LLC
+> - Entity type: LLC
+> - State of formation: CA
+> - EIN: 43-2417659
+> - Principal address: 411 DONDEE ST STE B, PACIFICA, CA, 94044
+>
+> 03 / CONTACTS & AUTHORIZED SIGNER
+> - Authorized signer: DINISHA NICHELLE FAULKNER (Organizer)
+> - Contact email: dinishafaulkner@donibrico.online
+> - Phone: 15594693210 <(559)%20469-3210>
+>
+> Please reply with:
+> 1. Your price for this bond and the estimated processing time
+> 2. Your application requirements / intake checklist (entity & importer ID=
+,
+> contacts & owners, merchandise & trade profile, customs operations, bond
+> history & compliance, and AD/CVD schedule if applicable)
+> 3. Documents you need from us - we have Articles of Formation, IRS EIN
+> letter (CP575), W-9 and principal ID available
+>
+> Best regards,
+> DINISHA NICHELLE FAULKNER
+> Don Ibrico LLC
+>
+
+--0000000000004d0e1e06618d880c
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div><p style=3D"margin:0.75rem 0px 0px;padding:0px;font-s=
+tyle:normal;font-variant:normal;font-size-adjust:none;font-kerning:auto;fon=
+t-feature-settings:normal;font-stretch:normal;font-size:16px;line-height:1.=
+714;font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-system,&quo=
+t;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,sa=
+ns-serif;color:rgb(41,42,46);white-space:pre-wrap">Hello, are you also inqu=
+iring about brokerage services? We only provide bonding to our clients. If =
+you are looking for customs clearance services as well we just have a few s=
+tarting questions:</p><ul class=3D"gmail-ak-ul" style=3D"margin:10px 0px 0p=
+x;padding:0px 0px 0px 24px;box-sizing:border-box;display:flow-root;color:rg=
+b(41,42,46);font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-sys=
+tem,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&=
+quot;,sans-serif;font-size:16px;white-space:pre-wrap"><li><p style=3D"margi=
+n:0px;padding:0px;font-style:normal;font-variant:normal;font-size-adjust:no=
+ne;font-kerning:auto;font-feature-settings:normal;font-stretch:normal;font-=
+size:16px;line-height:1.714;font-family:&quot;Atlassian Sans&quot;,ui-sans-=
+serif,-apple-system,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot=
+;Helvetica Neue&quot;,sans-serif">Do you require a continuous bond?</p></li=
+><li style=3D"margin-top:4px"><p style=3D"margin:0px;padding:0px;font-style=
+:normal;font-variant:normal;font-size-adjust:none;font-kerning:auto;font-fe=
+ature-settings:normal;font-stretch:normal;font-size:16px;line-height:1.714;=
+font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-system,&quot;sy=
+stem-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,sans-s=
+erif">Is this for a single entry or do you have multiple entries planned?</=
+p></li><li style=3D"margin-top:4px"><p style=3D"margin:0px;padding:0px;font=
+-style:normal;font-variant:normal;font-size-adjust:none;font-kerning:auto;f=
+ont-feature-settings:normal;font-stretch:normal;font-size:16px;line-height:=
+1.714;font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-system,&q=
+uot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,=
+sans-serif">What is your anticipated volume for 2026-2027?</p></li><li styl=
+e=3D"margin-top:4px"><p style=3D"margin:0px;padding:0px;font-style:normal;f=
+ont-variant:normal;font-size-adjust:none;font-kerning:auto;font-feature-set=
+tings:normal;font-stretch:normal;font-size:16px;line-height:1.714;font-fami=
+ly:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-system,&quot;system-ui&q=
+uot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,sans-serif">Do =
+you require FDA, USDA, EPA or other specialized clearances?</p></li></ul><p=
+ style=3D"margin:0.75rem 0px 0px;padding:0px;font-style:normal;font-variant=
+:normal;font-size-adjust:none;font-kerning:auto;font-feature-settings:norma=
+l;font-stretch:normal;font-size:16px;line-height:1.714;font-family:&quot;At=
+lassian Sans&quot;,ui-sans-serif,-apple-system,&quot;system-ui&quot;,&quot;=
+Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,sans-serif;color:rgb(41,42=
+,46);white-space:pre-wrap">Please let me know if you have any questions or =
+if you would like to set up some time to discuss.</p><p style=3D"margin:0.7=
+5rem 0px 0px;padding:0px;font-style:normal;font-variant:normal;font-size-ad=
+just:none;font-kerning:auto;font-feature-settings:normal;font-stretch:norma=
+l;font-size:16px;line-height:1.714;font-family:&quot;Atlassian Sans&quot;,u=
+i-sans-serif,-apple-system,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubunt=
+u,&quot;Helvetica Neue&quot;,sans-serif;color:rgb(41,42,46);white-space:pre=
+-wrap">I hope you have a great day.</p><p style=3D"margin:0.75rem 0px 0px;p=
+adding:0px;font-style:normal;font-variant:normal;font-size-adjust:none;font=
+-kerning:auto;font-feature-settings:normal;font-stretch:normal;font-size:16=
+px;line-height:1.714;font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-=
+apple-system,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvet=
+ica Neue&quot;,sans-serif;color:rgb(41,42,46);white-space:pre-wrap">Best,
+Kevin Howden
+Director of Operations
+Barinco International Corp
+<a href=3D"mailto:kevinhowden@barinco.com">kevinhowden@barinco.com</a>
+(323) 776-7212
+(424) 243-6944</p></div><br></div><br><div class=3D"gmail_quote gmail_quote=
+_container"><div dir=3D"ltr" class=3D"gmail_attr">On Mon, Nov 30, 2026 at 9=
+:25=E2=80=AFPM &lt;dinishafaulkner@donibrico.online&gt; wrote:<br></div><bl=
+ockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-lef=
+t:1px solid rgb(204,204,204);padding-left:1ex">Hello,<br>
+<br>
+Don Ibrico LLC is looking to purchase a customs bond and would like to requ=
+est a quote from your agency. Details below per our client application:<br>
+<br>
+01 / BOND REQUEST<br>
+- Service requested: New bond<br>
+- Bond coverage: Continuous Customs Bond<br>
+- Activity code: 1 - Importer<br>
+- Requested bond limit: USD 50,000<br>
+<br>
+02 / LEGAL ENTITY &amp; IMPORTER ID<br>
+- Exact legal entity: Don Ibrico LLC<br>
+- Entity type: LLC<br>
+- State of formation: CA<br>
+- EIN: 43-2417659<br>
+- Principal address: 411 DONDEE ST STE B, PACIFICA, CA, 94044<br>
+<br>
+03 / CONTACTS &amp; AUTHORIZED SIGNER<br>
+- Authorized signer: DINISHA NICHELLE FAULKNER (Organizer)<br>
+- Contact email: dinishafaulkner@donibrico.online<br>
+- Phone: <a href=3D"tel:(559)%20469-3210" value=3D"+15594693210" target=3D"=
+_blank">15594693210</a><br>
+<br>
+Please reply with:<br>
+1. Your price for this bond and the estimated processing time<br>
+2. Your application requirements / intake checklist (entity &amp; importer =
+ID, contacts &amp; owners, merchandise &amp; trade profile, customs operati=
+ons, bond history &amp; compliance, and AD/CVD schedule if applicable)<br>
+3. Documents you need from us - we have Articles of Formation, IRS EIN lett=
+er (CP575), W-9 and principal ID available<br>
+<br>
+Best regards,<br>
+DINISHA NICHELLE FAULKNER<br>
+Don Ibrico LLC<br>
+</blockquote></div>
+
+--0000000000004d0e1e06618d880c--

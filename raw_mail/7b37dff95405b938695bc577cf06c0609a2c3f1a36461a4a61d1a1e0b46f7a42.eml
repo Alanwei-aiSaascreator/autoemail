@@ -1,0 +1,178 @@
+Return-Path: <>
+Delivered-To: alexandradouglas@progynygroup.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id UOs0ErAIC2vuQDkAQ1DlOA
+	(envelope-from <>)
+	for <alexandradouglas@progynygroup.online>; Sat, 28 Nov 2026 12:00:32 -0500
+X-Original-To: alexandradouglas@progynygroup.online
+Received: from e226-243.smtp-out.us-east-2.amazonses.com (e226-243.smtp-out.us-east-2.amazonses.com [23.251.226.243])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id D24DB117B08
+	for <alexandradouglas@progynygroup.online>; Sat, 28 Nov 2026 12:00:31 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=G3O7cJJh;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-243.smtp-out.us-east-2.amazonses.com designates 23.251.226.243 as permitted sender) smtp.helo=e226-243.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=progynygroup.online; s=dkim; cv=none;
+	t=1795885231;
+	b=DLQTPqL6Zuj3Nat34rLLaXCUae/2M8Aa+F1B1b7u8Dl9JJzudC5Ec/TsmBwcxWE4f7E1ML
+	YH3RzOuewqsD/XO0D/6Mk57Mbk4yTVKXRJW4YDYNwCtd4zrSxrk12ujX5NVC085jwJhkdi
+	Mof0dHmlzGmfNnseSxO9giE4vA2OjB28JfXZca6oVJhXX/VuPgPhGoXGO8WeOa/g9qbaS3
+	jVAHJQSD3qTiBFYaMROy+aPzFUf2c/NOteLQYm6TY11zcJIf4ARye7bc4pqb4YXrTJ+zsu
+	UkfwfnRGA2nIuhEY5s0tntR2KIAa3js3qmjyuBkGzSqzYOWI1XF65djbvcV35g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=progynygroup.online; s=dkim; t=1795885231;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=BENaH2idb0U2Dpewyys0Hxdh/+nIDNGfLm8refbu5F4=;
+	b=hqoK/Wrcx5ayjdCdotjBFQTgXFQxJAkn3qRC1A7RSYLNiwQxzdsRY+Eaxs1YqWGuYsRIyY
+	YkXh1YT1IJ5c1GXnLFTnU/ln8kD0/m6dZL8bvkTiwUHxuiVcQ8CA9+y1k1p0gDbpRsrjfb
+	kLIAPGP6GRs9+XPX3pQNvPNgZgQ8VPaQjxNgseTEo6/lOMEHMjwqcokjUi6a4Z4GyEkTz5
+	/SUmp9jA+Q6lGwkNOD/VTcW1grQwmJutlcqXpZ111RAK6GbvBwPEScHQmbjzASmx4usPoQ
+	+6oDR9XRgCx9bEhxygk8rdo/Vmg4DPsNxj9MRPbVZJUE4Se+lj/UtdnkQuebGQ==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=G3O7cJJh;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-243.smtp-out.us-east-2.amazonses.com designates 23.251.226.243 as permitted sender) smtp.helo=e226-243.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795885231;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=oYNhSIRQ1hDKe/rvdm+W6zjsLZymv1z0AQ9LZ8JQN48=;
+	b=G3O7cJJhxR7EmwQvLHBm6Gin2jDWaymIsch8WgmifnC0UA9atL6U4SJG+pCDeMgI
+	DumjaR8yIY8j5wEXAATUBd6RDDHg3mc/mfLpsgsnm6pXQu55+dntCB/rvGRn4t47Kzn
+	SQMZwezPFNg77NvJrnaNyTPHd6uRjgC2weZZSP+A=
+Date: Sat, 28 Nov 2026 17:00:31 +0000
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: alexandradouglas@progynygroup.online
+Message-ID: <010f01a22319ec38-899729ae-d2e9-4340-99b9-bf5156b59bdd-000000@us-east-2.amazonses.com>
+Subject: Delivery Status Notification (Failure)
+MIME-Version: 1.0
+Content-Type: multipart/report; 
+	boundary="----=_Part_2446575_1432538807.1795885231181"; 
+	report-type=delivery-status
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.243
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-1.62 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[progynygroup.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-0.92)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.243(-0.60)];
+	BOUNCE(-0.10)[DSN];
+	ONCE_RECEIVED(0.10)[];
+	MIME_GOOD(-0.10)[text/plain];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	R_DKIM_ALLOW(0.00)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	URIBL_BLOCKED(0.00)[progynygroup.online:email,e226-243.smtp-out.us-east-2.amazonses.com:rdns,e226-243.smtp-out.us-east-2.amazonses.com:helo,amazonses.com:dkim,amazonses.com:url,us-east-2.amazonses.com:from_mime,us-east-2.amazonses.com:mid,tcustoms.com:email];
+	ARC_SIGNED(0.00)[progynygroup.online:s=dkim:i=1];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCPT_MAILCOW_DOMAIN(0.00)[progynygroup.online];
+	MIME_TRACE(0.00)[0:~,1:+,2:~,3:~,4:+];
+	ARC_NA(0.00)[];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	RCVD_COUNT_ZERO(0.00)[0];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_NONE(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	R_SPF_ALLOW(0.00)[+ip4:23.251.226.243:c];
+	FROM_NO_DN(0.00)[];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	DKIM_TRACE(0.00)[amazonses.com:+];
+	MISSING_XM_UA(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.243:from]
+X-Rspamd-Queue-Id: D24DB117B08
+
+------=_Part_2446575_1432538807.1795885231181
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Description: Notification
+
+An error occurred while trying to deliver the mail to the following recipients:
+info@tcustoms.com
+------=_Part_2446575_1432538807.1795885231181
+Content-Type: message/delivery-status
+Content-Transfer-Encoding: 7bit
+Content-Description: Delivery Status Notification
+
+Reporting-MTA: dns; amazonses.com
+
+Action: failed
+Remote-MTA: dns; amazonses.com
+Final-Recipient: rfc822; info@tcustoms.com
+Diagnostic-Code: Amazon SES has suppressed sending to this address due to email validation. The address quality confidence level is below your configured threshold. For details on validation checks and threshold configuration, see https://docs.aws.amazon.com/ses/latest/dg/email-validation.html
+Status: 5.1.1
+
+
+------=_Part_2446575_1432538807.1795885231181
+Content-Type: message/rfc822
+Content-Description: Undelivered Message
+
+Received: from mail.pony-it.com (mail.pony-it.com [15.204.205.80])
+        by email-smtp.amazonaws.com
+        with SMTP (SimpleEmailService-d-7G181PPRL) id w8CDJwKkxzH7zUZ7y6HT
+        for info@tcustoms.com;
+        Sat, 28 Nov 2026 17:00:30 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A4666117B08
+	for <info@tcustoms.com>; Sat, 28 Nov 2026 12:00:28 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=progynygroup.online;
+	s=dkim; t=1795885230; h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=iBtBPA43gjIpUX7tWoZ28s1DtcPgM1xI09UYDoa3j3U=;
+	b=RjA+Vc0lgdGQRL6jTwqZfAe6ca0IHlkY9b6owRDGI5piG20rJGN+a7QzWp8GQ0WSS1qVln
+	b8u4sQsVeus+6Yjgrm6LTXxCU4QIDFWiOr64Q2jvxiVeTWq8k4NILpoGnK3TTThZe76T3V
+	cYFPkHZulUlaBZos7IQSi89LxYBWedR7F7cF1g8dSeEMTICvUJb7kxHJsWXm5Q2qbxzHv4
+	LlW7hJ4+ueAZZSGn6XWgb2jiqvgIwODXR7Rp4G/oJERJd1Fp20XLP7GXNA87HgBIyk8YTw
+	ogXSiLq+Ux9q6zdk3dk8G/MMUADXlb35UfaUrZVDLF+hmS+hiIf6wPntB9ANQA==
+From: alexandradouglas@progynygroup.online
+To: info@tcustoms.com
+Subject: [BOND-2026-2372] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a22319eaca-a4b4b0a6-c859-4e66-8f35-0fa5c3663148-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+
+Hello team,
+
+Progyny LLC is shopping for a customs bond at the moment, and your agency cam=
+e up on our list. Could you send us a quote? Details below per our client app=
+lication:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: Progyny LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2141509
+- Principal address: 2653 PLEASANT HILL RD, PLEASANT HILL, CA, 94523
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: ALEXANDRA DOUGLAS (Organizer)
+- Contact email: alexandradouglas@progynygroup.online
+- Phone: 16262715296
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Feel free to reach out if anything else comes up.
+
+Best regards,
+ALEXANDRA DOUGLAS
+Progyny LLC
+
+------=_Part_2446575_1432538807.1795885231181--

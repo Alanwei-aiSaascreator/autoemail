@@ -1,0 +1,174 @@
+Return-Path: <>
+Delivered-To: marywladkowski@underarmourco.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id GM9tIxtRDGtMoTAAQ1DlOA
+	(envelope-from <>)
+	for <marywladkowski@underarmourco.online>; Sun, 29 Nov 2026 11:21:47 -0500
+X-Original-To: marywladkowski@underarmourco.online
+Received: from e226-241.smtp-out.us-east-2.amazonses.com (e226-241.smtp-out.us-east-2.amazonses.com [23.251.226.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 2368411761B
+	for <marywladkowski@underarmourco.online>; Sun, 29 Nov 2026 11:21:47 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=Zs34Bj0U;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-241.smtp-out.us-east-2.amazonses.com designates 23.251.226.241 as permitted sender) smtp.helo=e226-241.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=underarmourco.online; s=dkim; cv=none;
+	t=1795969307;
+	b=yoSO90Ov4xfcpkiBCB1+5pQc9U5w78dZAmNk3+sFT7cpp+7HKe42zaspP9HG+I5efwJ2ie
+	CmLzigx0oBA2Jq5tlAasgjCCTyA12+rPW92w+oecPX+v2pr/D2NBeQUjQjJt2y28urSSfz
+	TZZeS3a6gbmi7o7duBQE9XUA96u/NNvRt4GIhfkqK3XQ8qSOuyk1wpe2bfca16YS1RHmKu
+	sPWE7+ZxuuDGDMe4Z1f/3KnCLd41JHwNkvTdumT8GVLvs0VwGOABGHF06ct9o7yiVLc3dZ
+	InLypfMnswLEX60KhSRq1I3peRTgC7WXEqKF55uLyo0m0N0fWBLK0lB6f93C7w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=underarmourco.online; s=dkim; t=1795969307;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=WGBMHbEN1jZAkrqauJhldpkhLJp5KTmzxWXDHfAf9Dg=;
+	b=F992frLuDrnbvnF+NUtS+/dK/y/OeNrLyL6uiy3bPmcAHI/1B4O/IGkqwbLB+J+rvz4Tz5
+	f49RpGLjTOkrMA/5ZoaUdfWUQ087M2lVAlnFZ1iaP1VHCEfkRwPLrtLLtwtX6VWyMy9GLh
+	A/qFnnGu3RI7M40UKTfjS0uC0yrhT0Ykgw8pWRqQXQ5SXZ1kZt6sE7q39ZRo3jpdYqUi1B
+	zsnyNaWruGjRhpg8pide1vrUSruQpiGAF64dAjLtrDFznudDPrBWuTm/mWvnzRGm9G1rXp
+	3Pz7r+ypXt2/u13FKO8cTN+yJAbakUig5a6/vz9ZSeZWGaDwIT+D2YaupWVYpw==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=Zs34Bj0U;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-241.smtp-out.us-east-2.amazonses.com designates 23.251.226.241 as permitted sender) smtp.helo=e226-241.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795969306;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=EwP/GJJ/MB5LloGSQX5RSeYWgAp4PeF1Vf7cgziA868=;
+	b=Zs34Bj0UwvbWj71TGKJENgSXiURSmxU/waU4Y7xt0Rl8O9BZTZizPqgcItN5X5rR
+	Kv32v0K2p16X30E5U0JGpP/iVGz6/j5yPBTrpeyhEFTOmnw46nWnne8bOUlnIuMDwxx
+	yMz5PTWj0/5idlzCGYYL0JznZEWahg3EF1XkOViU=
+Date: Sun, 29 Nov 2026 16:21:46 +0000
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: marywladkowski@underarmourco.online
+Message-ID: <010f01a2281ccea8-bf65870e-6caf-4156-b832-131876778ad7-000000@us-east-2.amazonses.com>
+Subject: Delivery Status Notification (Failure)
+MIME-Version: 1.0
+Content-Type: multipart/report; 
+	boundary="----=_Part_23454706_1069965311.1795969306298"; 
+	report-type=delivery-status
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.241
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-1.87 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[underarmourco.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-1.17)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.241(-0.85)];
+	BOUNCE(-0.10)[DSN];
+	ONCE_RECEIVED(0.10)[];
+	MIME_GOOD(-0.10)[text/plain];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	R_DKIM_ALLOW(0.00)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	ARC_SIGNED(0.00)[underarmourco.online:s=dkim:i=1];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCPT_MAILCOW_DOMAIN(0.00)[underarmourco.online];
+	MIME_TRACE(0.00)[0:~,1:+,2:~,3:~,4:+];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	DKIM_TRACE(0.00)[amazonses.com:+];
+	RCVD_COUNT_ZERO(0.00)[0];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_NONE(0.00)[];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	R_SPF_ALLOW(0.00)[+ip4:23.251.226.241:c];
+	FROM_NO_DN(0.00)[];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	MISSING_XM_UA(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.241:from]
+X-Rspamd-Queue-Id: 2368411761B
+
+------=_Part_23454706_1069965311.1795969306298
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Description: Notification
+
+An error occurred while trying to deliver the mail to the following recipients:
+debra.wichowsky@uticanational.com
+------=_Part_23454706_1069965311.1795969306298
+Content-Type: message/delivery-status
+Content-Transfer-Encoding: 7bit
+Content-Description: Delivery Status Notification
+
+Reporting-MTA: dns; amazonses.com
+
+Action: failed
+Remote-MTA: dns; amazonses.com
+Final-Recipient: rfc822; debra.wichowsky@uticanational.com
+Diagnostic-Code: Amazon SES did not send the message to this address because it is on the suppression list for your account. For more information about removing addresses from the suppression list, see the Amazon SES Developer Guide at https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html
+Status: 5.1.1
+
+
+------=_Part_23454706_1069965311.1795969306298
+Content-Type: message/rfc822
+Content-Description: Undelivered Message
+
+Received: from mail.pony-it.com (mail.pony-it.com [15.204.205.80])
+        by email-smtp.amazonaws.com
+        with SMTP (SimpleEmailService-d-AYZI9W9SL) id BCmV2pdHOdPIKFIUIIaO
+        for debra.wichowsky@uticanational.com;
+        Sun, 29 Nov 2026 16:21:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2F42E114A78
+	for <debra.wichowsky@uticanational.com>; Sun, 29 Nov 2026 11:21:43 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=underarmourco.online;
+	s=dkim; t=1795969305; h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=xuP+5Mj6jPNBNuxjM8sAGCMrTYk/h7TpXRke+++jyjI=;
+	b=JEa8wrjd+1SmBsMgqaP8ifim5X+vGGxPBgmGn/vCsrdfqV2scByP8LnpmuPCUjNsRNvwMj
+	PEbSY+f3oo89cKo+YLz6sI2OzABQl0Fpi9Pg2Rqv6867NY50eDLfxg0mNR7JDx/9zJqpg1
+	KUAfIgqIzd9dVpprIKzjcuZGruql2eX2wbcrtCX4wXkzDTyzhX8kjpbcUW1G3Yc7MQ8RJQ
+	GxbstVSlhVmlnWd7o8cLRXLZRm0jM3Sjl/jSs0TdlngKJB8I28wSAdzf1qVIfqiOb0/4A9
+	hzJzd71234E5/T7tZv9qHKIqKmCCRBv/2kX2awrS4ICypN0khWlbw3frkTpglA==
+From: marywladkowski@underarmourco.online
+To: debra.wichowsky@uticanational.com
+Subject: [BOND-2026-2909] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a2281ccda9-8ed4a54a-1085-4c5b-b574-836ad37eb8b8-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+
+Hello,
+
+Under Armour LLC is looking to purchase a customs bond and we'd love to get a=
+ quote from your agency. Details below per our client application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: Under Armour LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2222338
+- Principal address: 2150 E SOUTH ST STE 108, LONG BEACH, CA, 90805
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: MARY HEBERT WLADKOWSKI (Organizer)
+- Contact email: marywladkowski@underarmourco.online
+- Phone: 15599376468
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Thanks,
+MARY HEBERT WLADKOWSKI
+Under Armour LLC
+
+------=_Part_23454706_1069965311.1795969306298--

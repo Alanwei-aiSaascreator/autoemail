@@ -1,0 +1,217 @@
+Return-Path: <no-reply@amazonses.com>
+Delivered-To: taylorjackson@pegasystems.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id WNMyOIZFDmumXiUAQ1DlOA
+	(envelope-from <no-reply@amazonses.com>)
+	for <taylorjackson@pegasystems.online>; Mon, 30 Nov 2026 22:56:54 -0500
+X-Original-To: taylorjackson@pegasystems.online
+Received: from e226-243.smtp-out.us-east-2.amazonses.com (e226-243.smtp-out.us-east-2.amazonses.com [23.251.226.243])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 58D89110AA0
+	for <taylorjackson@pegasystems.online>; Mon, 30 Nov 2026 22:56:54 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=e1M7vY27;
+	dkim=fail ("headers rsa verify failed") header.d=arf.mail.yahoo.com header.s=arf2048 header.b=MMQvtXjG;
+	spf=pass (mail.pony-it.com: domain of no-reply@amazonses.com designates 23.251.226.243 as permitted sender) smtp.mailfrom=no-reply@amazonses.com;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=pegasystems.online; s=dkim; cv=none;
+	t=1796097414;
+	b=ZyR3zb0pw6rtzA7wPt3peaXl20NDKuOViLm1w3swMns07yvuyuFRu+ZQlUPBI5yiOlmvS/
+	+baFo2Bc6FTol62yO7D1vUenhCBjGEGDzOWCRcE1BEOFEWKX0SGI7mXQv2ajn1QUWI0n4o
+	EOeIRaPYMOqcaP2VrEZFpZE+8z2XnPvoI+A1IxTZVB+Hh6H2l1A9oJi0izqULonO0Pdsz6
+	I8NQUGz69HPTIUerFeStXOupGhXEYmnOqAOPiJ3sIfEuNq1xp8+LWFrVBcytGZhXeyWw9X
+	YmGfhzpRMJ1AZ4JJ87lVXpRyZMKbp+KjYC1IGz586Lr4Nni1BBfJx9Bi4o8dyw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=pegasystems.online; s=dkim; t=1796097414;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=ShV7QBoaKZMVcp/+1DUpnn572oljd/X9iYcvREl559A=;
+	b=HfObxfWh/f1hOiRYiYhiLqRKzKUvtMEMVw2Agq0fZklx7JdHsliG1CksXQuVmA5iIvsnQF
+	GIlhT+zF/9i0CUxBBkeuMNACfgNRZDkGwneBCLbKMGydcq3F6RJjpAR5zXe8/qnLUIudU3
+	fQptP8ZDCwcuOPOl3rks5kODhCFWfG1s78ZxQdHIqkBV18vAwswnMjLXXFtepR/bS5q4cc
+	wsoQOPUK2cVINy7yzKxpzz9M9eoF6iHQGI5Cauxz5M9TgZJmlt2fdDDcB6s0qDBzu3RO0R
+	dOdAZ2J/KkwtYYqjqbU2UJQLUR7tUwqYL1SQWfYVTwBHgsKPpFw2Q9zlP8aLmQ==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=e1M7vY27;
+	dkim=fail ("headers rsa verify failed") header.d=arf.mail.yahoo.com header.s=arf2048 header.b=MMQvtXjG;
+	spf=pass (mail.pony-it.com: domain of no-reply@amazonses.com designates 23.251.226.243 as permitted sender) smtp.mailfrom=no-reply@amazonses.com;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1796097413;
+	h=Message-ID:Content-Transfer-Encoding:Content-Type:From:Subject:Date:To:MIME-Version:Feedback-ID;
+	bh=8+z9zoRSQ1MX6MAVTYgY2vCbM3tNwmfZY3JvcaIQNDU=;
+	b=e1M7vY27xPtxiYFYlzfrijWc3owLN6XFJBzzXjx/K9GHgvryxfXoK3Q3anEBuKwl
+	8i+QHj7Hd43UFweLK9GCUGY7IOntARn1POU6Tz3KeUnIwTPeXgQLZk57CAz+PzhCUyh
+	lUEzD/7pov4imR3i46crTQyFpRdFmGf9pn69AUmU=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arf.mail.yahoo.com; s=arf2048; t=1796097412; bh=ShV7QBoaKZMVcp/+1DUpnn572oljd/X9iYcvREl559A=; h=Content-Type:From:Subject:Date:To:From:Subject:Reply-To:Content-Type; b=MMQvtXjGksed2Usuou2RI/izw+4DSwrAG6wd+uUOoKRA/s0dOyUcLrM03xuI0dGROokjZzoB1c9FVADNvJhmhAGRicP961OQomCcFJBfTEIY12N+IaX6DnnWDjJom9wZPa4Ip5vK8HQbMX7AZxEYy04oA0a53E10RYVYwlDNQlpaURmtJMp/tYSjpUOZhXy0sqmmz2fCAgNABRAMQ3njucEWqlkurt9HIGb0y91lK0lcotK+YjtM7dboeqK1IM0omOmX7k8xvKLbRgqTHFL8PT/AyopCum+jfroDexY/26wsVuEaa/rO/8XXiYcDUKHezRtdjw6J2b31WmuG3lA2LA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796097412; bh=790AOHlNC8yVso3R6CdpF69UvkU25yPOUDBqVBVdgPx=; h=X-Sonic-MF:From:Subject:Date:To:From:Subject; b=Dh9o1BxpYe1JPKwI4aAQpwJWysww1M5TuLNH3jzrMVs7hPOX7xrJ0QKQxN6R5IcraZg/TLzlL8mCz8gh1Ts5wdD1fS2Aka0gdY/pXCZtOf5UhaEjNFyWQ49zKrwPT/kXhJjMg8ilxRe6lUBt/zOJfYYrgRk0U1YYr6fI3PiCYrHr2dhmwVoUSPYyfhWKDormxylBDwSP4Km/JFqTs3Bwl4ikYwQuTiZw5ok58vy7mf3fHNeSmCi4T50A74LTQGxpIpdo9SgYAd54nisyHoCF2gnqLXxBUA3HS/iDInbHiLaGLHje8xm7GksmGtanE9+j/TXbU8+9EkZXZEcG2Epk3g==
+Message-ID: <010f01a22fbf8fd0-af05da20-286d-42db-aef8-e31c9e353c99-000000@us-east-2.amazonses.com>
+X-Sonic-MF: feedback@arf.mail.yahoo.com
+X-Sonic-ID: 5bf99631-81b5-43d3-985c-f0f71362edb1
+Content-Transfer-Encoding: 7bit
+Content-Type: multipart/report; report-type=feedback-report;
+ boundary="-=Part.9247a9.f3633aa1d28ac1af.1a22fbf7aaa.a6546b3104b9f814=-"
+X-Yahoo-Newman-Id: cfl-test
+X-Yahoo-Newman-Property: cfl
+From: complaints@us-east-2.email-abuse.amazonses.com
+Subject: FW:[BOND-2026-4154] Inquiry - Continuous Customs Bond
+Date: Tue, 1 Dec 2026 03:56:53 +0000
+To: taylorjackson@pegasystems.online
+MIME-Version: 1.0
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.12.01-23.251.226.243
+X-Last-TLS-Session-Version: TLSv1.3
+X-Rspamd-Queue-Id: 58D89110AA0
+X-Spamd-Result: default: False [-0.26 / 15.00];
+	MIME_FROM_MX_NONE(4.00)[us-east-2.email-abuse.amazonses.com];
+	BAYES_HAM(-2.61)[91.11%];
+	IP_REPUTATION_HAM(-0.95)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.243(-0.63)];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(-0.50)[];
+	FORGED_SENDER(0.30)[complaints@us-east-2.email-abuse.amazonses.com,no-reply@amazonses.com];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	R_SPF_ALLOW(-0.20)[+ip4:23.251.224.0/19];
+	MIME_GOOD(-0.10)[text/plain];
+	ONCE_RECEIVED(0.10)[];
+	MX_GOOD(-0.10)[feedback-smtp.us-east-1.amazonses.com];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[pegasystems.online];
+	RCPT_COUNT_ONE(0.00)[1];
+	ARC_NA(0.00)[];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	MIME_TRACE(0.00)[0:~,1:+,2:~,3:+,4:~,5:+];
+	R_DKIM_REJECT(0.00)[arf.mail.yahoo.com:s=arf2048];
+	DKIM_TRACE(0.00)[amazonses.com:+,arf.mail.yahoo.com:-];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.243:from];
+	MID_RHS_MATCH_FROMTLD(0.00)[];
+	TO_DN_NONE(0.00)[];
+	FROM_NEQ_ENVFROM(0.00)[complaints@us-east-2.email-abuse.amazonses.com,no-reply@amazonses.com];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	RCVD_COUNT_ZERO(0.00)[0];
+	FROM_NO_DN(0.00)[];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	DKIM_MIXED(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	ARC_SIGNED(0.00)[pegasystems.online:s=dkim:i=1]
+
+---=Part.9247a9.f3633aa1d28ac1af.1a22fbf7aaa.a6546b3104b9f814=-
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+This is an email abuse report for an email message from amazonses.com on Tue, 1 Dec 2026 03:10:23 +0000
+
+---=Part.9247a9.f3633aa1d28ac1af.1a22fbf7aaa.a6546b3104b9f814=-
+Content-Type: message/feedback-report
+Content-Disposition: inline
+Content-Transfer-Encoding: 7bit
+
+Feedback-Type: abuse
+User-Agent: Yahoo!-Mail-Feedback/2.0
+Version: 0.1
+Original-Mail-From: <010f01a22f94fa6b-cb1290f3-f8b4-4d2a-a9b9-47ea39a8e2e1-000000@ses.pegasystems.online>
+Original-Rcpt-To: mncustombroker@aol.com
+Received-Date: Tue, 1 Dec 2026 03:10:23 +0000
+Reported-Domain: amazonses.com
+Authentication-Results: dkim=pass header.i=@amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz arc_overridden_status=NOT_OVERRIDDEN
+
+---=Part.9247a9.f3633aa1d28ac1af.1a22fbf7aaa.a6546b3104b9f814=-
+Content-Type: message/rfc822
+
+To: mncustombroker@aol.com
+From: taylorjackson@pegasystems.online
+Subject: Re: [BOND-2026-4154] Inquiry - Continuous Customs Bond
+mime-version: 1.0
+date: Tue, 1 Dec 2026 03:10:22 +0000
+charset: utf-8
+content-length: 1190
+x-apparently-to: mncustombroker@aol.com; Tue, 1 Dec 2026 03:10:23 +0000
+return-path: <010f01a22f94fa6b-cb1290f3-f8b4-4d2a-a9b9-47ea39a8e2e1-000000@ses.pegasystems.online>
+type: text
+content-transfer-encoding: quoted-printable
+received-spf: pass (domain of ses.pegasystems.online designates 23.251.226.6
+ as permitted sender)
+subtype: plain
+cte: quoted-printable
+message-id: <010f01a22f94fa6b-cb1290f3-f8b4-4d2a-a9b9-47ea39a8e2e1-000000@us-east-2.amazonses.com>
+from: taylorjackson@pegasystems.online
+content-type: text/plain; charset="utf-8"
+authentication-results: mta.yahoo.com; dkim=pass
+ header.i=@pegasystems.online header.s=exxa7gpzikksbqri4scggm7v4k22tji6
+ arc_overridden_status=NOT_OVERRIDDEN; dkim=pass header.i=@amazonses.com
+ header.s=kra23psoka5qyyh6gdejiiuof3nluwuz
+ arc_overridden_status=NOT_OVERRIDDEN; dkim=perm_fail
+ header.i=@pegasystems.online header.s=dkim
+ arc_overridden_status=NOT_OVERRIDDEN; spf=pass
+ smtp.mailfrom=ses.pegasystems.online arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=NONE) header.from=pegasystems.online
+ arc_overridden_status=NOT_OVERRIDDEN;
+dkim-signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=exxa7gpzikksbqri4scggm7v4k22tji6; d=pegasystems.online;	t=1796094622;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date;
+	bh=wraqy1/wL7amh0Uv0Yh0P+YrImYzo5KXp9x4l5Kyups=;
+	b=YT1o/+v0evq773NDen9wmxUsz/1MFWi/WQMqyfflxxzOulf4dJ4oDfI/Bjp/TEeO
+	kIEvUnI/qsgf5gRS5bvt075gZ9hxtKVM8LtYelCA6gIGXxFyS854fDyPUXrABKQsn3l
+	VBKp1jW8N+cr/x4I+oq0MrJ6UeHLse7c7cPYGWwR/0236GpmMCA+T0ujgUa2JvN/2J8
+	GZNGeJNn32AUERz9AC7KD9TNt5ObVH1lBbEkmawFS26zCJ8APCXLf6C+s4GhL+YDgoH
+	0Fa0YhuhFhzbBJpeZoM4rhK8bHtTgE71VNJzBd8yGfFrT732EIGj0YpQzw2kILwqwvg
+	00bDLOBKUw==,v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1796094622;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:Feedback-ID;
+	bh=wraqy1/wL7amh0Uv0Yh0P+YrImYzo5KXp9x4l5Kyups=;
+	b=CimAMTTb0+GNvCWXY2fepJzMk2bMY9XIjIDEKcRLhzMd1lg2oxRoPicgDbL1D1rc
+	X8zgcONbVkS1W8KdpcrlH/7vYlBG4taIjuELjgKtIv6qqZIzFu8dzkHVcM+InvzH6lr
+	ayt0dAcFMnJtRn8rxrw7nuemTK0AkR1nzVbenMKY=,v=1; a=rsa-sha256;
+ c=relaxed/relaxed; d=pegasystems.online;	s=dkim; t=1796094620;
+ h=from:subject:message-id:to:mime-version:content-type:	
+ content-transfer-encoding; bh=wraqy1/wL7amh0Uv0Yh0P+YrImYzo5KXp9x4l5Kyups=;
+	b=d+MMNO4MJw4Eak4JR8qSgbyIc5xh85VnrHl8DkoWP3AKrHideJ0V5aMkOOl2QcjDKvAHTe
+	GyLDNMUZEVcmGwCpPyfHuITz9qQ7NEU6BXhhcSma7uAsFvM91mMQYEwFr+rd2xJHTrwxsH
+	aHjhh7bVLppEYrjITKXNjEIAeJMUaKuDecg6U0X/Nie5wKgml/nVNEl3Mlqie2qWNrG6dK
+	yIvsKudvJsyiqCwEWfqVqudcx9wUU6Asn/bky6Kdsgcp1xVnrXjI2ZxvO2HNqUTwMIIpGa
+	+rir26/AkMfA2ry3H1MAF1sROOt6YTZyNNTb6esrwpsvjOszVpzfxnbLPxwWfg==
+x-last-tls-session-version: TLSv1.3
+x-ymailisg: zXYNqmYWLDsQnx5fs.4m7GdbQCzA8F1_Wl0iB8uEDqFfJtLz
+ _JKJBvwNV0NmOl_h8ABjAXo9o.qOjv69HK3gloadzWrReUmEc2GdPCaEa2zT
+ itUeWdRcTqjx_56MHWFZara0H05t470wjFKuMnBhFSUfaKdPH4zigmdmpwsn
+ Vw.vVBMvNYGz8OZFNy_u_OmN8rT1jYkse95aCOvz2R9rg3n_u_k4zDxm3hyk
+ S5UCor0ziFlp2j6rFIhK.9HosCp81w6EZG07BNac2DCskOU0rfQGQvXKzmLe
+ CtBpIzrUORfYPQrb8yhAfzlBOaCPLiZMSHSvW8VbAIGj8jP7e5pFyWZN4zof
+ TdnPp24pW0WKO6gAxEC00YoLB8vwDBwRs7WiYqoadDDlft1pmQlsTDFEm.88
+ vw_C7pE3PF.8UC_FwtPRtGEuaXC7_Ea9oXgNkJ2g.wmICkyRe5eQlME.fcP_
+ n6aAyZPyRhimYTMwr_DwR.XFGspaTecE6ADaCy0GUkvWKkI6z9V7rmM0UWg_
+ R5.mKUI9mGMji5O3Y_oHjFWRwXFaOLtJI.vbhX0MK5_ty_scIFymYRHFsyAV
+ KNwDXgSVRb.jb4IjB.wjfZ0_hX2p4HPQBSPWIqs55GFETdUq000_5Q97Dx7T
+ TWUV6eeRagDpHKwkSbPC4ZmYJhZdGkODhLlHSojFueb_3mQGELySolmDbLHN
+ uekMy5UC7yWPH48.kXd7QW0WWH3JwU_vo7QXxO0f9a2F8e6E4_P2hSNnvFhA
+ cfLvGqZJK3w7qRl3pEJbYymDMyLNhs.UqytGVuotXxhLhff2wlsnvkCsWkBF
+ b1WhUU8FbWZADXzzQEJ02Le5r3cbHeN5OmUPeqQW.xqN0_hLH5DIvgnGT_x9
+ fn9eYbx1Xcdi8dll14BS2wrxCzuDwZ5Q6d354rJetsmWEkq6oLtuBWei4TCf
+ Aatc8oSMdFkvGNRkRUM7OCmXRYkG6eGaodFoFSrmPiedye9rFVBbAKOXE4fG
+ 94XGoaK7tCzSQwC4M9GW9mLuFJ8SHr056Fqwuz1NYNUBUw0IFQcTq.D1ucpO
+ z5e_FXR.P0Lo90KLIIu0OhJfq055ABh3W.aZTc9JjyzHA7DHXKck1zVzWuk6
+ .VhMxHZ.3liLYU5p6Roir23c1abWy8kMaVQ6WI6zlSawjf3Ht80CdK5WPlnD
+ VbPyovZSTQ6shYDCEuWGkvb8PsRb7ApOMkcbGws0DPflcpswh49r63igBwgC
+ 7FttBtM2eC0v6YxkFWZXkPeV.M06qocAb4PvrJUjATYc4cExIH2axU3WUUEO
+ x_CigQpGpsYL6H1sjxwv2XEUorvooYb.L9xyBIBYlUK1TxGx67c3gkarLghn
+ .aKJUQOnQ2istz0kvkBPkLAmYdoAvIjPApyfh_IzqMHTIgt_ogJn9xCHYTv2
+ 9QEnqR1hbgML3izVhl8yMvzLpj7tKDD1WLBOFbds7Q--
+received: from 127.0.0.1 by
+ atlas-production.v2-mail-prod1-gq1.omega.yahoo.com pod-id
+ atlas--production-gq1-8586996556-pbf26.gq1.yahoo.com with HTTP; Tue, 1 Dec
+ 2026 03:10:23 +0000,from 23.251.226.6 (EHLO
+ e226-6.smtp-out.us-east-2.amazonses.com) by 10.215.172.19 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256); Tue, 01 Dec 2026 03:10:23
+ +0000
+x-originating-ip: [23.251.226.6]
+size: 1214
+x-ses-outgoing: 2026.12.01-23.251.226.6
+feedback-id: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=:AmazonSES
+to: mncustombroker@aol.com
+
+
+---=Part.9247a9.f3633aa1d28ac1af.1a22fbf7aaa.a6546b3104b9f814=---

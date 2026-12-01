@@ -1,0 +1,186 @@
+Return-Path: <>
+Delivered-To: amanuelafeworktiku@enproinc.live
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id 8EpvFI5NDGtMoTAAQ1DlOA
+	(envelope-from <>)
+	for <amanuelafeworktiku@enproinc.live>; Sun, 29 Nov 2026 11:06:38 -0500
+X-Original-To: amanuelafeworktiku@enproinc.live
+Received: from e226-241.smtp-out.us-east-2.amazonses.com (e226-241.smtp-out.us-east-2.amazonses.com [23.251.226.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id A2EFC11761B
+	for <amanuelafeworktiku@enproinc.live>; Sun, 29 Nov 2026 11:06:37 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=bpc9aSlL;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-241.smtp-out.us-east-2.amazonses.com designates 23.251.226.241 as permitted sender) smtp.helo=e226-241.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=enproinc.live; s=dkim; cv=none; t=1795968397;
+	b=A3sFuZRlROsYXI5MdmLF9qq99v6D4XPSDV5jHFwsPNIZQhKpEaZ/NfaDBNBIJXc5IHFquy
+	EvttGpg1sDcWUJIr6sAsyhnN92dcLiAE2mSSW+hMsKGMUt/p4r711PUwiiPuw1CRgwf4hk
+	8E+7644cIViK+0DVcfImAGRhcvGTsubCAe1BJtKtpOoOmu8tjHCy9D2JunqoarzUR2UORl
+	N18MKs27B17YqLFACIeDIsoiBAW9UhI9aPMCYgNgJa0+xd/nocbspp7GVxXcBX9RObVEXg
+	DegRQ3yHgqiC1yTPNSn0vGGdWYqPxmsazqRNtJV04QdD0l93kNJ6GPMxtVQf3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=enproinc.live;
+	s=dkim; t=1795968397;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=onIKBepebrgK9PjjT6VZNU+n9RyuzAXVXozvrbrSbU8=;
+	b=SngpKBxStkh0WtiyU1i09Ewjp09TbVqxwZig1XUYdtqqMSPLVWBv4Lt+LNeRUxA++3LSSj
+	+LBoI53G0M0z95XEfnoikdy8FQIGkPAXowh77fQAQMtnuwX2T0CUfodHBwX3qfb6dvgBaI
+	btx327++IzPOB7+ccaC0W8yxt02GWD22Rz6TsFzrIhuDSf0bNoFH4LSd+mMuC09hEX9NCb
+	FHWavHM+wZF+025m9agKyzaZaLqxi6FME1cwVe6fKO9I8vnWZKUl5LQxVOHmGwBKcY/VK9
+	35H6pzM0RqK+Ffu1kX5q7s9EjlZJgmADRxx96dF8Vl0jEovy0znGonBny9SVHA==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=bpc9aSlL;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-241.smtp-out.us-east-2.amazonses.com designates 23.251.226.241 as permitted sender) smtp.helo=e226-241.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795968397;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=oIDPura57nu+6NwU2G2YAx1oMMOjLFvsWDoGd9p72EI=;
+	b=bpc9aSlLz5TtOXR4WDbqQrTOGI3G9OEg0pVkbICBQ95/Mwn1oaSZsJ0JVIobQl2A
+	XQZafL0QfgzhCnPTrCeOpDpOyEoqiklqZGjKkqdTFF86/ZsGotLgFddasA7xtjLODBx
+	gmu0fWiFXyD1+h5wmW4+S+Ch/i8KpAa9X5rubIG8=
+Date: Sun, 29 Nov 2026 16:06:37 +0000
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: amanuelafeworktiku@enproinc.live
+Message-ID: <010f01a2280eef04-77ab34f8-a08b-4e7b-8c72-3b6b9fc64c5f-000000@us-east-2.amazonses.com>
+Subject: Delivery Status Notification (Failure)
+MIME-Version: 1.0
+Content-Type: multipart/report; 
+	boundary="----=_Part_876856_2089007156.1795968397082"; 
+	report-type=delivery-status
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.241
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-7.77 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	IP_REPUTATION_HAM(-1.17)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.241(-0.85)];
+	DMARC_POLICY_ALLOW(-0.50)[amazonses.com,quarantine];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	R_SPF_ALLOW(-0.20)[+ip4:23.251.226.241];
+	MIME_GOOD(-0.10)[text/plain];
+	ONCE_RECEIVED(0.10)[];
+	BOUNCE(-0.10)[DSN];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	MISSING_XM_UA(0.00)[];
+	FROM_NO_DN(0.00)[];
+	MIME_TRACE(0.00)[0:~,1:+,2:~,3:~,4:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCVD_COUNT_ZERO(0.00)[0];
+	RCPT_MAILCOW_DOMAIN(0.00)[enproinc.live];
+	TO_DN_NONE(0.00)[];
+	ARC_SIGNED(0.00)[enproinc.live:s=dkim:i=1];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.241:from];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	DKIM_TRACE(0.00)[amazonses.com:+]
+X-Rspamd-Queue-Id: A2EFC11761B
+
+------=_Part_876856_2089007156.1795968397082
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Description: Notification
+
+An error occurred while trying to deliver the mail to the following recipients:
+info@beckmann-int.com
+------=_Part_876856_2089007156.1795968397082
+Content-Type: message/delivery-status
+Content-Transfer-Encoding: 7bit
+Content-Description: Delivery Status Notification
+
+Reporting-MTA: dns; e226-3.smtp-out.us-east-2.amazonses.com
+
+Action: failed
+Final-Recipient: rfc822; info@beckmann-int.com
+Diagnostic-Code: smtp; 552-Requested mail action aborted: exceeded storage allocation
+ 552-Quota exceeded.
+ 552 For explanation visit https://postmaster.1und1.de/en/case?c=r1503&i=ip&v=23.251.226.3&r=1N7xip-1ycdpP3xbf-00srRq
+Status: 5.3.0
+
+
+------=_Part_876856_2089007156.1795968397082
+Content-Type: message/rfc822
+Content-Description: Undelivered Message
+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=enproinc.live;
+	s=dkim; t=1795968395; h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=YuF0RqXV3nojO+xxrf0FjDwCSMqenS9QOxeBq9lNKhk=;
+	b=hnC6X+4fv8s2zo/64WsQnDuu7dF//mfr1NvrFnkBEJB+WPUmvCRo54WQplE3sigcPgWxYM
+	JaMy3xWfpYVnfUz3tVHCyI5p1DrM4zjgTPUSY/lQNyGupZNBX2jP309cWXjYSTtOd6lhPw
+	WlUg5owwokfxV5EU4c6LrW/tVAmhuiN2wJ5Qdo68dJta/khO5YyWHMophFS7JCe5CHZ1Cp
+	kmQ69bhyFYAQH9HQD7UdBbZcuPzvfSSGBLG13U/24qibnTmsPaGbkTVQHKu9CBncOt9rZc
+	RYKFahc0ROhMaMnelFU/tgjX89GtOfsImCWVVEhMzEFgeaK8LgVndTeluMNCSA==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795968396;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:Feedback-ID;
+	bh=YuF0RqXV3nojO+xxrf0FjDwCSMqenS9QOxeBq9lNKhk=;
+	b=XZwc7p4xZPKPm5NYYwvkDWKBQPH1Emo+CV0iw1fsL/MIlheSfsjgMu4gADGQ2IXN
+	fL02yWoKE5bmwZF5puB478Z4OPDbCGXvCYNLhzvnIvVSym4kHudI7dLJMJV812Al7F3
+	HMnRRP9a5CQ2EYZTzH1rXOz7Aianq2sN7LMm27+A=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=r4wjrqmvj7c7i3qqm3u5abt4binxyy4v; d=enproinc.live; t=1795968396;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date;
+	bh=YuF0RqXV3nojO+xxrf0FjDwCSMqenS9QOxeBq9lNKhk=;
+	b=NQ7FYfUZeErAnat8pOqoWJ26xrBA+UXZ07eASdtAdd3RiCHC7MPxytlO76Xp2WQs
+	EEnhBYpebLeprkm4j1Q6SjOVqbZM2PIOiw6JoQAKvp4C1NguilY21PXz36VGt4iCg08
+	gfPZQIxjVMHA6Nrnq0odpjU1m5i+E5mJQiaWewE0jjAMQPu++2hoLQIMCaF1+ixr+er
+	kDmRXQ+fYXgqiOS2Y3xkqlJfzJp7gFq3TTYEYTvrLWAIr4CEN+Uo1ofnJKPF9KmOPU9
+	3TNJjlAgjy0kHv7HkpLmCIFx31zXmjtMLAXY8r4Coqya90xWrjLUVLJjKudiRxjKaTM
+	70+PnzgPCw==
+From: amanuelafeworktiku@enproinc.live
+To: info@beckmann-int.com
+Subject: [BOND-2026-2820] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a2280eebd5-5b85857c-de47-4a8c-a018-54651600a8c7-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sun, 29 Nov 2026 16:06:36 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=:AmazonSES
+
+Good morning,
+
+Enpro LLC is looking to purchase a customs bond and we'd love to get a quote =
+from your agency. Details below per our client application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: Enpro LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2207391
+- Principal address: 833 S SPRING ST STE 200, LOS ANGELES, CA, 90014
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: AMANUEL AFEWORK TIKU (Organizer)
+- Contact email: amanuelafeworktiku@enproinc.live
+- Phone: 2097764668
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Let us know if you have any questions in the meantime.
+
+Many thanks,
+AMANUEL AFEWORK TIKU
+Enpro LLC
+
+------=_Part_876856_2089007156.1795968397082--

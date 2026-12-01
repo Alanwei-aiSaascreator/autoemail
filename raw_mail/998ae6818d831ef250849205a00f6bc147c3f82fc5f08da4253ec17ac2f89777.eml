@@ -1,0 +1,209 @@
+Return-Path: <>
+Delivered-To: alexandradouglas@progynygroup.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id qM5DGDkKC2vuQDkAQ1DlOA
+	(envelope-from <>)
+	for <alexandradouglas@progynygroup.online>; Sat, 28 Nov 2026 12:07:05 -0500
+X-Original-To: alexandradouglas@progynygroup.online
+Received: from us-smtp-delivery-220.mimecast.com (us-smtp-delivery-220.mimecast.com [170.10.129.220])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id AB753117B08
+	for <alexandradouglas@progynygroup.online>; Sat, 28 Nov 2026 12:07:04 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=none;
+	dmarc=fail reason="SPF not aligned (strict), No valid DKIM" header.from=propellerbonds.com (policy=quarantine);
+	spf=pass (mail.pony-it.com: domain of us-smtp-delivery-220.mimecast.com designates 170.10.129.220 as permitted sender) smtp.helo=us-smtp-delivery-220.mimecast.com
+ARC-Seal: i=1; a=rsa-sha256; d=progynygroup.online; s=dkim; cv=none;
+	t=1795885625;
+	b=W7e8LCqS6nZ98i4RN5c9KJWi02eX2t16owW2RbEfMCq/uTYsSGgj8oS7lNaMgd+WssF0n0
+	5ky5nd5dGkB1h1qUwPnFBW8LEGn5xLxLKGUmU0Dc/5g5MfPVAHWwR54X6HY87+ILX/HVpH
+	TF4RVKunbVd2aTPhZJe1FRKrpOOS9ug+jBct7tDK47AzXrlAWsMvPmMaN4afMz8ojgWhhl
+	hT/nayebXg7J5ZtvKXZ+C5xZ+4+77TSxcmh3FcHNcM4xjq9jgirPhH85B/SGw1tUGbyQ/V
+	IIkNkD9uF6tfUBNNdE4HvAOHt0SDQTOR+9eoa7vBu7rsc9lkseDw8ZKIaL4c1A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=progynygroup.online; s=dkim; t=1795885625;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JxafUby3c8Ssp4S0eaIKlGSq0Sl0TLw4r2GFt2pAtnM=;
+	b=O2QAV1JtT1OwKvZXfXnZNHR1qPJ43vM+w3RZktYMy/eeTzffx317JMzmnMouMScyVdfbB5
+	tGcOz8PP2bjlhydFEgzrfqYMf9LW01UoMj6VAzyQdV49FZLce1Jguwd4o9AUcLELwGcd22
+	zarUqW8vhsXmVChTcPFtVFwBy1UprelIkTGHjQPi+rjX1YNVDk6mqHCqUpEdwe10VbMmZT
+	SwUbHq4fBzPzprgy+Gbe5zgQQYMkhI4t+w2k0DtUnYGjtuCbn/wPQqzU4HqzHzezhKrkDR
+	urcek1phmcGUkAh8IHfl8PEPhMJWwa0BptnYmku+k9+SY6faBtXpe7WMAb22IQ==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=none;
+	dmarc=fail reason="SPF not aligned (strict), No valid DKIM" header.from=propellerbonds.com (policy=quarantine);
+	spf=pass (mail.pony-it.com: domain of us-smtp-delivery-220.mimecast.com designates 170.10.129.220 as permitted sender) smtp.helo=us-smtp-delivery-220.mimecast.com
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazhn15011023.outbound.protection.outlook.com [52.102.137.23])
+ by relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-357-n6uF8QyJMNupAFfvuVSXjw-1; Sat,
+ 28 Nov 2026 17:00:21 +0000
+X-MC-Unique: n6uF8QyJMNupAFfvuVSXjw-1
+X-Mimecast-MFC-AGG-ID: n6uF8QyJMNupAFfvuVSXjw_1795885221
+Received: from IA1PR14MB7847.namprd14.prod.outlook.com (2603:10b6:208:5b1::14)
+ by DSVPR14MB958700.namprd14.prod.outlook.com (2603:10b6:8:3e0::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.9; Sat, 28 Nov
+ 2026 17:00:20 +0000
+Received: from IA1PR14MB7847.namprd14.prod.outlook.com ([::1]) by
+ IA1PR14MB7847.namprd14.prod.outlook.com ([fe80::e83d:aea:6c27:1c6d%3]) with
+ Microsoft SMTP Server id 15.21.0662.007; Sat, 28 Nov 2026 17:00:20 +0000
+From: "Fontana, Kenneth" <kfontana@propellerbonds.com>
+To: "alexandradouglas@progynygroup.online"
+	<alexandradouglas@progynygroup.online>
+Subject: Automatic reply: [BOND-2026-2370] Inquiry - Continuous Customs Bond
+Thread-Topic: [BOND-2026-2370] Inquiry - Continuous Customs Bond
+Thread-Index: AQHdf1nyPfCkoznZnUqdyGPSUr+wQLdDtTJo
+Date: Sat, 28 Nov 2026 17:00:20 +0000
+Message-ID: <14f0159ee85a44cc812a9d395334190a@IA1PR14MB7847.namprd14.prod.outlook.com>
+References: <010f01a223198cf7-58c3ebd7-8a60-4f9f-a591-1fb05345cc90-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a223198cf7-58c3ebd7-8a60-4f9f-a591-1fb05345cc90-000000@us-east-2.amazonses.com>
+X-MS-Has-Attach: 
+X-Auto-Response-Suppress: All
+X-MS-Exchange-Inbox-Rules-Loop: kfontana@propellerbonds.com
+X-MS-TNEF-Correlator: 
+x-ms-exchange-parent-message-id: <010f01a223198cf7-58c3ebd7-8a60-4f9f-a591-1fb05345cc90-000000@us-east-2.amazonses.com>
+auto-submitted: auto-generated
+x-ms-exchange-generated-message-source: Mailbox Rules Agent
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: IA1PR14MB7847:EE_|DSVPR14MB958700:EE_
+x-ms-office365-filtering-correlation-id: 4beb7037-47de-46f5-e192-08df4d7115d0
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|50650200027|1800799024|366016|376014|10070799003|3613699012|56012099006|10067099003|22082099003|18002099003|11063799006|5133699003|8096899003|12063799003|80100003
+x-microsoft-antispam-message-info: jfIyrvldnRCPzU2fVGvOA8m0DGO/EX+AO+6hZLPm/CBA8HLsa2AAW8nQRoVtW6/sy4CbyB42lbc9EXV9t3L/rpvkfGcKe+wah3Bb9QUMjBiwJfeOW7nfo6BSqxtQ8FJe4Jd2s4XARfko3phLdnC4cv7mISMX2p3PMi4mJdPOsQ9Mor7c8aPp8AgPh+f/matL9hFZt5ss2JiZjnLVYKMq1TGBi5k+4cH2Zc+VpHU7YL+KS2w+5HLTOSHsZTNgbHNbRggx9NMBom8m13QVu/LeNyXiAkZjtZ0lfjciaDrQsDwbPpfY4X6cG8lne9K9H4OhwLEmhZft9tcoMtghKwnKArhXg7XRUp2M65w5W/QqESSmePu7KoWaZ1roOXc+A5NtfJCjnCLEDew+6Ry1AgHWyE/qPGlFSnHM7E5mA0uo7/AppNzBuFEhfNcQj0SEe2pGWwVrNkd5NdyBUYFQbxNTRCCqz6keGN/4sjZS/rD1DUuWNDWDViVYZFoCWAPV3gWkCB+xbaKrgQozLFCg5Vyn4Sw/rXfmMe9XIICZppEjdFWfDn6Fvq7ggIUSAsKuYwT31I0fbApTPbOLdaufdom6QWtAW4ch79jRBJSGexBGRncd+Yu4b7JIVOMJpMta/3cHaullzevF7V78AcFYUm+W2ZEI/wU0EtoiBtt25tW04sr6bHV4A97VcKFKJRINhXTgBvthVWEEX5rKMkpRbZjiNaaCtnTJ328OZIzRk5zo5k0=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR14MB7847.namprd14.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(50650200027)(1800799024)(366016)(376014)(10070799003)(3613699012)(56012099006)(10067099003)(22082099003)(18002099003)(11063799006)(5133699003)(8096899003)(12063799003)(80100003);DIR:OUT;SFP:1501
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: lPraILcTX1N7MngX/DyU+IfZHVnPJnllffUu3NfKvzar7UaswgxgMmfZZMdLh6XCbcT/YJoupQh4FAg9zf3y6u2yEkhYkHZ9hP4KOBFs/onCm3ezaqYpq8Qo0IbdsNhcUlumTkDDmDt+OKzbFxDQGAgVavwiFMHntFF8Uy6Cuksp9B8xo70WAHbUpZocZ9v3kKpqoZ2EegTinzpVUkPbQQGzXXaHIyEbmoNgFopOr9ccV0UnHpdSALrSVL+bXl5QOJE6514Hd0C740pmdPu9uhyjNoBZwdMsklpQU19eZWfq4uweUbnUgJg+lvSeukA9RU2qL01t5my9GArOicau4ToakI5ntvVQLAifDWyQTz/hFhdP83fTPEEjvQKdUV59xcitK9PLJi3WvlBsjC9FA8me8BrusxUuuopqsyB+uKL+vsBqwYSkLkD7jVk1Og4g
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: narV258QdeL7nB+cME7yqlk6315TptkayujcHAr/HsKfwOxDq9ADB9N9OhfhfW7C2nL0VHJiF2hbp5BcNpkxhFHU6uIlHgXyEys6d4K98lDSYcRvxZkyQZEHmE+UDqUxhsZZxrWUxHwz36ut28o4NcLLm+ezM+ltreg1VZHwkO+tIwTjMQTKlrQZEDFFUZCJlmgO6AxPNqtTeJFEDu5dMZYbFEwY8X0Z2AIUUxK7S3RT8c5yKiaZlIHd10xg8hBrNNYmpCroHWbXPla+OVHk3T4DL2gLmsVDOk6xW8e7jG/GE7meeGSlV+QXlJHbV6mNEfbxORvsu13TfK4Etd8jsQ==
+X-OriginatorOrg: propellerbonds.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR14MB7847.namprd14.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4beb7037-47de-46f5-e192-08df4d7115d0
+X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Nov 2026 17:00:20.2390
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 441d4a8f-7999-4d6a-9670-672cf8d03e35
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR14MB958700
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: n_9AWkgrbVxY91wXegTVmXynZ9-WXqU8SWAnZZK305Q_1795885221
+X-Mimecast-Originator: propellerbonds.com
+Content-Type: multipart/alternative;
+	boundary="_000_14f0159ee85a44cc812a9d395334190aIA1PR14MB7847namprd14pr_"
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [7.45 / 15.00];
+	DMARC_POLICY_QUARANTINE(8.00)[propellerbonds.com : SPF not aligned (strict), No valid DKIM,quarantine];
+	R_SPF_ALLOW(-0.20)[+a];
+	RCVD_IN_DNSWL_LOW(-0.10)[170.10.129.220:from];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	MIME_FROM_MX_GOOD(-0.10)[us-smtp-inbound-2.mimecast.com];
+	IP_REPUTATION_HAM(-0.05)[asn: 30031(-0.19), country: US(-0.01), ip: 170.10.129.220(0.15)];
+	FROM_HAS_DN(0.00)[];
+	ASN(0.00)[asn:30031, ipnet:170.10.128.0/23, country:US];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	ARC_NA(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[52.102.137.23:received];
+	RCPT_COUNT_ONE(0.00)[1];
+	GREYLIST(0.00)[pass,body];
+	R_DKIM_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_EQ_ADDR_ALL(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[progynygroup.online];
+	RCVD_TLS_LAST(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	URIBL_BLOCKED(0.00)[us-smtp-delivery-220.mimecast.com:rdns,us-smtp-delivery-220.mimecast.com:helo,IA1PR14MB7847.namprd14.prod.outlook.com:mid,propellerbonds.com:from_mime];
+	ARC_SIGNED(0.00)[progynygroup.online:s=dkim:i=1]
+X-Rspamd-Queue-Id: AB753117B08
+
+--_000_14f0159ee85a44cc812a9d395334190aIA1PR14MB7847namprd14pr_
+Content-Type: text/plain; charset=WINDOWS-1252
+Content-Transfer-Encoding: quoted-printable
+
+Please stop and read this OOO message. You will only receive it once so ple=
+ase note, our offices are closed in observance of the Thanksgiving holiday.=
+ We will return for regular business hours on Monday, 11/30/2026. Until the=
+n, please enjoy a safe, memorable and Happy Thanksgiving.
+
+Thank you,
+Ken
+
+
+
+
+
+--_000_14f0159ee85a44cc812a9d395334190aIA1PR14MB7847namprd14pr_
+Content-Type: text/html; charset=WINDOWS-1252
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:o=3D"urn:schemas-microsoft-com:office:office" xmlns:w=3D"urn:sc=
+hemas-microsoft-com:office:word" xmlns:m=3D"http://schemas.microsoft.com/of=
+fice/2004/12/omml" xmlns=3D"http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+=09{font-family:"Cambria Math";
+=09panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+=09{font-family:Aptos;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+=09{margin:0in;
+=09font-size:12.0pt;
+=09font-family:"Aptos",sans-serif;
+=09mso-ligatures:standardcontextual;}
+span.EmailStyle17
+=09{mso-style-type:personal-compose;
+=09font-family:"Aptos",sans-serif;
+=09color:black;}
+.MsoChpDefault
+=09{mso-style-type:export-only;}
+@page WordSection1
+=09{size:8.5in 11.0in;
+=09margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+=09{page:WordSection1;}
+--></style>
+</head>
+<body lang=3D"EN-US" link=3D"#467886" vlink=3D"#96607D" style=3D"word-wrap:=
+break-word">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"color:b=
+lack">Please stop and read this OOO message. You will only receive it once =
+so please note, our offices are closed in observance of the Thanksgiving ho=
+liday. We will return for regular business
+ hours on Monday, 11/30/2026. Until then, please enjoy a safe, memorable an=
+d Happy Thanksgiving.
+<o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"color:b=
+lack"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"color:b=
+lack">Thank you,
+<o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"color:b=
+lack">Ken <o:p>
+</o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"color:b=
+lack"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"color:b=
+lack"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"color:b=
+lack"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><o:p>&nbsp;</o:p></p>
+</div>
+</body>
+</html>
+
+--_000_14f0159ee85a44cc812a9d395334190aIA1PR14MB7847namprd14pr_--
+

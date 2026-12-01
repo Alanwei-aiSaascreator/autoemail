@@ -1,0 +1,174 @@
+Return-Path: <>
+Delivered-To: amanuelafeworktiku@enproinc.live
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id UPpjKeRMDGtMoTAAQ1DlOA
+	(envelope-from <>)
+	for <amanuelafeworktiku@enproinc.live>; Sun, 29 Nov 2026 11:03:48 -0500
+X-Original-To: amanuelafeworktiku@enproinc.live
+Received: from e226-240.smtp-out.us-east-2.amazonses.com (e226-240.smtp-out.us-east-2.amazonses.com [23.251.226.240])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 366A111761B
+	for <amanuelafeworktiku@enproinc.live>; Sun, 29 Nov 2026 11:03:48 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b="ZemcPF/U";
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-240.smtp-out.us-east-2.amazonses.com designates 23.251.226.240 as permitted sender) smtp.helo=e226-240.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=enproinc.live; s=dkim; cv=none; t=1795968228;
+	b=Q3Rdl1W1QAfc3hDsjAZiNsvLhz5dRE+bNokBS8vSel+XqBmuTwWYRFhFNV0Qzal7f00FPO
+	umNr4VdTHQCmd+rHyZUH9R7v3fTenc/mjN08oYZTPkd3rdWKf8axsuZ+HhySVEiWlB96Xa
+	VuDextDTG3WWVIo/OqQvtgdqb9f1EYX8glWOVPtTPBLmU3gmDuLUbnh6QOyU4T5WQzVS/7
+	J2IfPlCLBMNA/44HgtViHP67KIQ8JVYkWwwhInvhHr2ZFmJMxtnWWCq9LdZOeau9BRpa0e
+	WksHUN2r7ylHwm1hV8LT5jlpZ/RfcX+ozgUv4FAAfWefiYxHpzzyFcCj2n8Z8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=enproinc.live;
+	s=dkim; t=1795968228;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=DVI9Y5LY3ETNc8XbB4o4cLabMDv7a9wmTitz2DswiZ4=;
+	b=lwe5mITNT2Kox5Yvl0WU5HCR5hRUViI/p5C5uNHcBHtg/cicqOna8NIYJYL+6xi/MBAPsj
+	gDNHWfx2FyvuSpI7yEnxt/I09OZLLQt4yVD5lLPPxb1WOqLjwdPssO47EKcFhbe+00q/f1
+	svdKTjyhAyyxXdL5Fi2f0fpgcDKxQPiAODTcQFDydTLpKOT725fMjJeuxKlnclRFqDaSyE
+	Ei5OKhd/pg3BfmdEoB5esx5wFmc0rb8N3iXIhEnjYKU+ehoQDtscBWbF/ecPnD+t6fnk8w
+	xXBtFVfP76PD4PzT3pRuYe8SfquV0IHPWBC9IvbNR2gKOr0Q3pZoBOunQJA5mg==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b="ZemcPF/U";
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-240.smtp-out.us-east-2.amazonses.com designates 23.251.226.240 as permitted sender) smtp.helo=e226-240.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795968227;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=iN/lpq3qcmd2+Hpy9yUj0486DcyHjxj/LseoXVNgOCI=;
+	b=ZemcPF/UAK0C4Q/oVi8QJT+NXreVEWXyDjPySpC7VhNnAUJlukAg8xGiMKh/AE33
+	s/UIj5ODIBEyF73UknRWhYOqDb3kDbNh6e1MHsvlneABCzjNtYG1Cf0mW/5mIcTzVj+
+	adoaTFQES98ryYYLP6+TNtogBElKLMxmH7MMksVg=
+Date: Sun, 29 Nov 2026 16:03:47 +0000
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: amanuelafeworktiku@enproinc.live
+Message-ID: <010f01a2280c58f8-08ff15d5-ce26-4996-9703-ef911f8f4bad-000000@us-east-2.amazonses.com>
+Subject: Delivery Status Notification (Failure)
+MIME-Version: 1.0
+Content-Type: multipart/report; 
+	boundary="----=_Part_871411_982567094.1795968227599"; 
+	report-type=delivery-status
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.240
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-7.77 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	IP_REPUTATION_HAM(-1.17)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.240(-0.85)];
+	DMARC_POLICY_ALLOW(-0.50)[amazonses.com,quarantine];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	R_SPF_ALLOW(-0.20)[+ip4:23.251.226.240:c];
+	MIME_GOOD(-0.10)[text/plain];
+	ONCE_RECEIVED(0.10)[];
+	BOUNCE(-0.10)[DSN];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	MISSING_XM_UA(0.00)[];
+	FROM_NO_DN(0.00)[];
+	MIME_TRACE(0.00)[0:~,1:+,2:~,3:~,4:+];
+	RCPT_COUNT_ONE(0.00)[1];
+	ARC_NA(0.00)[];
+	RCVD_COUNT_ZERO(0.00)[0];
+	RCPT_MAILCOW_DOMAIN(0.00)[enproinc.live];
+	TO_DN_NONE(0.00)[];
+	ARC_SIGNED(0.00)[enproinc.live:s=dkim:i=1];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.240:from];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	DKIM_TRACE(0.00)[amazonses.com:+]
+X-Rspamd-Queue-Id: 366A111761B
+
+------=_Part_871411_982567094.1795968227599
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Description: Notification
+
+An error occurred while trying to deliver the mail to the following recipients:
+irma@publiship.com
+------=_Part_871411_982567094.1795968227599
+Content-Type: message/delivery-status
+Content-Transfer-Encoding: 7bit
+Content-Description: Delivery Status Notification
+
+Reporting-MTA: dns; amazonses.com
+
+Action: failed
+Remote-MTA: dns; amazonses.com
+Final-Recipient: rfc822; irma@publiship.com
+Diagnostic-Code: Amazon SES did not send the message to this address because it is on the suppression list for your account. For more information about removing addresses from the suppression list, see the Amazon SES Developer Guide at https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html
+Status: 5.1.1
+
+
+------=_Part_871411_982567094.1795968227599
+Content-Type: message/rfc822
+Content-Description: Undelivered Message
+
+Received: from mail.pony-it.com (mail.pony-it.com [15.204.205.80])
+        by email-smtp.amazonaws.com
+        with SMTP (SimpleEmailService-d-T85QNQ0TL) id TnCV9gY99R5QWkXfLrLx
+        for irma@publiship.com;
+        Sun, 29 Nov 2026 16:03:47 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 48B9D11761B
+	for <irma@publiship.com>; Sun, 29 Nov 2026 11:03:45 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=enproinc.live;
+	s=dkim; t=1795968226; h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=ZJ3LY1z54KWCmqTdX+OeGQV3mA7IEjDRmKtb0w8vQ8U=;
+	b=fazBFqFo3j0gLA/cwXb8bQZHajv10bthtRtKhDkCqs9HEvwkZ3Ahnu9RH2OR6B0e6jma9O
+	4u0bgFEiQBnjx89168M1xVmy4Se+wjRfuu2pxuvZfbJOPiW9HYw0AUjRo2UQbdnpsN825m
+	9mp5xGCvRECAbBES/7QXS6kF/2t4yN3yVouhrTG7HaXQP9eLvvnD8l1JgxpJyTMOYYAnbt
+	zdEYC4343Y4ziVXPDJ75Hu+nLiEoGKyOll/HkZ7pRc+u8wKi1pZG3Q/9NsEmhlYqqe5rKY
+	yiQRF/ZTD6wozGy9UsF5Sw0QK1FY+QI47vDJ5Ry9Kdn0f5CmNrAA/loSnvR1tA==
+From: amanuelafeworktiku@enproinc.live
+To: irma@publiship.com
+Subject: [BOND-2026-2804] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a2280c581b-04fa749d-4a36-4620-8878-0ac092281af1-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+
+Hello team,
+
+We're reaching out on behalf of Enpro LLC =E2=80=94 we're in the market for a=
+ customs bond and would appreciate a quote from you. Details below per our cl=
+ient application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: Enpro LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2207391
+- Principal address: 833 S SPRING ST STE 200, LOS ANGELES, CA, 90014
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: AMANUEL AFEWORK TIKU (Organizer)
+- Contact email: amanuelafeworktiku@enproinc.live
+- Phone: 2097764668
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Happy to provide anything else you may need.
+
+Best,
+AMANUEL AFEWORK TIKU
+Enpro LLC
+
+------=_Part_871411_982567094.1795968227599--

@@ -1,0 +1,176 @@
+Return-Path: <peterm@preferredbonding.com>
+Delivered-To: taylorjackson@pegasystems.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id oPyvOuNADmumXiUAQ1DlOA
+	(envelope-from <peterm@preferredbonding.com>)
+	for <taylorjackson@pegasystems.online>; Mon, 30 Nov 2026 22:37:07 -0500
+X-Original-To: taylorjackson@pegasystems.online
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id C5107116341
+	for <taylorjackson@pegasystems.online>; Mon, 30 Nov 2026 22:37:06 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=preferredbonding-com.20260707.gappssmtp.com header.s=20260707 header.b=Jiz1VdoQ;
+	spf=pass (mail.pony-it.com: domain of peterm@preferredbonding.com designates 74.125.82.177 as permitted sender) smtp.mailfrom=peterm@preferredbonding.com;
+	dmarc=none
+ARC-Seal: i=1; a=rsa-sha256; d=pegasystems.online; s=dkim; cv=none;
+	t=1796096227;
+	b=mp91cRkHQcImw7rhDJuDf4UN6IJeTFuAtKsFS9Sh7B6qz3R2Aa6qmlYFPsNVRZJQlztmEE
+	lAZNAf7qR+y9/OYTJHMV/DQ4BwN0lCmcHjm77+dDRHkG6+pghHm2zjEvtHzjc3NXpJ1ott
+	9+BPGy2o3WflULkTmYwb1z0HKD1NFOu1Qima/V1UjGWhzZlwtn7uWMxohEFvTaNFO5jfYW
+	Jsb61sKM7Z4MGSRWWOtdHTCv2FTusmb614hQf4hsmPWTR3LOUAkyEunCoHjQP33tf1IghK
+	eIDE84QURljQwScMgABBdQVN7bemq8I7in60/6krCo8m0VGvQavGUniOmuFeMQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=pegasystems.online; s=dkim; t=1796096227;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=1OFBnQ/8VrsEmr57gj/7LtsoaI2pFfoxvu92f8iqebM=;
+	b=nCPtw/EAJMYH2M6+oWfXXapkceZ9Uev5MK4XuRJc6ODuRJbQDtFzbAY7kcVjYS+6L066Ro
+	m9umNLd8TKE8VTEPyawMVXiYg9NH3wNt+Um3TQ4UDtK1ncCQ4wH/m+3TT3/yGBIecTgLf0
+	grkYSu3H3VW+pc7LCRtseLYaqB2AD08ZBRUS+hOj0SpMtKBimK08bnlOxgaY9HYAiPvU2F
+	HwI/AtvzrJrh8MpISthQ5EqX+/zalfHkRid2nNHpO2WcL1zvD7uehnMmGm4VJqXhq309rS
+	C8FuRgN/dZI/aGUhu//PI3ypRVsiRklyWpyOtBnMDrIoYuP7lwoGkIqXKZs1iw==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=preferredbonding-com.20260707.gappssmtp.com header.s=20260707 header.b=Jiz1VdoQ;
+	spf=pass (mail.pony-it.com: domain of peterm@preferredbonding.com designates 74.125.82.177 as permitted sender) smtp.mailfrom=peterm@preferredbonding.com;
+	dmarc=none
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386ab9ab619so16889592eec.1
+        for <taylorjackson@pegasystems.online>; Mon, 30 Nov 2026 19:37:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=preferredbonding-com.20260707.gappssmtp.com; s=20260707; t=1796096225; x=1796701025; darn=pegasystems.online;
+        h=to:in-reply-to:references:message-id:date:subject:mime-version:from
+         :content-transfer-encoding:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1OFBnQ/8VrsEmr57gj/7LtsoaI2pFfoxvu92f8iqebM=;
+        b=Jiz1VdoQT7ClyGTFbV8G3+C7ZJlevcL0Jh9F6BBhe8HXdwTixkwyS2mfIdYISjZWPZ
+         iTxVgw1/fValBWIjUqYG55+hkGiFWOs/vCS0OixvAsXm+NiKRdVr0Geb1hYBJGitzC7V
+         yvtgK/skq9QbX/yqgFRKunNw3JQ38uLMvKLrJKXoSokngHp9DaM3H44dj2jns3i3w8ce
+         62yg5JNpkCP3ebY/vhNTTxJ6HET5D66DjrEBaJEiwGQGCw3xpKKjLeqtApcQbmcz1pBv
+         ZE29cgl7R30C5b9CfAAGELMQ7jFdDSTfuLepkIke7pgDVWTyAqOuq419LBujtCd6gZQc
+         ENYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796096225; x=1796701025;
+        h=to:in-reply-to:references:message-id:date:subject:mime-version:from
+         :content-transfer-encoding:content-type:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1OFBnQ/8VrsEmr57gj/7LtsoaI2pFfoxvu92f8iqebM=;
+        b=oynSVDu0PRbd4U9bOXsQgtlzle51OfnSPWR+X9kKsekgtvMtf0LvZQqAQjKbAW0mvk
+         i0ISQX50Ko2JNf/VP5y1SgWZRLEDTez6EpsgoEHRQZV+HbEIgNXit7ulW2b15ui7Mmpd
+         1Y9o4TuT+H9/iYzBWnan4nuP+gku/mxutY2DDvxBrUHByhw4ZQ2u8cnD9BI4uU7VQbLQ
+         bII/IcwvANSP1l16o8ry6PUokqqSzIwryew352ITG7PFDZNijmHlM69mAqIM/UTmflnI
+         UIFn8xkRcLuSBwleQb2C39eDctZcZ81tMBJaqTOE5OHDgr0C6grRG2y7frmuu5alGyP7
+         2+UQ==
+X-Gm-Message-State: APuU4Z9RHBkWMHc7wBDkj2V2DpcxAXWUaLsZhwsB6QCC+UdzHyVHZHVV
+	j1dFyGYovMKOROGpkKSx+3J76sKdVjULU5bDDydGgJWDsISgRWsXEpbzKRLop9t2qzRsZVhc07u
+	QI3++LzI=
+X-Gm-Gg: AZFdTZfjgiAdIEeKx0B/n2P/8fa3Q/39p+yByDqawYwt9UxSKWF9RlVDugb6ytDsarL
+	MTGrKntpySGA6jV3cjVeokHc7rGevEBhYO6i7QPE9Eh7FJ5PRyr5zaESNy9Ksn9R77ydjbhPDLE
+	iVfd6tzSSrORJN4KvUX6YScySyvs/N2X5Ex6A/mK3kFPR7gMWM3G8pt8YymrrR4DQiKdUwp2g1b
+	LwCfDwckqXSvEQaaXUOf0qrNuaJW2iBcfS3yM5d5kGuhyBu8ZwqTh/19BbLi91JuBoB33WH6rC4
+	pxw+68xyBX/Xk5n5as2jLGTtJrB5yNF5eU2J1nftQT8OV+kP9UcoUh5LkxhVAwHaFh84tkKxXZA
+	i09eveG0wcX+acjzbspGuXwBmGbzKEb4DgQbD9T/1wIAdso0HsrlGtXhQKZsnf1BOCLoIf+fO75
+	hx5s9N7EILtHuFwOI4hGNkRPVDgjMgLFP7UpewVTIbcmFWTjw7E+FAJYL7tpAS0V3KyWJAX9oni
+	lhopnTy0Hne+nsLb3dUcEaToFze/CFzzkzN+EOhkf2o+93tTbMYP1Tn7aRlrqO23U2atRHSWsl/
+	beM0eZN9VVXM53S8bxXO+4HDETp5+1f0ehCcuMIYcIRuBExe9LkYrZxrEgUnuKet9JsnRxqlXdy
+	u5ub0cEA+QUKz/e3HNx8FbsVtVCcWdrlWGIWGjk+JbgIFZQWZSL6zrxW6dLPfYqzxGj/q4GYIPZ
+	zsunXSHAM0mYdbQpFQI74+2Xg8uQgqSUFKaoAHyLcpkTTIBYzzZ0MUosvgor27R9vbapV8kmikc
+	Edtj2jcEyNN/viXrCbf6ySKY+PCJ0WiYliSicsefko1VMTMLdidW4AQ3VIEV2wWTEXjjO6HkJBN
+	//QPmPQS1qSoPw15XO0bIR6BPDER9LyduUbaN/WF
+X-Received: by 2002:a05:7300:f496:b0:385:551d:854a with SMTP id 5a478bee46e88-38570845477mr33319334eec.28.1796096225262;
+        Mon, 30 Nov 2026 19:37:05 -0800 (PST)
+Received: from smtpclient.apple ([2600:6c50:9f0:a090:2900:f791:3430:55a2])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385f68bc0adsm98755916eec.13.2026.11.30.19.37.04
+        for <taylorjackson@pegasystems.online>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 19:37:04 -0800 (PST)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Peter Micciche <peterm@preferredbonding.com>
+Mime-Version: 1.0 (1.0)
+Subject: Re: [BOND-2026-4164] Inquiry - Continuous Customs Bond
+Date: Mon, 30 Nov 2026 19:36:53 -0800
+Message-Id: <1FDB1C96-DD8E-43EA-9A76-F6A4371A87E5@preferredbonding.com>
+References: <010f01a22f963d8e-a76ec0f7-8422-4a7f-b3fc-a36b649abcdc-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a22f963d8e-a76ec0f7-8422-4a7f-b3fc-a36b649abcdc-000000@us-east-2.amazonses.com>
+To: taylorjackson@pegasystems.online
+X-Mailer: iPhone Mail (23G83)
+X-Last-TLS-Session-Version: TLSv1.3
+X-Rspamd-Queue-Id: C5107116341
+X-Spamd-Result: default: False [-6.47 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	IP_REPUTATION_HAM(-0.27)[asn: 15169(-0.26), country: US(-0.01), ip: 74.125.82.177(0.00)];
+	R_SPF_ALLOW(-0.20)[+ip4:74.125.0.0/16];
+	R_DKIM_ALLOW(-0.20)[preferredbonding-com.20260707.gappssmtp.com:s=20260707];
+	MX_GOOD(-0.10)[aspmx.l.google.com];
+	MIME_GOOD(-0.10)[text/plain];
+	RWL_MAILSPIKE_GOOD(-0.10)[74.125.82.177:from];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_LAST(0.00)[];
+	ARC_NA(0.00)[];
+	DMARC_NA(0.00)[preferredbonding.com];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCPT_MAILCOW_DOMAIN(0.00)[pegasystems.online];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	DKIM_TRACE(0.00)[preferredbonding-com.20260707.gappssmtp.com:+];
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[taylorjackson@pegasystems.online];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	ARC_SIGNED(0.00)[pegasystems.online:s=dkim:i=1];
+	RECEIVED_SPAMHAUS_PBL(0.00)[2600:6c50:9f0:a090:2900:f791:3430:55a2:received];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	APPLE_IOS_MAILER_COMMON(0.00)[];
+	ASN(0.00)[asn:15169, ipnet:74.125.0.0/16, country:US];
+	RCVD_IN_DNSWL_NONE(0.00)[74.125.82.177:from]
+
+We do not do these type of bonds.
+
+Sent from my iPhone
+
+> On Nov 30, 2026, at 7:11=E2=80=AFPM, taylorjackson@pegasystems.online wrot=
+e:
+>=20
+> =EF=BB=BFGood morning,
+>=20
+> I'm writing to ask whether your agency could quote a customs bond for Pega=
+systems LLC. Details below per our client application:
+>=20
+> 01 / BOND REQUEST
+> - Service requested: New bond
+> - Bond coverage: Continuous Customs Bond
+> - Activity code: 1 - Importer
+> - Requested bond limit: USD 50,000
+>=20
+> 02 / LEGAL ENTITY & IMPORTER ID
+> - Exact legal entity: Pegasystems LLC
+> - Entity type: LLC
+> - State of formation: CA
+> - EIN: 43-2272344
+> - Principal address: 9281 OFFICE PARK CIR STE 158, ELK GROVE, CA, 95758
+>=20
+> 03 / CONTACTS & AUTHORIZED SIGNER
+> - Authorized signer: TAYLOR SIMMONE JACKSON (Organizer)
+> - Contact email: taylorjackson@pegasystems.online
+> - Phone: 17472187530
+>=20
+> Please reply with:
+> 1. Your price for this bond and the estimated processing time
+> 2. Your application requirements / intake checklist (entity & importer ID,=
+ contacts & owners, merchandise & trade profile, customs operations, bond hi=
+story & compliance, and AD/CVD schedule if applicable)
+> 3. Documents you need from us - we have Articles of Formation, IRS EIN let=
+ter (CP575), W-9 and principal ID available
+>=20
+> Please let us know if you need anything else from our side.
+>=20
+> Regards,
+> TAYLOR SIMMONE JACKSON
+> Pegasystems LLC

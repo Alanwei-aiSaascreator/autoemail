@@ -1,0 +1,322 @@
+Return-Path: <kevinhowden@barinco.com>
+Delivered-To: chanrathanachouk@ordinaryusa.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id 8I8eKvN0DmuhwgwAQ1DlOA
+	(envelope-from <kevinhowden@barinco.com>)
+	for <chanrathanachouk@ordinaryusa.online>; Tue, 01 Dec 2026 02:19:15 -0500
+X-Original-To: chanrathanachouk@ordinaryusa.online
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 7A23C10A5DF
+	for <chanrathanachouk@ordinaryusa.online>; Tue, 01 Dec 2026 02:19:14 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=barinco.com header.s=google header.b=axtrSfa6;
+	spf=pass (mail.pony-it.com: domain of kevinhowden@barinco.com designates 209.85.221.53 as permitted sender) smtp.mailfrom=kevinhowden@barinco.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=ordinaryusa.online; s=dkim; cv=pass;
+	t=1796109554;
+	b=PPX0AVYbZj3YR2vkn+/mADCmvzSKF1yd9VApwToLYfsS8RmOPLhg76AgIb4jf80OtAE5ND
+	0lmeljG42xM6Meq/5DyUH7FV8A+Kd3g5lj+5VShi14p3qAKpM4z3aTD8MvEtYXlnRcQOSY
+	KSqUXX4Vdrsx850cW3RyfsEOs1y6YbLuUwe8epV/byiWaqm25NLk7L3JBjHKD228l3RB54
+	XRLLPccNW/fU46rmBcm1NUHeWWFtjTV/A7v+8Mc/AoPxG4T7BYnBo6dv7zhUtmqe8oGZp4
+	l0TGFaNlygUbM2JYD7apuoh1U/Qljq160/jSOz0EwxmgcHlDN/Z0t2dpmt74VA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=ordinaryusa.online; s=dkim; t=1796109554;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=3NDimIu7PztYxEgN6EkxItEsL2Mm2wkM/RdLjQKUEUA=;
+	b=zzVp0W2rEdD2TZnSg/ET2gw1xgHeSP0QwiuCZ0DL8cL932HWYc5QtRdlRsTyY+nYddyIsS
+	y10Y2Vihw1MBPC9eoYaltbgAKKj8idLAHbkZ0HdhzyTEs2657eLsChGzYGqi29EVRy3taw
+	x5jxDBl9Jzk2CuYkKDdLnJODn4a5xArOyEsi7aj/ggdJTHUCzHS2jKzUoWNsJyJMZ4Gpsl
+	z1PL+N4gxYsmEqqYe9BsYfX8t+7zAKcrjedsNq2b067o5PUuqslC2wUt0JFzcnL/Rh5mI2
+	M1o6GXyltm4vkOD6TeU17Ha7cAA09694p6l7NKEg6dDXAl2dmAImeNUot+IDLg==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=barinco.com header.s=google header.b=axtrSfa6;
+	spf=pass (mail.pony-it.com: domain of kevinhowden@barinco.com designates 209.85.221.53 as permitted sender) smtp.mailfrom=kevinhowden@barinco.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-48e09aa5264so6628870f8f.2
+        for <chanrathanachouk@ordinaryusa.online>; Mon, 30 Nov 2026 23:19:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796109553; cv=none;
+        d=google.com; s=arc-20260327;
+        b=e4p1xqLV/PV0sCTqEIAuRCfxX+a2cPVYvd8+cbPZ7IBR30LCeyNNj5G0clEccw+WCm
+         vu0+nv/KD14yNpY3EV9aPiXW20PVS8q20NCwY/HrDxHtDMfY483i8ZeR9VTPF9CRFGMt
+         ziIBUCg9JysbvS0eyDtWZWI3Fdm4wFFPXIv7aOAIBysttFRlNNH/D2wxlO1GwsboQfG1
+         hws5SPiHpAXObw2a2T6RHR5/8ssij0l25/saM6gDc5M3A+mS2XlET1PFPoJdZQjF+n8x
+         cTN2ThfwaBlThdmKLLipYOF9enl38y0hCwj5UJGB+OG1mD2L3jB0XYfWeWO1EB6xbMCn
+         R8aA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=3NDimIu7PztYxEgN6EkxItEsL2Mm2wkM/RdLjQKUEUA=;
+        fh=vK0Bjy60CNEXKMwNt1ZAoeJ+Omkv5k2v0eFNaJ/V17Y=;
+        b=jLoMFKvMFAo35+mwVYcrDsw8+l55KGunnMJaozuTR7LhrsSlW8h4bDuz6t6d47U0s+
+         Jm4RCHXW3sxMnAoY6pmIwVeKRZvZWajku87x18p+gb0v3ZaMpTN8b3eAUvKs6jZ3J4IL
+         migSNFnCGMHp6EfyLsS4oKBlLmkNqGetSTQHjbCIJgQesO/10XaN+HZlG4Dkwa8Pu1kx
+         Uu/hUtGVtveUdfvXGRou6WFucrEJ6CpEdWjzeIMHhc8NBWpIGAIk5JkAoM8L11oLe9Cv
+         3mMXenpYWB/CvQuQZ2o047TVbqvRZjhGTbyufUdLPfgj1amM0L/kuABKi3lkRKXbM/SG
+         h1nw==;
+        darn=ordinaryusa.online
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=barinco.com; s=google; t=1796109553; x=1796714353; darn=ordinaryusa.online;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3NDimIu7PztYxEgN6EkxItEsL2Mm2wkM/RdLjQKUEUA=;
+        b=axtrSfa6F758WU2cmIdwWTrx9q+l0tTbnMqpes/K1XAk1Yi3TnV7WcNL4EZybCFWQ0
+         3lb4veTc1ve6W/K5YlxfX/h+H6Z5TM+9MMYzDWN6bpUSjX7VRqIeNm54QHgEhg1kiqWf
+         tny1/p7t1aBd9BoLin3SuCdF8r46PXa4eU9Jsujhn2wjzXYS/HYvuqKe0vhCTy2zHb0U
+         l9iJohLx+Ql6HT+6TLWxHbkSpTUofQxemYYKjqLhOphpQPZfa2G62ITSEHnD4mWXm9Ns
+         lBE902mFer3VGlLE3eTPxd2RXcCBgxexLbMjt5DPPiNoX28L0+Fc15+yGJpMyXZmHEhr
+         YnUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796109553; x=1796714353;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3NDimIu7PztYxEgN6EkxItEsL2Mm2wkM/RdLjQKUEUA=;
+        b=Q3ezvEBIaldOFzlxgseNh5/3zThCQ7b8sumHnB01exQzul5c4Q22x0LNXo6YJpZ+dh
+         SRSxJetTscE3y7oGVw9drkFU8hBfERm94SbDCc3ycSWoYEx+G5lhnsvoQOm83jCZHf6g
+         hWqzHLalY+AU4l1wk/mwo3F4zZo4v4Rkd1RNpjzgQm8JYHfJyF8Xifn9wcYuN08mUoMw
+         x85wmKcY6ISqzlbHNlTuqZHS1O5Xg2pSEVPf65gxvuQnQxsYEtMDOyPQq1god4RFfXdu
+         9XoZMAtCVFRTU1PGSF+LcLIEAtatHVVXTf37QrNkp0lVysj57sXBGtOpDI3NPmeKXcGC
+         Kgeg==
+X-Gm-Message-State: APuU4Z/Mo12bLShRHBDgE+H3OIcrOV/BG89SnY9De6Oo5vFAlxJnFgLI
+	ZnpR2k8izqJRMG4EkImVl8nC26Mv2cP2fkWPrM7tenmApKSU2WtxqJCArQVi0Bo4drUaitfCKDD
+	MbNMylWKxkJtiMCiy2EwY5FXjcs/hgXMz1u0dR4LAVoyOIoqhEQ5zDoH7oQ==
+X-Gm-Gg: AZFdTZewy4bP51B6PCDWxAwEUop01l8OgMwFIjnUI1DC+t7Fq6RVXuCWHoxB6uimF4z
+	1+TK+ali9nocKocwdFMPgsk9B/Ec763ta/owpYOQr0+DHXI6u5iBu8yqaZ50+ZPErMXe/OxVfg4
+	ZNLYnXnp+u/FDZLKcJxKvwb1/jO0z0N9Z4MBXoQ2LXNWo/Dkq1aifkmV5re1k4EqQDGhu4ZsdaA
+	3uVN4+YSlnnP3MJHyfD7YujGSxmCUkIgwhiiE8uJSNv3YAu2Nj8cQ1wUzwDR6Qge1oD0wIeOJ3e
+	n6VWlokToNsS11T1AJ1O5N1DiQ1hNMT6zApAhzQKy80gQzXaj1zJkPTonKCsc6zuzz5W1KUW5uz
+	nUEtP4HbsUjTO3H0IqUuAxKF4/JEp8wCjNkoC2pDRkvjBVEO700fKDFwF4wWpfEC3I5FioNhvik
+	fgKqb53VJ38bB/u57IlEXRYqFu3blOWe5imHbPRIkt/Lxa8Bli65Q=
+X-Received: by 2002:a05:6000:2886:b0:4af:9172:3238 with SMTP id
+ ffacd0b85a97d-4af917234abmr68995620f8f.43.1796109553257; Mon, 30 Nov 2026
+ 23:19:13 -0800 (PST)
+MIME-Version: 1.0
+References: <010f01a2233424dc-b560b6c7-cf8c-4d89-82b3-ce460a5048f7-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a2233424dc-b560b6c7-cf8c-4d89-82b3-ce460a5048f7-000000@us-east-2.amazonses.com>
+From: Kevin Howden <kevinhowden@barinco.com>
+Date: Mon, 30 Nov 2026 23:18:37 -0800
+X-Gm-Features: Aa3M54rDNeB42ItlXgz6ZfkgBLSgQ5R_n6HoAzjeHx09xzetO8etTIDXL1ZB5ak
+Message-ID: <CA+SPOMXCKCOeaXmegLYw0duT-Bjag4xyyyaP23mq2xkOeXPfhQ@mail.gmail.com>
+Subject: Re: [Admin] [BOND-2026-2514] Inquiry - Continuous Customs Bond
+To: chanrathanachouk@ordinaryusa.online
+Cc: admin@barinco.com
+Content-Type: multipart/alternative; boundary="000000000000e666a906618d5703"
+X-Last-TLS-Session-Version: TLSv1.3
+X-Rspamd-Queue-Id: 7A23C10A5DF
+X-Spamd-Result: default: False [-0.97 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[ordinaryusa.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-0.27)[asn: 15169(-0.26), country: US(-0.01), ip: 209.85.221.53(0.00)];
+	MX_GOOD(-0.10)[smtp.google.com];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	DKIM_TRACE(0.00)[barinco.com:+];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	DMARC_NA(0.00)[barinco.com];
+	RCPT_COUNT_TWO(0.00)[2];
+	RCPT_MAILCOW_DOMAIN(0.00)[ordinaryusa.online];
+	RCVD_TLS_LAST(0.00)[];
+	R_DKIM_ALLOW(0.00)[barinco.com:s=google];
+	MISSING_XM_UA(0.00)[];
+	RCVD_COUNT_ONE(0.00)[1];
+	TO_DN_NONE(0.00)[];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	ARC_SIGNED(0.00)[ordinaryusa.online:s=dkim:i=2];
+	PREVIOUSLY_DELIVERED(0.00)[chanrathanachouk@ordinaryusa.online];
+	R_SPF_ALLOW(0.00)[+ip4:209.85.128.0/17:c];
+	RWL_MAILSPIKE_POSSIBLE(0.00)[209.85.221.53:from];
+	ASN(0.00)[asn:15169, ipnet:209.85.128.0/17, country:US];
+	ARC_ALLOW(0.00)[google.com:s=arc-20260327:i=1];
+	RCVD_IN_DNSWL_NONE(0.00)[209.85.221.53:from]
+
+--000000000000e666a906618d5703
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello, are you also inquiring about brokerage services? We only provide
+bonding to our clients. If you are looking for customs clearance services
+as well we just have a few starting questions:
+
+   -
+
+   Do you require a continuous bond?
+   -
+
+   Is this for a single entry or do you have multiple entries planned?
+   -
+
+   What is your anticipated volume for 2026-2027?
+   -
+
+   Do you require FDA, USDA, EPA or other specialized clearances?
+
+Please let me know if you have any questions or if you would like to set up
+some time to discuss.
+
+I hope you have a great day.
+
+Best, Kevin Howden Director of Operations Barinco International Corp
+kevinhowden@barinco.com (323) 776-7212 (424) 243-6944
+
+On Mon, Nov 30, 2026 at 9:27=E2=80=AFPM <chanrathanachouk@ordinaryusa.onlin=
+e> wrote:
+
+> Hello team,
+>
+> I'm writing to ask whether your agency could quote a customs bond for The
+> Ordinary LLC. Details below per our client application:
+>
+> 01 / BOND REQUEST
+> - Service requested: New bond
+> - Bond coverage: Continuous Customs Bond
+> - Activity code: 1 - Importer
+> - Requested bond limit: USD 50,000
+>
+> 02 / LEGAL ENTITY & IMPORTER ID
+> - Exact legal entity: The Ordinary LLC
+> - Entity type: LLC
+> - State of formation: CA
+> - EIN: 43-2416938
+> - Principal address: 1699 AIRLINE HWY, HOLLISTER, CA, 95023
+>
+> 03 / CONTACTS & AUTHORIZED SIGNER
+> - Authorized signer: CHANRATHANA JENNIFER CHOUK (Organizer)
+> - Contact email: chanrathanachouk@ordinaryusa.online
+> - Phone: 15599376472 <(559)%20937-6472>
+>
+> Please reply with:
+> 1. Your price for this bond and the estimated processing time
+> 2. Your application requirements / intake checklist (entity & importer ID=
+,
+> contacts & owners, merchandise & trade profile, customs operations, bond
+> history & compliance, and AD/CVD schedule if applicable)
+> 3. Documents you need from us - we have Articles of Formation, IRS EIN
+> letter (CP575), W-9 and principal ID available
+>
+> Happy to provide anything else you may need.
+>
+> Best regards,
+> CHANRATHANA JENNIFER CHOUK
+> The Ordinary LLC
+>
+
+--000000000000e666a906618d5703
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div><p style=3D"margin:0.75rem 0px 0px;padding:0px;font-s=
+tyle:normal;font-variant:normal;font-size-adjust:none;font-kerning:auto;fon=
+t-feature-settings:normal;font-stretch:normal;font-size:16px;line-height:1.=
+714;font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-system,&quo=
+t;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,sa=
+ns-serif;color:rgb(41,42,46);white-space:pre-wrap">Hello, are you also inqu=
+iring about brokerage services? We only provide bonding to our clients. If =
+you are looking for customs clearance services as well we just have a few s=
+tarting questions:</p><ul class=3D"gmail-ak-ul" style=3D"margin:10px 0px 0p=
+x;padding:0px 0px 0px 24px;box-sizing:border-box;display:flow-root;color:rg=
+b(41,42,46);font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-sys=
+tem,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&=
+quot;,sans-serif;font-size:16px;white-space:pre-wrap"><li><p style=3D"margi=
+n:0px;padding:0px;font-style:normal;font-variant:normal;font-size-adjust:no=
+ne;font-kerning:auto;font-feature-settings:normal;font-stretch:normal;font-=
+size:16px;line-height:1.714;font-family:&quot;Atlassian Sans&quot;,ui-sans-=
+serif,-apple-system,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot=
+;Helvetica Neue&quot;,sans-serif">Do you require a continuous bond?</p></li=
+><li style=3D"margin-top:4px"><p style=3D"margin:0px;padding:0px;font-style=
+:normal;font-variant:normal;font-size-adjust:none;font-kerning:auto;font-fe=
+ature-settings:normal;font-stretch:normal;font-size:16px;line-height:1.714;=
+font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-system,&quot;sy=
+stem-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,sans-s=
+erif">Is this for a single entry or do you have multiple entries planned?</=
+p></li><li style=3D"margin-top:4px"><p style=3D"margin:0px;padding:0px;font=
+-style:normal;font-variant:normal;font-size-adjust:none;font-kerning:auto;f=
+ont-feature-settings:normal;font-stretch:normal;font-size:16px;line-height:=
+1.714;font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-system,&q=
+uot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,=
+sans-serif">What is your anticipated volume for 2026-2027?</p></li><li styl=
+e=3D"margin-top:4px"><p style=3D"margin:0px;padding:0px;font-style:normal;f=
+ont-variant:normal;font-size-adjust:none;font-kerning:auto;font-feature-set=
+tings:normal;font-stretch:normal;font-size:16px;line-height:1.714;font-fami=
+ly:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-system,&quot;system-ui&q=
+uot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,sans-serif">Do =
+you require FDA, USDA, EPA or other specialized clearances?</p></li></ul><p=
+ style=3D"margin:0.75rem 0px 0px;padding:0px;font-style:normal;font-variant=
+:normal;font-size-adjust:none;font-kerning:auto;font-feature-settings:norma=
+l;font-stretch:normal;font-size:16px;line-height:1.714;font-family:&quot;At=
+lassian Sans&quot;,ui-sans-serif,-apple-system,&quot;system-ui&quot;,&quot;=
+Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,sans-serif;color:rgb(41,42=
+,46);white-space:pre-wrap">Please let me know if you have any questions or =
+if you would like to set up some time to discuss.</p><p style=3D"margin:0.7=
+5rem 0px 0px;padding:0px;font-style:normal;font-variant:normal;font-size-ad=
+just:none;font-kerning:auto;font-feature-settings:normal;font-stretch:norma=
+l;font-size:16px;line-height:1.714;font-family:&quot;Atlassian Sans&quot;,u=
+i-sans-serif,-apple-system,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubunt=
+u,&quot;Helvetica Neue&quot;,sans-serif;color:rgb(41,42,46);white-space:pre=
+-wrap">I hope you have a great day.</p><p style=3D"margin:0.75rem 0px 0px;p=
+adding:0px;font-style:normal;font-variant:normal;font-size-adjust:none;font=
+-kerning:auto;font-feature-settings:normal;font-stretch:normal;font-size:16=
+px;line-height:1.714;font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-=
+apple-system,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvet=
+ica Neue&quot;,sans-serif;color:rgb(41,42,46);white-space:pre-wrap">Best,
+Kevin Howden
+Director of Operations
+Barinco International Corp
+<a href=3D"mailto:kevinhowden@barinco.com">kevinhowden@barinco.com</a>
+(323) 776-7212
+(424) 243-6944</p></div></div><br><div class=3D"gmail_quote gmail_quote_con=
+tainer"><div dir=3D"ltr" class=3D"gmail_attr">On Mon, Nov 30, 2026 at 9:27=
+=E2=80=AFPM &lt;chanrathanachouk@ordinaryusa.online&gt; wrote:<br></div><bl=
+ockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-lef=
+t:1px solid rgb(204,204,204);padding-left:1ex">Hello team,<br>
+<br>
+I&#39;m writing to ask whether your agency could quote a customs bond for T=
+he Ordinary LLC. Details below per our client application:<br>
+<br>
+01 / BOND REQUEST<br>
+- Service requested: New bond<br>
+- Bond coverage: Continuous Customs Bond<br>
+- Activity code: 1 - Importer<br>
+- Requested bond limit: USD 50,000<br>
+<br>
+02 / LEGAL ENTITY &amp; IMPORTER ID<br>
+- Exact legal entity: The Ordinary LLC<br>
+- Entity type: LLC<br>
+- State of formation: CA<br>
+- EIN: 43-2416938<br>
+- Principal address: 1699 AIRLINE HWY, HOLLISTER, CA, 95023<br>
+<br>
+03 / CONTACTS &amp; AUTHORIZED SIGNER<br>
+- Authorized signer: CHANRATHANA JENNIFER CHOUK (Organizer)<br>
+- Contact email: chanrathanachouk@ordinaryusa.online<br>
+- Phone: <a href=3D"tel:(559)%20937-6472" value=3D"+15599376472" target=3D"=
+_blank">15599376472</a><br>
+<br>
+Please reply with:<br>
+1. Your price for this bond and the estimated processing time<br>
+2. Your application requirements / intake checklist (entity &amp; importer =
+ID, contacts &amp; owners, merchandise &amp; trade profile, customs operati=
+ons, bond history &amp; compliance, and AD/CVD schedule if applicable)<br>
+3. Documents you need from us - we have Articles of Formation, IRS EIN lett=
+er (CP575), W-9 and principal ID available<br>
+<br>
+Happy to provide anything else you may need.<br>
+<br>
+Best regards,<br>
+CHANRATHANA JENNIFER CHOUK<br>
+The Ordinary LLC<br>
+</blockquote></div>
+
+--000000000000e666a906618d5703--

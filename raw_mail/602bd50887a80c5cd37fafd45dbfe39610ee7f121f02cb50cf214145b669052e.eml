@@ -1,0 +1,119 @@
+Return-Path: <>
+Delivered-To: amberfinster@syndaxpharmaceuticalsglobal.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id WP8HNzwOC2vuQDkAQ1DlOA
+	(envelope-from <>)
+	for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sat, 28 Nov 2026 12:24:12 -0500
+X-Original-To: amberfinster@syndaxpharmaceuticalsglobal.online
+Received: from omta37.uswest2.a.cloudfilter.net (omta37.uswest2.a.cloudfilter.net [35.89.44.36])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id B33381153B9
+	for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sat, 28 Nov 2026 12:24:11 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=customscleared.com header.s=dkim header.b="nT8a1/cS";
+	dmarc=none;
+	spf=none (mail.pony-it.com: domain of omta37.uswest2.a.cloudfilter.net has no SPF policy when checking 35.89.44.36) smtp.helo=omta37.uswest2.a.cloudfilter.net
+ARC-Seal: i=1; a=rsa-sha256; d=syndaxpharmaceuticalsglobal.online;
+	s=dkim; cv=none; t=1795886652;
+	b=XTSkHE8RrI51mo8iph8n5AO+VY9AltfUk33Izb9lfLpps1wBUJmDSXm30SeUEsxcyCvFpb
+	703ozHb7jTlbhZNnSoiMLydVd7rCorI4uW5yEJd48u7lIUTPQu4Oi9SEWDbjMZKZDIGJqL
+	arYAM9WNDUdOLfFefwIbDAeWkYeUE/sZCu7X7g7pdtVnaum0KJCeXnpQE28ob87Dk7PX+q
+	TupDKfFyr6T1gR+U4ZLG4KLs6tWzAlobbXprwAV+xlTsdKd8M27MtNCS2tM5OIR32SFRyo
+	gwl0vALyR0VlvCS9m/Aoqw2VdA8S4DiiWJN92051dXRMy6TLXy3NKwcxKxEIcw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=syndaxpharmaceuticalsglobal.online; s=dkim; t=1795886652;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=/K8TZib64pa+YXAmDlU7+9lxvXIyyE4dbUkkZJ+HI0Y=;
+	b=RhsXHDIu+SjN1e/vRQVN3MDXu7rSPAY4331Xus5XW9D1i4wS0plY4TywFhwEn2SlNjpuQK
+	yOVjWEGYJdprLp8u5os12HJbzW9noZlVv28ILSh0gsuDqtVBtRQUexL44g4YXRkHiCJ937
+	IsFBq6nDQezsnPdFie0pjz54Aqt/7UIZhDvRPPCfyO8vpyaflbucBqi4kwl3+2C3Gltn6B
+	9H+q1Tc3E64EhCABd84/maut1wT0VC6WBzftTZ3qFEPEBNo00e3pIPc6bjaBS38kjiIIku
+	fXYBQXRgP3itOUePHsS3PVyHBsUXh/ETfkijhG4jE7fm6PmDnR0KCcCSlEXNGA==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=customscleared.com header.s=dkim header.b="nT8a1/cS";
+	dmarc=none;
+	spf=none (mail.pony-it.com: domain of omta37.uswest2.a.cloudfilter.net has no SPF policy when checking 35.89.44.36) smtp.helo=omta37.uswest2.a.cloudfilter.net
+Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
+	by cmsmtp with ESMTPS
+	id XLfrxMiASVK9UXM9fxgtwy; Sat, 28 Nov 2026 17:24:07 +0000
+Received: from mailforward01.eigbox.net ([206.188.219.139])
+	by cmsmtp with ESMTP
+	id XM9ex7veWdRrRXM9exO2LN; Sat, 28 Nov 2026 17:24:07 +0000
+X-Authority-Analysis: v=2.4 cv=LOhmQIW9 c=1 sm=1 tr=0 ts=6b0b0e37
+ a=7p7PGtautyWH8bhzpcQ2LQ==:117 a=7p7PGtautyWH8bhzpcQ2LQ==:17 a=HUKkclyOAAAA:8
+ a=uF2k52RObyMA:10 a=zJRp6_cAMcgA:10 a=Dtxk1g7AkZIA:10 a=QPcu4mC3AAAA:8
+ a=S9K2AvR6AAAA:8 a=Wn_naEjZxGOepG83jIsA:9 a=T1KhsVyyY4zA2dsTaYeD:22
+ a=ukbQiCzosBaFin3YAlW-:22 a=lRIdCP7WpG36PMJp0KJ_:22
+Received: from [10.45.232.121] (helo=mailfilter01.eigbox.net)
+	by mailforward01.iadmail.ipage.com with esmtp (Exim)
+	id 1xXM9e-0000000A9F0-2jmD
+	for amberfinster@syndaxpharmaceuticalsglobal.online;
+	Sat, 28 Nov 2026 12:24:06 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=customscleared.com; s=dkim; h=Date:Message-Id:References:In-Reply-To:
+	Subject:To:From:Sender:Reply-To:Cc:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=/K8TZib64pa+YXAmDlU7+9lxvXIyyE4dbUkkZJ+HI0Y=; b=nT8a1/cSoykqH4mnYIF2DKNKf3
+	EiRQdIw2Sc2Yl22WoUyT4iOksZ2KhjjAeg4iikAAOWrX1uxmhizYFRArD6jJiix0Q+cr7i7GuJ7y8
+	uRuvELJNVF78SxVvi5pUaZVHos786Fju7LoxgSgAOxGwHXO6O/JwrPYF7Co+vXFap0N9HINBKjy4p
+	XOa043CY9X8EC6Bv9EuBjgvlcOg9ct9SlMD8tD0mcgyNps4DeKuiUAeqEJmKJQyoe/jWr9V3jhvuk
+	0LVov/MLuRlWCFeQ4CoovtVpi3hS6f+3RXysUdM3jDQRh62DMOyRRTq/d8Zl00L8iMzqssm76z/G9
+	N1ubluVA==;
+Received: from exim by mailfilter01.iadmail.ipage.com with local (Exim)
+	id 1xXM9e-0000000A9lY-27Np
+	for amberfinster@syndaxpharmaceuticalsglobal.online;
+	Sat, 28 Nov 2026 12:24:06 -0500
+From: response1@customscleared.com
+To: amberfinster@syndaxpharmaceuticalsglobal.online
+Subject: Re: Your mail to response1@customscleared.com
+In-Reply-To: <010f01a2232f7df5-dd913569-ef66-4911-b9b6-f4a2c4cf7f16-000000@us-east-2.amazonses.com>
+References: <010f01a2232f7df5-dd913569-ef66-4911-b9b6-f4a2c4cf7f16-000000@us-east-2.amazonses.com>
+Auto-Submitted: auto-replied
+Message-Id: <E1xXM9e-0000000A9lY-27Np@mailfilter01.iadmail.ipage.com>
+Date: Sat, 28 Nov 2026 12:24:06 -0500
+X-CMAE-Envelope: MS4xfMtUucnKj24vFvoQLx725BC9u8wEpelnKIgXZacvLXXE430WYp2y1pOLUbfywlQz4NZm/dQpn6eBUm+iYCnhuVpiA5USGftbl1AksZwXY8AU9ypTzbd4
+ nLuHee4TgLqWU6lOMHXRDBun9HDYX5QDya5vnAPZ8YNOYkQl9QwncFvOABiTIKHKwj4B0cDagFpSfN9XK5hFl+WQldssnrHlGd+b41ObqK4jVTPlexEKTzFJ
+X-Last-TLS-Session-Version: TLSv1.2
+X-Spamd-Result: default: False [-0.22 / 15.00];
+	R_MISSING_CHARSET(0.50)[];
+	IP_REPUTATION_HAM(-0.32)[asn: 16509(-0.31), country: US(-0.01), ip: 35.89.44.36(0.00)];
+	R_DKIM_ALLOW(-0.20)[customscleared.com:s=dkim];
+	MIME_FROM_MX_GOOD(-0.10)[mx.customscleared.com];
+	MIME_GOOD(-0.10)[text/plain];
+	BAYES_HAM(-0.00)[38.41%];
+	ASN(0.00)[asn:16509, ipnet:35.80.0.0/12, country:US];
+	RCPT_COUNT_ONE(0.00)[1];
+	FROM_NO_DN(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[syndaxpharmaceuticalsglobal.online];
+	DMARC_NA(0.00)[customscleared.com];
+	RCVD_COUNT_THREE(0.00)[4];
+	TO_DN_NONE(0.00)[];
+	R_SPF_NA(0.00)[no SPF record];
+	ARC_SIGNED(0.00)[syndaxpharmaceuticalsglobal.online:s=dkim:i=1];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	URIBL_BLOCKED(0.00)[ipower.com:email,customscleared.com:dkim,customscleared.com:email,customscleared.com:from_mime,eigbox.net:email,mailfilter01.iadmail.ipage.com:mid,omta37.uswest2.a.cloudfilter.net:rdns,omta37.uswest2.a.cloudfilter.net:helo];
+	RCVD_TLS_LAST(0.00)[];
+	DKIM_TRACE(0.00)[customscleared.com:+]
+X-Rspamd-Queue-Id: B33381153B9
+
+From: Mail Delivery System <Mailer-Daemon@eigbox.net> 
+To: Mail Delivery System <Mailer-Daemon@eigbox.net> 
+Subject: Undeliverable: 
+
+This message was created automatically by mail delivery software.
+
+A message that you sent could not be delivered to one or more of its
+recipients. This is a permanent error. The following address(es) failed:
+
+  bounce@ipower.com
+    (generated    reponse1@customscleared.com)
+    There is no one at this address

@@ -1,0 +1,252 @@
+Return-Path: <vcallister@xport.ca>
+Delivered-To: taylorjackson@pegasystems.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id KIBYDhX3DWt2ZAkAQ1DlOA
+	(envelope-from <vcallister@xport.ca>)
+	for <taylorjackson@pegasystems.online>; Mon, 30 Nov 2026 17:22:13 -0500
+X-Original-To: taylorjackson@pegasystems.online
+Received: from mail-qk1-f187.google.com (mail-qk1-f187.google.com [209.85.222.187])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 89E82112499
+	for <taylorjackson@pegasystems.online>; Mon, 30 Nov 2026 17:22:11 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=xport.ca header.s=google header.b="Ip/8ekg4";
+	spf=pass (mail.pony-it.com: domain of vcallister@xport.ca designates 209.85.222.187 as permitted sender) smtp.mailfrom=vcallister@xport.ca;
+	dmarc=pass (policy=reject) header.from=xport.ca
+ARC-Seal: i=1; a=rsa-sha256; d=pegasystems.online; s=dkim; cv=none;
+	t=1796077332;
+	b=YHGZAi6JzDjxo0YWHVA053UljfLspI1CVSMT9ilI6bDBoGZrRkVUMIe6adV77QQ8Jgvg/p
+	u5nxsmZw5bS8AU3SmISWPdlVmyJXhMG7qzBoR7clhxiurxR6fbg+wvsFV540NDu3P40PuI
+	PKvAarlrRWJZ6aTk0w/apbmJYpGzxfLfY6lk9r9LAGipWUBSZLzXXdiUg/UIaybitRhUzQ
+	m2+TuLeNVQKIHdepCAkbi7tvDSuu45JLpZH/i0NGkExKd9hpMR36akJokhYUXNzg/Iw9k8
+	H8wOxdVmqlqkhZWn7eKTykizJhl5ePBK16bfjw23/PLuPiVLOBWizIYmNIZLTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=pegasystems.online; s=dkim; t=1796077332;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=2ZhAyb7L8g97F3o+IgFwmhEjUe+5O5tWhDMn0juz0AY=;
+	b=V0SCgCDwgheJAFTmHQSH6q6wh1nzPcgt7tq89r+x+czy88UUsi5ZMEzkbzkXVvPDl7H89W
+	EGtU+4UabQSwOUH83wsQJpIKA55WuXWCAon6Ys5q5z80UN264lNYINYjuqPpX2I8iSDNyK
+	8doaEpsps3KYyg7U7l2akV3moeObUZn8gGEhFDAISwqNBU04qbQsfh0XymGTCgiMeV4mou
+	7/eaeRJJnwi33iCvt5CH1GQO2uT/gRDrZI3Mu8+aaXIE+XQ0xgA8bF0pZYG00q30dOoTAc
+	aJ8riWt3scsnd2pcWoNSNd3jV0IefYhBdyeCCxOLESLpmFh/Ox3ZVGlyFacBaA==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=xport.ca header.s=google header.b="Ip/8ekg4";
+	spf=pass (mail.pony-it.com: domain of vcallister@xport.ca designates 209.85.222.187 as permitted sender) smtp.mailfrom=vcallister@xport.ca;
+	dmarc=pass (policy=reject) header.from=xport.ca
+Received: by mail-qk1-f187.google.com with SMTP id af79cd13be357-944138ed63fso1126528585a.3
+        for <taylorjackson@pegasystems.online>; Mon, 30 Nov 2026 14:22:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=xport.ca; s=google; t=1796077330; x=1796682130; darn=pegasystems.online;
+        h=content-type:mime-version:subject:references:in-reply-to:message-id
+         :cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2ZhAyb7L8g97F3o+IgFwmhEjUe+5O5tWhDMn0juz0AY=;
+        b=Ip/8ekg4VlvMCiqqR+PPlbqB39/A4Y3g12XpPicOq9pc3OU8ma9Au8KZHF6zQLb5Vl
+         7Lctw6g7eL4yeRuKznvoP64dM4L7YQE/BO36sA80gwMoEE4if+2uVs4/wM0Tq7onnbkd
+         OG8NJGIknTt8TEgjvMKnji4aW2uMYEMdVh46w=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796077330; x=1796682130;
+        h=content-type:mime-version:subject:references:in-reply-to:message-id
+         :cc:to:from:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2ZhAyb7L8g97F3o+IgFwmhEjUe+5O5tWhDMn0juz0AY=;
+        b=0w8pVLTXUokqHZG3kEyXr8lsXlpZrGktcj3rUfHLuYhYhImtjQJNogS6wiIWqzQr11
+         iBKkspfKOEyuznGg1BxvGUhz9AHDNmEa8QsG+OqJ1C9qmzE9ccfjIn+QaMfrEKGI1q2w
+         qWGRSSrCPLmZ0KkiwbhaOwhzVjHi1+TtNVy/AF40eJ6bhSCn74p3iV8dgyYeQO1Tp+15
+         5dlyaGknJUxqduSnyqdnTTbA5Ud9PSpLWzr44xHfMxMHzN8r6eir7S2gT+M3gHR5N7uN
+         FSu9c/YO/D488re2r4uHDMTYg2sze+2ulT9ypdJIi31pUDYJ/OZtSNKjypePv/QVqwnQ
+         56Gg==
+X-Gm-Message-State: APuU4Z/Z+FjxBZT6ybqbDH+uiC4HIWitd0xKSIilHJWLz/Z4XO/ju8HW
+	9Okp/Nw8NGA0czTnaeysmFPWl/3/t74hHg6YI2y/pBSt23y89Zy51N5pEFGv7l82Ar1ViYcyflj
+	FoOIpRzwDYOqOJw==
+X-Received: by 2002:a05:620a:2856:b0:949:6530:816b with SMTP id af79cd13be357-949bab35c50mr6561089185a.61.1796077330186;
+        Mon, 30 Nov 2026 14:22:10 -0800 (PST)
+X-Google-Already-Archived: Yes
+X-Google-Already-Archived-Group-Id: 5125272a09
+X-Google-Doc-Id: 560d26ed42f73
+X-Google-Thread-Id: 9151abd3ed24dbda
+X-Google-Message-Url: http://groups.google.com/a/xport.ca/group/support/msg/560d26ed42f73
+X-Google-Thread-Url: http://groups.google.com/a/xport.ca/group/support/t/9151abd3ed24dbda
+X-Google-Web-Client: true
+Date: Mon, 30 Nov 2026 14:22:08 -0800 (PST)
+From: Valerie Callister <vcallister@xport.ca>
+To: Support <support@xport.ca>
+Cc: "taylorjackson@pegasystems.online" <taylorjackson@pegasystems.online>
+Message-Id: <2b9d51a3-a031-443f-9698-a3f53535452cn@xport.ca>
+In-Reply-To: <010f01a220578b2a-dedefb82-3fc5-437e-af54-efddffec1114-000000@us-east-2.amazonses.com>
+References: <010f01a220578b2a-dedefb82-3fc5-437e-af54-efddffec1114-000000@us-east-2.amazonses.com>
+Subject: Re: [BOND-2026-2055] Inquiry - Continuous Customs Bond
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_377235_837492943.1796077328077"
+X-Last-TLS-Session-Version: TLSv1.3
+X-Rspamd-Queue-Id: 89E82112499
+X-Spamd-Result: default: False [-6.87 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	DMARC_POLICY_ALLOW(-0.50)[xport.ca,reject];
+	IP_REPUTATION_HAM(-0.27)[asn: 15169(-0.26), country: US(-0.01), ip: 209.85.222.187(0.00)];
+	R_DKIM_ALLOW(-0.20)[xport.ca:s=google];
+	R_SPF_ALLOW(-0.20)[+ip4:209.85.128.0/17];
+	MX_GOOD(-0.10)[aspmx.l.google.com];
+	MIME_GOOD(-0.10)[multipart/mixed,multipart/alternative,text/plain];
+	URIBL_BLOCKED(0.00)[xport.ca:dkim,xport.ca:from_smtp,xport.ca:from_mime,xport.ca:mid,pegasystems.online:email,mail-qk1-f187.google.com:rdns,mail-qk1-f187.google.com:helo];
+	TO_DN_EQ_ADDR_SOME(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWO(0.00)[2];
+	RCPT_MAILCOW_DOMAIN(0.00)[pegasystems.online];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+,1:+,2:+,3:~];
+	FROM_HAS_DN(0.00)[];
+	DKIM_TRACE(0.00)[xport.ca:+];
+	PREVIOUSLY_DELIVERED(0.00)[taylorjackson@pegasystems.online];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	ARC_SIGNED(0.00)[pegasystems.online:s=dkim:i=1];
+	RWL_MAILSPIKE_POSSIBLE(0.00)[209.85.222.187:from];
+	ASN(0.00)[asn:15169, ipnet:209.85.128.0/17, country:US];
+	MISSING_XM_UA(0.00)[];
+	CTYPE_MIXED_BOGUS(0.00)[];
+	RCVD_COUNT_ONE(0.00)[1];
+	RCVD_IN_DNSWL_NONE(0.00)[209.85.222.187:from]
+
+------=_Part_377235_837492943.1796077328077
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_377236_1591676723.1796077328077"
+
+------=_Part_377236_1591676723.1796077328077
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+
+
+Hi Taylor,
+
+Thank you for inquiring about our services.
+
+Please note that ITS specializes in bulk commodity agricultural customs=20
+brokerage. Based on the information provided, I don't believe your business=
+=20
+falls within our area of expertise.
+
+Additionally, ITS only applies for customs bonds on behalf of our brokerage=
+=20
+customers.
+
+I appreciate your inquiry and wish you the best of luck in finding a broker=
+=20
+that can accommodate your needs.
+
+Best regards,
+
+Valerie
+
+On Friday, November 27, 2026 at 8:08:59=E2=80=AFPM UTC-8=20
+taylorjackson@pegasystems.online wrote:
+
+> Hello,
+>
+> We're reaching out on behalf of Pegasystems LLC =E2=80=94 we're in the ma=
+rket for=20
+> a customs bond and would appreciate a quote from you. Details below per o=
+ur=20
+> client application:
+>
+> 01 / BOND REQUEST
+> - Service requested: New bond
+> - Bond coverage: Continuous Customs Bond
+> - Activity code: 1 - Importer
+> - Requested bond limit: USD 50,000
+>
+> 02 / LEGAL ENTITY & IMPORTER ID
+> - Exact legal entity: Pegasystems LLC
+> - Entity type: LLC
+> - State of formation: CA
+> - EIN: 43-2272344
+> - Principal address: 9281 OFFICE PARK CIR STE 158, ELK GROVE, CA, 95758
+>
+> 03 / CONTACTS & AUTHORIZED SIGNER
+> - Authorized signer: TAYLOR SIMMONE JACKSON (Organizer)
+> - Contact email: taylorjackson@pegasystems.online
+> - Phone: 17472187530 <(747)%20218-7530>
+>
+> Please reply with:
+> 1. Your price for this bond and the estimated processing time
+> 2. Your application requirements / intake checklist (entity & importer ID=
+,=20
+> contacts & owners, merchandise & trade profile, customs operations, bond=
+=20
+> history & compliance, and AD/CVD schedule if applicable)
+> 3. Documents you need from us - we have Articles of Formation, IRS EIN=20
+> letter (CP575), W-9 and principal ID available
+>
+> Happy to provide anything else you may need.
+>
+> Many thanks,
+> TAYLOR SIMMONE JACKSON
+> Pegasystems LLC
+>
+
+------=_Part_377236_1591676723.1796077328077
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<p>Hi Taylor,</p><p>Thank you for inquiring about our services.</p><p>Pleas=
+e note that ITS specializes in bulk commodity agricultural customs brokerag=
+e. Based on the information provided, I don't believe your business falls w=
+ithin our area of expertise.</p><p>Additionally, ITS only applies for custo=
+ms bonds on behalf of our brokerage customers.</p><p>I appreciate your inqu=
+iry and wish you the best of luck in finding a broker that can accommodate =
+your needs.</p><p>Best regards,</p><p>Valerie</p><br /><div class=3D"gmail_=
+quote"><div dir=3D"auto" class=3D"gmail_attr">On Friday, November 27, 2026 =
+at 8:08:59=E2=80=AFPM UTC-8 taylorjackson@pegasystems.online wrote:<br/></d=
+iv><blockquote class=3D"gmail_quote" style=3D"margin: 0 0 0 0.8ex; border-l=
+eft: 1px solid rgb(204, 204, 204); padding-left: 1ex;">Hello,
+<br>
+<br>We&#39;re reaching out on behalf of Pegasystems LLC =E2=80=94 we&#39;re=
+ in the market for a customs bond and would appreciate a quote from you. De=
+tails below per our client application:
+<br>
+<br>01 / BOND REQUEST
+<br>- Service requested: New bond
+<br>- Bond coverage: Continuous Customs Bond
+<br>- Activity code: 1 - Importer
+<br>- Requested bond limit: USD 50,000
+<br>
+<br>02 / LEGAL ENTITY &amp; IMPORTER ID
+<br>- Exact legal entity: Pegasystems LLC
+<br>- Entity type: LLC
+<br>- State of formation: CA
+<br>- EIN: 43-2272344
+<br>- Principal address: 9281 OFFICE PARK CIR STE 158, ELK GROVE, CA, 95758
+<br>
+<br>03 / CONTACTS &amp; AUTHORIZED SIGNER
+<br>- Authorized signer: TAYLOR SIMMONE JACKSON (Organizer)
+<br>- Contact email: taylorjackson@pegasystems.<wbr>online
+<br>- Phone: <a href=3D"tel:(747)%20218-7530" value=3D"+17472187530" target=
+=3D"_blank" rel=3D"nofollow">17472187530</a>
+<br>
+<br>Please reply with:
+<br>1. Your price for this bond and the estimated processing time
+<br>2. Your application requirements / intake checklist (entity &amp; impor=
+ter ID, contacts &amp; owners, merchandise &amp; trade profile, customs ope=
+rations, bond history &amp; compliance, and AD/CVD schedule if applicable)
+<br>3. Documents you need from us - we have Articles of Formation, IRS EIN =
+letter (CP575), W-9 and principal ID available
+<br>
+<br>Happy to provide anything else you may need.
+<br>
+<br>Many thanks,
+<br>TAYLOR SIMMONE JACKSON
+<br>Pegasystems LLC
+<br></blockquote></div>
+------=_Part_377236_1591676723.1796077328077--
+
+------=_Part_377235_837492943.1796077328077--

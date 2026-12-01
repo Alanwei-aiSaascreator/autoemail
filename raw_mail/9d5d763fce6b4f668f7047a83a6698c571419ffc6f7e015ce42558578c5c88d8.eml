@@ -1,0 +1,308 @@
+Return-Path: <>
+Delivered-To: amanuelafeworktiku@enproinc.live
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id APTnLRD9Cmtk1TUAQ1DlOA
+	(envelope-from <>)
+	for <amanuelafeworktiku@enproinc.live>; Sat, 28 Nov 2026 11:10:56 -0500
+X-Original-To: amanuelafeworktiku@enproinc.live
+Received: from e226-244.smtp-out.us-east-2.amazonses.com (e226-244.smtp-out.us-east-2.amazonses.com [23.251.226.244])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id DB4531176BC
+	for <amanuelafeworktiku@enproinc.live>; Sat, 28 Nov 2026 11:10:55 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=JzQrsmM5;
+	dkim=fail ("headers rsa verify failed") header.d=antispam.mailspamprotection.com header.s=default header.b=FwahSabQ;
+	dkim=fail ("headers rsa verify failed") header.d=gvam1174.siteground.biz header.s=default header.b=StqL0ytr;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-244.smtp-out.us-east-2.amazonses.com designates 23.251.226.244 as permitted sender) smtp.helo=e226-244.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:outgoing.instance-us-west1-z5wd.prod.antispam.mailspamprotection.com:reject}")
+ARC-Seal: i=2; a=rsa-sha256; d=enproinc.live; s=dkim; cv=fail; t=1795882256;
+	b=Hf8iPY+c6W8beFHKnCl1jxrT87zc/Gjrj6C3ACs1L4YBngrMc2AzQK4Czh1TjiYBkWODb0
+	rcOVsK6Wh8nsfWLQKO/9ed96U6zRmmnAfRP7rod5+Ejc/rn/wgHb9fZQbDqy+e4ZJM+6AP
+	9UNiUkGXwJtm0UFPOc8CiKcPZgbplQ70SG3Kz7PhrkEPwOb61FONlT3gLPOVLvQlxZDtO+
+	tvQ5N+N4JBM5Y8ndddEKn/bpwt2RwDAmlscU58SBMLaF0t7Pr5zq4wnr72tBoV09/+fQoC
+	EFDmySGoURCijLHn4r1TEZpKKyQ9vYHQqxbh2pOePspvM5dDiHgcvWxVbTbIJQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=enproinc.live;
+	s=dkim; t=1795882256;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 references:references:dkim-signature;
+	bh=y86aNSvouwZxevB9KPfeEAuCzBeSpxHyjRgV1RdpcZ4=;
+	b=fEFABIhbcObZt+P9rYWE8iBZPnH42rJbevwk/GTh3Kic+VjXLogDuojQyQLELh8juTexo7
+	pLqJ+35l3/MpEG5TVJSTboCMvz7NoR6n2l1KHGt8TfiyH8ktd6BMtuY0rqLVk6whpFfdcn
+	XQjIOUkN1S9BqWCYRo/LZvxtggyUyd2UmxKNr2EwrYqNpBg9K/ORzWlEwJY+pqwOno/uUT
+	vbpkUOIICc2FEmFPPznYfCMZFvKp7Stl7VA871+2nsH5IcnjBcnqa1ZTbKpOq/6F9GoQjI
+	VLr5Dl8SkQA/ev+t3rJhCVN/WxqaSY3pfIjA4ST+xCFJZ6RRzbhuvahzXSAGLw==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=JzQrsmM5;
+	dkim=fail ("headers rsa verify failed") header.d=antispam.mailspamprotection.com header.s=default header.b=FwahSabQ;
+	dkim=fail ("headers rsa verify failed") header.d=gvam1174.siteground.biz header.s=default header.b=StqL0ytr;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-244.smtp-out.us-east-2.amazonses.com designates 23.251.226.244 as permitted sender) smtp.helo=e226-244.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:outgoing.instance-us-west1-z5wd.prod.antispam.mailspamprotection.com:reject}")
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795882255;
+	h=From:To:References:Content-Type:MIME-Version:Subject:Message-Id:Date:Feedback-ID;
+	bh=xiwWChNhMdQyOEth+IOd0+jfgWFNd6eYTUDY7EQzbM0=;
+	b=JzQrsmM5pUapNNPUbVfjpHJddgDJ/QkPXTElM1nyF68g9WrzFo4rN4qmEcatrD4h
+	GAoADtQlfroNCVN8SZhB7Xa6kvOyyp3ZzZKHIc+UV37F2huYR4cnOS9PEzNGR8Gke3y
+	IXYBsdObU+gXhEwfLx+j2MRsKL0Kt6hGLUyd2lUA=
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-us-west1-z5wd.prod.antispam.mailspamprotection.com; s=arckey; t=1795882254;
+	 b=cFe2yPFE6Lddc82YQaP3Jh27KIUZwO/fzFk971j0hylJyjuMBaOc47PCa+VFi0J3hJNxrpQQse
+	  lCdSoW5F4PcBBROm4sxFshpoAndcCcXXVzpyWfaXII++RafZoJPzobENCG9dABorgCKRP70yWp
+	  w1lCoUrAZ9ZMA8i8sRSnayMUGsBqo1TxDEHqhvGrqHA1JptvZFD2pQ33+XgezvcCrCTR0ui+ko
+	  o/2nnrkJVcp/5wGpI8prxiYjNnXhCGFLo+6rDeqzHe828lW7ciXSQ7hsucFlj0tpClAn31jF4W
+	  oga4Pr3A9nnTH9jZxRdy6L4FgH7MV559qgv9PUb9xiuCow==;
+ARC-Authentication-Results: i=1; outgoing.instance-us-west1-z5wd.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.212.81.196;
+	iprev=pass (196.81.212.35.bc.googleusercontent.com) smtp.remote-ip=35.212.81.196;
+	auth=pass (LOGIN) smtp.auth=gvam1174.siteground.biz;
+	dkim=pass header.d=gvam1174.siteground.biz header.s=default header.a=rsa-sha256;
+	arc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-us-west1-z5wd.prod.antispam.mailspamprotection.com; s=arckey; t=1795882254;
+	bh=xiwWChNhMdQyOEth+IOd0+jfgWFNd6eYTUDY7EQzbM0=;
+	h=Date:Message-ID:Subject:MIME-Version:Content-Type:References:To:From:
+	  DKIM-Signature:DKIM-Signature;
+	b=WiD7bPMq1bDygUm081a30iTg81S/2iYH9/41BeMv2LsKzXHHakwAGaI4xJyAGz/K19KQ7clER4
+	  mgKHHvQERiZQ6aEzkkQZwJDz3UgorbRfZqrkm10/MyxnJSLrSL+fTDEcqRTo5jeNLQPWBkApBy
+	  TOJQqqE0oHsU9tOWaSIkf8CZj+5WCyK2IfknxvAqoj3dIFemPG+B/Xsp9qYUsPyGvey9yNaiL/
+	  1hK6vVBejyMIDwZFhUNrVmFHcDyiNIDvt4GWt9DXv17UK9DX1bej3bpIyEHTrTxvgWh2Esk69k
+	  zG6WWzkNhI4pKty9elsM0oaSzGvZuZkC0VZOXYXEkYmmtA==;
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
+	:Date:Message-Id:Subject:MIME-Version:Content-Type:To:From:Reply-To:Cc:
+	List-Unsubscribe:Content-Transfer-Encoding;
+	bh=y86aNSvouwZxevB9KPfeEAuCzBeSpxHyjRgV1RdpcZ4=; b=FwahSabQOAi9fQ+m+wTVpha78k
+	O9164KdA6omunkFfOJZA7Sxios9sip2wLn02RgjAVCX8g9MePnOF1OUnFeuq37O1yg23ZI90FkReJ
+	KaRZYiQ0hdkNwxOpRFz9GcXgdHseWCzKfyK6lzgqn1zjp0aQwfV3Oxo120x0EblVM5gk=;
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gvam1174.siteground.biz; s=default; h=Date:Subject:To:From:cc:list-help:
+	list-unsubscribe:list-subscribe:list-post:list-owner:list-archive;
+	bh=y86aNSvouwZxevB9KPfeEAuCzBeSpxHyjRgV1RdpcZ4=; b=StqL0ytrn6vtewkCceT9Mb3l0O
+	1X/bxEOhV1GhQLCSqk9/pvFWnkUUGMRPKgSJjZY17jpOXJi5S6N2WOWLFfkpan65GBfsRvg4BRMfU
+	+0Q7Mi1dQwZj8kninVd7cLEMR0WKVEg21Lt6lApedP01NkpOSysVKvB63WmJmL+Sl5wY=;
+X-Failed-Recipients: info@oglww.com
+Auto-Submitted: auto-replied
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: amanuelafeworktiku@enproinc.live
+References: <010f01a222ec59b9-219a29a2-95c3-4720-ab26-aa0cd3d12768-000000@us-east-2.amazonses.com>
+Content-Type: multipart/report; report-type=delivery-status; boundary=1795882252-eximdsn-600098289
+MIME-Version: 1.0
+Subject: Mail delivery failed: returning message to sender
+Message-ID: <010f01a222ec816c-7b02a9bf-7ce6-4bda-9978-0d7a83cb648c-000000@us-east-2.amazonses.com>
+Date: Sat, 28 Nov 2026 16:10:55 +0000
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gvam1174.siteground.biz
+X-AntiAbuse: Original Domain - ses.enproinc.live
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - 
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-SGantispam-id: 9792754ff5fd3fcafd12d81d4311460d
+X-AntiAbuse: ID - 9792754ff5fd3fcafd12d81d4311460d
+AntiSpam-LS-skip: true
+CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
+CFBL-Feedback-ID: 1xXL0n-00000006ooY-1VIe-feedback@antispam.mailspamprotection.com
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.244
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-7.68 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	IP_REPUTATION_HAM(-1.18)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.244(-0.86)];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(-0.50)[];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	R_SPF_ALLOW(-0.20)[+ip4:23.251.226.244:c];
+	BOUNCE(-0.10)[DSN];
+	ONCE_RECEIVED(0.10)[];
+	ARC_REJECT(0.10)[signature check failed: fail, {[1] = sig:outgoing.instance-us-west1-z5wd.prod.antispam.mailspamprotection.com:reject}];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	MIME_GOOD(-0.10)[text/plain];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	MIME_TRACE(0.00)[0:~,1:+,2:~,3:~,4:+];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	URIBL_BLOCKED(0.00)[us-east-2.amazonses.com:from_mime,us-east-2.amazonses.com:mid,amazonses.com:dkim,enproinc.live:email,e226-244.smtp-out.us-east-2.amazonses.com:rdns,e226-244.smtp-out.us-east-2.amazonses.com:helo,oglww.com:email,siteground.biz:url];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	RCPT_MAILCOW_DOMAIN(0.00)[enproinc.live];
+	RCPT_COUNT_ONE(0.00)[1];
+	DKIM_MIXED(0.00)[];
+	R_DKIM_REJECT(0.00)[antispam.mailspamprotection.com:s=default,gvam1174.siteground.biz:s=default];
+	HAS_X_SOURCE(0.00)[];
+	RCVD_COUNT_ZERO(0.00)[0];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_NONE(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.244:from];
+	FROM_NO_DN(0.00)[];
+	HAS_X_ANTIABUSE(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	DKIM_TRACE(0.00)[amazonses.com:+,antispam.mailspamprotection.com:-,gvam1174.siteground.biz:-];
+	ARC_SIGNED(0.00)[enproinc.live:s=dkim:i=2]
+X-Rspamd-Queue-Id: DB4531176BC
+
+--1795882252-eximdsn-600098289
+Content-type: text/plain; charset=us-ascii
+
+This message was created automatically by mail delivery software.
+
+A message that you sent could not be delivered to one or more of its
+recipients. This is a permanent error. The following address(es) failed:
+
+  info@oglww.com
+    mailbox is full: retry timeout exceeded
+
+--1795882252-eximdsn-600098289
+Content-type: message/delivery-status
+
+Reporting-MTA: dns; gvam1174.siteground.biz
+
+Action: failed
+Final-Recipient: rfc822;info@oglww.com
+Status: 5.0.0
+
+--1795882252-eximdsn-600098289
+Content-type: message/rfc822
+
+Return-path: <010f01a222ec59b9-219a29a2-95c3-4720-ab26-aa0cd3d12768-000000@ses.enproinc.live>
+Received: from [185.56.86.138] (port=51165 helo=delivery.antispam.mailspamprotection.com)
+	by gvam1174.siteground.biz with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <010f01a222ec59b9-219a29a2-95c3-4720-ab26-aa0cd3d12768-000000@ses.enproinc.live>)
+	id 1xXL0j-00000000Mxk-2Lus
+	for info@oglww.com;
+	Sat, 28 Nov 2026 16:10:49 +0000
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=incoming.instance-us-west1-1hd5.prod.antispam.mailspamprotection.com; s=arckey; t=1795882249;
+	 b=hUF6IhmLiwrbZzo2KhCANfwqX8qM2sU4Mtql006kq/nVyuvAbTRqNz+1+tA/v0g+k4w95QLuw4
+	  1e8z9TiYx2tVi5ZYT6LI27s2dD6oikfp/Vn0nA0Eqdl4Ej2GAsgr0n2kY0q6n6wWoGVFVdW3yH
+	  fpArdaY2BNJm9olo+PBmfx9bRs9bp6hBxV8GC8+ueenOpduuBD9JX2PwW+Za9NFUKkm6aqTCQi
+	  I0/Vmy6xZkb3mg2mUF9NTrft+xfwJaoHeECbB+XDC6E4CpszRQS0W5o1Ay61rzdt7w3Rj2c9Nf
+	  DnZ047DBOGRcQbl3MU9NJPC1dStou/0VNjr0CthPsV+Lmw==;
+ARC-Authentication-Results: i=1; incoming.instance-us-west1-1hd5.prod.antispam.mailspamprotection.com; smtp.remote-ip=23.251.226.6;
+	iprev=pass (e226-6.smtp-out.us-east-2.amazonses.com) smtp.remote-ip=23.251.226.6;
+	spf=pass smtp.mailfrom=ses.enproinc.live;
+	dkim=pass header.d=enproinc.live header.s=r4wjrqmvj7c7i3qqm3u5abt4binxyy4v header.a=rsa-sha256;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.a=rsa-sha256;
+	dkim=fail (signature did not verify; headers probably modified in transit)
+		 header.d=enproinc.live header.s=dkim header.a=rsa-sha256;
+	dmarc=pass header.from=enproinc.live;
+	arc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=incoming.instance-us-west1-1hd5.prod.antispam.mailspamprotection.com; s=arckey; t=1795882249;
+	bh=uRvGGzcjALe16WxJJ7rBA28TdsKxXMAvbrtcNWex5U4=;
+	h=Date:MIME-Version:Content-Transfer-Encoding:Content-Type:Message-ID:Subject:
+	  To:From:DKIM-Signature:DKIM-Signature:DKIM-Signature;
+	b=TzvSv6snlmOzkEVwuL82V/T5tphWTtKEL55wi7ePfLbwvTD1sFbSJK+5O+VFdRwiV9j0bG0xJV
+	  Vey2B0tQk7atujuGFzXmQZUG9yCf/C/XS0flZh3PjoofocJN+2cQGCqkKaHZBIWAeRHvgy21ui
+	  09PRi5KMfAweKWO89tpWV8ri9IA5R4y5pmFiDh5PMJ0nstRtP3X2bH7bT+QWsiHD1Jgb8xItzP
+	  3T3s9QusrfmNJV8mtblAsV8tGNWHzZIOkgQl1Eo31M0XjtQv1Rwp0RJVOA3sI2vuS5ZWvXW9yV
+	  hvt8EhraroFw9qsTr63TFynUq3OXbZ8ZHxVRDhv6X7vVgw==;
+X-DKIM-Failure: signature_incorrect
+Received: from e226-6.smtp-out.us-east-2.amazonses.com ([23.251.226.6])
+	by instance-us-west1-1hd5.prod.antispam.mailspamprotection.com with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <010f01a222ec59b9-219a29a2-95c3-4720-ab26-aa0cd3d12768-000000@ses.enproinc.live>)
+	id 1xXL0h-00000007L3X-30GK
+	for info@oglww.com;
+	Sat, 28 Nov 2026 16:10:48 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=r4wjrqmvj7c7i3qqm3u5abt4binxyy4v; d=enproinc.live; t=1795882244;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date;
+	bh=uRvGGzcjALe16WxJJ7rBA28TdsKxXMAvbrtcNWex5U4=;
+	b=ZR5m6LFNaL+MtE1Yb5F8vS28rwAnOK5GKVi16dGC72F3q294hhH6Yzyw1h1i7Iun
+	CN7ZL0QCbLjh3+WVDHHfmQmRdWUVZ9s4hp4rdgS3yTmzCK1t4+dphDJ0I3wPVEG910h
+	ivLv88wi02LuuuI/65nyvV4ZmdhJc5JjTB3CxIqUqednKWHbl5M+hgHZzAuzG/CiMDL
+	eBZG4g+jgsdTEAn9E5G0MOt2l6FZQ5TjGGWiRHuTQrP5BdpCzIYBdekpmOrDwRfkmAD
+	qglLcpuMnA7KyZziF4hJCbmCcHDFhtJQLE9MFBVy1deKMzlr3xJN0qih5mV8SzbW5xF
+	f9utLC61nw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795882244;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:Feedback-ID;
+	bh=uRvGGzcjALe16WxJJ7rBA28TdsKxXMAvbrtcNWex5U4=;
+	b=PhVZ7C73kVFg3TZbrYKGPv/SCKY24jRFfOENrBtrs5AgOVSXKJClkbooq991Lz68
+	B8iVH7JJs/BoZP4pliMsTBU8eeKUDgjJB0okTs4+Fu4ueDRgUZ1hEVrO/eBIhjMyR94
+	qcmZPNZK/e0oSSOqf50Zk1GAkFu8kPVQUUEO9OEk=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=enproinc.live;
+	s=dkim; t=1795882244; h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=uRvGGzcjALe16WxJJ7rBA28TdsKxXMAvbrtcNWex5U4=;
+	b=gqmwUIeKEhjxtJ/iW0wPDy9yxhctuWKcLhlrasxluk7O8GWCt7A6pArekJJqBCad6N6eCT
+	V7QvNdhsPQc6tfuAvuJRzjxlJjq6rIEqW4PfmPePc+f5AdgHILAAUeCi5x+8n1dLcWwkE7
+	TYTJx8uol0gnoSCq7p+c41pXUR4SFuxoqLbAT9e5U+a5fhB/llG57x+D5cQzoe89Mwu4Hv
+	pJ+HRj6p2Qa6NypNoPkkeQAr2HDMdiIz2gnCQX4e8QirlympWJMyvklzMMfuOVvtF8QWP0
+	8OFFSnKXyacrKWdzTscxi4fVdY/NfqCxjfkiAzaWtBMnWk++YBmQGF2lxbtf1w==
+From: amanuelafeworktiku@enproinc.live
+To: info@oglww.com
+Subject: [BOND-2026-2134] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a222ec59b9-219a29a2-95c3-4720-ab26-aa0cd3d12768-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sat, 28 Nov 2026 16:10:44 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=:AmazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.6
+AntiSpam-RBL: 0
+X-SGantispam-id: a69c17320c99f6dc534b80810228fe1a
+X-AntiAbuse: ID - a69c17320c99f6dc534b80810228fe1a
+X-SGantispam-rep: "10/1m"
+Received-SPF: pass (instance-us-west1-1hd5.prod.antispam.mailspamprotection.com: domain of ses.enproinc.live designates 23.251.226.6 as permitted sender) client-ip=23.251.226.6; envelope-from=010f01a222ec59b9-219a29a2-95c3-4720-ab26-aa0cd3d12768-000000@ses.enproinc.live; helo=e226-6.smtp-out.us-east-2.amazonses.com;
+X-SPF-Result: instance-us-west1-1hd5.prod.antispam.mailspamprotection.com: domain of ses.enproinc.live designates 23.251.226.6 as permitted sender
+X-DKIM-Status: none /  / ses.enproinc.live /  /  / 
+X-DKIM-Status: pass /  / enproinc.live / enproinc.live /  / r4wjrqmvj7c7i3qqm3u5abt4binxyy4v
+X-DKIM-Status: fail / signature_incorrect / enproinc.live / enproinc.live /  / dkim
+X-ACL-Warn: DKIM check failed. The email has not been properly signed.
+X-DKIM-Status: pass /  / amazonses.com / amazonses.com /  / kra23psoka5qyyh6gdejiiuof3nluwuz
+Authentication-Results: incoming.instance-us-west1-1hd5.prod.antispam.mailspamprotection.com;
+	iprev=pass (e226-6.smtp-out.us-east-2.amazonses.com) smtp.remote-ip=23.251.226.6;
+	spf=pass smtp.mailfrom=ses.enproinc.live;
+	dkim=pass header.d=enproinc.live header.s=r4wjrqmvj7c7i3qqm3u5abt4binxyy4v header.a=rsa-sha256;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.a=rsa-sha256;
+	dkim=fail (signature did not verify; headers probably modified in transit)
+		 header.d=enproinc.live header.s=dkim header.a=rsa-sha256;
+	dmarc=pass header.from=enproinc.live;
+	arc=none
+X-Antispam-Scanned: incoming
+X-Antispam-Scan-Timestamp: 1795882249
+X-Antispam-Scan-Result: clean
+X-Antispam-Scan-Hash: fa5af83936870bcbb499dfa3df62cffa739df152
+
+Hello,
+
+I'm writing to ask whether your agency could quote a customs bond for Enpro L=
+LC. Details below per our client application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: Enpro LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2207391
+- Principal address: 833 S SPRING ST STE 200, LOS ANGELES, CA, 90014
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: AMANUEL AFEWORK TIKU (Organizer)
+- Contact email: amanuelafeworktiku@enproinc.live
+- Phone: 2097764668
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Happy to provide anything else you may need.
+
+Kind regards,
+AMANUEL AFEWORK TIKU
+Enpro LLC
+
+--1795882252-eximdsn-600098289--

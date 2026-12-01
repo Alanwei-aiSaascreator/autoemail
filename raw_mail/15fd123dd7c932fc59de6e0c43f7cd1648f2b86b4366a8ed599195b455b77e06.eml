@@ -1,0 +1,163 @@
+Return-Path: <>
+Delivered-To: amberfinster@syndaxpharmaceuticalsglobal.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id WCedJIZaDGtOlz0AQ1DlOA
+	(envelope-from <>)
+	for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sun, 29 Nov 2026 12:01:58 -0500
+X-Original-To: amberfinster@syndaxpharmaceuticalsglobal.online
+Received: from mail.lanicomcloud.net (net-ht01.lanicomcloud.net [70.60.61.144])
+	(using TLSv1.2 with cipher DHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 98E72117D28
+	for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sun, 29 Nov 2026 12:01:57 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=none;
+	dmarc=fail reason="No valid SPF, No valid DKIM" header.from=miamivalleyworldwide.com (policy=none);
+	spf=none (mail.pony-it.com: domain of mail.lanicomcloud.net has no SPF policy when checking 70.60.61.144) smtp.helo=mail.lanicomcloud.net
+ARC-Seal: i=1; a=rsa-sha256; d=syndaxpharmaceuticalsglobal.online;
+	s=dkim; cv=none; t=1795971717;
+	b=g+PxCICH/kTaPjDtkncgrHC+1u5/F9ggpeayctqOJ0X2VovxQZAXKiR25P2AnWWCFX4Zyx
+	HFQ+ZiV0yeMiAEWWKJtFFJoByuTIi+Sy7CjK9kpsv+FBPt2oGdbsvmTZcfN6t3EAYOHwdQ
+	e/96kxJAbLMWiJsB5I8MwHvZbrQTh2scBs3VhjcL08LTqRxHW5zuyjSlWgj+X9320vZToI
+	0VJhGKcjAaR1j7j9PSYARFrsm2d4XNhU5zQv/ZmWAaRuDG3QYMFElzR5KJZMYNFALoqDbq
+	1xpRgpUNW5YkoBuiC2AaR7vSxzSxx/hFL7cMxYWrHMo8TCC2V0NMxkg0MkzRqg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=syndaxpharmaceuticalsglobal.online; s=dkim; t=1795971717;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=DZREeuAIhqOnhhz4k1LjQwUCqMrRoZOPJ4O3Bd3TiVk=;
+	b=e4J2EMVeimWkmC03Cp0+BSsurUvrcNZhxRGrmSRFCiqogAeIcZc8QGA1rbhOaNBSTnhFfV
+	AFHmTsA/pOw0ZItINIBoAaM0PPAGYlioWz7S1EmXN7ETUbwmZtdEwkYB1GOTlLdF5dr8vo
+	23JdOnx0s7JudU0884b9j3R0fERdPYykvOI8sRZHt+gwKt6jFrGSKtA3y6dVa0GToSHMsX
+	A4fsOm3SOAtjwjAlouVxOj1SuwczuJ/kP+ouBQRVS5Go5432opYIeYfCCFwJtbaUhWkv8z
+	2TZXYbLTzq71zzxE1eCD8TofRqBSOCSdU/ZPtlxOunIlJfeG+p8lkdYDMdd87A==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=none;
+	dmarc=fail reason="No valid SPF, No valid DKIM" header.from=miamivalleyworldwide.com (policy=none);
+	spf=none (mail.pony-it.com: domain of mail.lanicomcloud.net has no SPF policy when checking 70.60.61.144) smtp.helo=mail.lanicomcloud.net
+Received: from NET-HT01.lanicomcloud.net ([fe80::44cf:2c49:6696:9ead%12]) by
+ NET-HT01.lanicomcloud.net ([fe80::44cf:2c49:6696:9ead%12]) with Microsoft
+ SMTP Server id 14.03.0513.000; Sun, 29 Nov 2026 12:01:54 -0500
+From: Sandy Duncan <sduncan@miamivalleyworldwide.com>
+To: "amberfinster@syndaxpharmaceuticalsglobal.online"
+	<amberfinster@syndaxpharmaceuticalsglobal.online>
+Subject: Automatic reply: [BOND-2026-3143] Inquiry - Continuous Customs Bond
+Thread-Topic: [BOND-2026-3143] Inquiry - Continuous Customs Bond
+Thread-Index: AQHdgCNVI0OiocTkzEK6rnW8HDWJDw==
+Date: Sun, 29 Nov 2026 17:01:54 +0000
+Message-ID: <e93632fdd1aa4a7f890baebb56bad07b@NET-HT01.lanicomcloud.net>
+References: <010f01a22841876f-73eae8ef-739b-41ed-8518-4b86941b1f91-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a22841876f-73eae8ef-739b-41ed-8518-4b86941b1f91-000000@us-east-2.amazonses.com>
+X-MS-Has-Attach:
+X-Auto-Response-Suppress: All
+X-MS-Exchange-Inbox-Rules-Loop: sduncan@miamivalleyworldwide.com
+X-MS-TNEF-Correlator:
+Content-Type: multipart/alternative;
+	boundary="_000_e93632fdd1aa4a7f890baebb56bad07bNETHT01lanicomcloudnet_"
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.2
+X-Spamd-Result: default: False [-4.34 / 15.00];
+	BAYES_HAM(-3.57)[94.73%];
+	IP_REPUTATION_HAM(-0.87)[asn: 63027(-0.25), country: US(-0.01), ip: 70.60.61.144(-0.62)];
+	ONCE_RECEIVED(0.20)[];
+	MIME_FROM_MX_GOOD(-0.10)[d273485a.ess.barracudanetworks.com];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	DMARC_POLICY_SOFTFAIL(0.10)[miamivalleyworldwide.com : No valid SPF, No valid DKIM,none];
+	MISSING_XM_UA(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	ASN(0.00)[asn:63027, ipnet:70.60.61.0/24, country:US];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	RCVD_COUNT_ONE(0.00)[1];
+	R_SPF_NA(0.00)[no SPF record];
+	ARC_NA(0.00)[];
+	TO_DN_EQ_ADDR_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[syndaxpharmaceuticalsglobal.online];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	R_DKIM_NA(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	ARC_SIGNED(0.00)[syndaxpharmaceuticalsglobal.online:s=dkim:i=1]
+X-Rspamd-Queue-Id: 98E72117D28
+
+--_000_e93632fdd1aa4a7f890baebb56bad07bNETHT01lanicomcloudnet_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+Sandy has retired from Miami Valley Worldwide.
+
+Please send all corresponce to Denise Shirk dshirk@miamivalleyworldwide.com
+
+
+--_000_e93632fdd1aa4a7f890baebb56bad07bNETHT01lanicomcloudnet_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:o=3D"urn:schemas-microsoft-com:office:office" xmlns:w=3D"urn:sc=
+hemas-microsoft-com:office:word" xmlns:m=3D"http://schemas.microsoft.com/of=
+fice/2004/12/omml" xmlns=3D"http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--=0A=
+/* Font Definitions */=0A=
+@font-face=0A=
+	{font-family:"Cambria Math";=0A=
+	panose-1:2 4 5 3 5 4 6 3 2 4;}=0A=
+@font-face=0A=
+	{font-family:Calibri;=0A=
+	panose-1:2 15 5 2 2 2 4 3 2 4;}=0A=
+@font-face=0A=
+	{font-family:"Segoe UI";=0A=
+	panose-1:2 11 5 2 4 2 4 2 2 3;}=0A=
+/* Style Definitions */=0A=
+p.MsoNormal, li.MsoNormal, div.MsoNormal=0A=
+	{margin:0in;=0A=
+	margin-bottom:.0001pt;=0A=
+	font-size:11.0pt;=0A=
+	font-family:"Calibri",sans-serif;}=0A=
+a:link, span.MsoHyperlink=0A=
+	{mso-style-priority:99;=0A=
+	color:#0563C1;=0A=
+	text-decoration:underline;}=0A=
+a:visited, span.MsoHyperlinkFollowed=0A=
+	{mso-style-priority:99;=0A=
+	color:#954F72;=0A=
+	text-decoration:underline;}=0A=
+span.EmailStyle17=0A=
+	{mso-style-type:personal-compose;=0A=
+	font-family:"Segoe UI",sans-serif;}=0A=
+.MsoChpDefault=0A=
+	{mso-style-type:export-only;=0A=
+	font-family:"Calibri",sans-serif;}=0A=
+@page WordSection1=0A=
+	{size:8.5in 11.0in;=0A=
+	margin:1.0in 1.0in 1.0in 1.0in;}=0A=
+div.WordSection1=0A=
+	{page:WordSection1;}=0A=
+--></style>
+</head>
+<body lang=3D"EN-US" link=3D"#0563C1" vlink=3D"#954F72">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:8.5pt;font-family:&quot;Segoe UI&quot;,sans-serif">Sandy has retired fro=
+m Miami Valley Worldwide.&nbsp;
+<o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:8.5pt;font-family:&quot;Segoe UI&quot;,sans-serif"><o:p>&nbsp;</o:p></sp=
+an></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:8.5pt;font-family:&quot;Segoe UI&quot;,sans-serif">Please send all corre=
+sponce to Denise Shirk dshirk@miamivalleyworldwide.com<o:p></o:p></span></p=
+>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:8.5pt;font-family:&quot;Segoe UI&quot;,sans-serif"><o:p>&nbsp;</o:p></sp=
+an></p>
+</div>
+</body>
+</html>
+
+--_000_e93632fdd1aa4a7f890baebb56bad07bNETHT01lanicomcloudnet_--

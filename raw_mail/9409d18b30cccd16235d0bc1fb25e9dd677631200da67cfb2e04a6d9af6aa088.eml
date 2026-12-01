@@ -1,0 +1,291 @@
+Return-Path: <shahbina10@gmail.com>
+Delivered-To: amberfinster@syndaxpharmaceuticalsglobal.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id MIy1OD4PC2vuQDkAQ1DlOA
+	(envelope-from <shahbina10@gmail.com>)
+	for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sat, 28 Nov 2026 12:28:30 -0500
+X-Original-To: amberfinster@syndaxpharmaceuticalsglobal.online
+Received: from mail-vs1-f43.google.com (mail-vs1-f43.google.com [209.85.217.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 216EB1153B9
+	for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sat, 28 Nov 2026 12:28:30 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=EdS9Mvy5;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (mail.pony-it.com: domain of shahbina10@gmail.com designates 209.85.217.43 as permitted sender) smtp.mailfrom=shahbina10@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=syndaxpharmaceuticalsglobal.online;
+	s=dkim; cv=pass; t=1795886910;
+	b=BuJdoHuIvV5p/Kx130f568W283uXCEZNz/iJId0J8v9LBYr1sthFLcDZ3oXDz19w3rtQ1b
+	Vu6XLwdVYQbr3ReWg6tkvNivqLwNcx7dxD9xfD5RvYxgnQMWEfBVww97tHszIT/4uny1yo
+	1II4dE41d1GoXXfge6DkUfuH7Ts4Iz5CYAsQP9H6QZYJxJ/cvy2W+l7+DYSjpMpeBEA1e+
+	iAf/+HYVP8e3uKSvCoHuM57Tz+KaUkSTal7MsHZiHR8XvY07NFuK3IMFWdNudyviXAFWdf
+	o8belwiGSY1h8abzGZY+f0/I5nB9MUC646spxfW4tvrcZMSyVkFxg65/AdM3AQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=syndaxpharmaceuticalsglobal.online; s=dkim; t=1795886910;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=5NrbZ1ewyu3QW5hwaGmCjGdS9O2cJ4mDti6fdb5vL5A=;
+	b=UO3tYtkVREzmDPE9q3SOVB7G4G2F27OVP4VrK3jZF8GpFZbcTRZYX2xsti1ICo6LT4XjX/
+	J5KZW5C5dYfRZTLn81+WFdDQD+Ul/1cTuDQz3mgYYEPppK5pzNb4U4gykzK3qxF0OH4cPm
+	3O7V6a0eaYlHpcrOiu8/aCmb0Aj0Is0ivjECMirKuhcRB0PENd2mbGfINz5PqoTWGO4NWp
+	WoyF2t9fB8MMs7VfV3MLVQdmwXrWhDW8YVdpmTlrwFWdmZ5TzxMt18ln9BWRoi5s00ooO1
+	r/injjfZNFlryqoOlHT932YNKM5GShVbEWDX0Cbo+1qy6SVJQ139ZRYs3QxRiw==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=EdS9Mvy5;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (mail.pony-it.com: domain of shahbina10@gmail.com designates 209.85.217.43 as permitted sender) smtp.mailfrom=shahbina10@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-vs1-f43.google.com with SMTP id ada2fe7eead31-7cc3eb09dd2so2935565137.2
+        for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sat, 28 Nov 2026 09:28:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795886909; cv=none;
+        d=google.com; s=arc-20260327;
+        b=R08DlAz/NLlX9ymI667NxKvjiXk8vWCMDzx5SVLd60Pl/xuS7h9bKIkdz/z6qRjDl/
+         RdO6g6llBM5s9gxprDK5+yH66BY1r2yQ9WK1hDZymtOngrq2geYhpByfrMKA4ZO2GfDa
+         rwdmmNC/1WQK3RjvslwGoVU4UmNGKkh8qPOoSa1YT7WVzUL8iBLoaaG2wuTlmHA6RpKe
+         CusBDBeD0Gr7TEr/pMKK1xJk13R9QnYq5BkkHwaMqKTARaukT4fSxKokqOnQkisashG5
+         mxVQWE/jgND5chhtUzBHqI4Pyx7kIBeJ+9copLDdRous62fNdbD62xIKee1V9Z5jsgCB
+         LZDA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=5NrbZ1ewyu3QW5hwaGmCjGdS9O2cJ4mDti6fdb5vL5A=;
+        fh=SRC4qzUjzIxp9BE1rJgpGkyKln1YPpuUo/eNk+2LAVc=;
+        b=J7axhBsGdv1OejtqXEsUZQxGnjsVArIy6H0u1So0Mg6Z9A6XM97Tw6Ve/TQN6D8iBq
+         3qxwwFnCEZe+uhZK4L6YCIl982fnLIYLmJNBkzS0VAgaaFzoEcFEhRdmqL71XTqm9y5S
+         uVM0GTmlPOq+LKdAStZQT06xdTcqmkLZernP9XZUJ2bg5dfsV/bXE5XkxACUf0WS1mES
+         qLS+XkMFiz/1S0QxqacmzSKvAJYcLn/p4lf46xSebZoGs3FltkUKRo7DQzjB/sPGdY/r
+         dH4wyQdJBYrl7PTOsmlGYwe7HBpx4xK1KGeC6dfbARsiXMvOEGKcW0Lu+JBOvwUnDBji
+         np5w==;
+        darn=syndaxpharmaceuticalsglobal.online
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795886909; x=1796491709; darn=syndaxpharmaceuticalsglobal.online;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5NrbZ1ewyu3QW5hwaGmCjGdS9O2cJ4mDti6fdb5vL5A=;
+        b=EdS9Mvy5sJnZD3K7D5mGf9e9m8009qd3hv/BTzgSsZ4ormb16besYdzfYUh01/4uQS
+         ISrn3KfsAi9eZxkNsivOHuU3wgQFFY5kXBatiTbSTxPfe9c+q9JEleR6iDusn7FzoBdM
+         B67/h7g0+1meg+VhL5vKHFr2FyCBjmioegv6weXjbdtbghJ7POTwLo2He1aZYeRlNaGA
+         AIYVTh0efMd69ZNwzOEKa2YJa7Gf5oapWKf7lAj1DQbEOin6IukwX4IjVOHnSQSgFqPW
+         EWiGIfbdwweJnlLsHeLm3H5SZQd+9AZgk9SZNi0877yHFqgcvIOm4ZX5Y6EyECqcb4Y6
+         Bu4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795886909; x=1796491709;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5NrbZ1ewyu3QW5hwaGmCjGdS9O2cJ4mDti6fdb5vL5A=;
+        b=S+zYdgb0EsbzcSpkZXFZQcfVz+2w69t4z2MY3G5n8HjLDFE3Stayl3lxplap0B8GaR
+         ZEU7laHwLM/b2NhAQoZZCdEcE+VX5YC5sGdn9UqE/Sc/KK9zkm5rjA92kl63PMe5Xpy4
+         uX2J7cfYtj6hpe/r5wpxyhOWsCDigU+VYP6q4DKzApP0I8fUvs9w/nXk7EUtIz2bz7zb
+         +oTLH6Hk6QXar+zLxjVQJ4NKca/4j9N/WOs0RjFyMraZMYS4MW44Blyfp/bMjCinXStN
+         jN04WcUFSaQvlgjMN0NDA6rJqZ4BG49KvrHqiwoTqMg4hs9a5TAtRSZApAcCfewUo+Vm
+         Zkhg==
+X-Gm-Message-State: APuU4Z8wm/4QIvo6p9YZDDbZTVWS1zkcyOI6LZOvmHOpBH78+1EJ/GlZ
+	Z4YMLza3cspUfQqCox+c1qCXekD+SOXvfOC2vURwol0hwmcp5a5HfMEq7qP8w285B4Czvnr9fPz
+	460OsbtDXSCv6Fh0zVzBJdqn3vSSE7BRafYiW
+X-Gm-Gg: AZFdTZdxuG1Jjlrc1Dd+4Jq1ltHYO8IwPaTK407NnTfQKnuAKdMXiqH9Ne5dHLgDhzu
+	oNTdCLlzQ0F0jzbc4qggVlg6m4hMlcb1/vJaEAlvF1uOEu6X5Y/3yT0n3g9Ginvt1dY317lse/P
+	ecSjzw0mY4QxHgbk21x02YFEwkCI0j7Pv34Se0d5sYoHk81TisX8JyA/i1etem7OjG3HWen9Cf1
+	iroj3HnAogFQgCiu8u5zogdJWGu3BlGpJGr0r1zLZJ5xAEFRAmFl3IbgzuLafIOh9q7T2TlNQbP
+	IjwJWr7ohCLQLF/iJXq88q7ABh9RcRCZ58x8TJAzlpAPVped+Q67pXJeoSCz9ArDcDwerTRmI05
+	dPf9T5sUvsV8gQyt70anqS1NffCiJpU5BLfoylQGHq8tZtPq+/lKaXM9deL3ZrHWSLmoQ
+X-Received: by 2002:a05:6102:160b:b0:7cc:9d82:61e2 with SMTP id
+ ada2fe7eead31-7d739696e23mr16299992137.13.1795886909223; Sat, 28 Nov 2026
+ 09:28:29 -0800 (PST)
+MIME-Version: 1.0
+References: <010f01a2232808ce-64e55526-6c38-4f4f-a08c-62c3931beae6-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a2232808ce-64e55526-6c38-4f4f-a08c-62c3931beae6-000000@us-east-2.amazonses.com>
+From: Bina Shah <shahbina10@gmail.com>
+Date: Sat, 28 Nov 2026 11:27:52 -0600
+X-Gm-Features: Aa3M54qm_W8i6cGBm6OUyZn2YSrcRJLnQrvu2lXA4P4auRSOgSSvf7uTHrS5i6Y
+Message-ID: <CAJmjAee=fBNSTWGc9pCM8jGT1SqR0Y5JwSiWz1uxfwtNA3s-zA@mail.gmail.com>
+Subject: Re: [BOND-2026-2449] Inquiry - Continuous Customs Bond
+To: amberfinster@syndaxpharmaceuticalsglobal.online
+Content-Type: multipart/alternative; boundary="00000000000047f9e806615981ef"
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-0.96 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[syndaxpharmaceuticalsglobal.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-0.26)[asn: 15169(-0.25), country: US(-0.01), ip: 209.85.217.43(0.00)];
+	MX_GOOD(-0.10)[gmail-smtp-in.l.google.com];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	URIBL_BLOCKED(0.00)[syndaxpharmaceuticalsglobal.online:email,advanceimportexport.com:url,advanceimportexport.com:email,mail.gmail.com:mid,mail-vs1-f43.google.com:rdns,mail-vs1-f43.google.com:helo];
+	RCVD_TLS_LAST(0.00)[];
+	R_DKIM_ALLOW(0.00)[gmail.com:s=20260707];
+	FREEMAIL_ENVFROM(0.00)[gmail.com];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_FROM(0.00)[gmail.com];
+	ARC_SIGNED(0.00)[syndaxpharmaceuticalsglobal.online:s=dkim:i=2];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCPT_MAILCOW_DOMAIN(0.00)[syndaxpharmaceuticalsglobal.online];
+	DMARC_POLICY_ALLOW(0.00)[gmail.com,none];
+	DKIM_TRACE(0.00)[gmail.com:+];
+	PREVIOUSLY_DELIVERED(0.00)[amberfinster@syndaxpharmaceuticalsglobal.online];
+	MID_RHS_MATCH_FROMTLD(0.00)[];
+	TO_DN_NONE(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[209.85.217.43:from];
+	RWL_MAILSPIKE_POSSIBLE(0.00)[209.85.217.43:from];
+	ARC_ALLOW(0.00)[google.com:s=arc-20260327:i=1];
+	MISSING_XM_UA(0.00)[];
+	R_SPF_ALLOW(0.00)[+ip4:209.85.128.0/17];
+	RCVD_COUNT_ONE(0.00)[1];
+	ASN(0.00)[asn:15169, ipnet:209.85.128.0/17, country:US];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim]
+X-Rspamd-Queue-Id: 216EB1153B9
+
+--00000000000047f9e806615981ef
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello Amber
+
+As a pharmaceutical company, I am surprised that 5106 is not filed with US
+Customs, and you just registered in state of CA
+Is there any reason?
+
+
+
+
+
+*Thank you & Best Regards,*
+*Bina Shah*
+*Advance Customs Broker & Logistics, Inc*
+www.advanceimportexport.com
+info@advanceimportexport.com
+shahbina10@gmail.com
+*630 965 4311*
+
+
+On Sat, Nov 28, 2026 at 11:15=E2=80=AFAM
+<amberfinster@syndaxpharmaceuticalsglobal.online> wrote:
+
+> Hi there,
+>
+> Syndax Pharmaceuticals LLC is shopping for a customs bond at the moment,
+> and your agency came up on our list. Could you send us a quote? Details
+> below per our client application:
+>
+> 01 / BOND REQUEST
+> - Service requested: New bond
+> - Bond coverage: Continuous Customs Bond
+> - Activity code: 1 - Importer
+> - Requested bond limit: USD 50,000
+>
+> 02 / LEGAL ENTITY & IMPORTER ID
+> - Exact legal entity: Syndax Pharmaceuticals LLC
+> - Entity type: LLC
+> - State of formation: CA
+> - EIN: 43-2141512
+> - Principal address: 3061 WATERLOO RD, STOCKTON, CA, 95205
+> <https://www.google.com/maps/search/3061+WATERLOO+RD,+STOCKTON,+CA,+95205=
+?entry=3Dgmail&source=3Dg>
+>
+> 03 / CONTACTS & AUTHORIZED SIGNER
+> - Authorized signer: AMBER RENE FINSTER (Organizer)
+> - Contact email: amberfinster@syndaxpharmaceuticalsglobal.online
+> - Phone: 15599430295 <(559)%20943-0295>
+>
+> Please reply with:
+> 1. Your price for this bond and the estimated processing time
+> 2. Your application requirements / intake checklist (entity & importer ID=
+,
+> contacts & owners, merchandise & trade profile, customs operations, bond
+> history & compliance, and AD/CVD schedule if applicable)
+> 3. Documents you need from us - we have Articles of Formation, IRS EIN
+> letter (CP575), W-9 and principal ID available
+>
+> Let us know if you have any questions in the meantime.
+>
+> Best regards,
+> AMBER RENE FINSTER
+> Syndax Pharmaceuticals LLC
+>
+
+--00000000000047f9e806615981ef
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div><br clear=3D"all"></div><div><div class=3D"gmail_defa=
+ult" style=3D"font-size:large;color:rgb(0,0,0)">Hello Amber</div><div class=
+=3D"gmail_default" style=3D"font-size:large;color:rgb(0,0,0)"><br></div><di=
+v class=3D"gmail_default" style=3D"font-size:large;color:rgb(0,0,0)">As a p=
+harmaceutical company, I am surprised that 5106 is not filed with US Custom=
+s, and you just registered in state of CA=C2=A0</div><div class=3D"gmail_de=
+fault" style=3D"font-size:large;color:rgb(0,0,0)">Is there any reason?=C2=
+=A0</div><div class=3D"gmail_default" style=3D"font-size:large;color:rgb(0,=
+0,0)"><br></div></div><div><div dir=3D"ltr" class=3D"gmail_signature" data-=
+smartmail=3D"gmail_signature"><div dir=3D"ltr"><div><div dir=3D"ltr"><div><=
+div dir=3D"ltr"><div><div dir=3D"ltr"><div><div><br></div><div><br></div><d=
+iv><br></div><div dir=3D"ltr"><span style=3D"background-color:rgb(255,255,2=
+55)"><font color=3D"#38761d"><b><br></b></font></span></div><div dir=3D"ltr=
+"><span style=3D"background-color:rgb(255,255,255)"><font color=3D"#38761d"=
+><b>Thank you &amp; Best Regards,</b></font></span><div><span style=3D"back=
+ground-color:rgb(255,255,255)"><font color=3D"#38761d"><b>Bina Shah</b></fo=
+nt></span></div><div><font style=3D"background-color:rgb(255,255,255)" colo=
+r=3D"#38761d"><b>Advance Customs Broker &amp; Logistics, Inc</b></font></di=
+v><div><a href=3D"http://www.advanceimportexport.com" target=3D"_blank"><fo=
+nt color=3D"#3d85c6">www.advanceimportexport.com</font></a></div><div><a hr=
+ef=3D"mailto:info@advanceimportexport.com" target=3D"_blank"><font color=3D=
+"#3d85c6">info@advanceimportexport.com</font></a></div><div><a href=3D"mail=
+to:shahbina10@gmail.com" target=3D"_blank"><font color=3D"#3d85c6">shahbina=
+10@gmail.com</font></a></div><div><b><font color=3D"#6aa84f">630 965 4311</=
+font></b></div></div></div></div></div></div></div></div></div></div></div>=
+</div><br></div><br><div class=3D"gmail_quote gmail_quote_container"><div d=
+ir=3D"ltr" class=3D"gmail_attr">On Sat, Nov 28, 2026 at 11:15=E2=80=AFAM &l=
+t;amberfinster@syndaxpharmaceuticalsglobal.online&gt; wrote:<br></div><bloc=
+kquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:=
+1px solid rgb(204,204,204);padding-left:1ex">Hi there,<br>
+<br>
+Syndax Pharmaceuticals LLC is shopping for a customs bond at the moment, an=
+d your agency came up on our list. Could you send us a quote? Details below=
+ per our client application:<br>
+<br>
+01 / BOND REQUEST<br>
+- Service requested: New bond<br>
+- Bond coverage: Continuous Customs Bond<br>
+- Activity code: 1 - Importer<br>
+- Requested bond limit: USD 50,000<br>
+<br>
+02 / LEGAL ENTITY &amp; IMPORTER ID<br>
+- Exact legal entity: Syndax Pharmaceuticals LLC<br>
+- Entity type: LLC<br>
+- State of formation: CA<br>
+- EIN: 43-2141512<br>
+- Principal address: <a href=3D"https://www.google.com/maps/search/3061+WAT=
+ERLOO+RD,+STOCKTON,+CA,+95205?entry=3Dgmail&amp;source=3Dg">3061 WATERLOO R=
+D, STOCKTON, CA, 95205</a><br>
+<br>
+03 / CONTACTS &amp; AUTHORIZED SIGNER<br>
+- Authorized signer: AMBER RENE FINSTER (Organizer)<br>
+- Contact email: amberfinster@syndaxpharmaceuticalsglobal.online<br>
+- Phone: <a href=3D"tel:(559)%20943-0295" value=3D"+15599430295" target=3D"=
+_blank">15599430295</a><br>
+<br>
+Please reply with:<br>
+1. Your price for this bond and the estimated processing time<br>
+2. Your application requirements / intake checklist (entity &amp; importer =
+ID, contacts &amp; owners, merchandise &amp; trade profile, customs operati=
+ons, bond history &amp; compliance, and AD/CVD schedule if applicable)<br>
+3. Documents you need from us - we have Articles of Formation, IRS EIN lett=
+er (CP575), W-9 and principal ID available<br>
+<br>
+Let us know if you have any questions in the meantime.<br>
+<br>
+Best regards,<br>
+AMBER RENE FINSTER<br>
+Syndax Pharmaceuticals LLC<br>
+</blockquote></div>
+
+--00000000000047f9e806615981ef--

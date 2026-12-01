@@ -1,0 +1,245 @@
+Return-Path: <ryan@crcustomsbrokers.com>
+Delivered-To: cynthiabulleck@jatendofoods.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id 6BKZL1+XDGvIXBMAQ1DlOA
+	(envelope-from <ryan@crcustomsbrokers.com>)
+	for <cynthiabulleck@jatendofoods.online>; Sun, 29 Nov 2026 16:21:35 -0500
+X-Original-To: cynthiabulleck@jatendofoods.online
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id E172B117DF8
+	for <cynthiabulleck@jatendofoods.online>; Sun, 29 Nov 2026 16:21:34 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=crcustomsbrokers.com header.s=google header.b=D6czDY+t;
+	dmarc=none;
+	spf=pass (mail.pony-it.com: domain of ryan@crcustomsbrokers.com designates 209.85.219.51 as permitted sender) smtp.mailfrom=ryan@crcustomsbrokers.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=jatendofoods.online; s=dkim; cv=pass;
+	t=1795987295;
+	b=UQbjm1NOHcU+dAghAwyzIc/hutmk+/hvinSVl2C9l2t2xg2LFGzjIy4c0C02SkK7LQa4Id
+	afAEBQpYJwPeTAfaFfzjvEmevsuno/zZEEeQutNYqBdpwlnXBT5vuuzftFp2CG74SEKZ2F
+	a1N18vOyWyxNc6T9IPXzjar3rmbbf4PJjIFtGbzqeDvO8PItXKdE7JCgh2EYf0Cg65/hJk
+	luExISiaVdMNUViHOihDYDDeQb6OLLrSVRaIAgqYSF21K6Id+Oy9FyMNQiKK8WO+3p6/N5
+	kKH1GMoKZAwWUXTsyV/Lg9ed1kMQL2tHzR3E5MR73EF2eQwyRG9B7YNyc/7p8w==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=jatendofoods.online; s=dkim; t=1795987295;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=n6XSYeLBssNT2mjMbh6BX5ji5xkpsI7nlXY/zREWR2s=;
+	b=iU+MjaLebwuAdWO9hvDTqE1HtvKRMNrGccEv2UQt1+znWo9wvDHcDb1b+PEAFaG7xSl8bT
+	k2lNMiGBjr8SHsQyWenUMaAs92//GUf9RFFdiYtuyka0FIt3/0qcp9Zbm4FAjKOZRGUq0a
+	PoPnnLRFIHyX6EGlFtG7y8DqPt7f3+l7p9ZMGauXINc/EwUW4Dhn1aJ3TGIS8FsuGvtpzw
+	KYqL+Oh6ejMTm+TMqmkAz/PhvGPn9aOr1wUPnDtiFiTgfzVtGngtTa28PrrGNkVu91U/Ey
+	qc2tl9gyp4SrefXp50OzPVCLt/yy9ofCGMnUbaKCxF2wJB8Ii3df4ZeylIWSYg==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=crcustomsbrokers.com header.s=google header.b=D6czDY+t;
+	dmarc=none;
+	spf=pass (mail.pony-it.com: domain of ryan@crcustomsbrokers.com designates 209.85.219.51 as permitted sender) smtp.mailfrom=ryan@crcustomsbrokers.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-91c847584b8so104647486d6.0
+        for <cynthiabulleck@jatendofoods.online>; Sun, 29 Nov 2026 13:21:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795987294; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PzDoYBS5LnirfnIsqA+efgcPyibY8Vt4PhB4ze1iTb+UGPp6y7BcibDS6xBaGEbj3N
+         ZI63Z2hldJ570V4i5A7xn6REPHdW4BcU3Zc1t/u61G46LwZyS5L+Vd27Qyc3T66JLxEd
+         +Uwtg6T+VuGV/kAPCvfMSw7Am8nWAWx/m2t0W2yDwN7hx5j655kid32FaEel5NirRamz
+         ZzxqYX5zx7L88JeDmU0MZCxVfsybSI90WEEinwIbUBA+vC21obDx8M7gwDONVqojeSix
+         SvdA8arADrsjeOy839MQA010fAhF5dyhz0rjcXETEIoqKzSjXpuZLyJQt8Wt2BmezG9E
+         B23Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:from
+         :mime-version:dkim-signature;
+        bh=n6XSYeLBssNT2mjMbh6BX5ji5xkpsI7nlXY/zREWR2s=;
+        fh=yEB3CugYdJ9GnO9z7cj2wLCKu9K5fZChgn26Ifpd/44=;
+        b=ixLaZsi9rRj9Yd0ryIbb+Ukua/vhYIQKTndlLtecxJONoQeBjwMPUPVvjA+3IdJ9Cz
+         NkYeG+EWU1n6TxOKJWBLLgGQYj9BpRy0yb/vnrrqKwU9UvTQKk8JIDf3beopMcn66IYF
+         Snt/f3nfyrF9G7dYRGL7FJbsZa5imbkY5+na3sDPxgRiNBLhXlLxrIb9uua8sZ+7G0qM
+         OgbSlzSL7mHQn1PKwX6/EtdrQ26iqFwWp19zuN3mxYFLy34lHWXQOcF9VtXSWmrh5l0a
+         sTdCyaKRUBWXGk0yVHtyqRerUsU5pzQsvYAzvRg7R7VSg0T2CKbxtKICPCGr+x13e7+N
+         HuMA==;
+        darn=jatendofoods.online
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=crcustomsbrokers.com; s=google; t=1795987294; x=1796592094; darn=jatendofoods.online;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=n6XSYeLBssNT2mjMbh6BX5ji5xkpsI7nlXY/zREWR2s=;
+        b=D6czDY+tIfkdKQVjRN7rJdS2syV5IHhj5cuS+cxUUsgwiEekWMnPCW1WwovQa0IyFW
+         B4I4hq2xtkciQVGtTZDph8pDcpDopIaSVFcNDmzM0UpFDbROlR6IXanpz94MNxN1W2xe
+         RTbp0z371OPGQnoPuHmbWnunKsgvp7EJGOywog/3Mvw9ydYxa0hUtFCyp8nkP4J/+1IF
+         7DEhbClwoigIuT/GbvrcgtF8KxEO6eWsX7s0cDQOEL94C/0OxnSB5fqu4DVJYVNdItJe
+         YvFoW4U0Lb3vQnB6bYGODlWH//TEofWT48kdXyLx32979MQFKeL55t+yrv9igIO/zY9t
+         gtZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795987294; x=1796592094;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=n6XSYeLBssNT2mjMbh6BX5ji5xkpsI7nlXY/zREWR2s=;
+        b=O4LmMyPhkAWHXPN6bsvIFw3yG+0icBjyb8yU2ZlZa580+voXtg5rBhsRPwTNROeXsd
+         TnVLPEoj2FabJzMNBExlvNqfqYsgFeAr9m7dsO0QnojYAf0sZC+xsK/Ul7mA8RSFd3ds
+         WN0iKj8BNSF4nK1PnU/uMrqGc5xtuHA3XSxR7iuLDQTBRy+y2fAxIMXzYxkaCT8ZUKeh
+         TtK+0Oez0+hkw4CVqIPFX63Ne/xEd6IiCA2zQEjl9k2hOZDzZ7FexMSYYwB/5ZWvJZ/C
+         E32CmFR+PiR2hQSOoj+M5PFaxZTULjyhiVi+YISLbeamcS8FEwShYgxe3ToyiMTy6DJ1
+         gORA==
+X-Gm-Message-State: APuU4Z96lSnEwEndUKmpaTZn3XDxhZvPe+5WEyRD/Kr+bUG2kRcuz5js
+	G0fOmZPpMjQnEQiCvT7PnaE9cbRs+JukN7A5IEDHBMICNZ7EFOGyIl91U/5722sQJZMVD6OOgcL
+	/Bd6u9gImJJ3peEibFRdDVLauxVgaFrj+bKu5o+PeYgJ1RC6wW8Qz
+X-Gm-Gg: AZFdTZdgjmWEcFuQR4gL8uI5ykL+sV6OA9daMIf8tZx5fgng4gcW+p0ao6vr4Ka5QBw
+	QqWwqJlrdaitOycf882aH2uKx91PeE0EBePLmKcq5p60Ykr8lIbudjMcX0kuku2KWAamGhaxi79
+	SrgpRVqHb7iIhiqtJA/uIOzma/JxUxFrOWdG5TW1TUudvDWkQlt1hH8e0sWN9xs0Cmxqvfqx3h0
+	g1dmJY8epcZSFFvJkgn06TzNbZUIMY9slNwRngeGV5ht0QgGqdqtSZ0oxdKAJRPHWvwEyN6s1Nh
+	xBPisdJHZ1am7kUvcBiXUVtPEdy2V+VtAacpKNMCqCdGdR9/lamBnMguZseXGpzqKjaVghOvSn3
+	pBlXUQz0h6K4yzcvdfWyB90aULuya+ocbQ/Q=
+X-Received: by 2002:a05:6214:1d03:b0:91e:972b:ad99 with SMTP id
+ 6a1803df08f44-9212e0ff1d1mr593783266d6.25.1795987294179; Sun, 29 Nov 2026
+ 13:21:34 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 29 Nov 2026 16:21:32 -0500
+MIME-Version: 1.0
+From: assistant@crcustomsbrokers.com
+In-Reply-To: <010f01a22354f3ba-56fd1cc9-9367-4363-a41d-274ac73d106f-000000@us-east-2.amazonses.com>
+References: <010f01a22354f3ba-56fd1cc9-9367-4363-a41d-274ac73d106f-000000@us-east-2.amazonses.com>
+Date: Sun, 29 Nov 2026 16:21:32 -0500
+X-Gm-Features: Aa3M54qwqTb1tnBAPlU67UAb4AHTyrRFS8boqBv973LbIW36XxeaP5xryabH_Xk
+Message-ID: <CAAXE1E0U6KLTy3Vq3teoFVXiV0JFn9HwT3MbBu_x-iLgcU0N=A@mail.gmail.com>
+Subject: Re: [BOND-2026-2705] Inquiry - Continuous Customs Bond
+To: cynthiabulleck@jatendofoods.online
+Cc: office@crcustomsbrokers.com
+Content-Type: multipart/alternative; boundary="000000000000b0e59a066170e03d"
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-0.67 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[jatendofoods.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	FORGED_SENDER(0.30)[assistant@crcustomsbrokers.com,ryan@crcustomsbrokers.com];
+	IP_REPUTATION_HAM(-0.27)[asn: 15169(-0.26), country: US(-0.01), ip: 209.85.219.51(0.00)];
+	MX_GOOD(-0.10)[aspmx.l.google.com];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	R_DKIM_ALLOW(0.00)[crcustomsbrokers.com:s=google];
+	RCVD_TLS_LAST(0.00)[];
+	DMARC_NA(0.00)[crcustomsbrokers.com];
+	TO_DN_NONE(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[jatendofoods.online];
+	RCPT_COUNT_TWO(0.00)[2];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	FROM_NEQ_ENVFROM(0.00)[assistant@crcustomsbrokers.com,ryan@crcustomsbrokers.com];
+	DKIM_TRACE(0.00)[crcustomsbrokers.com:+];
+	ARC_SIGNED(0.00)[jatendofoods.online:s=dkim:i=2];
+	RWL_MAILSPIKE_POSSIBLE(0.00)[209.85.219.51:from];
+	PREVIOUSLY_DELIVERED(0.00)[cynthiabulleck@jatendofoods.online];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	R_SPF_ALLOW(0.00)[+ip4:209.85.128.0/17:c];
+	ASN(0.00)[asn:15169, ipnet:209.85.128.0/17, country:US];
+	ARC_ALLOW(0.00)[google.com:s=arc-20260327:i=1];
+	MISSING_XM_UA(0.00)[];
+	FROM_NO_DN(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[209.85.219.51:from]
+X-Rspamd-Queue-Id: E172B117DF8
+
+--000000000000b0e59a066170e03d
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Cynthia,
+
+Thank you for reaching out. Our fee for preparing the continuous customs
+bond application and submitting the documents is $600.
+
+We=E2=80=99ll need a signed customs power of attorney, your articles of for=
+mation,
+IRS EIN confirmation, Form W-9, and a copy of the authorized signer=E2=80=
+=99s ID.
+Please upload these through DocuSign once we send the invitation. Do not
+send them by email.
+
+Before we send the invitation, please reply with your state business
+registration number and a publicly listed company contact we can use to
+verify the authorized signer. Please also tell us what you plan to import,
+the countries of origin, and your estimated annual import value.
+
+Thank you,
+C & R Customs Brokerage
+
+
+On Sat, 28 Nov 2026 18:04:59 +0000, cynthiabulleck@jatendofoods.online
+wrote:
+
+Hi there, JA Tendo Foods LLC is shopping for a customs bond at the moment,
+and your agency came up on our list. Could you send us a quote? Details
+below per our client application: 01 / BOND REQUEST - Service requested:
+New bond - Bond coverage: Continuous Customs Bond - Activity code: 1 -
+Importer - Requested bond limit: USD 50,000 02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: JA Tendo Foods LLC - Entity type: LLC - State of
+formation: CA - EIN: 43-2417637 - Principal address: 7273 MURRAY DR STE 3,
+STOCKTON, CA, 95210 03 / CONTACTS & AUTHORIZED SIGNER - Authorized signer:
+CYNTHIA MARIE BULLECK (Organizer) - Contact email:
+cynthiabulleck@jatendofoods.online - Phone: 16505378868 Please reply with:
+1. Your price for this bond and the estimated processing time 2. Your
+application requirements / intake checklist (entity & importer ID, contacts
+& owners, merchandise & trade profile, customs operations, bond history &
+compliance, and AD/CVD schedule if applicable) 3. Documents you need from
+us - we have Articles of Formation, IRS EIN letter (CP575), W-9 and
+principal ID available Kind regards, CYNTHIA MARIE BULLECK JA Tendo Foods
+LLC
+
+--000000000000b0e59a066170e03d
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<p>Hi Cynthia,</p><p>Thank you for reaching out. Our fee for preparing the =
+continuous customs bond application and submitting the documents is $600.</=
+p><p>We=E2=80=99ll need a signed customs power of attorney, your articles o=
+f formation, IRS EIN confirmation, Form W-9, and a copy of the authorized s=
+igner=E2=80=99s ID. Please upload these through DocuSign once we send the i=
+nvitation. Do not send them by email.</p><p>Before we send the invitation, =
+please reply with your state business registration number and a publicly li=
+sted company contact we can use to verify the authorized signer. Please als=
+o tell us what you plan to import, the countries of origin, and your estima=
+ted annual import value.</p><p>Thank you,<br>C &amp; R Customs Brokerage</p=
+><br><br><div class=3D"gmail_quote">On Sat, 28 Nov 2026 18:04:59 +0000, cyn=
+thiabulleck@jatendofoods.online wrote:<br><blockquote><div style=3D"white-s=
+pace:pre-wrap">Hi there,
+
+JA Tendo Foods LLC is shopping for a customs bond at the moment, and your a=
+gency came up on our list. Could you send us a quote? Details below per our=
+ client application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY &amp; IMPORTER ID
+- Exact legal entity: JA Tendo Foods LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2417637
+- Principal address: 7273 MURRAY DR STE 3, STOCKTON, CA, 95210
+
+03 / CONTACTS &amp; AUTHORIZED SIGNER
+- Authorized signer: CYNTHIA MARIE BULLECK (Organizer)
+- Contact email: cynthiabulleck@jatendofoods.online
+- Phone: 16505378868
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity &amp; importer =
+ID, contacts &amp; owners, merchandise &amp; trade profile, customs operati=
+ons, bond history &amp; compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN lett=
+er (CP575), W-9 and principal ID available
+
+Kind regards,
+CYNTHIA MARIE BULLECK
+JA Tendo Foods LLC</div></blockquote></div>
+
+--000000000000b0e59a066170e03d--

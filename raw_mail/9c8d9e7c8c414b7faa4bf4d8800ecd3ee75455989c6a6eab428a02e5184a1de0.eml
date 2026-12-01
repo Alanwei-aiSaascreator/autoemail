@@ -1,0 +1,248 @@
+Return-Path: <services@jvrcinsurance.com>
+Delivered-To: amanuelafeworktiku@enproinc.live
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id +AWpEvflDWsW6DwAQ1DlOA
+	(envelope-from <services@jvrcinsurance.com>)
+	for <amanuelafeworktiku@enproinc.live>; Mon, 30 Nov 2026 16:09:11 -0500
+X-Original-To: amanuelafeworktiku@enproinc.live
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 015221180FA
+	for <amanuelafeworktiku@enproinc.live>; Mon, 30 Nov 2026 16:09:09 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=jvrcinsurance.com header.s=google header.b=AjnWTH3n;
+	spf=pass (mail.pony-it.com: domain of services@jvrcinsurance.com designates 209.85.167.53 as permitted sender) smtp.mailfrom=services@jvrcinsurance.com;
+	dmarc=pass (policy=quarantine) header.from=jvrcinsurance.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=enproinc.live; s=dkim; cv=pass; t=1796072951;
+	b=L0Pz074q0YF2LnSChXHgektECVYlNnHrvjNlj/DmRQksoktUSrJeSAX3tuPVnU/RAxi1gy
+	JQToxg6KA3s2E3XT/bUta7HHAxTydW2KOT30JvAJU+hu4u7i+SNsiX6YfebGmb6hGLY2ox
+	Lzf+q9b8H3Msl2SIjODjfGai5N0t8dGxu5aHyW/W/rMTFiRJ/2imy/JsX0mFZ+RKqLTQky
+	doAPk+QorANVe/+WYHimoEtHnVOBsvYKw95HrnZZ5HV1nzmS42ly1RlRGX6jL2LxTwrUIl
+	iQoXXrtZnDgerwmET92LQzpa/tvu9Nk2zP7pHWatpZMqcb1A0cP7r8yA+/+Rfw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=enproinc.live;
+	s=dkim; t=1796072951;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=Jvjo2eyvpSQ6QIrxngp9er9RTv0TyLjziuhfVNYigqE=;
+	b=XRRSUFuikNv+DD2WhLwZ3Vq/S6mP923oA3bOymbNEbfURsbGrSgF6uj33nkTEAyS4VqkdK
+	Cd7Y06acq/d2q4dUKFps4YbA24a6QENrpM/3MvPz0XGFhIEeyW0+LG0uuB2zyJtx1KFib5
+	TvjhJ4koZc9oYs9Z2PRoTbKvyk0tFwHP88id0LqgrHig20QApbNA1B4aNDAeAuPbEZabBO
+	M6HZbSwa93zJrIqe/74odiYh5jRVSjD11b7yZ782w9oEGtlVaFKVScbX1KnxAyQpQBhhex
+	xa/cQE4lkJ9vgFLEHyUum0Xo4PmLojdeGBTlfEry39B58wCdZtYWLQi3uNNQzw==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=jvrcinsurance.com header.s=google header.b=AjnWTH3n;
+	spf=pass (mail.pony-it.com: domain of services@jvrcinsurance.com designates 209.85.167.53 as permitted sender) smtp.mailfrom=services@jvrcinsurance.com;
+	dmarc=pass (policy=quarantine) header.from=jvrcinsurance.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c158c4c15fso12588963e87.1
+        for <amanuelafeworktiku@enproinc.live>; Mon, 30 Nov 2026 13:09:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796072948; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YKkJxDMWTrEbzSJLEIpHCfxmcoJxHeiuFBBItd56MIF+LycZnrNNf9/hjSlhDaYXvW
+         +wAFonBUzBFtBsrl/tmOWQovQ5rHYnwFrhb0Q2TSUz5uO7pPLa0KQ1Bf3tja61IyqEuN
+         /WEXG53DaowAAyvUrsafaw50yY6cGAGukX7ZS+hyQQc9SRQVEVRcS1Ts60TDaZAGsldY
+         ZrkcEG+QhCXbUGtHdx1gH52PwjKI+zMJ6jrrxUxEcMccEWperIiBQu658De/TwTZKZt4
+         eHLobYM5OSQz4SjPausXCahHMPfDEVSw8ufyZIEoo7pjocnsSuFRjIvx4CEO8KfJKzKH
+         TaJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=Jvjo2eyvpSQ6QIrxngp9er9RTv0TyLjziuhfVNYigqE=;
+        fh=Rq4joYuhbswSV0e9oa+G80nDo1EEKizDyKvhAcpvJpg=;
+        b=EI9ASFqUWJinzwb2cHFvxUvZSGpLWys7W6Yzt2QZNDm5JXUnX1yA6jDJQRYfQ5P4tU
+         a0VOZSU0IxhV8H5Ya2+a27EyHfbfLl31xBsRcewhVOG4t7HZdeENIRD2vJ1zSIDa2G/L
+         BQX2wlKc+rA5FO3mkG4el53gYjlvZK/vQ7EuQQjwCwbfEg7k8nASeYHsubIzixA7kwUV
+         5YUiiaLLyJoA8ZDYFybLDUN8Itth4eFJ+gy9FZXNWJmQzFRMst06zI8TSSnH43pM6gno
+         Qyf1qiSapuvdQu7mP/hop9eOsUnmSRCsYWnoIKYOVA4K0Yg7+INBLzinKHgKAGWLqCK5
+         h+/g==;
+        darn=enproinc.live
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=jvrcinsurance.com; s=google; t=1796072948; x=1796677748; darn=enproinc.live;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Jvjo2eyvpSQ6QIrxngp9er9RTv0TyLjziuhfVNYigqE=;
+        b=AjnWTH3nTpXl061pzni1/ZQ9AfK0CRep0yqNso+wENpImeBLp4LIsrrTcbs03a7r9C
+         2cjcV68jpUJ7wAp/T5fE+YvG1+YUvJeSEtObfFejaS0ft1WfUsCLzMb8buORkZf3/bNX
+         GrGlELMBBBrWVTOpLUopdURlTKddGbQsmFqmnZT8PHMoJER5C4hosRxskmQXyJ0HuwGv
+         ZuGotVwE1C42AtAWd0oRE404tI9NJcJNFnlTFuD1CrC9dKA456GPLlfrvBnAOrsI0Fme
+         6b6QrgqV50uGMTimQ+dNRYAwAnLlHBJzeo+ao9FSpm+YbtdhddD/wpcjzoIwnq8BXw3n
+         jY1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796072948; x=1796677748;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Jvjo2eyvpSQ6QIrxngp9er9RTv0TyLjziuhfVNYigqE=;
+        b=Troso+nUgEAlwtaarzXohFK1l+HcYTXUwbsUgV94597JuvgUCVBknsXFG0vVeuc8fl
+         YKVDVceXJesmQLoQeMkVX7/0nLcqFmZA3nP44aFV1v4vHJDjopcpNJQ56IgcI6/h2VZP
+         GjQkDQ9w7V4t3JDkDI5Y9JSqm+jB6xCresrL+iCVPFvC9TEAeSiCBLoNl7dtS9ERwXrl
+         urLMkMiPByKooXzZPfVhTl0VqBZLdATjy5FPshCpqJ6umMdf8eXF6CDcnjVgFzhd7+lO
+         M0nreQRVQT1HgJh/lHi6AbYKasNo9s5AbP8XIsD6my5CEywEVF63Ez6+u462koWjCx9k
+         k2mw==
+X-Gm-Message-State: APuU4Z+UyWHJGs0iUYVGViIRSlrmDkKwOe/HtfcErrKo3iMMtdnEB5lA
+	yVUXpvHs4HxgE68v5zz5BygO3JtUI/xiDEFQhRiQXpkHhu0gQTlLuN47W5FswHAmmmnl4cVtGlb
+	CcmgWaIQ+JHRv2PsmdHx/I0yMw34auke4Oy+fQ9j8avzxk38mWr5fK/0=
+X-Gm-Gg: AZFdTZepbxJH7MOWqhpovevjiMyjpfa7mpf1JPGnxH9tmDLtwgJY24BAFRE6TDYTVAG
+	m2mdvWrd6zppvlDuN3aXHCTgNtlErPmxVQM4sBqXSF0ldOybe/4Nnal8HvGuImjDxuCVdIwwkfk
+	qT1U29jv+ourquv1WRAoatndhtPig7w35Bq8KxFdHB1+LF0YzcAwc9AL+xlJZdB4d1HEFJqr6kJ
+	GDCUeMGJw52MSr1/pgJJmXbAjbD95Z8eVEUJhSYF9XQjAmI65omjJvMFLz3I9Y8Hfmp5kprrEWs
+	+Uo2hktcQgdiUF8JoEI80YT9fq2vIT/Cqu9SiQYJXkWnm2fDqrDbzdj9prRERJLFgFXzyKqopaU
+	WXW5kjf1TVvut1asiAxcpqtHjb5vrarC61kpY
+X-Received: by 2002:ac2:4f08:0:b0:5c3:264c:4027 with SMTP id
+ 2adb3069b0e04-5c3264c42c7mr5049061e87.27.1796072947936; Mon, 30 Nov 2026
+ 13:09:07 -0800 (PST)
+MIME-Version: 1.0
+References: <010f01a21a9eba22-fe0cc23e-7c5b-4a53-906c-31de3a12fdcb-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a21a9eba22-fe0cc23e-7c5b-4a53-906c-31de3a12fdcb-000000@us-east-2.amazonses.com>
+From: JVRC Services <services@jvrcinsurance.com>
+Date: Mon, 30 Nov 2026 13:08:58 -0800
+X-Gm-Features: Aa3M54ro0DxuAcYel1vizk7zLzwxlGVtpSQnwHXClHeq4Hz_3jafLfkmAiu-oGo
+Message-ID: <CAC35L8+XC2uivBRr99ad2ZYh2C6x_32FG2ZznWoS3VhWqapdYA@mail.gmail.com>
+Subject: Re: [BOND-2026-0749] Inquiry - Continuous Customs Bond
+To: amanuelafeworktiku@enproinc.live
+Content-Type: multipart/alternative; boundary="0000000000000d7a5b066184d286"
+X-Last-TLS-Session-Version: TLSv1.3
+X-Rspamd-Queue-Id: 015221180FA
+X-Spamd-Result: default: False [-7.87 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	ARC_ALLOW(-1.00)[google.com:s=arc-20260327:i=1];
+	DMARC_POLICY_ALLOW(-0.50)[jvrcinsurance.com,quarantine];
+	IP_REPUTATION_HAM(-0.27)[asn: 15169(-0.26), country: US(-0.01), ip: 209.85.167.53(0.00)];
+	R_DKIM_ALLOW(-0.20)[jvrcinsurance.com:s=google];
+	R_SPF_ALLOW(-0.20)[+ip4:209.85.128.0/17];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	MX_GOOD(-0.10)[aspmx.l.google.com];
+	RCVD_TLS_LAST(0.00)[];
+	RCVD_COUNT_ONE(0.00)[1];
+	ASN(0.00)[asn:15169, ipnet:209.85.128.0/17, country:US];
+	RCPT_COUNT_ONE(0.00)[1];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	URIBL_BLOCKED(0.00)[enproinc.live:email,mail.gmail.com:mid,mail-lf1-f53.google.com:rdns,mail-lf1-f53.google.com:helo,jvrcinsurance.com:dkim,jvrcinsurance.com:from_smtp,jvrcinsurance.com:from_mime];
+	MISSING_XM_UA(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[amanuelafeworktiku@enproinc.live];
+	FROM_HAS_DN(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[enproinc.live];
+	TO_DN_NONE(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RWL_MAILSPIKE_POSSIBLE(0.00)[209.85.167.53:from];
+	ARC_SIGNED(0.00)[enproinc.live:s=dkim:i=2];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[209.85.167.53:from];
+	DKIM_TRACE(0.00)[jvrcinsurance.com:+]
+
+--0000000000000d7a5b066184d286
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Thank you very much for your quote inquiry.
+
+Unfortunately, we are unable to provide a quotation for this type of bond.
+We apologize for not being able to assist you further and truly appreciate
+your interest in our services.
+
+Best regards,
+
+JVRC Insurance Services
+
+On Thu, Nov 26, 2026 at 5:29=E2=80=AFPM <amanuelafeworktiku@enproinc.live> =
+wrote:
+
+> Hello,
+>
+> Enpro LLC is looking to purchase a customs bond and would like to request
+> a quote from your agency. Details below per our client application:
+>
+> 01 / BOND REQUEST
+> - Service requested: New bond
+> - Bond coverage: Continuous Customs Bond
+> - Activity code: 1 - Importer
+> - Requested bond limit: USD 50,000
+>
+> 02 / LEGAL ENTITY & IMPORTER ID
+> - Exact legal entity: Enpro LLC
+> - Entity type: LLC
+> - State of formation: CA
+> - EIN: 43-2207391
+> - Principal address: 833 S SPRING ST STE 200, LOS ANGELES, CA, 90014
+> <https://www.google.com/maps/search/833+S+SPRING+ST+STE+200,+LOS+ANGELES,=
++CA,+90014?entry=3Dgmail&source=3Dg>
+>
+> 03 / CONTACTS & AUTHORIZED SIGNER
+> - Authorized signer: AMANUEL AFEWORK TIKU (Organizer)
+> - Contact email: amanuelafeworktiku@enproinc.live
+> - Phone: 2097764668 <(209)%20776-4668>
+>
+> Please reply with:
+> 1. Your price for this bond and the estimated processing time
+> 2. Your application requirements / intake checklist (entity & importer ID=
+,
+> contacts & owners, merchandise & trade profile, customs operations, bond
+> history & compliance, and AD/CVD schedule if applicable)
+> 3. Documents you need from us - we have Articles of Formation, IRS EIN
+> letter (CP575), W-9 and principal ID available
+>
+> Best regards,
+> AMANUEL AFEWORK TIKU
+> Enpro LLC
+>
+
+--0000000000000d7a5b066184d286
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Thank you very much for your quote inquiry.<br><br>Unfortu=
+nately, we are unable to provide a quotation for this type of bond. We apol=
+ogize for not being able to assist you further and truly appreciate your in=
+terest in our services.<br><br>Best regards,<br><br>JVRC Insurance Services=
+</div><br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr"=
+ class=3D"gmail_attr">On Thu, Nov 26, 2026 at 5:29=E2=80=AFPM &lt;amanuelaf=
+eworktiku@enproinc.live&gt; wrote:<br></div><blockquote class=3D"gmail_quot=
+e" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204)=
+;padding-left:1ex">Hello,<br>
+<br>
+Enpro LLC is looking to purchase a customs bond and would like to request a=
+ quote from your agency. Details below per our client application:<br>
+<br>
+01 / BOND REQUEST<br>
+- Service requested: New bond<br>
+- Bond coverage: Continuous Customs Bond<br>
+- Activity code: 1 - Importer<br>
+- Requested bond limit: USD 50,000<br>
+<br>
+02 / LEGAL ENTITY &amp; IMPORTER ID<br>
+- Exact legal entity: Enpro LLC<br>
+- Entity type: LLC<br>
+- State of formation: CA<br>
+- EIN: 43-2207391<br>
+- Principal address: <a href=3D"https://www.google.com/maps/search/833+S+SP=
+RING+ST+STE+200,+LOS+ANGELES,+CA,+90014?entry=3Dgmail&amp;source=3Dg">833 S=
+ SPRING ST STE 200, LOS ANGELES, CA, 90014</a><br>
+<br>
+03 / CONTACTS &amp; AUTHORIZED SIGNER<br>
+- Authorized signer: AMANUEL AFEWORK TIKU (Organizer)<br>
+- Contact email: amanuelafeworktiku@enproinc.live<br>
+- Phone: <a href=3D"tel:(209)%20776-4668" value=3D"+12097764668" target=3D"=
+_blank">2097764668</a><br>
+<br>
+Please reply with:<br>
+1. Your price for this bond and the estimated processing time<br>
+2. Your application requirements / intake checklist (entity &amp; importer =
+ID, contacts &amp; owners, merchandise &amp; trade profile, customs operati=
+ons, bond history &amp; compliance, and AD/CVD schedule if applicable)<br>
+3. Documents you need from us - we have Articles of Formation, IRS EIN lett=
+er (CP575), W-9 and principal ID available<br>
+<br>
+Best regards,<br>
+AMANUEL AFEWORK TIKU<br>
+Enpro LLC<br>
+</blockquote></div>
+
+--0000000000000d7a5b066184d286--

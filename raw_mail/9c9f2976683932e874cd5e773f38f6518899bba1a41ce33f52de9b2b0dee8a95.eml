@@ -1,0 +1,178 @@
+Return-Path: <>
+Delivered-To: amberfinster@syndaxpharmaceuticalsglobal.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id uBBZM+BbDGtOlz0AQ1DlOA
+	(envelope-from <>)
+	for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sun, 29 Nov 2026 12:07:44 -0500
+X-Original-To: amberfinster@syndaxpharmaceuticalsglobal.online
+Received: from e226-240.smtp-out.us-east-2.amazonses.com (e226-240.smtp-out.us-east-2.amazonses.com [23.251.226.240])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 61025117D03
+	for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sun, 29 Nov 2026 12:07:44 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=nKAdTn58;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-240.smtp-out.us-east-2.amazonses.com designates 23.251.226.240 as permitted sender) smtp.helo=e226-240.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=syndaxpharmaceuticalsglobal.online;
+	s=dkim; cv=none; t=1795972064;
+	b=XEAQtiLyxqqK5urjWpBVV5LCv4paFGeGHgLIAQxIqBXQ95eUi7RIXDsNR3j3yJF5RLDECG
+	aH7QtfUCSSVMfnZEZPju+zaYd3B9GfC5HiTGg+IIIkib70tkv+ZxiASxaEFkIlL6uzB1/B
+	za2uchm+X1orcXe+Vlcx9AAsS6f9cnX0F0XaHx444ROhdWBEUm/0gDCE+/Xq7OUra90IWU
+	5ho8DRkrf535v2cAoznqC29JRz8aq25ALK2/TgJOyUuG4CEbbI6fOmMkpecz2Nr9b82iV+
+	Sydp7wwE/NImN4CKM3v8I2toKzEACgQ+bngj8y4sEb5p4RsSymHjyUm829Qc7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=syndaxpharmaceuticalsglobal.online; s=dkim; t=1795972064;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=bslKCmU+ZLKgcUZIzcyT/z+v6atyFJTBLZsbYSKzcOk=;
+	b=PUCLqlt7ACXkCeAchApdNvTyS5Cs9NjFbAvHDT1KtoEEinnqfxMtayKtklt8vxFXMyT6Mg
+	zPOioPftZkmo2jTCH5i5HkQFftaBm48srNprWiJpTbW0cYudDjG5T1N5Wz17WE8C607N+7
+	5CNVmtKxlsPYtJpadubYKB6A0sEaanNgKYzbuV2+nl/Yh+WD31e0uJByT7f5HLWGw/gRcg
+	ldNhjC9g2HTHQ5nNPlA4UZQ0Xthe8r9NXX+qEzEy5kBuSImtIkExInf3rjgQF1ym5ozW28
+	6pYAPuOhbMiAh5bZt2V5NdVvs0ZP1EqVL/hApGyiHxfHMth6/O8Oy/ymQ9v8KA==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=nKAdTn58;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-240.smtp-out.us-east-2.amazonses.com designates 23.251.226.240 as permitted sender) smtp.helo=e226-240.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795972064;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=CJeUwrsUgDvoRuyliF6/9Wy3lo1peSSHbkeszvF1K5M=;
+	b=nKAdTn58TGywsAd3isSSDzFLwe2RkUD7MBUsxMDU+7yVJT9QdY6W+IfGbwv5FRJ6
+	uLQCB+7glKLLwFmNS8cJorN7bHk5aqHQvPRm+v5V4kk2EtTwx9X9AIS4Eph6xT93Pz1
+	5aBMhjGdOQhT0bsoOKFDccVjJ4ISODjdD/uSDruY=
+Date: Sun, 29 Nov 2026 17:07:43 +0000
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: amberfinster@syndaxpharmaceuticalsglobal.online
+Message-ID: <010f01a22846e275-8f5f0b4a-e123-4b13-bd3b-e732693f1133-000000@us-east-2.amazonses.com>
+Subject: Delivery Status Notification (Failure)
+MIME-Version: 1.0
+Content-Type: multipart/report; 
+	boundary="----=_Part_3337449_737114652.1795972063888"; 
+	report-type=delivery-status
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.240
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-1.87 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[syndaxpharmaceuticalsglobal.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-1.17)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.240(-0.85)];
+	ONCE_RECEIVED(0.10)[];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	MIME_GOOD(-0.10)[text/plain];
+	BOUNCE(-0.10)[DSN];
+	R_DKIM_ALLOW(0.00)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	ARC_NA(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[syndaxpharmaceuticalsglobal.online];
+	ARC_SIGNED(0.00)[syndaxpharmaceuticalsglobal.online:s=dkim:i=1];
+	MIME_TRACE(0.00)[0:~,1:+,2:~,3:~,4:+];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	DKIM_TRACE(0.00)[amazonses.com:+];
+	RCVD_COUNT_ZERO(0.00)[0];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_NONE(0.00)[];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	R_SPF_ALLOW(0.00)[+ip4:23.251.226.240];
+	FROM_NO_DN(0.00)[];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	MISSING_XM_UA(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.240:from]
+X-Rspamd-Queue-Id: 61025117D03
+
+------=_Part_3337449_737114652.1795972063888
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Description: Notification
+
+An error occurred while trying to deliver the mail to the following recipients:
+srbond_verification@swissre.com
+------=_Part_3337449_737114652.1795972063888
+Content-Type: message/delivery-status
+Content-Transfer-Encoding: 7bit
+Content-Description: Delivery Status Notification
+
+Reporting-MTA: dns; amazonses.com
+
+Action: failed
+Remote-MTA: dns; amazonses.com
+Final-Recipient: rfc822; srbond_verification@swissre.com
+Diagnostic-Code: Amazon SES did not send the message to this address because it is on the suppression list for your account. For more information about removing addresses from the suppression list, see the Amazon SES Developer Guide at https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html
+Status: 5.1.1
+
+
+------=_Part_3337449_737114652.1795972063888
+Content-Type: message/rfc822
+Content-Description: Undelivered Message
+
+Received: from mail.pony-it.com (mail.pony-it.com [15.204.205.80])
+        by email-smtp.amazonaws.com
+        with SMTP (SimpleEmailService-d-F8UH0A3PL) id hO5495NJl5M4torMbeAf
+        for srbond_verification@swissre.com;
+        Sun, 29 Nov 2026 17:07:43 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 46FF4117D03
+	for <srbond_verification@swissre.com>; Sun, 29 Nov 2026 12:07:41 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=syndaxpharmaceuticalsglobal.online; s=dkim; t=1795972063;
+	h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=0OObtIOy1lzNNFarn4Awz7AWLGAAVjCdF5XKtEmK24s=;
+	b=H/JLDF7GqH0riBeNPKaQyXIhIho0d5SabeRELXavZTRViqQZ2rbDnYSE/osqt9vA7tTVKp
+	stEBCouuWLsE1WxmX9fUkyUC2rpPko4Hlg7YSPma6MxogxvKnS3kT4Gq1gEbCCX7Bnru4O
+	S0mlUG1mRKcEA3dW4nLHuT7/HWImsC03zJO9VaoJCiLTN3D2TGM2J7INBaYM9ECTWD0L+F
+	j6hZiM1ac8cDtTDPnIPPWHjSvg+qezX/1kg6bNcaYs/17+joBRqa7KPJuEXXR3GklAnXDU
+	Ngb+aKRz9A0TzSl24xXenLzq08cwYRt5+3sK6BtnbJScI9qkEvhK5vLvHIEn6g==
+From: amberfinster@syndaxpharmaceuticalsglobal.online
+To: srbond_verification@swissre.com
+Subject: [BOND-2026-3179] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a22846e190-21ca6b50-6fd3-4643-8c48-e881be4701f6-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+
+Hi there,
+
+Syndax Pharmaceuticals LLC is shopping for a customs bond at the moment, and =
+your agency came up on our list. Could you send us a quote? Details below per=
+ our client application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: Syndax Pharmaceuticals LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2141512
+- Principal address: 3061 WATERLOO RD, STOCKTON, CA, 95205
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: AMBER RENE FINSTER (Organizer)
+- Contact email: amberfinster@syndaxpharmaceuticalsglobal.online
+- Phone: 15599430295
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Happy to provide anything else you may need.
+
+Thanks,
+AMBER RENE FINSTER
+Syndax Pharmaceuticals LLC
+
+------=_Part_3337449_737114652.1795972063888--

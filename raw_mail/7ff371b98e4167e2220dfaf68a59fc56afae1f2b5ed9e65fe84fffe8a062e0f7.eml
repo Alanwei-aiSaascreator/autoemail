@@ -1,0 +1,128 @@
+Return-Path: <>
+Delivered-To: amanuelafeworktiku@enproinc.live
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id +C0qLb9ODGtMoTAAQ1DlOA
+	(envelope-from <>)
+	for <amanuelafeworktiku@enproinc.live>; Sun, 29 Nov 2026 11:11:43 -0500
+X-Original-To: amanuelafeworktiku@enproinc.live
+Received: from e226-243.smtp-out.us-east-2.amazonses.com (e226-243.smtp-out.us-east-2.amazonses.com [23.251.226.243])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 4EFC911761B
+	for <amanuelafeworktiku@enproinc.live>; Sun, 29 Nov 2026 11:11:43 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=aenbTg3F;
+	dkim=fail ("headers rsa verify failed") header.d=emdcustoms.com header.s=google header.b=Z06bcuSI;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-243.smtp-out.us-east-2.amazonses.com designates 23.251.226.243 as permitted sender) smtp.helo=e226-243.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=enproinc.live; s=dkim; cv=none; t=1795968703;
+	b=BK22CiXbFSQPBhAuydVLPxaGu3YcdPReZ1AaWqxF9XTr0fRUekNgFGbq+1W9s8Y0/Wankd
+	mdc4KSVL4yrSoNEEVtuz46FOpIz0ZDim98aTHMRw/z34+kDwPSyjsEEPVn7pnxC7x52YjY
+	QwankNcrGWLCS+++GUbTVUmgf+BBh0Jm1ml0LgAUOK8rFMSjb3Xf3sPmA/lMuAqKzGqSgt
+	5WVxZsvOAO1Er7f/WQowxiyqitPfHRLmcvcW2+cyYAUimeDof1vklmP3/FghgUHHahTXL0
+	TRTKnPJ2oLeVOs5fjbLDBcN/exkgbK0m/eXh41Fjsa8gSb9DCHqrVCFLoEr/bA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=enproinc.live;
+	s=dkim; t=1795968703;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=xAM777zywpNStMaDr+usnplgRMetb3LzPRGq9SJ/GJ8=;
+	b=guKv3ykjXzU4UwmId5Z0Xd/0+P7ucplW3yFRpMvG+7FnqJYwWy+7t4HZNm+Rzty2xzwgk6
+	t+1KHu7++4npAljsiEkE86NZ0sr/+R46Mdw7XvpQiv14f7rzkpZm1kWT03JGx58bAF+j2O
+	lc4iKDUoG7/fc7WyybExmaKS0cbmOkwerrbaLF0UYVQMh1UK8CSk9VgAhqz9Fifj2E11l7
+	WIxI3uNQMzUNXmBmYNT20TsRrTHdOcLZ1rqQzftTGvlXDuBiRoFPzYLXNw5LoY20f6xEgz
+	msKw20DhCOxcVFeXP566I7BYwnCB1f0PBCQP5SV8bR9HtGw8Nl10ao8QBHNZOA==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=aenbTg3F;
+	dkim=fail ("headers rsa verify failed") header.d=emdcustoms.com header.s=google header.b=Z06bcuSI;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-243.smtp-out.us-east-2.amazonses.com designates 23.251.226.243 as permitted sender) smtp.helo=e226-243.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795968702;
+	h=MIME-Version:In-Reply-To:References:From:To:Subject:Message-ID:Date:Content-Type:Feedback-ID;
+	bh=dwkedkkJ/gkaPpQugMBoK34Z6iJPFez3F4Qqorsk0XM=;
+	b=aenbTg3Fl1hyr64LPlE1IvnJ2zA1USWEmd7Y8CTWvIedbpnQ3OjgvzBJ7WbUfXCg
+	URRuvD3E+snTVDTr2oZZY0wWHlYEB5QtlIZwmnKJ4Objw738KbeACR/GRo7XwI7hH4A
+	ypzytXDgIa1KyXv3QwYLOxPPUdmi7vrCdGIgzsJ0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=emdcustoms.com; s=google; t=1795968702; x=1796573502; darn=ses.enproinc.live;
+        h=content-type:date:message-id:subject:to:from:references:in-reply-to
+         :auto-submitted:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xAM777zywpNStMaDr+usnplgRMetb3LzPRGq9SJ/GJ8=;
+        b=Z06bcuSIYzaejZCodXU4UF+uXSvJTi1oIRTcF+oL55Iaj4cWeza2f3ZMiujGBsVLCU
+         jQbpCGArs4dZ+Pq6fKviMgT+j0KOpTLA+avk5g5nxl2YmGo0MhGqDThzMiykLvqAAcDN
+         78X310NmHugM8F6c83Io/MlXGuz/JaItzHqe8k3KDdY91qdO/Di4WLEUqNlceV/dL1PE
+         iWANGfZly9JnOMlFv8dexR4fZ9Q0L8D+BtYcKCjAdYwZPoVB850bDNbZLTZSpUk8TVBL
+         IimFF080QmAkNBY3N3ikW0Y6xkztAo4pHQBlOv5vcJYaEg8veqlqZ5WsZVLhYuF1TsEx
+         aW+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795968702; x=1796573502;
+        h=content-type:date:message-id:subject:to:from:references:in-reply-to
+         :auto-submitted:mime-version:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xAM777zywpNStMaDr+usnplgRMetb3LzPRGq9SJ/GJ8=;
+        b=1cL1elAw3Oczi9O5Q4oBpMbDK1Jgh42eAtIZkgot6tkKQY2shQbDOJ5IEspztta9g3
+         JOaatp8X3E/98yOLfIcuy7rt8ejUhiWqPbzEoA7h0tHt2fz4KSdwmbahET4YTRiawG9y
+         +1yb60gyr2+x7/zhoT0Xed7UpkbDhBN62lRDPeYCnKuLqxIV0XXjVbl1HhGiaTj6IM/7
+         c6HTcNCBSbTTdGncx9XEOj6L9YSMmexRGJoARgWVFVGOpiO3L3nPGd+RWewcNuS/qNIh
+         iL/E3sbIo/0ztM5CuF0Rd2OzhBHOyUu5wh1fbX9bvOpzJt8BOBwf0so/KmE+hh088ekg
+         te3w==
+X-Gm-Message-State: APuU4Z8k5cn07yR7HK7DRBuJFVFh1RSchSPcnwfRDfndU86IlmOjFAGl
+	BSSc+E3NdJ4id952infrJTTijBF9rYUX0sBl9yEOPm5NP1hf3OTyVclMmT8UvpVBjdS5lsn3boi
+	9MX4JnIdTG1JfZUwgaL5+5127t/g9HZ8G9p1PeYDTz4LjRxvPeZHWAHABOkVwKaQKhw==
+X-Received: by 2002:a05:6820:160f:b0:71b:3f6d:6144 with SMTP id 006d021491bc7-71b3f6d69cbmr25270442eaf.32.1795968701827;
+        Sun, 29 Nov 2026 08:11:41 -0800 (PST)
+MIME-Version: 1.0
+Auto-Submitted: auto-replied
+In-Reply-To: <010f01a228131a39-e868720e-128b-47c9-9c48-e2eca25533d2-000000@us-east-2.amazonses.com>
+References: <010f01a228131a39-e868720e-128b-47c9-9c48-e2eca25533d2-000000@us-east-2.amazonses.com>
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: amanuelafeworktiku@enproinc.live
+Subject: Re: [BOND-2026-2846] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a2281398b1-3c8b128d-1070-4f05-85d7-325e15dc3532-000000@us-east-2.amazonses.com>
+Date: Sun, 29 Nov 2026 16:11:42 +0000
+Content-Type: text/plain; charset="UTF-8"
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.243
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-3.61 / 15.00];
+	BAYES_HAM(-1.67)[86.17%];
+	IP_REPUTATION_HAM(-0.94)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.243(-0.61)];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(-0.50)[];
+	R_SPF_ALLOW(-0.20)[+ip4:23.251.226.243:c];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	MIME_GOOD(-0.10)[text/plain];
+	ONCE_RECEIVED(0.10)[];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	RCPT_MAILCOW_DOMAIN(0.00)[enproinc.live];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	MIME_TRACE(0.00)[0:+];
+	TO_DN_NONE(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	ARC_SIGNED(0.00)[enproinc.live:s=dkim:i=1];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	RCVD_COUNT_ZERO(0.00)[0];
+	MID_RHS_MATCH_FROM(0.00)[];
+	R_DKIM_REJECT(0.00)[emdcustoms.com:s=google];
+	FROM_NO_DN(0.00)[];
+	DKIM_MIXED(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	DKIM_TRACE(0.00)[amazonses.com:+,emdcustoms.com:-];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.243:from]
+X-Rspamd-Queue-Id: 4EFC911761B
+
+Thank you for reaching out to EMD Customs Broker & Logistics! We have received your inquiry and our customer service team is reviewing your message.
+
+You can expect a response soon.
+
+In the meantime, if you have any urgent questions, feel free to call us at  +1 (714) 455 9109
+
+We appreciate your patience and look forward to assisting you!
+EMD Customs Broker & Logistics

@@ -1,0 +1,230 @@
+Return-Path: <>
+Delivered-To: brianamartin@flywirecompany.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id +Lf9BiAEC2vuQDkAQ1DlOA
+	(envelope-from <>)
+	for <brianamartin@flywirecompany.online>; Sat, 28 Nov 2026 11:41:04 -0500
+X-Original-To: brianamartin@flywirecompany.online
+Received: from dispatchb-us1.ppe-hosted.com (dispatchb-us1.ppe-hosted.com [67.231.154.165])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id DEA70117B40
+	for <brianamartin@flywirecompany.online>; Sat, 28 Nov 2026 11:41:02 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=witlogistics.com header.s=selector-1778883733 header.b=rXXldpoq;
+	dkim=pass header.d=witlogistics.com header.s=selector1 header.b=i43hCuoz;
+	dmarc=pass (policy=none) header.from=witlogistics.com;
+	spf=pass (mail.pony-it.com: domain of dispatchb-us1.ppe-hosted.com designates 67.231.154.165 as permitted sender) smtp.helo=dispatchb-us1.ppe-hosted.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=flywirecompany.online; s=dkim; cv=pass;
+	t=1795884063;
+	b=pQ9ekW5b22nYfE78k2XmXOAnQK6gKo90LsGvlBm8OrtlkBVt5xxLa8Nh5zxeA0RzNkzdl9
+	x8T3Y21JrCbrPklVgrytF66O+aQ+yGa85/2XTTw0TYZt9govIUUjujafyUaNHJszkbnAY6
+	7b9MgSNtqez58kMVaaE50DZlhvyRbBEHyTpP8q+UJsf5gQubPRzJsUNCCJHAXMYXt3u1JL
+	2IkNHcieDN+suajRFym4/H2ijYxYgff/grDGFGZ/pVnWqoYXrxvljcB0qDGurFHfURlNM0
+	bybhKri7P+/IlZqGlxbNMxKdJVc2D/p7ftoKeQmN01OfRAWLrQFCGogbVkxcmA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=flywirecompany.online; s=dkim; t=1795884063;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=s/FPNI9JdRolGH7IML7i4RrTd0HDWXcr6vZsjI+MW0A=;
+	b=KwWjhIv7JliKv8PYlXWNCe5vYLDh5XtgMfXHPMbMGBaPkRnTv+z00qsh+dXkzOyTfyvZ38
+	gbXpv384xitogjo4axTcMS22IrZVV3JvjmQz6AzM2n7PVryrbzJmf+9Ci5cRNNeKkFlA+I
+	1I78JEHduHwJMhMr9pMOU0rxyocJRuG72zTLSHYnBlWsCx0yVtfuzAN2ptLvwIpRPVu+3D
+	sIqOhywQJ2mk/8kpkDHsq9HPKyyAudpHJUYrRLnN9Rqm7P18RHczeXLJYq7ccWjqYV5TWQ
+	3cZ4yogeSjpxa8beppnlu3GpqjTBDWoAeWRWPanQFQBOwr0PIjrRpi0ll/r5lg==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=witlogistics.com header.s=selector-1778883733 header.b=rXXldpoq;
+	dkim=pass header.d=witlogistics.com header.s=selector1 header.b=i43hCuoz;
+	dmarc=pass (policy=none) header.from=witlogistics.com;
+	spf=pass (mail.pony-it.com: domain of dispatchb-us1.ppe-hosted.com designates 67.231.154.165 as permitted sender) smtp.helo=dispatchb-us1.ppe-hosted.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=witlogistics.com;
+ h=content-type:content-type:date:date:from:from:in-reply-to:in-reply-to:message-id:message-id:mime-version:mime-version:references:references:subject:subject:to:to;
+ s=selector-1778883733; bh=s/FPNI9JdRolGH7IML7i4RrTd0HDWXcr6vZsjI+MW0A=;
+ b=rXXldpoquorEps7kmJtEhZwer/rf3m9hFf1yhtY3H1mkiUMx/5Nv+aO6JdEU2MmpJGXp0zcd2ViE6ElOttnqMD8vMA9wkyi+FFQHR/KY7kcfD7xZ76L1DJFkBRrHVmzVpYiK7L5VHpGEz1iIWcRxop12BTsx778YGCdKbIOhoWTYWPuMYqyAt9dJSpQqacDDh+dxXpJ+2rqaWH8aKIda8VxCPR5q+xH1bKy8tk8u2eWeBJCL8C7sFo+zjIvO6s0YqVbhSTl8lvkMSDTSV94mQYUSwnfY7j0RLrf1Y0N+EnscfEU3b7qG09uP7aKwt8Jef7pMi1Nq58En/D61TfVY6w==
+X-Virus-Scanned: Proofpoint Essentials engine
+X-PPE-OUT-FORWARDED: us1-us4
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazhn15013044.outbound.protection.outlook.com [52.102.146.44])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id 7F3D124006E
+	for <brianamartin@flywirecompany.online>; Sat, 28 Nov 2026 16:40:58 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TEJF5Q9hecDCjtcunWqr04jhdYm/2/oG17XHdDb/6J/DsGgz5DcSZYfmamag4qk7PG+H6dJKmJEX5NF2r0Zq3w8H7HxwhDhxQVxbqANkmIbQ5jjGw3vLUdfho43lNXpLIlx6YazNcke9/85Tu2tHwa2HGB5+1pJcAVvYApRf8k3iqc4aj26PVU5hkuXtzucse1vmUqrmx1VJj1P/s75ooiCfcLcq9oohn4JPvedwFgKMUyShrVZTWyeALHB8D1BVQ25vyYby4zcrkNHy3kcj5forK9pWnHYTHbDGUXwoDo5fjJ7t4Pz0hPCiuh7DGwQyVPe4WwTuihlM76cRX3buog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=s/FPNI9JdRolGH7IML7i4RrTd0HDWXcr6vZsjI+MW0A=;
+ b=fMDsi32ttsSpzau86JqSrWnp4dB2PLqZvhM9Ka/yh/09TY3l6uziloIPJGyqoEnXIadzaO+r2rnnr7OWK72QlRNUSZIIwF58dh++qy+wdzwsM//T8vsvW9UXkXDcUgpbjVFAmxxs4n+Y50jckOPwv+OFuUiXdNltmf9Z9R9kTYh/3HZXe/3rZXFElP48j2avjiOOq+IfMUKDu0vCYZZcYq2dpO/NDqUNs4G8z0/373khhxebHxOm5B+sfx1iwIuDOhRF7uM3zsanUuFPItcfEU9omHvIG3JbgZWYhjGk3AnVG4RgHAnbhMfqKoUY4oCiIdgY9GycTGn42ebd7jlmNQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=pass
+ action=none header.from=witlogistics.com; dkim=pass
+ header.d=witlogistics.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=witlogistics.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=s/FPNI9JdRolGH7IML7i4RrTd0HDWXcr6vZsjI+MW0A=;
+ b=i43hCuozDpQuDc9OSswzzX2ogsK5msyd336pqIYGo71ZaWiFJe6rgyRChs+Ponwqs+Ltj366mV5aoHG0BsgfSBjVtQ34yw7SYPpJPhImevneA/VbK9i526Nr4+t9dalsVutNKHxMNtnQ8bwe+pt8LNpp2qPH0Mqs+ENINnDZ5iM=
+Received: from PH0PR14MB4247.namprd14.prod.outlook.com (2603:10b6:510:2a::19)
+ by CH1PPFA8AC4B308.namprd14.prod.outlook.com (2603:10b6:61f:fc00::598) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.10; Sat, 28 Nov
+ 2026 16:40:56 +0000
+Received: from PH0PR14MB4247.namprd14.prod.outlook.com ([::1]) by
+ PH0PR14MB4247.namprd14.prod.outlook.com ([fe80::eb9e:4773:1dc7:dcc5%4]) with
+ Microsoft SMTP Server id 15.21.0662.004; Sat, 28 Nov 2026 16:40:56 +0000
+From: Stephen A Lembo <SLembo@witlogistics.com>
+To: "brianamartin@flywirecompany.online" <brianamartin@flywirecompany.online>
+Subject: Automatic reply: [BOND-2026-2273] Inquiry - Continuous Customs Bond
+Thread-Topic: [BOND-2026-2273] Inquiry - Continuous Customs Bond
+Thread-Index: AQHdf1c9ffqqZTjBukuqtJukdGYXLrdDr8ys
+Date: Sat, 28 Nov 2026 16:40:56 +0000
+Message-ID:
+ <373bf439760f4fb4bbc96f20eafb45d5@PH0PR14MB4247.namprd14.prod.outlook.com>
+References:
+ <010f01a22307d9f8-3074085c-6ceb-4da5-9704-41cdd9476b45-000000@us-east-2.amazonses.com>
+In-Reply-To:
+ <010f01a22307d9f8-3074085c-6ceb-4da5-9704-41cdd9476b45-000000@us-east-2.amazonses.com>
+X-MS-Has-Attach:
+X-Auto-Response-Suppress: All
+X-MS-Exchange-Inbox-Rules-Loop: slembo@witlogistics.com
+X-MS-TNEF-Correlator:
+x-ms-exchange-parent-message-id:
+ <010f01a22307d9f8-3074085c-6ceb-4da5-9704-41cdd9476b45-000000@us-east-2.amazonses.com>
+auto-submitted: auto-generated
+x-ms-exchange-generated-message-source: Mailbox Rules Agent
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PH0PR14MB4247:EE_|CH1PPFA8AC4B308:EE_
+x-ms-office365-filtering-correlation-id: f784aed7-8d5d-4635-3eb9-08df4d6e6028
+x-ms-exchange-atpmessageproperties: SA
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|50650200027|376014|1800799024|10070799003|366016|11063799006|5133699003|55112099003|18002099003|22082099003|8096899003|12063799003|3613699012|10067099003|56012099006|261026140227099003|261022105027099003|261028144727099003|80100003;
+x-microsoft-antispam-message-info:
+ RURZxgY+2UR4WmYJFXGHk/IMqMZM8nL5un81540fVUdIRkoSDDV7tAPiHfFJM0lJGUkQpZfHlFc303a6wdzF5wBcKPhw45WPGUiDemeMAVcE4v+h8MsJ3fxGMMtBjri1CqdGj/hnB+35UY9dunDEWOoln8qPqmggY2d7h66wX1B213PN0eNniJNF8pd2ejxnSMJokmkW5CymYkd/FzBCkeqOofowkcitmVjDuxukL2YBw6KLTnqvo9O7tVfu+BZUnHlLCV1f8x/9eri92gF91TWwHjLOqLOktCZ/PaIrtQbWjJ0Niv3xH6okYcsNA140sGrfgwZ98Z/qJHp7PXep+18nkpaNVdK9KdfNDL7a1c9nQL/UMXGJR3Da8p9o3SwuzayDW4ggUULEIjsNBR+CLO2AdgmbBjee4/IA9AyAB+jC7DyTBO5VG7Q7xu3gFwbuwCeep4+gPfAAXJdxDMg+vtz4SShHxXcjMXJKXFKO+LawSWujv+u5P1Lur76MsZosKOm/O0NogmnLk6pfspzZKSCQ1PSpaaK/dEbTqaUrzE7Qh9aL0ve7RnyUzibtdFQG+//3GjXsS49i1Hm+A4s7J9bW+MC3Qxmm+NkE5mAlZqXkY8fUoI6q3Q+q5m3Yp6wDWXSzyU+8+G4X4PohH/cNcXIwS3uKiat0yu8+XEPHBl6dLdoYxmzLVJ3jNOpKR9HVodt9bcJ69YhaC4hZ5BnUwexziRTJvlV8BUHMXqKQjNk=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR14MB4247.namprd14.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(50650200027)(376014)(1800799024)(10070799003)(366016)(11063799006)(5133699003)(55112099003)(18002099003)(22082099003)(8096899003)(12063799003)(3613699012)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261028144727099003)(80100003);DIR:OUT;SFP:1501;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ NjDMvYK7seg3v1lDVzjmKu/Rxkj4ZtuGcfUzIEQIfC1EqCDRijKPfEut/kdQDCgGv4v5Fxe/6NDM0ykcz2eV5ZdWaKXbpjy2FJcofWQegnwicKvIqVhwmt6ryd89S2dSAcYHv2NhpGYspoMmiY1IztKiS5zE2MAqouoCE603Wo+kKfUzI3/R/s5i2+9CjZytBkvSU5q7B0xTFL55yCMtqCkbkKIRMQJNx9ARZ4klp4sBmcGzKtaKC1SnwETwm7fPj9rBSU1R9B7DSKY9YfZhH7p04VAfYi4FfWsXYRWfMIzGvfkiaXwW2kCRIi8VYM5Ai1xuPSLTI0XGIgajSP0tnmIJcRgG9MIGaRXciDyYoYU9Q3mtYhkBJMRZDpCuBbvNWWI2XjwuuKYiCqN/RT3P9jXydA+9r3RIHd2+5FGzOM/QKQskACrCYhGa2aFGagfm
+Content-Type: multipart/alternative;
+	boundary="_000_373bf439760f4fb4bbc96f20eafb45d5PH0PR14MB4247namprd14pr_"
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked:
+	kycia4nY2OHCJ+8tQ6beingCO3kT1VwwnjNE8pLJbKIW0SWqhMWxp8GM6jg+3D73X9hg0VkIQYM05bPw2Ihkr2nsv/bHeQ72xO9vHJAjYJF63NuRG4bmYjsgvGAYqRc2ETtq/tYGbdsSjj0UUsyXajkttJJejxRnKRUSLwDTcYJhsDUjvRifrVDUDeAziPI7PdiTfV9VD9cj/JljfLnTFDZFkxqXpdpr4IUOE5EyG5VRw1TA/9o1i2o8XBr0wPVEUylZ0UW/XBN/jpONeSRmz1BwaVk7YEUhySWrOlzE3oxd5d1Zr/lsBG+jmJztejXACiexz33sqEvyr9MbY/8J5g==
+X-OriginatorOrg: witlogistics.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR14MB4247.namprd14.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f784aed7-8d5d-4635-3eb9-08df4d6e6028
+X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Nov 2026 16:40:56.4753
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 513d7f00-5b61-4714-a2a6-1179d0a0db15
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPFA8AC4B308
+X-MDID: 1795884059-vUqTHin7V59Y
+X-PPE-STACK: {"stack":"us4"}
+X-MDID-O: us4;at1;1795884059;vUqTHin7V59Y;<>;954c4123c4e9ece8fde7f13d4418cc74
+X-PPE-TRUSTED: V=1;DIR=OUT;
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-6.98 / 15.00];
+	BAYES_HAM(-4.33)[97.05%];
+	ARC_ALLOW(-1.00)[microsoft.com:s=arcselector10001:i=1];
+	DMARC_POLICY_ALLOW(-0.50)[witlogistics.com,none];
+	IP_REPUTATION_HAM(-0.25)[asn: 22843(-0.24), country: US(-0.01), ip: 67.231.154.165(0.00)];
+	R_SPF_ALLOW(-0.20)[+a:dispatch-us.ppe-hosted.com];
+	R_DKIM_ALLOW(-0.20)[witlogistics.com:s=selector-1778883733,witlogistics.com:s=selector1];
+	RWL_MAILSPIKE_VERYGOOD(-0.20)[67.231.154.165:from];
+	RCVD_IN_DNSWL_LOW(-0.10)[67.231.154.165:from];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	MIME_FROM_MX_GOOD(-0.10)[mx1-us1.ppe-hosted.com];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	MISSING_XM_UA(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[brianamartin@flywirecompany.online];
+	ARC_SIGNED(0.00)[flywirecompany.online:s=dkim:i=2];
+	FROM_HAS_DN(0.00)[];
+	ASN(0.00)[asn:22843, ipnet:67.231.154.0/24, country:US];
+	RCPT_COUNT_ONE(0.00)[1];
+	TO_DN_EQ_ADDR_ALL(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	RCVD_TLS_LAST(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[flywirecompany.online];
+	URIBL_BLOCKED(0.00)[witlogistics.com:dkim,witlogistics.com:email,witlogistics.com:from_mime,dispatchb-us1.ppe-hosted.com:rdns,dispatchb-us1.ppe-hosted.com:helo,PH0PR14MB4247.namprd14.prod.outlook.com:mid];
+	RCVD_IN_DNSWL_NONE(0.00)[52.102.146.44:received];
+	DKIM_TRACE(0.00)[witlogistics.com:+]
+X-Rspamd-Queue-Id: DEA70117B40
+
+--_000_373bf439760f4fb4bbc96f20eafb45d5PH0PR14MB4247namprd14pr_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+I will be out of the office   with no email and will return on Monday  Nove=
+mber 30   for Customs brokerage contact  brokerage@witlogistics.com
+
+
+
+--_000_373bf439760f4fb4bbc96f20eafb45d5PH0PR14MB4247namprd14pr_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:o=3D"urn:schemas-microsoft-com:office:office" xmlns:w=3D"urn:sc=
+hemas-microsoft-com:office:word" xmlns:m=3D"http://schemas.microsoft.com/of=
+fice/2004/12/omml" xmlns=3D"http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Aptos;
+	panose-1:2 11 0 4 2 2 2 2 2 4;}
+@font-face
+	{font-family:"Segoe UI";
+	panose-1:2 11 5 2 4 2 4 2 2 3;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;
+	mso-ligatures:standardcontextual;}
+span.EmailStyle17
+	{mso-style-type:personal-compose;
+	font-family:"Segoe UI",sans-serif;}
+.MsoChpDefault
+	{mso-style-type:export-only;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style>
+</head>
+<body lang=3D"EN-US" link=3D"#467886" vlink=3D"#96607D" style=3D"word-wrap:=
+break-word">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:8.5pt;font-family:&quot;Segoe UI&quot;,sans-serif">I will be out of the =
+office&nbsp;&nbsp; with no email and will return on&nbsp;Monday&nbsp; Novem=
+ber 30&nbsp;&nbsp; for Customs brokerage contact&nbsp; brokerage@witlogisti=
+cs.com<o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:8.5pt;font-family:&quot;Segoe UI&quot;,sans-serif"><o:p>&nbsp;</o:p></sp=
+an></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:8.5pt;font-family:&quot;Segoe UI&quot;,sans-serif"><o:p>&nbsp;</o:p></sp=
+an></p>
+</div>
+</body>
+</html>
+
+--_000_373bf439760f4fb4bbc96f20eafb45d5PH0PR14MB4247namprd14pr_--

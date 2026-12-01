@@ -1,0 +1,314 @@
+Return-Path: <>
+Delivered-To: amberfinster@syndaxpharmaceuticalsglobal.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id 4CHVCkFbDGtOlz0AQ1DlOA
+	(envelope-from <>)
+	for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sun, 29 Nov 2026 12:05:05 -0500
+X-Original-To: amberfinster@syndaxpharmaceuticalsglobal.online
+Received: from e226-241.smtp-out.us-east-2.amazonses.com (e226-241.smtp-out.us-east-2.amazonses.com [23.251.226.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id A916A117D28
+	for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sun, 29 Nov 2026 12:05:04 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=ZjB9XE2A;
+	dkim=fail ("headers rsa verify failed") header.d=antispam.mailspamprotection.com header.s=default header.b=cE4OHDwP;
+	dkim=fail ("headers rsa verify failed") header.d=gvam1174.siteground.biz header.s=default header.b=Nu3Awdio;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-241.smtp-out.us-east-2.amazonses.com designates 23.251.226.241 as permitted sender) smtp.helo=e226-241.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:outgoing.instance-us-west1-kv9t.prod.antispam.mailspamprotection.com:reject}")
+ARC-Seal: i=2; a=rsa-sha256; d=syndaxpharmaceuticalsglobal.online;
+	s=dkim; cv=fail; t=1795971905;
+	b=GlO2WecJipalz6aSxFFVbw0YA3gzpg4YEiZZuv+QNj36+TqReFhxPIIx86QU0x/L+ZRT9f
+	6Xv7PnotESc25olhHw7tURluVyKymEFoHypRcjnU2FllTKUXmUmltCHWo7/0boL1cNQsrG
+	2s9hk1XXyadUic8xxCnbzerfEQAlz0F97sSwnYxajkd6xj140C4M1FQ9wYAiIsMsE2jmMb
+	HXZ9rpoNFg2W8qRGV9oTHjq4LfG81r317oxgCDH5BosPM+Oo4bROCbH6F3us7Nu8RisFyB
+	Zvi9hY2GC5YtZ1QRNKds+pv/vw3POL3WBRQ+/C34cppn3L4z9QulX8Ho3BQf+Q==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=syndaxpharmaceuticalsglobal.online; s=dkim; t=1795971905;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 references:references:dkim-signature;
+	bh=wCWRKN4Ntoa9eI8jJ+NrrJvAXJN6mjVIhpIDZkQQCEg=;
+	b=N4iC6ZEnS3WLDsgibK1o9pWhuJXrK7D+2H6ggneENht3j+Tp6F5akr2BWxh22kP1c0VlZK
+	DqznnxJja7iLpP3v49IJhPvoX8k1Q1SrtCBanbAb8pQ+mkHhLiuAjT80jyOsF2aOgXPFN5
+	sXPXkZENRpIkt/418zV7cyCsUZv5xWqDT0+ijR8KgDx3WJ0DKrxdGIfEt/MG25ncjXDco3
+	LfVXgTk9v973//zU4LG0w4pb260Lv1Myv1ORfAWIZbW2hg1RVVHhnkzGFythAdUHyzxHMM
+	Zl3rb7QVBxy/YiAYHcfkWbOoYSw93iIAqwZbtIkoJkkjZnCTLhDprBRrQdUtpw==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=ZjB9XE2A;
+	dkim=fail ("headers rsa verify failed") header.d=antispam.mailspamprotection.com header.s=default header.b=cE4OHDwP;
+	dkim=fail ("headers rsa verify failed") header.d=gvam1174.siteground.biz header.s=default header.b=Nu3Awdio;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-241.smtp-out.us-east-2.amazonses.com designates 23.251.226.241 as permitted sender) smtp.helo=e226-241.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:outgoing.instance-us-west1-kv9t.prod.antispam.mailspamprotection.com:reject}")
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795971904;
+	h=From:To:References:Content-Type:MIME-Version:Subject:Message-Id:Date:Feedback-ID;
+	bh=xOwwuEWks7BnWH9n8J357BW6cpJ+4MKhlRPnqA65s/w=;
+	b=ZjB9XE2Aiu/gX2M8q5lRoUG5p3nJ1HZHRZZUYw7UwsyHDdIe2x4yHyihRht0XyHd
+	knRk146VrOVHURzECukee8FO6Mn3uZX0pg/WtwzOynPJJNNm4oid0xWJm9fhuFJJwdg
+	YWR+ZsU+J+WAsjhf5gJXrerSK9bV3NaREc/mopYs=
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-us-west1-kv9t.prod.antispam.mailspamprotection.com; s=arckey; t=1795971903;
+	 b=g/0HKwegi1r+jJV1uPSPZk6kip7MJiyIqqmzdr0sNyNBY6ICMpWyQdcNZRP4ezKiWF3srv5xmr
+	  dBDRsHvil2NwZE0CWQNUhHj0us3j45uO0Znwgq3HyWSCxUPIQcaKuGGftQPnrGfkl3bhCa1rai
+	  uuAdfY9eZ/WRzVOrEuYqyEH+3bzjgJfIURR6EwHuFOsM7v3ocJ9c48zuj1AEFQd1i8CXlKTh28
+	  quPvqor0WiLYkIcbbPIYGGMQooqh7nIJYXWhB8I2L+3Ywyvx7STwmc8oHQ3ZuykYy46Ne/+9xI
+	  nQP8SxguHogJKAKGHyrX+yO2Q3qhFUBFFy6q32PpODhXpg==;
+ARC-Authentication-Results: i=1; outgoing.instance-us-west1-kv9t.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.212.81.196;
+	iprev=pass (196.81.212.35.bc.googleusercontent.com) smtp.remote-ip=35.212.81.196;
+	auth=pass (LOGIN) smtp.auth=gvam1174.siteground.biz;
+	dkim=pass header.d=gvam1174.siteground.biz header.s=default header.a=rsa-sha256;
+	arc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-us-west1-kv9t.prod.antispam.mailspamprotection.com; s=arckey; t=1795971903;
+	bh=xOwwuEWks7BnWH9n8J357BW6cpJ+4MKhlRPnqA65s/w=;
+	h=Date:Message-ID:Subject:MIME-Version:Content-Type:References:To:From:
+	  DKIM-Signature:DKIM-Signature;
+	b=ip0v5o+OFeYafrMjsag0Z3gYf36I52HaE7HirzdZb5ztOq3nAldrI5kPYQVYQPL1rXObxtjXko
+	  jnlzV06129cOORjFU1htaXysBaqlv4LTXpf56vJLmrZCSfTkC85e+M8o1nC5HhwQaS7l6Kavkf
+	  OsnuwK932EHsbH8yQ+lT8KZcVh1b0YrdQAm5Kw3qAPEYiwGWEE0XeZCIwuu1UI7j2ULpFCx5yt
+	  zmUXz3k90Ql/0iGB2FE5YKG/OWt0IabHzXq7I3qt4wv3ZD41zAQJDmYiehgLmHXBJmoUIL7ieK
+	  T/L5sMrsbwvTSaFQwaqzKQo0lqxE2RrddxeL6Y6mHKXPIA==;
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
+	:Date:Message-Id:Subject:MIME-Version:Content-Type:To:From:Reply-To:Cc:
+	List-Unsubscribe:Content-Transfer-Encoding;
+	bh=wCWRKN4Ntoa9eI8jJ+NrrJvAXJN6mjVIhpIDZkQQCEg=; b=cE4OHDwPl4iEkTz5eYbW6Itk0y
+	6/INBOHAtZ+RPJbOJNxXu/GoIsaTAUJd3DFM8dWf4A9lImYoA30lW422NrPFmWqFZ9/qy6UjDLQ0W
+	x4Omz4zQrilw3evccllSmseUBTfTMEgUNtAkOttih7UKtnqhLZ3C2k7Ihm51ZkhU61Jk=;
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gvam1174.siteground.biz; s=default; h=Date:Subject:To:From:cc:list-help:
+	list-unsubscribe:list-subscribe:list-post:list-owner:list-archive;
+	bh=wCWRKN4Ntoa9eI8jJ+NrrJvAXJN6mjVIhpIDZkQQCEg=; b=Nu3AwdioQRTJNPQ1IhW0rz5yyU
+	OvQFeCNaHMq+G7sQ9mDexv686SdZVugPMYCmCnQd7qWPlClwRIX7R82izIRgs3+hGbnlsDjUKBUnF
+	SvGuUdZvtWwp2HKgLJ/YI4yhYLnjOstRp2B4sf7SrjyVgPSYYZU2NLZVajdRN6JEsZIw=;
+X-Failed-Recipients: info@oglww.com
+Auto-Submitted: auto-replied
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: amberfinster@syndaxpharmaceuticalsglobal.online
+References: <010f01a228444b16-1217090b-280c-4650-9494-369a60637022-000000@us-east-2.amazonses.com>
+Content-Type: multipart/report; report-type=delivery-status; boundary=1795971901-eximdsn-727829190
+MIME-Version: 1.0
+Subject: Mail delivery failed: returning message to sender
+Message-ID: <010f01a22844719c-fc40179c-ae31-49f4-8089-5204b78f224c-000000@us-east-2.amazonses.com>
+Date: Sun, 29 Nov 2026 17:05:03 +0000
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gvam1174.siteground.biz
+X-AntiAbuse: Original Domain - ses.syndaxpharmaceuticalsglobal.online
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - 
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-SGantispam-id: 78aa9d4bcb528f0c77dafbb2257fb69e
+X-AntiAbuse: ID - 78aa9d4bcb528f0c77dafbb2257fb69e
+AntiSpam-LS-skip: true
+CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
+CFBL-Feedback-ID: 1xXiKk-00000008YpS-2AqH-feedback@antispam.mailspamprotection.com
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.241
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-1.97 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[syndaxpharmaceuticalsglobal.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-1.17)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.241(-0.85)];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	ARC_REJECT(0.10)[signature check failed: fail, {[1] = sig:outgoing.instance-us-west1-kv9t.prod.antispam.mailspamprotection.com:reject}];
+	MIME_GOOD(-0.10)[text/plain];
+	ONCE_RECEIVED(0.10)[];
+	BOUNCE(-0.10)[DSN];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	DKIM_MIXED(0.00)[];
+	MIME_TRACE(0.00)[0:~,1:+,2:~,3:~,4:+];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCPT_MAILCOW_DOMAIN(0.00)[syndaxpharmaceuticalsglobal.online];
+	HAS_X_SOURCE(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.241:from];
+	R_SPF_ALLOW(0.00)[+ip4:23.251.226.241:c];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	RCVD_COUNT_ZERO(0.00)[0];
+	TO_DN_NONE(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	R_DKIM_REJECT(0.00)[antispam.mailspamprotection.com:s=default,gvam1174.siteground.biz:s=default];
+	FROM_NO_DN(0.00)[];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	MISSING_XM_UA(0.00)[];
+	DKIM_TRACE(0.00)[amazonses.com:+,antispam.mailspamprotection.com:-,gvam1174.siteground.biz:-];
+	HAS_X_ANTIABUSE(0.00)[];
+	ARC_SIGNED(0.00)[syndaxpharmaceuticalsglobal.online:s=dkim:i=2]
+X-Rspamd-Queue-Id: A916A117D28
+
+--1795971901-eximdsn-727829190
+Content-type: text/plain; charset=us-ascii
+
+This message was created automatically by mail delivery software.
+
+A message that you sent could not be delivered to one or more of its
+recipients. This is a permanent error. The following address(es) failed:
+
+  info@oglww.com
+    mailbox is full: retry timeout exceeded
+
+--1795971901-eximdsn-727829190
+Content-type: message/delivery-status
+
+Reporting-MTA: dns; gvam1174.siteground.biz
+
+Action: failed
+Final-Recipient: rfc822;info@oglww.com
+Status: 5.0.0
+
+--1795971901-eximdsn-727829190
+Content-type: message/rfc822
+
+Return-path: <010f01a228444b16-1217090b-280c-4650-9494-369a60637022-000000@ses.syndaxpharmaceuticalsglobal.online>
+Received: from [185.56.86.137] (port=49475 helo=delivery.antispam.mailspamprotection.com)
+	by gvam1174.siteground.biz with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <010f01a228444b16-1217090b-280c-4650-9494-369a60637022-000000@ses.syndaxpharmaceuticalsglobal.online>)
+	id 1xXiKg-00000000N4I-3KXK
+	for info@oglww.com;
+	Sun, 29 Nov 2026 17:04:58 +0000
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=incoming.instance-us-west1-psml.prod.antispam.mailspamprotection.com; s=arckey; t=1795971898;
+	 b=2XvKiCi6VK7VOblqyn8ZtkOi3+zC0MOTlWCqS+b+xjFFXmBVMoEYp/voGxbLe+BNqXB+zytNLU
+	  OlvQUMOotm0h39rBhmTT8jFEPuEJLhHFU6JXbuxuASqgNXe3Cz98DvlItgV4xTQznLnP3B07d0
+	  JfADoSP2pUEYHG9ZuwwQ/SgMMdF96fSYDjC4zdigLHO69fVCF+EBWElJfUVTT9JLthCoO3zQdq
+	  GsVYud/uApXF5x7bLlpVc/0Hp84b2nj9B+RvoiNl7/SAZ/1BbWHCTp4U90/gz5RgBAvYxMGZk8
+	  mnlOhVWzdF83KHgg2KV/Q1eBz0pco/aqaLf5NfOpHaHFGg==;
+ARC-Authentication-Results: i=1; incoming.instance-us-west1-psml.prod.antispam.mailspamprotection.com; smtp.remote-ip=23.251.226.3;
+	iprev=pass (e226-3.smtp-out.us-east-2.amazonses.com) smtp.remote-ip=23.251.226.3;
+	spf=pass smtp.mailfrom=ses.syndaxpharmaceuticalsglobal.online;
+	dkim=pass header.d=syndaxpharmaceuticalsglobal.online header.s=7cxp6jkqrcgcyhvmfjhn3fhur6dwxaz2 header.a=rsa-sha256;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.a=rsa-sha256;
+	dkim=fail (signature did not verify; headers probably modified in transit)
+		 header.d=syndaxpharmaceuticalsglobal.online header.s=dkim header.a=rsa-sha256;
+	dmarc=pass header.from=syndaxpharmaceuticalsglobal.online;
+	arc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=incoming.instance-us-west1-psml.prod.antispam.mailspamprotection.com; s=arckey; t=1795971898;
+	bh=uwEF5z1arp9XZYicoQbKtR69vIt6ItVQdaDlpY8YUr0=;
+	h=Date:MIME-Version:Content-Transfer-Encoding:Content-Type:Message-ID:Subject:
+	  To:From:DKIM-Signature:DKIM-Signature:DKIM-Signature;
+	b=gwBymjpsEEOzpgvDpllCspya/pGcIQqUf0+gRZ06rTA2SSdt8eO6eh8M1fpoT9Wp2lME98U5Pq
+	  lufc45r3wP4X7vUq9oZRTOq0810fKmNnrrCVK3bNHbNLH7RS5H3Tv/Hj7IE7XD//YiQD/qONdf
+	  B93ViUKDyUgUAw88e3j7XjOeHv+YFrZEuhTo/lxbTUZrIqxKttVk1feV6hFs/QTRnORIaNvZWN
+	  OiubclsxeqefC2fZvAmjDFmkoadoTcjYnTqndXDBt5wyWG2C3jKOZOtOrzyfo0JO59mRoCsYKg
+	  nTY/MLBXeHpCELpbz01tYZQhwMLzLcrtCkqay4X3XlQltg==;
+X-DKIM-Failure: signature_incorrect
+Received: from e226-3.smtp-out.us-east-2.amazonses.com ([23.251.226.3])
+	by instance-us-west1-psml.prod.antispam.mailspamprotection.com with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <010f01a228444b16-1217090b-280c-4650-9494-369a60637022-000000@ses.syndaxpharmaceuticalsglobal.online>)
+	id 1xXiKf-0000000DmeK-0QoO
+	for info@oglww.com;
+	Sun, 29 Nov 2026 17:04:58 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=7cxp6jkqrcgcyhvmfjhn3fhur6dwxaz2;
+	d=syndaxpharmaceuticalsglobal.online; t=1795971894;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date;
+	bh=uwEF5z1arp9XZYicoQbKtR69vIt6ItVQdaDlpY8YUr0=;
+	b=apn18V9hl6ErETVO4scyhtOjXeggEoXOSy3eoOdYOp3e8605G9R66EtQNhNWn5qe
+	uEVz/ZQ1+aJf7p/if5Vb0xD3T7epFvllwbwWReBQRKYBmmuAM8k97DHxjabc4sKarmP
+	bwE/1h5LgyaJY/CgmA+jzUlp6jKj8tCwn3XY8/Myn2iiq3Uen1UBxPYHt7w+O24IW4y
+	1Z/0rAQin6CDdRhrDJ+Fy8CJ24GfFfgng3GA6cRkz02GWkk604WKZ6hAP8UhNdYKR3P
+	2xCzMfSlFMuer2WxQqBZxeWjQe6+uUWYUN9IT3PIj9n8rqiC3yiyk+5PA1IgU0rrmvQ
+	EPeZ66NTWw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795971894;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:Feedback-ID;
+	bh=uwEF5z1arp9XZYicoQbKtR69vIt6ItVQdaDlpY8YUr0=;
+	b=cQ8pz/lYcr8du8Bj3esuSepLEQEEQ3mpbj0FXJZIDnflWxyy7W9fNMsIZbBtJehf
+	M6rexZHtbfay5Dq4Ph1UNkyZNR5CjpEWjly29e0R0XGgClonUrTZPj05g1Wv9fiBl3q
+	99PZRL3HQipspttD/mgXTK+QPD8JOWEMAcyDmdtA=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=syndaxpharmaceuticalsglobal.online; s=dkim; t=1795971893;
+	h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=uwEF5z1arp9XZYicoQbKtR69vIt6ItVQdaDlpY8YUr0=;
+	b=gbJZ6RR0XkQqyyfEZSS6NSx+kph7o+eMXx6uO1jfV7upri456rRv8L6ssmsKArsPJljVmO
+	4iQDWraU5miu36kRwLCfT2RAnFtpyi6Rr7kwKqjRMjfzoHPK8RGIaIWefZQOOjeFI12E3H
+	A0AgXAAChNx/wbi7Ni58XdyXEajjYMOMoxzzJuvoIrtZX3aLRhXiqR1aFQd5/fuDkzsuV4
+	gahFnItei9FBmXojAmtL3GhbWarn1bU77GVyQP8dAPmaCRB1TmtWnxOYg8BmqdeeO43aEq
+	oBcANJG9/ZMGZfJa4QcA5ZW9r1k2+oo5GnyhnBO/E61tQlZqJR/7+LtenPILJQ==
+From: amberfinster@syndaxpharmaceuticalsglobal.online
+To: info@oglww.com
+Subject: [BOND-2026-3161] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a228444b16-1217090b-280c-4650-9494-369a60637022-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sun, 29 Nov 2026 17:04:54 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.3
+AntiSpam-RBL: 0
+X-SGantispam-id: b07028197774bec1e0a6de2421244de4
+X-AntiAbuse: ID - b07028197774bec1e0a6de2421244de4
+X-SGantispam-rep: "10/1m"
+Received-SPF: pass (instance-us-west1-psml.prod.antispam.mailspamprotection.com: domain of ses.syndaxpharmaceuticalsglobal.online designates 23.251.226.3 as permitted sender) client-ip=23.251.226.3; envelope-from=010f01a228444b16-1217090b-280c-4650-9494-369a60637022-000000@ses.syndaxpharmaceuticalsglobal.online; helo=e226-3.smtp-out.us-east-2.amazonses.com;
+X-SPF-Result: instance-us-west1-psml.prod.antispam.mailspamprotection.com: domain of ses.syndaxpharmaceuticalsglobal.online designates 23.251.226.3 as permitted sender
+X-DKIM-Status: none /  / ses.syndaxpharmaceuticalsglobal.online /  /  / 
+X-DKIM-Status: pass /  / syndaxpharmaceuticalsglobal.online / syndaxpharmaceuticalsglobal.online /  / 7cxp6jkqrcgcyhvmfjhn3fhur6dwxaz2
+X-DKIM-Status: fail / signature_incorrect / syndaxpharmaceuticalsglobal.online / syndaxpharmaceuticalsglobal.online /  / dkim
+X-ACL-Warn: DKIM check failed. The email has not been properly signed.
+X-DKIM-Status: pass /  / amazonses.com / amazonses.com /  / kra23psoka5qyyh6gdejiiuof3nluwuz
+antispam-spam: 1
+Authentication-Results: incoming.instance-us-west1-psml.prod.antispam.mailspamprotection.com;
+	iprev=pass (e226-3.smtp-out.us-east-2.amazonses.com) smtp.remote-ip=23.251.226.3;
+	spf=pass smtp.mailfrom=ses.syndaxpharmaceuticalsglobal.online;
+	dkim=pass header.d=syndaxpharmaceuticalsglobal.online header.s=7cxp6jkqrcgcyhvmfjhn3fhur6dwxaz2 header.a=rsa-sha256;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.a=rsa-sha256;
+	dkim=fail (signature did not verify; headers probably modified in transit)
+		 header.d=syndaxpharmaceuticalsglobal.online header.s=dkim header.a=rsa-sha256;
+	dmarc=pass header.from=syndaxpharmaceuticalsglobal.online;
+	arc=none
+X-Antispam-Scanned: incoming
+X-Antispam-Scan-Timestamp: 1795971898
+X-Antispam-Scan-Result: spam
+X-Antispam-Scan-Hash: f3c0440dfbebac8d26852bda736c38e1cc312fbc
+
+Hello,
+
+Syndax Pharmaceuticals LLC is shopping for a customs bond at the moment, and =
+your agency came up on our list. Could you send us a quote? Details below per=
+ our client application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: Syndax Pharmaceuticals LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2141512
+- Principal address: 3061 WATERLOO RD, STOCKTON, CA, 95205
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: AMBER RENE FINSTER (Organizer)
+- Contact email: amberfinster@syndaxpharmaceuticalsglobal.online
+- Phone: 15599430295
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Happy to provide anything else you may need.
+
+Best regards,
+AMBER RENE FINSTER
+Syndax Pharmaceuticals LLC
+
+--1795971901-eximdsn-727829190--

@@ -1,0 +1,163 @@
+Return-Path: <>
+Delivered-To: alexandradouglas@progynygroup.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id cFk1H2ELC2vuQDkAQ1DlOA
+	(envelope-from <>)
+	for <alexandradouglas@progynygroup.online>; Sat, 28 Nov 2026 12:12:01 -0500
+X-Original-To: alexandradouglas@progynygroup.online
+Received: from e226-242.smtp-out.us-east-2.amazonses.com (e226-242.smtp-out.us-east-2.amazonses.com [23.251.226.242])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 05B8F117B08
+	for <alexandradouglas@progynygroup.online>; Sat, 28 Nov 2026 12:12:00 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=MLl0wRr2;
+	dkim=fail ("headers rsa verify failed") header.d=islandpetmovers.com header.s=s1-ionos header.b=r3v0Mn7z;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-242.smtp-out.us-east-2.amazonses.com designates 23.251.226.242 as permitted sender) smtp.helo=e226-242.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=progynygroup.online; s=dkim; cv=none;
+	t=1795885921;
+	b=ThubH4ZqZXS9htVd9m0bstifITfVCgLbqtsUvvpwO8IamEjBkZTCjSMksXV2jU8qSryKr6
+	zoyCMlT7pYhMyTc8pDVj7D3azYDTBY3srrPV0flg3PhECNgtcgzg0IUrwXkhIhM2G4d5fJ
+	qoqE7nesShcSAggDjajX/Fjr3FRATv8bgPXeYB4a4U8maOI9QAGjRqGOCtICDxEAzqEXbe
+	bKoFPEw9GNHhh6m3G2nmCsTcCjzM0UgE6tfqevn1t1i6o41KmdjoGrbl3ie+q/wjQpz0FE
+	ycAwtmCFpuTQzI6AehIIV6UufecAASSnE5gKRDKFu91/gaU09kIvfnh0oyxC9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=progynygroup.online; s=dkim; t=1795885921;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=CG+KstIeDVRYQUcxCgJppnJkwrAsRN97dD6E/IlJkPE=;
+	b=d9ynW1tBbFM2X114OCHZwHh4ET4cBIJjNapA8xALs/nmdv8UmKd3tvPxHh9M403u/5vEzZ
+	JjPRhULYBtlQm2OJeju1XQ8UYC4KXFEaByk7hmF6IbkWlH3XYncVfL8z8GDuVUaMySnxeX
+	mpCYWqZbxTL6qEgPwgXgcSusO6QyV3Rwquyj0dmg09RaesbzvLAylQPmQYLqErxlNbxddL
+	mw8HCjluGtuI72stT74zcEBngddI8hPKbdJxjhfpFEr1lD3hdK4x8GAHc1wdlQ10m2qZXL
+	E/yjaYCT0AKf2CV05H+vkzQuE4W7krSK4FuXVgrlXHpvKNGvN8LDKzV1GZ+KYQ==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=MLl0wRr2;
+	dkim=fail ("headers rsa verify failed") header.d=islandpetmovers.com header.s=s1-ionos header.b=r3v0Mn7z;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-242.smtp-out.us-east-2.amazonses.com designates 23.251.226.242 as permitted sender) smtp.helo=e226-242.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795885920;
+	h=From:To:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=CG+KstIeDVRYQUcxCgJppnJkwrAsRN97dD6E/IlJkPE=;
+	b=MLl0wRr2dlHIq2jaYxpSzDni3nNxR5l1CHnbqcQcK7qPzF8y4YEe6k4yqRN38Q6M
+	Td1lr9FXugML6gF2iH8Kf7OH7LMkto6Ubnv0PhDTJwN+3WdgiGMIJVeMkDLBl1JvYCY
+	DG1poppPDv5BocthlccnVAU1cZH54ho0A1REXTUo=
+DKIM2-Signature:  i=1; m=1; t=1795885919;
+ mf=PD4=;
+ rt=PDAxMGYwMWEyMjMyNDY4Y2QtZmE3Mjc0MzAtNTVjNC00N2RkLTlkZTEtMjg0Yzg2NTFiNDgzLTAwMDAwMEBzZXMucHJvZ3lueWdyb3VwLm9ubGluZT4=;
+ d=islandpetmovers.com;
+ s=s1-ionos:rsa-sha256:FVvHpzn8f3TJuYnS5oBUtOZsAgpH
+   PSfWXHzinA8K/Ypg7RUMdXsPehFvagE5lySCwFfxvPLy+9XL2rQqEfOmu1xP8Ywob4B6xqPZixU
+   p7kGNdQWXfi01qsLRXm7sn4DZrIQEmL6JtPvfHXAzVAoEWzniKNHB4I2DktKCAy3fuak9AyMlYs
+   tKS2E2QeM9UzwcJFFUJcZ0lWh+DdoTee6sNPmLCA74nCY5sfl7Uf/8VtciJWJibc5y+xQqeXgQb
+   Tpr7pHSGe6rRhDUdWPWCNCGqN6Bfg1fzMGCk0IhnqIBpCoPjYkOlRgg2GUqD06YYwWiHNYgg6I8
+   Uwxeejpb1E0NFA==;
+Message-Instance:  m=1;
+ h=sha256:
+   /j/YQYvmVBSqEzSYxHRngewYT2M/BAyoP81XrFq2+TA=:
+   CG+KstIeDVRYQUcxCgJppnJkwrAsRN97dD6E/IlJkPE=,
+  sha512:
+   lAU0WOkzrqCV6yxZXvE2Xe/oGPPW1V9Uj91qRQ1hPSfMgWFy0nnygS1TGBeKUzh6PXDRDycrLUKRcDPoVdVdUA==:
+   3IxYMP1f/gp2wiSd/UWjCTv/VPMo+fpbb9kMMpu8aCWwt7P0UwtEnDG+26Z0V6KjPGEuBZnSncBjbuIeHhfwFg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=islandpetmovers.com; s=s1-ionos; t=1795885919; x=1796490719;
+	i=info@islandpetmovers.com;
+	bh=CG+KstIeDVRYQUcxCgJppnJkwrAsRN97dD6E/IlJkPE=;
+	h=X-UI-Sender-Class:From:To:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=r3v0Mn7z7cdTsAhY9LxFYXx1OhK9yRq1oYn6Yer495GZlGd7WlANQwBXJKyiSPql
+	 YSW8yNJqJMjXtYsF4T9gcQyptIEIJW5xuA8SeGzY+V767zUs9qfOnvE05mZLUVqRd
+	 I34kgF1DG+q3CTK+tqRzqFTaIPCk465+tM9kgC12fMDul8UUrHEKLH13GFM37G/Lb
+	 e7Y3vDDKNB29Yl4TVxhY2vZwjO48qv/nEJkInzRqc5w+f8PheLigdQRb003SxZZfp
+	 B2Hh4EpnynzZTXMCfcw4R4+BD/CpoJp5XZ/RWJuY/URNMV4gE+zg8E9Z6Y5Xeg3Jc
+	 Rn6aB8lAZ80lBoz49A==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: alexandradouglas@progynygroup.online
+Subject: Autoresponse -  Island Pet =?utf-8?q?Movers_?=
+Date: Sat, 28 Nov 2026 17:12:00 +0000
+Message-ID: <010f01a223247054-875f06a9-36b8-4d5b-b625-0be510d4154b-000000@us-east-2.amazonses.com>
+In-Reply-To: =?utf-8?q?<010f01a2232468cd-fa727430-55c4-47dd-9de1-284c8651b?=
+ =?utf-8?q?483-000000@us-east-2.amazonses.com>?=
+References: =?utf-8?q?<010f01a2232468cd-fa727430-55c4-47dd-9de1-284c8651b4?=
+ =?utf-8?q?83-000000@us-east-2.amazonses.com>?=
+MIME-Version: 1.0
+Auto-Submitted: auto-replied (vacation)
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: base64
+UI-OutboundReport: notjunk:1;M01:P0:Tc9Y9sOXQws=;xN/UK75WOn803UYnjp5yXGw5XLN
+ BU+iiscP6MOlF+xQzX9LyVDi6Q6Dh1vEu3rc88I1UOyiAl5zVf0jLW5tsDH6CKWiOwsES74Rd
+ AV7s1utSV6CV9WLt4P4LiL6gxzpKLiP6YuZViMQWHdFsMZRzoZBrRCDSrrQAMV41nha8hId65
+ ds0gTmkpQW9dpgaxbcldnyn7IkhJQPfxGinrsBk3/XbVet4AERAu1ohQJ0YrWopzEgwQ/o3Zt
+ RGqxMYUl6cnLQlxYJc51hBBim6u64qNKJyMW+66AisU+sicaBSaLrZ70CS6LonBFtEUXrhW1/
+ /RRzmjJXbgohP7iDtru5JwjUJrZH4lGekUCyZ0J4jcfUm9jhySuKII4ufVVYWP0abrlQmBOy+
+ wEBBkwXlNDgaPZJ5VtlLq4MC+/5jTmnkv40ugSHQ9C/5mxE8FAHC+f8g/F6tea3zsoLpuA3Gt
+ /dfzo4Fi50e7oUJvvxlliI0SuMuZ9v6Egz9xkLJZMav8mHkXv9oiOoc8cIZtPzpOQ/fSiDCgp
+ O2D/Wr28h6F+k3IG59ZjH78Kzf/6cWYmutYt2r7iqMF8tgxS7EWVk9/ouLVCxbCt/6xLAT3LS
+ 5B0X3lpPG3M7jVkEb/CcY9KuKib4cFjXocYe5ZPl7xlPJQ6C7zwyRu575caDiX8PJTVI5RuqF
+ AVH3G9eUdIwrM2g38BEFooIjZ3Aevcbl1aIWbsPp5wh+xlqWBOuNfYf9RJblS7mgz1XfeMaeb
+ 32pSd4nuyvbjFq4NIORtJsNPVUZ8mCS5e6WzBZ/qDTuYCK/ZoRGv/gK4YVnH6YCwldPj0H0UP
+ en
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.242
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-4.84 / 15.00];
+	BAYES_HAM(-5.46)[99.92%];
+	SUBJ_EXCESS_QP(1.20)[];
+	IP_REPUTATION_HAM(-1.17)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.242(-0.85)];
+	MIME_BASE64_TEXT_BOGUS(1.00)[];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(-0.50)[];
+	SUBJECT_ENDS_SPACES(0.50)[];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	R_SPF_ALLOW(-0.20)[+ip4:23.251.226.242:c];
+	MIME_BASE64_TEXT(0.10)[];
+	ONCE_RECEIVED(0.10)[];
+	MIME_GOOD(-0.10)[text/plain];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	TO_DN_NONE(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	ARC_NA(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[progynygroup.online];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	MIME_TRACE(0.00)[0:+];
+	URIBL_BLOCKED(0.00)[us-east-2.amazonses.com:from_mime,us-east-2.amazonses.com:mid,e226-242.smtp-out.us-east-2.amazonses.com:rdns,e226-242.smtp-out.us-east-2.amazonses.com:helo,amazonses.com:dkim,islandpetmovers.com:url];
+	R_DKIM_REJECT(0.00)[islandpetmovers.com:s=s1-ionos];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.242:from];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	RCVD_COUNT_ZERO(0.00)[0];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_NO_DN(0.00)[];
+	DKIM_MIXED(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	DKIM_TRACE(0.00)[amazonses.com:+,islandpetmovers.com:-];
+	ARC_SIGNED(0.00)[progynygroup.online:s=dkim:i=1]
+X-Rspamd-Queue-Id: 05B8F117B08
+
+QWxvaGEsCkR1ZSB0byB0aGUgaGlnaCBkZW1hbmQgb2YgcGV0IHJlbG9jYXRpb24gZHVyaW5nIFBD
+UyBzZWFzb24sIGlzc3VlcyByZWxhdGVkIHRvIENPVklEIGFuZCB2ZXJ5IGxpbWl0ZWQgdHJhdmVs
+IG9wdGlvbnMgd2UgYXJlIGV4cGVyaWVuY2luZyBhIGhpZ2ggbnVtYmVyIG9mIHJlcXVlc3RzIGZv
+ciBzZXJ2aWNlcy4gV2UgYXJlIGdldHRpbmcgdG8gZW1haWxzIGFzIHF1aWNrbHkgYXMgd2UgY2Fu
+CgpXZSBkbyBub3QgcHJvdmlkZSBxdW90ZXMgb3ZlciB0aGUgcGhvbmUsIGluIG9yZGVyIHRvIHBy
+b3ZpZGUgeW91IGEgcXVvdGUsIHBldCBzaXplLCBicmVlZCwgYW5kIGRlc3RpbmF0aW9uIHdpbGwg
+YWxsIGFmZmVjdCB0aGUgb3ZlcmFsbCBjb3N0cyBvZiB5b3VyIHBldCdzIHJlbG9jYXRpb24uIFlv
+dSBNVVNUIGNvbXBsZXRlIG91ciByZXF1ZXN0IGZvcm0gaW4gb3JkZXIgdG8gcmVjZWl2ZSBhIHF1
+b3RlIGZyb20gdXMuIFdlIGFyZSBjdXJyZW50bHkgcmV0dXJuaW5nIHF1b3RlcyBhcHByb3hpbWF0
+ZWx5IDQgZGF5cyBmcm9tIHJlY2VpcHQuCgpXZSB1bmRlcnN0YW5kIG1hbnkgYXJlIHZlcnkgbGFz
+dCBtaW51dGUgY2lyY3Vtc3RhbmNlcywgaWYgd2UgYXJlIHVuYWJsZSB0byBnZXQgYmFjayB0byB5
+b3UgaW4geW91ciBkZXNpcmVkIHRpbWUgZnJhbWUsIHdlIGFwb2xvZ2l6ZS4gUGxlYXNlIGJlIEtJ
+TkQsIGFuZCBiZSBwYXRpZW50IGFzIHdlIGFyZSBhbHNvIHdvcmtpbmcgd2l0aCBvdXIgY2xpZW50
+cyB3aG8gYXJlIHRyYXZlbGluZyB0aGlzIHdlZWsuCgpQbGVhc2UgZm9sbG93IHRoaXMgbGluayB0
+byBjb21wbGV0ZSB5b3VyIHJlcXVlc3QuICB3d3cuaXNsYW5kcGV0bW92ZXJzLmNvbS9jb250YWN0
+IGFuZCB0aGVuIGtlZXAgYW4gZXllIG9uIHlvdXIgc3BhbSBmb2xkZXIuIFdlIGFyZSBjbG9zZWQg
+b24gd2Vla2VuZHMgYW5kIGhvbGlkYXlzLg==

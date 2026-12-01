@@ -1,0 +1,322 @@
+Return-Path: <kevinhowden@barinco.com>
+Delivered-To: cynthiabulleck@jatendofoods.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id aKlsO8Z0DmuhwgwAQ1DlOA
+	(envelope-from <kevinhowden@barinco.com>)
+	for <cynthiabulleck@jatendofoods.online>; Tue, 01 Dec 2026 02:18:30 -0500
+X-Original-To: cynthiabulleck@jatendofoods.online
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id DCD3910A5DF
+	for <cynthiabulleck@jatendofoods.online>; Tue, 01 Dec 2026 02:18:29 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=barinco.com header.s=google header.b=Xn8dEaoG;
+	spf=pass (mail.pony-it.com: domain of kevinhowden@barinco.com designates 209.85.128.45 as permitted sender) smtp.mailfrom=kevinhowden@barinco.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=jatendofoods.online; s=dkim; cv=pass;
+	t=1796109510;
+	b=OTmHKq6KWOSN6BuzM52SujfZjJGrLkPvaPxf0I2u+Sgxmy1glONAOBX3CgInmI7JgKbAgb
+	tV+KTfYkfkwhBz3AVILUgSHACsgCBuhVMRvaW2JKI1tDctQ7NWBM7bcMHGGPzW2Uk5j3IX
+	kERlQQ0mvbcmPVlLR/9LyPJaqePGD/zUfrzLuexoeYGV9SpV4dlC+DvqqZiN3kQdVxpvfL
+	oe8kdl1t7Coa/aasPFk2P6OMlbme0XpA0hQbkng/HWiFsFGLsqjrF9a/h5O9LQl3IrLttF
+	sUSMPQ0OfFCDxv2FC6lpMth8W/eWZY2urnIKTILWpnf49VDSMHiOGavA3robjg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=jatendofoods.online; s=dkim; t=1796109510;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=n9s93wZ66kSJZYcadUF8MSdYiaC4K/wdFsCAH5GnTuw=;
+	b=G2DIqp+LaxzOKHqKKXLWcmiOdD2FNlktJiXQIIbumXMB5MDHwE9Pfn3+qtVzgq8xPr/p5V
+	i4wYDewi+8uHXhnrmI7yxJKR0m6nNvIS1B74IKTWo0W2WMruevRUTn/rz0bsKtuxA105av
+	5SocYksonj9RCrn67KwfIozUaGjPqPTOMJyjTRJXMuwkykBsKqFXlYkQj2SwMJPrL4pxCs
+	A0aaQR3KjOOYHzVEoDqkILtzLD1wlRU/PseWhQ3bVJq+QutCrLTcmZizTS8C63Dz1o0ZKm
+	/Z9LyGlghKN9ULnsqRhdugUsbug58G72LV1k8e0mySjFvpf5Y1iJxyN/1brhZQ==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=barinco.com header.s=google header.b=Xn8dEaoG;
+	spf=pass (mail.pony-it.com: domain of kevinhowden@barinco.com designates 209.85.128.45 as permitted sender) smtp.mailfrom=kevinhowden@barinco.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so79372145e9.0
+        for <cynthiabulleck@jatendofoods.online>; Mon, 30 Nov 2026 23:18:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796109508; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f1tXcs6dqg57W5A+X95IfSz9s8NmO/alx4XtWBYxng4sENt3evms3DxMeluvILiBWZ
+         PIyXXX0+6G5NnRIRNcDjucyKcezu8m0M4QKMgJwFtKPHjMVIW2glwkUXrVPBqWZCjTZx
+         mljTBMCckplAZ7F26AnMVb+xv1QxMUVCAPE2yBM9zC+xmYIschUNdBR+ZEbDM9p43XHv
+         OqPCN6eDCIKBnlCpCREWOAMKaXADREXXZRZX4FWHsZgdiWBxax2Y+RnmyJdB0r3m56nD
+         ahLMNJ8M7FbGH8IZ9cg8yzGFQLYfV1wtWY9VO72oAx/5aEjhIMxITv9+EgmZ5m0FdiYS
+         JCHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=n9s93wZ66kSJZYcadUF8MSdYiaC4K/wdFsCAH5GnTuw=;
+        fh=zWSCVgWvYyujrfrjgYdgn5SQ6rwaYQdkqoJLPCpJXHg=;
+        b=spzYdHsF4s/iUetA2Exqs2CZbHb90Y5uxEKGYia+BS4qlWMqjoUUmeQwoeXUNr6n+8
+         SDDxkJ7//ULp/goUgTAT3Ix6y1Gj1jgJVdYkZqYDDUAHOpOJzUykLbCdwVy+wPMkg5//
+         GgKL8VdKSsJyKBwDmXwu/mKgpbauEMcNMGbh73eHmNG+xcVvHhQS0hMUIiD139LiGRSe
+         y//9V3eX/gWDLnVqoaapj3lvgbNSyOR+z8hrmStAeCLaM3ikhLbqvW+93zRVQJ5KBp2Z
+         i6m0tRWLyMw6xJko8wkOR8zeYYk5w8rv3Qt4I5ewPt0rglKe6cy/PRn3E4JNkZS9H5oG
+         Xvng==;
+        darn=jatendofoods.online
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=barinco.com; s=google; t=1796109508; x=1796714308; darn=jatendofoods.online;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=n9s93wZ66kSJZYcadUF8MSdYiaC4K/wdFsCAH5GnTuw=;
+        b=Xn8dEaoGRsbQzUC9Qti7781t5haCpsR+kwnsncNMA5gfHwX53sdydnw8/VnC3xJZQA
+         Wei37Zz5fH+qlxg1ORtowlhboBARN43d/+ot4xwa6hoNOu9OCSbGnTj5VF8yszsk3CVP
+         e4L70gEqvMLInya6prefV+8eEpnHY5+o2KD6zeeE7icqWqR2ltN5ycgtkXC0+ikaoVRD
+         kJ1ROjc2rx3+ac5vU83zCuGNCriiJlac5bP02JoxEv3AcEfJNn/oVKA3yxAFYC6hmrzN
+         cjhVIGT602TnNd5ooIpyBPGCvSOPU6eiO2znl+NKbUzhbknv8em3Pz22jIbqvhQXo9mo
+         liqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796109508; x=1796714308;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=n9s93wZ66kSJZYcadUF8MSdYiaC4K/wdFsCAH5GnTuw=;
+        b=mQaJY79mBS2sx8KYEqiUR73pIBQSncjdTnVwUNSUfEfUa3gUqfskXTZZrHMh2TjkIc
+         AfnSAJcUKh6ukV7Z1IvluWXBmWH+Q0qvRqM3BPj0AkLTWCSFZCOF3qoTUMpcFHvwA89b
+         xuBpYKGbx68TE0Yzj26k0F2TK7k4s/c339GdeLm9JoSjY56zE8UeX7Y1bc1qaG+pXrCf
+         G0YtIXewQOL41U2tNEfxCiS7GH28g5D+J5OzeiflLCIadJpNJ3HoRnr4MPT66WrQBnR1
+         XtSCAZykhKosWqSWVa3nUbHPxg939NyZ49KJbZneHyGfiCIHX4JnYkDhcKC2qnn2JWCx
+         A3mg==
+X-Gm-Message-State: APuU4Z8JPdbQXTA4p/0dbU2fL4IA48EuxoTGwKRoT1P/dQ0lRSKE0lHA
+	nms4V6a0n3pcNJL6w5r2xDmDpikkOykF4s8CK3SIlnVRMiE0VZMcIXFBBfhnVv8PeAvsR8NHk1J
+	7fnemB66FWiitAKqhwfDzOx9VRKiJ0eNGVEhuZ95h5KY87GpkW2CGb7JGkA==
+X-Gm-Gg: AZFdTZe4m/6h26yOZF5n33fXIswT3rJBU9ONdRv6yM+I33S/dxs/tDX6H86IpTW/z5l
+	gbkLAJVmX7iRicyK7c0o27i5qYOURmxBYDFdXIB6EoqY5SwbYIZizZfkjWPXj4Orns/ow9StGjo
+	/wdFJRxuoBeFn0dAhfDynZmb0yIqDntxo5TNVvX7o0KHFCMjPV5gNCnvYFXRadCEsGgJEJOVyrp
+	h0rFyTmGND8UwktUIbxCAYhTCOeqnizjGGdRcGkvuUxwkRcS679GW2cx1zSIpUpu5VWXPb8LwOL
+	RUyzy2tVH6DiMrxDhCzOs0npVycHk4O9FLeKjyL34m8TZv4ESQ9NCGESHhnT3n3knZ9ZyECBwvQ
+	nLIPtt6n4KGzN7rB869DsrXogjuqClYy5Kaf4OjkIPoHlZLZtLp5WIaQ4KLq1tejo5CDYSaFd0l
+	fvQl/8wYlmaEUQmI2DPsqmMggpaoNl07S3OJGh3m+w55mNSHG8/Bw=
+X-Received: by 2002:a05:600c:8287:b0:4a1:6992:f861 with SMTP id
+ 5b1f17b1804b1-4bb887e064dmr727436515e9.1.1796109508077; Mon, 30 Nov 2026
+ 23:18:28 -0800 (PST)
+MIME-Version: 1.0
+References: <010f01a22f49bda4-ba804684-1109-4477-a24e-24e15553e232-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a22f49bda4-ba804684-1109-4477-a24e-24e15553e232-000000@us-east-2.amazonses.com>
+From: Kevin Howden <kevinhowden@barinco.com>
+Date: Mon, 30 Nov 2026 23:17:51 -0800
+X-Gm-Features: Aa3M54oAIOL0tZYNpTATmQ20YcWv7FJRLhkmCApUkpaPCHI20Znbwabf916AXdw
+Message-ID: <CA+SPOMV64--q+jGD8gYtV=wdK-WDy-oBE+=bd664SXbSAqAvBQ@mail.gmail.com>
+Subject: Re: [Admin] [BOND-2026-1267] Inquiry - Continuous Customs Bond
+To: cynthiabulleck@jatendofoods.online
+Cc: admin@barinco.com
+Content-Type: multipart/alternative; boundary="00000000000034fe8e06618d5513"
+X-Last-TLS-Session-Version: TLSv1.3
+X-Rspamd-Queue-Id: DCD3910A5DF
+X-Spamd-Result: default: False [-0.97 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[jatendofoods.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-0.27)[asn: 15169(-0.26), country: US(-0.01), ip: 209.85.128.45(0.00)];
+	MX_GOOD(-0.10)[smtp.google.com];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	DKIM_TRACE(0.00)[barinco.com:+];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	DMARC_NA(0.00)[barinco.com];
+	RCPT_COUNT_TWO(0.00)[2];
+	RCPT_MAILCOW_DOMAIN(0.00)[jatendofoods.online];
+	RCVD_TLS_LAST(0.00)[];
+	R_DKIM_ALLOW(0.00)[barinco.com:s=google];
+	MISSING_XM_UA(0.00)[];
+	RCVD_COUNT_ONE(0.00)[1];
+	TO_DN_NONE(0.00)[];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	ARC_SIGNED(0.00)[jatendofoods.online:s=dkim:i=2];
+	PREVIOUSLY_DELIVERED(0.00)[cynthiabulleck@jatendofoods.online];
+	R_SPF_ALLOW(0.00)[+ip4:209.85.128.0/17];
+	RWL_MAILSPIKE_POSSIBLE(0.00)[209.85.128.45:from];
+	ASN(0.00)[asn:15169, ipnet:209.85.128.0/17, country:US];
+	ARC_ALLOW(0.00)[google.com:s=arc-20260327:i=1];
+	RCVD_IN_DNSWL_NONE(0.00)[209.85.128.45:from]
+
+--00000000000034fe8e06618d5513
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello, are you also inquiring about brokerage services? We only provide
+bonding to our clients. If you are looking for customs clearance services
+as well we just have a few starting questions:
+
+   -
+
+   Do you require a continuous bond?
+   -
+
+   Is this for a single entry or do you have multiple entries planned?
+   -
+
+   What is your anticipated volume for 2026-2027?
+   -
+
+   Do you require FDA, USDA, EPA or other specialized clearances?
+
+Please let me know if you have any questions or if you would like to set up
+some time to discuss.
+
+I hope you have a great day.
+
+Best, Kevin Howden Director of Operations Barinco International Corp
+kevinhowden@barinco.com (323) 776-7212 (424) 243-6944
+
+On Mon, Nov 30, 2026 at 9:27=E2=80=AFPM <cynthiabulleck@jatendofoods.online=
+> wrote:
+
+> Hello,
+>
+> JA Tendo Foods LLC is looking to purchase a customs bond and would like t=
+o
+> request a quote from your agency. Details below per our client applicatio=
+n:
+>
+> 01 / BOND REQUEST
+> - Service requested: New bond
+> - Bond coverage: Continuous Customs Bond
+> - Activity code: 1 - Importer
+> - Requested bond limit: USD 50,000
+>
+> 02 / LEGAL ENTITY & IMPORTER ID
+> - Exact legal entity: JA Tendo Foods LLC
+> - Entity type: LLC
+> - State of formation: CA
+> - EIN: 43-2417637
+> - Principal address: 7273 MURRAY DR STE 3, STOCKTON, CA, 95210
+>
+> 03 / CONTACTS & AUTHORIZED SIGNER
+> - Authorized signer: CYNTHIA MARIE BULLECK (Organizer)
+> - Contact email: cynthiabulleck@jatendofoods.online
+> - Phone: 16505378868 <(650)%20537-8868>
+>
+> Please reply with:
+> 1. Your price for this bond and the estimated processing time
+> 2. Your application requirements / intake checklist (entity & importer ID=
+,
+> contacts & owners, merchandise & trade profile, customs operations, bond
+> history & compliance, and AD/CVD schedule if applicable)
+> 3. Documents you need from us - we have Articles of Formation, IRS EIN
+> letter (CP575), W-9 and principal ID available
+>
+> Best regards,
+> CYNTHIA MARIE BULLECK
+> JA Tendo Foods LLC
+>
+
+--00000000000034fe8e06618d5513
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><div><p style=3D"margin:0.75rem 0px 0px;p=
+adding:0px;font-style:normal;font-variant:normal;font-size-adjust:none;font=
+-kerning:auto;font-feature-settings:normal;font-stretch:normal;font-size:16=
+px;line-height:1.714;font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-=
+apple-system,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvet=
+ica Neue&quot;,sans-serif;color:rgb(41,42,46);white-space:pre-wrap">Hello, =
+are you also inquiring about brokerage services? We only provide bonding to=
+ our clients. If you are looking for customs clearance services as well we =
+just have a few starting questions:</p><ul class=3D"gmail-ak-ul" style=3D"m=
+argin:10px 0px 0px;padding:0px 0px 0px 24px;box-sizing:border-box;display:f=
+low-root;color:rgb(41,42,46);font-family:&quot;Atlassian Sans&quot;,ui-sans=
+-serif,-apple-system,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quo=
+t;Helvetica Neue&quot;,sans-serif;font-size:16px;white-space:pre-wrap"><li>=
+<p style=3D"margin:0px;padding:0px;font-style:normal;font-variant:normal;fo=
+nt-size-adjust:none;font-kerning:auto;font-feature-settings:normal;font-str=
+etch:normal;font-size:16px;line-height:1.714;font-family:&quot;Atlassian Sa=
+ns&quot;,ui-sans-serif,-apple-system,&quot;system-ui&quot;,&quot;Segoe UI&q=
+uot;,Ubuntu,&quot;Helvetica Neue&quot;,sans-serif">Do you require a continu=
+ous bond?</p></li><li style=3D"margin-top:4px"><p style=3D"margin:0px;paddi=
+ng:0px;font-style:normal;font-variant:normal;font-size-adjust:none;font-ker=
+ning:auto;font-feature-settings:normal;font-stretch:normal;font-size:16px;l=
+ine-height:1.714;font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-appl=
+e-system,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica =
+Neue&quot;,sans-serif">Is this for a single entry or do you have multiple e=
+ntries planned?</p></li><li style=3D"margin-top:4px"><p style=3D"margin:0px=
+;padding:0px;font-style:normal;font-variant:normal;font-size-adjust:none;fo=
+nt-kerning:auto;font-feature-settings:normal;font-stretch:normal;font-size:=
+16px;line-height:1.714;font-family:&quot;Atlassian Sans&quot;,ui-sans-serif=
+,-apple-system,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helv=
+etica Neue&quot;,sans-serif">What is your anticipated volume for 2026-2027?=
+</p></li><li style=3D"margin-top:4px"><p style=3D"margin:0px;padding:0px;fo=
+nt-style:normal;font-variant:normal;font-size-adjust:none;font-kerning:auto=
+;font-feature-settings:normal;font-stretch:normal;font-size:16px;line-heigh=
+t:1.714;font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-system,=
+&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot=
+;,sans-serif">Do you require FDA, USDA, EPA or other specialized clearances=
+?</p></li></ul><p style=3D"margin:0.75rem 0px 0px;padding:0px;font-style:no=
+rmal;font-variant:normal;font-size-adjust:none;font-kerning:auto;font-featu=
+re-settings:normal;font-stretch:normal;font-size:16px;line-height:1.714;fon=
+t-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-system,&quot;syste=
+m-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,sans-seri=
+f;color:rgb(41,42,46);white-space:pre-wrap">Please let me know if you have =
+any questions or if you would like to set up some time to discuss.</p><p st=
+yle=3D"margin:0.75rem 0px 0px;padding:0px;font-style:normal;font-variant:no=
+rmal;font-size-adjust:none;font-kerning:auto;font-feature-settings:normal;f=
+ont-stretch:normal;font-size:16px;line-height:1.714;font-family:&quot;Atlas=
+sian Sans&quot;,ui-sans-serif,-apple-system,&quot;system-ui&quot;,&quot;Seg=
+oe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,sans-serif;color:rgb(41,42,46=
+);white-space:pre-wrap">I hope you have a great day.</p><p style=3D"margin:=
+0.75rem 0px 0px;padding:0px;font-style:normal;font-variant:normal;font-size=
+-adjust:none;font-kerning:auto;font-feature-settings:normal;font-stretch:no=
+rmal;font-size:16px;line-height:1.714;font-family:&quot;Atlassian Sans&quot=
+;,ui-sans-serif,-apple-system,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ub=
+untu,&quot;Helvetica Neue&quot;,sans-serif;color:rgb(41,42,46);white-space:=
+pre-wrap">Best,
+Kevin Howden
+Director of Operations
+Barinco International Corp
+<a href=3D"mailto:kevinhowden@barinco.com">kevinhowden@barinco.com</a>
+(323) 776-7212
+(424) 243-6944</p></div></div><br><div class=3D"gmail_quote gmail_quote_con=
+tainer"><div dir=3D"ltr" class=3D"gmail_attr">On Mon, Nov 30, 2026 at 9:27=
+=E2=80=AFPM &lt;cynthiabulleck@jatendofoods.online&gt; wrote:<br></div><blo=
+ckquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left=
+:1px solid rgb(204,204,204);padding-left:1ex">Hello,<br>
+<br>
+JA Tendo Foods LLC is looking to purchase a customs bond and would like to =
+request a quote from your agency. Details below per our client application:=
+<br>
+<br>
+01 / BOND REQUEST<br>
+- Service requested: New bond<br>
+- Bond coverage: Continuous Customs Bond<br>
+- Activity code: 1 - Importer<br>
+- Requested bond limit: USD 50,000<br>
+<br>
+02 / LEGAL ENTITY &amp; IMPORTER ID<br>
+- Exact legal entity: JA Tendo Foods LLC<br>
+- Entity type: LLC<br>
+- State of formation: CA<br>
+- EIN: 43-2417637<br>
+- Principal address: 7273 MURRAY DR STE 3, STOCKTON, CA, 95210<br>
+<br>
+03 / CONTACTS &amp; AUTHORIZED SIGNER<br>
+- Authorized signer: CYNTHIA MARIE BULLECK (Organizer)<br>
+- Contact email: cynthiabulleck@jatendofoods.online<br>
+- Phone: <a href=3D"tel:(650)%20537-8868" value=3D"+16505378868" target=3D"=
+_blank">16505378868</a><br>
+<br>
+Please reply with:<br>
+1. Your price for this bond and the estimated processing time<br>
+2. Your application requirements / intake checklist (entity &amp; importer =
+ID, contacts &amp; owners, merchandise &amp; trade profile, customs operati=
+ons, bond history &amp; compliance, and AD/CVD schedule if applicable)<br>
+3. Documents you need from us - we have Articles of Formation, IRS EIN lett=
+er (CP575), W-9 and principal ID available<br>
+<br>
+Best regards,<br>
+CYNTHIA MARIE BULLECK<br>
+JA Tendo Foods LLC<br>
+</blockquote></div></div>
+
+--00000000000034fe8e06618d5513--

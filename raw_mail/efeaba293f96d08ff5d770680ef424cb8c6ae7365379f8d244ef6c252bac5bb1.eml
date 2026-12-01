@@ -1,0 +1,184 @@
+Return-Path: <>
+Delivered-To: taylorjackson@pegasystems.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id eMVsI99kDGtOlz0AQ1DlOA
+	(envelope-from <>)
+	for <taylorjackson@pegasystems.online>; Sun, 29 Nov 2026 12:46:07 -0500
+X-Original-To: taylorjackson@pegasystems.online
+Received: from e226-242.smtp-out.us-east-2.amazonses.com (e226-242.smtp-out.us-east-2.amazonses.com [23.251.226.242])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id EAD68117B62
+	for <taylorjackson@pegasystems.online>; Sun, 29 Nov 2026 12:46:06 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=Ujuoha+y;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-242.smtp-out.us-east-2.amazonses.com designates 23.251.226.242 as permitted sender) smtp.helo=e226-242.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=pegasystems.online; s=dkim; cv=none;
+	t=1795974367;
+	b=Gr59Qm+l4MkyfSIjPovE5BKLA3pbvom6ZQWUH/kQJlUPpOALIh7UjNe2OOJXEf1HS5PcLs
+	kXBbG5UYa8HYWp7Bq/SyFxb9MjQLYIrQHRNaZmsMJPaKo9GZNf4NDMdzo0Mlo1tSwmJvSg
+	oxg2dIlRbo/2KHaSAtN6Vt3WFpq03Sn/mFQEMBypPmvDaiypczk5PDDJgSaqmxLvs83kuj
+	f3zLpG+2X0hYeW/gMVsTrzEKRGZURn4U1wby0z6FGH3A2xS5AUkvG9U/I0HUMXA0xZyj1+
+	qqASm6+G3KpCJFZi0OvU+BF7rQEDOSicdTZTHBHbW5C56eKv8gq401tj0KgaQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=pegasystems.online; s=dkim; t=1795974367;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=R8YPBznZnvcQ3VebPCwZqyFCRp1A/2gBuYf2Cm6YAG0=;
+	b=ilW8xO/CXVQQoBIsGdbHWHkfN1ZN0Qsp8DizfqpsEkWvIzHwwEL+0PDOuKuleclVfTBjCp
+	uO/TAHjjkcvaUj98kckfR0XcQSIR0/SBjr1P06Q5kNEckp4/vSoZaFl/pUsWph+rBXyYMj
+	VzIP1sZ/9HQ3fZNanUa4syZ594xVmj6Ri7/9AlqKgQSZQkJRDqZeabx6UQyIY6iBicXGvV
+	uxxVEZbGJqa7zARMS45nuDc4PYgXGFDzCzAxEKnkT/c3WyO7NfFUfHnunuBxcxo02V10ek
+	FVfuogV+Io/c2MwC5eg0tQDbmRY5Q2JxyCqgS3mK/raQdxGiq5w5SlxxUX2tTg==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=Ujuoha+y;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-242.smtp-out.us-east-2.amazonses.com designates 23.251.226.242 as permitted sender) smtp.helo=e226-242.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795974366;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=vMxvHF9XkwrK/vgR4LJObA8IqPBJUSB+tgJgw+2EDSE=;
+	b=Ujuoha+yUJ2wygfJos4EQ99/0xrXxKFPhtybwmEvJVUhwEWQ0NjBBGgbNpTGmBBW
+	pxNioW+iP7XFFd9mrgODbi1lltUeULEqg69xw3kbBNQU1uAsu3n9ocZF+RKUfagtGtj
+	JSY+cb2v5T8WIxeP8wom9JjEL7h1ylYfPDA8cemk=
+Date: Sun, 29 Nov 2026 17:46:06 +0000
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: taylorjackson@pegasystems.online
+Message-ID: <010f01a2286a0477-28007c1d-0ed5-4d01-b727-b53521c1115a-000000@us-east-2.amazonses.com>
+Subject: Delivery Status Notification (Failure)
+MIME-Version: 1.0
+Content-Type: multipart/report; 
+	boundary="----=_Part_5128654_464673073.1795974366343"; 
+	report-type=delivery-status
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.242
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-7.78 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	IP_REPUTATION_HAM(-1.18)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.242(-0.85)];
+	DMARC_POLICY_ALLOW(-0.50)[amazonses.com,quarantine];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	R_SPF_ALLOW(-0.20)[+ip4:23.251.226.242:c];
+	MIME_GOOD(-0.10)[text/plain];
+	ONCE_RECEIVED(0.10)[];
+	BOUNCE(-0.10)[DSN];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	MISSING_XM_UA(0.00)[];
+	FROM_NO_DN(0.00)[];
+	MIME_TRACE(0.00)[0:~,1:+,2:~,3:~,4:+];
+	RCPT_COUNT_ONE(0.00)[1];
+	ARC_NA(0.00)[];
+	RCVD_COUNT_ZERO(0.00)[0];
+	RCPT_MAILCOW_DOMAIN(0.00)[pegasystems.online];
+	TO_DN_NONE(0.00)[];
+	ARC_SIGNED(0.00)[pegasystems.online:s=dkim:i=1];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.242:from];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	DKIM_TRACE(0.00)[amazonses.com:+]
+X-Rspamd-Queue-Id: EAD68117B62
+
+------=_Part_5128654_464673073.1795974366343
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Description: Notification
+
+An error occurred while trying to deliver the mail to the following recipients:
+info@rovinc.com
+------=_Part_5128654_464673073.1795974366343
+Content-Type: message/delivery-status
+Content-Transfer-Encoding: 7bit
+Content-Description: Delivery Status Notification
+
+Reporting-MTA: dns; e226-4.smtp-out.us-east-2.amazonses.com
+
+Action: failed
+Final-Recipient: rfc822; info@rovinc.com
+Diagnostic-Code: smtp; 553 sorry, your envelope sender has been denied (#5.7.1)
+Status: 5.3.0
+
+
+------=_Part_5128654_464673073.1795974366343
+Content-Type: message/rfc822
+Content-Description: Undelivered Message
+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pegasystems.online;
+	s=dkim; t=1795974354; h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=3i0D/36mSGAU/OMPi/52NBwx5rcuHBqBYn5X52Jw6zc=;
+	b=ByeMg+HzgIXq28uXGbfclJDPdL0OOy9eeFwREgcO/PGzXJKh0Aa+jQT3vwkcQ0WEoly0KB
+	VPJipIqkiqu/l4PHBCf1J7g3/X82mxcENA98IgeDld4H3lxDut70Ue9JmqHdM5Xr0KGMS2
+	57DfmCasSUe1rq3TKKZ91VP+CqMGcuj9sJzMwfuIB2+f7a/Zfs5k204vzkcIC9u6Z3frY5
+	wxwarKeyoBs8qkpbx4Z+qzZ6JmCGYnJBOQ1KP7QCTMPjVtixF0QzeFXXN9ZMWOm2SgQKqv
+	R8He91qVk5LWZns8Aye/J0V277MKpodW2NLU9teGT8j1XJ23voExfpdtQZ2Erw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795974355;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:Feedback-ID;
+	bh=3i0D/36mSGAU/OMPi/52NBwx5rcuHBqBYn5X52Jw6zc=;
+	b=N/BjFR438/QTkRTBLX9cz2LNlz0QvkpUhJvTnahMeBDBlgw3Es6TY2VrwupY9fMs
+	PEE5eTFzewHdMXxBa26FdzRci/ObT9Ri/RpKfckL1KrChAkZW6nMR3C8BFRsBMhj3AI
+	TKbIYGiZ0WRPSL7nWqu6s9Flx7h16XLAGMbEmFmQ=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=exxa7gpzikksbqri4scggm7v4k22tji6; d=pegasystems.online;
+	t=1795974355;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date;
+	bh=3i0D/36mSGAU/OMPi/52NBwx5rcuHBqBYn5X52Jw6zc=;
+	b=MV8c41L9lc0bIgIspFSDCc3f70+H68xSRD3GAvb20OyplfTTz1O1BzYc54VrmB7M
+	UkWjMgURXdsNTPcJRyy4aUsMEqZlz3z6UR0LrTGc8J8Srr2havn7KrHTo1r4pMkRY2k
+	wXhOeB0aZtPa9CDaYQqXQ13SBQAIa5bcjZ3LZl/fSU4JEj2KCCYypFuB+mFFb5dHVuO
+	WIbGVdd99Vr5bWzFq0Sg+/cXwW2+QSbc15TBJQGGzwA9sTh+5ryPKvOciXPNK1pVuJy
+	Qqsxu1qMgUxKEMzK1FFPhkeGZIQAUXA1e17oyN3Lt/gYZKs1OuxzgFJGPl/e8C8RYeY
+	8dzRwOkCRg==
+From: taylorjackson@pegasystems.online
+To: info@rovinc.com
+Subject: [BOND-2026-3423] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a22869d8fe-b3202f7c-53ec-4933-97cc-722f2452ea87-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sun, 29 Nov 2026 17:45:55 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=:AmazonSES
+
+Hi there,
+
+Pegasystems LLC is looking to purchase a customs bond and we'd love to get a =
+quote from your agency. Details below per our client application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: Pegasystems LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2272344
+- Principal address: 9281 OFFICE PARK CIR STE 158, ELK GROVE, CA, 95758
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: TAYLOR SIMMONE JACKSON (Organizer)
+- Contact email: taylorjackson@pegasystems.online
+- Phone: 17472187530
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Many thanks,
+TAYLOR SIMMONE JACKSON
+Pegasystems LLC
+
+------=_Part_5128654_464673073.1795974366343--

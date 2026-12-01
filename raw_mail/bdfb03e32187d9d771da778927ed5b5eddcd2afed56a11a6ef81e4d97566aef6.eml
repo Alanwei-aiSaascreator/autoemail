@@ -1,0 +1,176 @@
+Return-Path: <>
+Delivered-To: amanuelafeworktiku@enproinc.live
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id wEmWLdFNDGtMoTAAQ1DlOA
+	(envelope-from <>)
+	for <amanuelafeworktiku@enproinc.live>; Sun, 29 Nov 2026 11:07:45 -0500
+X-Original-To: amanuelafeworktiku@enproinc.live
+Received: from e226-240.smtp-out.us-east-2.amazonses.com (e226-240.smtp-out.us-east-2.amazonses.com [23.251.226.240])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 3A4E111761B
+	for <amanuelafeworktiku@enproinc.live>; Sun, 29 Nov 2026 11:07:45 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=gaEzfILO;
+	dkim=fail ("headers rsa verify failed") header.d=ivglogistics-com.20260707.gappssmtp.com header.s=20260707 header.b=LuknMd+i;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-240.smtp-out.us-east-2.amazonses.com designates 23.251.226.240 as permitted sender) smtp.helo=e226-240.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}")
+ARC-Seal: i=2; a=rsa-sha256; d=enproinc.live; s=dkim; cv=fail; t=1795968465;
+	b=W7mU4IpIh6UzlPjsZnB3VDUnDwzKI4twIRkLcjs8yKn1OCz+rfGnXSOO/p+NFHN9rhiPKq
+	jONahsD/FpSdUYzgoyRK9owRuJnaWLMTJVLbhht1qIX9d9W/zaRCpd0PfflXzx1J6HlTu+
+	83svENE250wO4RqT5wXLgFFqDZzwuZaYuIXiqTqiWBSufChBsFdkqUwptgTWZr1zrUd6H/
+	muG7O8wYrFzUQvPyq+wVlzzq2GLL/rhMahE1i06ls+wOasgNo+KP6DnH/SAZP2kvwkGTxs
+	JDqVy+ois+AqjXYYVzwRsEp2h6h4iAMGKvrpvLZ9N6+7Mv5HLkdPT47dSExuKQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=enproinc.live;
+	s=dkim; t=1795968465;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=mHhHdiFum9LllJrdEkOVNSAgoQ1okQhN6nHAEorh2qQ=;
+	b=ks6brqimoDNkNOMkF/tt8pyCsjBQQnCmi9RWmW/oFUO4xziOSYGjORhj0E01P22uFpmjzj
+	3iZdcKRRjIDA9reT7BVVtbcA9+tCL1HjMnZTsmpofUvT4OJ2HfWpRABLMVJOchCTvS7Bku
+	AYA+nT7vSub03W2GJgovojfXlHyIn0QdJKBQeRWU3lrVj1rZxsF53+maIcHrDBv6V5vb4W
+	NT9uo6FwV6Zf+usJ4NcwCdZkVHcs3WtGa9svZ9JjGukro+4uh+xgKmdkQzdoAoGnOHyUcj
+	Qy2aSXp00/ItjEt+YMCQjF+rlhDCjSdnkyUzT/N/HpkGLpOVTNokytj3eQVZYw==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=gaEzfILO;
+	dkim=fail ("headers rsa verify failed") header.d=ivglogistics-com.20260707.gappssmtp.com header.s=20260707 header.b=LuknMd+i;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-240.smtp-out.us-east-2.amazonses.com designates 23.251.226.240 as permitted sender) smtp.helo=e226-240.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}")
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795968464;
+	h=To:From:Date:Message-ID:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=mHhHdiFum9LllJrdEkOVNSAgoQ1okQhN6nHAEorh2qQ=;
+	b=gaEzfILObqm5APBIjDh+adXd2yd/vXRegP8KYJnwb7sHqL/a7mmzukWRUXL1rQzt
+	1zzoA7u5UDmitst9fzTxmCPRP8AYgCv9dPsiOJSJIFm1h9FWMdUf5KgjDCWVT1vMgT2
+	6AaknTcOVM4TLeFs9WwTnYT9g8YNoMRrw1KXJLTk=
+ARC-Seal: i=1; a=rsa-sha256; t=1795968464; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CXQFM6IMolDNTCrlHmO6lBMDFrc5UfKsYb1Lvth/7XCKedRVOa++luEtkQApqjwNm1
+         1S4WdIlY0mBAnuODMtzFLmfQ+dB8b8tTtvusiquKJ0xOq9jGM/OpNrnTsfn8nWhNqmZF
+         mLWtWIsaHv3Zk3vxnoGuaSYkErEY/Y3oUG5VwNPQTnM+z0e1tia95VJDCzLLnhjOm2ed
+         RsLMlkUk3QUr8NWDKKl1zW7IAq49OXZZ1pW7MbkiocXOxz75luyxfA37AeCXJxvWUxLd
+         8DqWwyXHHhexrGNcOcCr5NG0KoMBy43aB7tYetCeSqNdhzlOrCOaEmjscdrT9falzTGz
+         9nzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=auto-submitted:precedence:content-disposition
+         :content-transfer-encoding:mime-version:subject:message-id:date:from
+         :to:dkim-signature;
+        bh=mHhHdiFum9LllJrdEkOVNSAgoQ1okQhN6nHAEorh2qQ=;
+        fh=tDzuXZM7fReWFxPZ6ZsidEweaC8S5qHC2Qv5mp//r5A=;
+        b=sTZ4sa5VGoPU4CMTS5/TQa8DjdTGzMNdsFoQ0S2u1J/w4TamIgekaKVv4oLO4EREuJ
+         Qx/gP1d5u35BVcg+XzkHXt2s7W0i+xnl+mN5jaCJsM7lUQDa59K8bm4gQ0J2gk8QCKuR
+         xXN/3p95HR+QUPV5zBmoJuWICX3g+I7nnHmDp+6YiiMITAPMohyQL8JFgG8F4eYa82FF
+         fUd/X3hYFLSsAWQqA8fmKu9rIu/MRgOeTFcJzfj4EBSlJbf2+0frsGksXCtu2iMNFiHA
+         cqBh9YOwG2nGczf65UZw6wQwyNrVX4/APjOMf51+SA9GBFmzYMrvVN/T7FASzGHSoQo9
+         i1jw==;
+        darn=ses.enproinc.live
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ivglogistics-com.20260707.gappssmtp.com; s=20260707; t=1795968464; x=1796573264; darn=ses.enproinc.live;
+        h=auto-submitted:precedence:content-disposition
+         :content-transfer-encoding:content-type:mime-version:subject
+         :message-id:date:from:to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mHhHdiFum9LllJrdEkOVNSAgoQ1okQhN6nHAEorh2qQ=;
+        b=LuknMd+iyaC2wyWAG+bNonHT36FYXGcCJEkKFvxoC5dQ4AmxxIhWeHbR5agdTBKl+j
+         dmvu2FwkSgQgQeUOq7f5YJq087QGbpZJlacEWcHCLphEatdkQC2DnbE3FCNrZn+qr16D
+         vZgcwIl4WK9fvscn/QeBhGKIRLEL93JSze1I1P8U2eKDbIpO7GN6WlLV1xKb8+/Gq9ZO
+         x4Q9u9ppxSyD94AuATDZlO0ZnqZ4A2ivVe5s3bJP1RvfTC8kSEXP5RNu0AOVijMKh4pv
+         Bs2dSxW07on4yETygFQFE8C9Qrsp4cATWlVfpgu0KSJZXIEwEpr9nm2UnX8M4zNezM2n
+         pQzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795968464; x=1796573264;
+        h=auto-submitted:precedence:content-disposition
+         :content-transfer-encoding:content-type:mime-version:subject
+         :message-id:date:from:to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mHhHdiFum9LllJrdEkOVNSAgoQ1okQhN6nHAEorh2qQ=;
+        b=G/G9ZvyF0kYL8jydoeTGUoA7NytbFLUX3DPKxzuj287xTOZWlnLrNv5ohi5qvmeqjj
+         K4Xwp4sR9sBgs9wfualoNwefn+uX8rfMwh3SWtMe4sOnteiDZEcn9LKRI8DsOFc4DS/g
+         MnHLKBP28pWyYOJOValWlhP4aYtz2NBt9Y7pNW8yFlUzrylKZiBN1c54rf7btC34InHG
+         ZHAV+SilvpLZN3u2x2caG2QqW+x7EcIXJ3YGVbxuLt5ArU3M02TwCn5Z3xnajaPNf2yf
+         yN8VfOZLkGa4BQQwI7sGQlHeZ1HH2glQCfTBvp69QX2tIIbaT4BIOJO0cK+i+5rKnc3e
+         0lTw==
+X-Gm-Message-State: APuU4Z902Snh4II5eZuybnW4p9p+ueEFYD7mTaZRo1kGzXa44CnbIdUk
+	6gco37AdFer8zHU2/uJcX1abGi+IFVgtbXtGl4VtbVFjQ802SHOTg/Iky6JtxxFBp7AqeVVDWkv
+	jKMYmLOBiVEOQS8lkHw9PBBtdEMl15+5o8lSwqB9s+tcKXCOC7XcGtUjdYYoujKOeXGHFD2QyHH
+	S/bi9aI6d/8rFDw/9jquNR9yilSIqi
+X-Gm-Gg: AZFdTZdb2ePnsAx72k3OeTEUOR7DD+w0AyXtoImHidHtSmVn9rejOnFunASFqqP0zXk
+	jyJ/x/h/T3SknMjS0EdxczzyCUkiyuJ4qbheG2rBhw1JvqtXqzHUTHkL7+NMMexgW7ZExuUuvHe
+	iLawamAOKbExMze2U8H4IpmAZeFwq/LsuYwRho16BHISk95OfIEBWMbAD111bOCj2AndoMYA8Td
+	oRCctbDe49YA2dszWskL4c2PPqUmZd1nFIA0LG3JCY4PLhjGOSzpvN4kdXMBXSnbtV2fyPXk8kt
+	rfppiMUHBjplsxn9MPD+HfJJlNjHwex2+o4gCWzwrs116BeXrT0bzjAPW89qunwvA4xotUn6EFS
+	4FPiq9npc0I8TR/+uEfI=
+X-Received: by 2002:a05:6830:411a:b0:862:9f13:2530 with SMTP id 46e09a7af769-863157a7edamr36273098a34.16.1795968463791;
+        Sun, 29 Nov 2026 08:07:43 -0800 (PST)
+To: amanuelafeworktiku@enproinc.live
+From: MAILER-DAEMON@us-east-2.amazonses.com
+Date: Sun, 29 Nov 2026 16:07:44 +0000
+Message-ID: <010f01a2280ff700-309effa1-db7a-4773-960e-4fa9104ad924-000000@us-east-2.amazonses.com>
+Subject: OUT OF THE OFFICE Re: [BOND-2026-2826] Inquiry - Continuous Customs Bond
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+Precedence: bulk
+X-Autoreply: yes
+Auto-Submitted: auto-replied
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.240
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-5.61 / 15.00];
+	BAYES_HAM(-3.94)[95.91%];
+	IP_REPUTATION_HAM(-1.17)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.240(-0.85)];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(-0.50)[];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	MIME_HTML_ONLY(0.20)[];
+	R_SPF_ALLOW(-0.20)[+ip4:23.251.226.240:c];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	ARC_REJECT(0.10)[signature check failed: fail, {[1] = sig:google.com:reject}];
+	MIME_BASE64_TEXT(0.10)[];
+	ONCE_RECEIVED(0.10)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	MIME_TRACE(0.00)[0:~];
+	RCPT_MAILCOW_DOMAIN(0.00)[enproinc.live];
+	ARC_SIGNED(0.00)[enproinc.live:s=dkim:i=2];
+	PRECEDENCE_BULK(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	RCVD_COUNT_ZERO(0.00)[0];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_NONE(0.00)[];
+	R_DKIM_REJECT(0.00)[ivglogistics-com.20260707.gappssmtp.com:s=20260707];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	MISSING_XM_UA(0.00)[];
+	FROM_NO_DN(0.00)[];
+	DKIM_TRACE(0.00)[amazonses.com:+,ivglogistics-com.20260707.gappssmtp.com:-];
+	DKIM_MIXED(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.240:from]
+X-Rspamd-Queue-Id: 3A4E111761B
+
+PGRpdiBkaXI9Imx0ciI+RGVhciBDdXN0b21lcnMsPGRpdj48YnI+PC9kaXY+PGRpdj5XZSBhcHBy
+ZWNpYXRlIHlvdXIgZW1haWwuPC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj48c3BhbiBzdHlsZT0i
+Y29sb3I6cmdiKDQ0LDYyLDkzKTtmb250LWZhbWlseTpMYW5ndWFnZVRvb2xGb250UmVndWxhcixz
+YW5zLXNlcmlmIj7CoFdlIHdpbGwgYmUgY2xvc2VkIG9uIFRodXJzZGF5IDExLzI2IGZvciBUaGFu
+a3NnaXZpbmcgYW5kIGFsc28gb24gRnJpZGF5IDExLzI3LiBXZSB3aWxsIG9wZW4gb24gTW9uZGF5
+IDExLzMwLiBXZSB3aWxsIHJlc3BvbmQgYXMgc29vbiBhcyB3ZSBjYW4sIGJ1dCB0aGVyZSBtYXkg
+YmUgYSBkZWxheS7CoMKgPC9zcGFuPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+PHAgc3R5bGU9
+Im1hcmdpbi10b3A6MHB4O21hcmdpbi1ib3R0b206MXJlbTtsaW5lLWhlaWdodDoxLjg7Zm9udC1m
+YW1pbHk6TGFuZ3VhZ2VUb29sRm9udFJlZ3VsYXIsc2Fucy1zZXJpZjtjb2xvcjpyZ2IoNDQsNjIs
+OTMpIj48c3BhbiBzdHlsZT0iY29sb3I6cmdiKDM0LDM0LDM0KTtmb250LWZhbWlseTpBcmlhbCxI
+ZWx2ZXRpY2Esc2Fucy1zZXJpZiI+VGhhbmsgeW91ITwvc3Bhbj48L3A+PHAgc3R5bGU9Im1hcmdp
+bi10b3A6MHB4O21hcmdpbi1ib3R0b206MXJlbTtsaW5lLWhlaWdodDoxLjg7Zm9udC1mYW1pbHk6
+TGFuZ3VhZ2VUb29sRm9udFJlZ3VsYXIsc2Fucy1zZXJpZjtjb2xvcjpyZ2IoNDQsNjIsOTMpIj48
+c3BhbiBzdHlsZT0iY29sb3I6cmdiKDM0LDM0LDM0KTtmb250LWZhbWlseTpBcmlhbCxIZWx2ZXRp
+Y2Esc2Fucy1zZXJpZiI+QmVzdCByZWdhcmRzLMKgPC9zcGFuPjwvcD48L2Rpdj48ZGl2Pjxicj48
+L2Rpdj48ZGl2Pk1vbmljYSBDYXN0aWxsbzwvZGl2PjxkaXY+PGI+SiBWRVJPTEEgQ1VTVE9NUyBC
+Uk9LRVIgL8KgIEQvQi9BL8KgIElWRyBMT0dJU1RJQ1MgTExDPC9iPjwvZGl2PjxkaXY+PGI+OTcz
+LTM1MS01OTY1PC9iPjwvZGl2PjxkaXY+PGI+OTA4LTc2NDcyNjDCoDxicj48L2I+PGJyPjwvZGl2
+PjwvZGl2Pg0K

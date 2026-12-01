@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('start', 'stop', 'status', 'restart')]
+    [ValidateSet('start', 'stop', 'status', 'restart', 'ensure')]
     [string]$Action
 )
 
@@ -29,9 +29,12 @@ function Stop-Pattern([string]$Pattern) {
     }
 }
 
-function Start-Web {
+function Start-Web([switch]$Ensure) {
     Ensure-LogDir
-    Stop-Pattern "web *--port 8787*"
+    if ($Ensure) {
+        if (Get-Instance "web *--port 8787*") { Write-Output "web already running"; return }
+    }
+    else { Stop-Pattern "web *--port 8787*" }
     $proc = Start-Process -FilePath $Python `
         -ArgumentList "-m", "autoemail.cli", "web", "--port", "8787", "--no-open" `
         -WorkingDirectory $Root -PassThru -WindowStyle Hidden `
@@ -41,9 +44,12 @@ function Start-Web {
     Write-Output "web started PID=$($proc.Id)"
 }
 
-function Start-Watch {
+function Start-Watch([switch]$Ensure) {
     Ensure-LogDir
-    Stop-Pattern "mail watch*--allow-auto-send*"
+    if ($Ensure) {
+        if (Get-Instance "mail watch*--allow-auto-send*") { Write-Output "watch already running"; return }
+    }
+    else { Stop-Pattern "mail watch*--allow-auto-send*" }
     $proc = Start-Process -FilePath $Python `
         -ArgumentList "-m", "autoemail.cli", "mail", "watch", "--interval", "30", "--allow-auto-send", "--log", $WatchLog `
         -WorkingDirectory $Root -PassThru -WindowStyle Hidden `
@@ -94,5 +100,6 @@ switch ($Action) {
     'start'   { Start-Web; Start-Watch }
     'stop'    { Stop-One $WebPidFile "web"; Stop-One $WatchPidFile "watch"; Stop-Pattern "web *--port 8787*"; Stop-Pattern "mail watch*--allow-auto-send*" }
     'restart' { Stop-One $WebPidFile "web"; Stop-One $WatchPidFile "watch"; Start-Sleep -Seconds 1; Start-Web; Start-Watch }
+    'ensure'  { Start-Web -Ensure; Start-Watch -Ensure }
     'status'  { Show-Status }
 }

@@ -1,0 +1,518 @@
+Return-Path: <>
+Delivered-To: brianamartin@flywirecompany.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id gDp7OLVSDGtMoTAAQ1DlOA
+	(envelope-from <>)
+	for <brianamartin@flywirecompany.online>; Sun, 29 Nov 2026 11:28:37 -0500
+X-Original-To: brianamartin@flywirecompany.online
+Received: from e226-240.smtp-out.us-east-2.amazonses.com (e226-240.smtp-out.us-east-2.amazonses.com [23.251.226.240])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 376FB118333
+	for <brianamartin@flywirecompany.online>; Sun, 29 Nov 2026 11:28:37 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=bhmnb4s+;
+	dkim=fail ("headers rsa verify failed") header.d=everestglobal.com header.s=selector1 header.b="bfRQQb/S";
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-240.smtp-out.us-east-2.amazonses.com designates 23.251.226.240 as permitted sender) smtp.helo=e226-240.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:microsoft.com:reject}")
+ARC-Seal: i=2; a=rsa-sha256; d=flywirecompany.online; s=dkim; cv=fail;
+	t=1795969717;
+	b=D/X6/07UGx3SPdfJzXueR8YGiofPdgcbYK6dwYWTkbL56yC3PUwCsD0RdaTdoBW0e90rn4
+	4H3xM+I4+tVokTmhcVruj5GdPpO65vqW+R/l0/3jMrJLv3onIM0yZ+fNLbuH1PTp/haf2/
+	AakSB1/4Gq93o33yS1bOvRb4rU7Habewv0iDIthqnKiFzHgYLYiyx0xai0qhM1rgZfHqk+
+	Dy65iXaF26Lv4WMCco17YBhCUOaXfSHzOppPDZn/G5yygcAG2wIP1TmDWR9jOvIGPZ9Opb
+	o7DFzd8mLb6FDG9TyT0w2jajsJ/JnDgYeBsW2qfndVYjUelM/PS7MDPpE3F5Yg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=flywirecompany.online; s=dkim; t=1795969717;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=t9ZjMhjsv4OJgeZ2s2BJN41PiVE+9MAdpMtubc+GHkA=;
+	b=ny385lLDC/AjHrTw9zcPG9043R8F6elyCYhicmY/xH3vNoJ8X56Od49dvKAr44PieZl33C
+	7BxoLqf2To3eZsgFmnF1gSIhoYkfyYT9uzP1UxdUDpTGbQhKz+DHPhJqfg956SJVELahDs
+	cWcflOYd5JZgreX9PYouJxUfKYsqM+27Lf6CtenC3Wfqsa+CAG2tXRWpwp4l3rugsbD2Hk
+	bfPJe4lBFIfoPxRpgfsMFHdYYuRUKZ0SQ1owWbMUZ/lZBPYwJpNJCw2+eAP4kCk/SHQtdG
+	LlB66j4issO2WtyW64D6Rh7UFlI5tJYCdgVBzVkWRJhK7VLF8tUodKWce30Dcg==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=bhmnb4s+;
+	dkim=fail ("headers rsa verify failed") header.d=everestglobal.com header.s=selector1 header.b="bfRQQb/S";
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-240.smtp-out.us-east-2.amazonses.com designates 23.251.226.240 as permitted sender) smtp.helo=e226-240.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:microsoft.com:reject}")
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795969716;
+	h=MIME-Version:From:To:Date:Content-Type:Message-ID:In-Reply-To:References:Subject:Feedback-ID;
+	bh=9H5dKwnhIbEJYoQ7sZ6e/aDDimQgwxXwL6CZVknam34=;
+	b=bhmnb4s+Iekq6b5I0s55qjMHsSbpsVJIwE/BsigovrHwtXpQiFILZawNqaaud2fZ
+	snzqA/Ksnu0L8czU09DAoGs2QOAG29HkNX1su3NI+rl46m/1lvizM2iTJBV+kwPpEya
+	REFUtKIsLrT+Z7hJEn0N7uMAV3jXauue+5A+S++E=
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LzZB5T4A0rl/2HxtEP792+cwHUr30Q2+bDagtkTEYF0Opku7VMRdDJuyiDOI88AhD7H+qyXHPLVR8jzzgEysFIriac61IMCNftZ8KWHzJYQl+VGoj6LM1E8/E6WJLqaHetJ6CzU4830g81QDQCyhWgmskY2qGKYYuf2nDd1lHnV2IJ2d3bcLJe7WF4Dbr9wZYhK28IR1N4F/VtXCa6xeKkVtvIX4UqWpNYIX8e/HoaXlHgdxoqX6EJ3i7B6KtVlbWME8Mf/y3qYtKBDvB0reuOvULscGFKBZUHBLym4ncE9lZ5ExnWAd8vthC94aqqfAthnCzYVTAdfktLZHv+1qbw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=t9ZjMhjsv4OJgeZ2s2BJN41PiVE+9MAdpMtubc+GHkA=;
+ b=Fac93KOqBrJX2ILIII0X27Y2KdhyuoXNYndcapm9vxOWc3ya5G8iv3+bVrtYF9gbkER79PdPi2WrKlzGhlQ8Gypae67yb+spPM5md0oFRQ5V8DN9esaBDqu0ezeP2j14Hk27iFoe/IhR020Isk94fLMYNjtR9SHD/bhS3GgLjvtHWMELoklbOEzZYxFDZfTBxMTb1DYK1tiQjQWATd50ugT9nyga2jVohGkAqrQchDua6DgEihmc8Hpj72V/XRPIPDTsrfBTH5rF1HQLHap98QzJhiWan4c5fPbTrNlWUKnlZUjeuNMOb2S55WonZPtqK3QWK9xCpvnxG+x2QaU6+w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=pass
+ action=none header.from=everestglobal.com; dkim=pass
+ header.d=everestglobal.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=everestglobal.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=t9ZjMhjsv4OJgeZ2s2BJN41PiVE+9MAdpMtubc+GHkA=;
+ b=bfRQQb/SPvAUepT8c+x48OZcM2fVy/rhR3ZEL/1NI5/dCyivjFlViIUTo6fZwEIo1eE+kjpPYHX9CtRCIHgSZRMxtapXoX8vcYZTx8YZp7HMuGIK2Gq7oTC1y36arNMAh0WtBvjdKXqAm2jD5BY+EpqymmKv2x7jkmVtcrYv9VewjeCljHnhHl7W1/KNrAIFYH65zPD20bu8bjbAjyhvVZRoMCcVH9CR+dFMkM22cjYX6Do68KwyimaR+a04RkSXp1NBn4kdSxb51c/O4GjlBGsQCPwgXe9CnEj0aSsEr8ahcRq2UyxzwMyPnu/QsWHCEpuWWXiD079EzI8Xk/rOcw==
+MIME-Version: 1.0
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: brianamartin@flywirecompany.online
+Date: Sun, 29 Nov 2026 16:28:36 +0000
+Content-Type: multipart/report; report-type=delivery-status;
+	boundary="aba64b3e-7914-48b7-9220-05ab11331842"
+X-MS-Exchange-Message-Is-Ndr:
+Content-Language: en-US
+Message-ID: <010f01a22823115d-15f78710-0ac6-460c-9878-1eb308fc72b9-000000@us-east-2.amazonses.com>
+In-Reply-To:
+ <010f01a22822fef0-82175b2e-00ce-4ea7-bfec-396536b4c4b6-000000@us-east-2.amazonses.com>
+References:
+ <010f01a22822fef0-82175b2e-00ce-4ea7-bfec-396536b4c4b6-000000@us-east-2.amazonses.com>
+Subject: Undeliverable: [BOND-2026-2949] Inquiry - Continuous Customs Bond
+Auto-Submitted: auto-replied
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR22MB5540:EE_
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|50650200027|6049299003|1800799024|376014|1930700014|366016|9143799003|6133799003|22082099003|18002099003|4133799003|12063799003|13003099007|4053099003|8096899003|32400700002|3613699012|11063799006|10067099003|260925022911599003|260925021911599003|260925021311599003|56012099006|261026140227099003|261026121527099003|261028144727099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|261009221727099003|261102123227099003|261009223327099003|261009221227099003|261009220027099003;
+X-Microsoft-Antispam-Message-Info:
+	RWwgL2+TnTOnjJfkRx5HyhQR1olDJq4YjeIGdjCPKmmyOcyd5xNPgSPaOMGZRouqyTFI/aC+ROvxKFNINyJRP6dulmp3/YFQVhY1DtA92wLUloXomccbcqC7Lk7Uhex8/PkX6hDTL6TR3aijgleopuXLXZjcErvPsYxunHcn8uff/8dzvfJiS7AJVH2QC5xulfIyKyjhBMEwCBj97hengjx2o4qXzutJ8jp2VBWVS4dFxqEFHwoaAS4j3fwz6R9hBVwhpX4LKo+eIMDXXDUH2LzRJLrWhttiPHJnkVRzod+3nRACgDjVOGdXpeEiJu0a8eyjZVE8lqGDLBAi6ol5dKQHy/w7hxiUMZqNUQew1ORUqzmuon5nwEZZ1NueexFeIQ6Op6w75XwGubtjhj8v/imQM4ylGgak4S9cE9xX9yHSeQAwcHnRqYR7ppK2OUZGC9g5SbpfwQhW/nI9dYJrq6p1qt+deP8gY02JuFg5o8l8mrcvs5HyMpVw9/8Mr80Dkjopm96y31V4BU6J6uAVTOR2WLxQDKD9eJDeUSjMIwWMGtyS5dCgMu9cTLw6pxnqh7tcMlnhUF8f9pntdA7w2iiRPBus0xj14Cz1Rw3mrmJRx8fKdgB0T/PqEX4E+D3w5SHuZYir1NJnnzybQoQ2+2RQCOal18CsKiYntymJM6sMceqFueA5e6v8bdewEMB10y1w4lRtZV0v8X1R/EfI+Zhk1iCMHY91B1hgzX2mekPAbYz63KebwpL6mGRNBDxCTRBVQbIgGaFxBtif64LbEyW2BqGF772PjAg6DFZKfGKONNLJhgDTh4/uyW1nt3EiriY89ieoO8ahalynlb+paA==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(50650200027)(6049299003)(1800799024)(376014)(1930700014)(366016)(9143799003)(6133799003)(22082099003)(18002099003)(4133799003)(12063799003)(13003099007)(4053099003)(8096899003)(32400700002)(3613699012)(11063799006)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(261009221727099003)(261102123227099003)(261009223327099003)(261009221227099003)(261009220027099003);DIR:OUT;SFP:1501;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	X9adQ/faHSz9wmOuWdhss+dOVLQiUeJNJJ78I7vf2TBF8wRxvqS5JV40W1h1SgM6KbrouLDxzOq2A0JQTa9GyFWuQYvL5FZKF4dC69nK/cgYhmqvi8zEPOUZ1NvF91Sgpp9oHSJ5ymqk39LsPFPH5wgW9EBoP4gOh8lYHoUg8OiUgQ/hqmzImHaDdT5hY/cwlV/1fFUHzq2/0+20XLEQuNHztI+KgXcrZe0Q6W4MiYUR2jK7r3xDElhxYH5hNu7sstlJeFcUKn+k5yuMa5CgjrnSXJwN5HJlbwhK+X98XGhlkYVGE8Pus7c5EfyZvY/OlQYwMT0klFJiUOFgECXQUw==
+X-OriginatorOrg: everestglobal.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 16:28:34.8224
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR22MB5540.namprd22.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-Network-Message-Id:
+	44da5401-54d3-40a3-c71f-08df4e35d080
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR22MB5540
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.240
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-1.97 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[flywirecompany.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-1.17)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.240(-0.85)];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	BOUNCE(-0.10)[DSN];
+	ONCE_RECEIVED(0.10)[];
+	ARC_REJECT(0.10)[signature check failed: fail, {[1] = sig:microsoft.com:reject}];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[flywirecompany.online];
+	MIME_TRACE(0.00)[0:~,1:+,2:+,3:~,4:~,5:~,6:+];
+	RCPT_COUNT_ONE(0.00)[1];
+	ARC_SIGNED(0.00)[flywirecompany.online:s=dkim:i=2];
+	R_DKIM_REJECT(0.00)[everestglobal.com:s=selector1];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	DKIM_TRACE(0.00)[amazonses.com:+,everestglobal.com:-];
+	RCVD_COUNT_ZERO(0.00)[0];
+	R_SPF_ALLOW(0.00)[+ip4:23.251.226.240:c];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_NONE(0.00)[];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	MISSING_XM_UA(0.00)[];
+	FROM_NO_DN(0.00)[];
+	DKIM_MIXED(0.00)[];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.240:from]
+X-Rspamd-Queue-Id: 376FB118333
+
+--aba64b3e-7914-48b7-9220-05ab11331842
+Content-Type: multipart/alternative; differences=Content-Type;
+	boundary="0ee98378-9f12-4acf-9188-feaeb78e5234"
+
+--0ee98378-9f12-4acf-9188-feaeb78e5234
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+Delivery has failed to these recipients or groups:
+
+robert.cristiano@everestre.com<mailto:robert.cristiano@everestre.com>
+Your message couldn't be delivered to the recipient because you don't have =
+permission to send to it.
+
+Ask the recipient's email admin to add you to the accept list for the recip=
+ient.
+
+For more information, see DSN 5.7.129 Errors in Exchange Online and Office =
+365<https://go.microsoft.com/fwlink/?LinkId=3D389365>.
+
+
+
+
+
+
+
+
+
+Diagnostic information for administrators:
+
+Generating server: SA1PR22MB5540.namprd22.prod.outlook.com
+
+robert.cristiano@everestre.com
+Remote server returned '550 5.7.129 RESOLVER.RST.RestrictedToRecipientsPerm=
+ission; not authorized to send to recipient because the sender isn't on the=
+ recipient's list of senders to accept mail from'
+
+Original message headers:
+
+Received: from CH0PR03CA0094.namprd03.prod.outlook.com (2603:10b6:610:cd::9=
+)
+ by SA1PR22MB5540.namprd22.prod.outlook.com (2603:10b6:806:3dd::12) with
+ Microsoft SMTP Server (version=3DTLS1_2,
+ cipher=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 N=
+ov
+ 2026 16:28:33 +0000
+Received: from BN3PEPF0000B373.namprd21.prod.outlook.com
+ (2603:10b6:610:cd:cafe::82) by CH0PR03CA0094.outlook.office365.com
+ (2603:10b6:610:cd::9) with Microsoft SMTP Server (version=3DTLS1_3,
+ cipher=3DTLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; S=
+un,
+ 29 Nov 2026 16:28:33 +0000
+Authentication-Results: mx.microsoft.com 1; spf=3Dpass (sender IP is
+ 23.251.226.1) smtp.mailfrom=3Dses.flywirecompany.online; dkim=3Dpass (sign=
+ature
+ was verified) header.d=3Dflywirecompany.online;dkim=3Dpass (signature was
+ verified) header.d=3Damazonses.com;dkim=3Dfail (signature did not verify)
+ header.d=3Dflywirecompany.online;dmarc=3Dpass action=3Dnone
+ header.from=3Dflywirecompany.online;
+Received-SPF: Pass (protection.outlook.com: domain of
+ ses.flywirecompany.online designates 23.251.226.1 as permitted sender)
+ receiver=3Dprotection.outlook.com; client-ip=3D23.251.226.1;
+ helo=3De226-1.smtp-out.us-east-2.amazonses.com; pr=3DC
+Received: from e226-1.smtp-out.us-east-2.amazonses.com (23.251.226.1) by
+ BN3PEPF0000B373.mail.protection.outlook.com (10.167.243.170) with Microsof=
+t
+ SMTP Server (version=3DTLS1_3, cipher=3DTLS_AES_256_GCM_SHA384) id 15.21.7=
+09.2
+ via Frontend Transport; Sun, 29 Nov 2026 16:28:32 +0000
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+        s=3Dmah27rqqzj7fw47so3uwxywr7xf6pomu; d=3Dflywirecompany.online;
+        t=3D1795969712;
+        h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encodi=
+ng:MIME-Version:Date;
+        bh=3Dki8IkLRkJlJiBXc9rLGiwtAamZP13pNN0K9UsO8pO6Y=3D;
+        b=3DuEhwEfBYZTG9GvrY9H+JWjhx9KBLCJ/gkG2/BXAsuGi3gUsIdebNxGi2wZyUmSV=
+T
+        5Z1Iwbe0rDHf9LlI/akrcQtNlpBr+1H3xeJ4eWaY4c905K2eGsbYG5OvnGFXIiA/Btn
+        m8PJAsNw5sqMKAIiHkk+r8NiN48maEKd0iTZ1H2CjKqvVSWS1NFj5b3pExLCB3rIHcC
+        eStkOEl9Jh6EcmHnJeRY1JHQJt/rLHk+y7BSnIaWse8vGs9gcwq0xuXcb++6OacRVPf
+        smrFKNzBcyQBZv8Du4D5wHz15T4rvQ+A5yE+5aTOj31FbYIT2lawiLLAwrT+q+0xrgE
+        KgLT8NGHbA=3D=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+        s=3Dkra23psoka5qyyh6gdejiiuof3nluwuz; d=3Damazonses.com; t=3D179596=
+9712;
+        h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encodi=
+ng:MIME-Version:Date:Feedback-ID;
+        bh=3Dki8IkLRkJlJiBXc9rLGiwtAamZP13pNN0K9UsO8pO6Y=3D;
+        b=3DFNJ1wWzliAhO835cfRdwEX1a5M0v/P67N15p20LzOI+VJovO0WvZM/IXLSUo5KK=
+M
+        SFlnbL7XvSnCED7wxL6nosfevvlkO6CIEfS117xWRZxdEfEcbAsY3YC+yz7PUZw0Rls
+        QkBbxZi3qdgF9iNBX4agwY2wrHPBvHptFVElBuGA=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dflywirecomp=
+any.online;
+        s=3Ddkim; t=3D1795969711; h=3Dfrom:subject:message-id:to:mime-versi=
+on:content-type:
+         content-transfer-encoding; bh=3Dki8IkLRkJlJiBXc9rLGiwtAamZP13pNN0K=
+9UsO8pO6Y=3D;
+        b=3DaOLeRp+JJAWvcwnEkY8IEMywEVEawHTE1qmmXUYIR8iTIu+X/eySuqKUbOb51Fu=
+jsqdXiv
+        n4JEdWu9WPW3K2/OAONT4LR+ngyENQqbRu9IsQ+lU+bnvE7DchbW2jAE42DFxry4AOS=
+qRM
+        A8qdY0nA4CfVtm2qF+ItRmy7unW1mkIVDgxcv3v61ic44KjSzFZD1sdunxug62zweP5=
+DuO
+        +Uz6olxaqdy2+Ku7yXZ6hE4Or5dy5fauLyoi2DFzorhAdAhwz3pcGkkDlcYIvHk2YpV=
+wZ1
+        t7vOD75Ow5oIkdgN9oIcWR13twr7WkKGDM4epAecULnb4dyN/wX7/CuiG20btw=3D=
+=3D
+From: brianamartin@flywirecompany.online
+To: robert.cristiano@everestre.com
+Subject: [BOND-2026-2949] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a22822fef0-82175b2e-00ce-4ea7-bfec-396536b4c4b6-000000@u=
+s-east-2.amazonses.com>
+Content-Type: text/plain; charset=3D"utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sun, 29 Nov 2026 16:28:31 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=3D:A=
+mazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.1
+Return-Path:
+        010f01a22822fef0-82175b2e-00ce-4ea7-bfec-396536b4c4b6-000000@ses.fl=
+ywirecompany.online
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: 0002cd24-7dd6-4542-acd6-e0c7e184c80c:0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF0000B373:EE_|SA1PR22MB5540:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4833046f-2a96-4524-b11b-08df4e35cf=
+40
+
+
+--0ee98378-9f12-4acf-9188-feaeb78e5234
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<Head></head><body>
+<p><b><font color=3D"#000066" size=3D"3" face=3D"Arial">Delivery has failed=
+ to these recipients or groups:</font></b></p>
+<font color=3D"#000000" size=3D"2" face=3D"Tahoma"><p><a href=3D"mailto:rob=
+ert.cristiano@everestre.com">robert.cristiano@everestre.com</a><br>
+</font>
+<font color=3D"#000000" size=3D"3" face=3D"Arial">Your message couldn't be =
+delivered to the recipient because you don't have permission to send to it.=
+<p>Ask the recipient's email admin to add you to the accept list for the re=
+cipient.</p><p>For more information, see <a href=3D"https://go.microsoft.co=
+m/fwlink/?LinkId=3D389365">DSN 5.7.129 Errors in Exchange Online and Office=
+ 365</a>.</p><br>
+</font>
+<font color=3D"#000000" size=3D"2" face=3D"Tahoma"><br>
+</p>
+</font>
+<br><br><br><br><br><br>
+<font color=3D"#808080" size=3D"2" face=3D"Tahoma"><p><b>Diagnostic informa=
+tion for administrators:</b></p>
+<p>Generating server: SA1PR22MB5540.namprd22.prod.outlook.com<br>
+</p>
+<p>robert.cristiano@everestre.com<br>
+Remote server  returned '550 5.7.129 RESOLVER.RST.RestrictedToRecipientsPer=
+mission; not authorized to send to recipient because the sender isn't on th=
+e recipient's list of senders to accept mail from'<br>
+</p>
+<p>Original message headers:</p>
+<pre>Received: from CH0PR03CA0094.namprd03.prod.outlook.com (2603:10b6:610:=
+cd::9)
+ by SA1PR22MB5540.namprd22.prod.outlook.com (2603:10b6:806:3dd::12) with
+ Microsoft SMTP Server (version=3DTLS1_2,
+ cipher=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 N=
+ov
+ 2026 16:28:33 +0000
+Received: from BN3PEPF0000B373.namprd21.prod.outlook.com
+ (2603:10b6:610:cd:cafe::82) by CH0PR03CA0094.outlook.office365.com
+ (2603:10b6:610:cd::9) with Microsoft SMTP Server (version=3DTLS1_3,
+ cipher=3DTLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; S=
+un,
+ 29 Nov 2026 16:28:33 +0000
+Authentication-Results: mx.microsoft.com 1; spf=3Dpass (sender IP is
+ 23.251.226.1) smtp.mailfrom=3Dses.flywirecompany.online; dkim=3Dpass (sign=
+ature
+ was verified) header.d=3Dflywirecompany.online;dkim=3Dpass (signature was
+ verified) header.d=3Damazonses.com;dkim=3Dfail (signature did not verify)
+ header.d=3Dflywirecompany.online;dmarc=3Dpass action=3Dnone
+ header.from=3Dflywirecompany.online;
+Received-SPF: Pass (protection.outlook.com: domain of
+ ses.flywirecompany.online designates 23.251.226.1 as permitted sender)
+ receiver=3Dprotection.outlook.com; client-ip=3D23.251.226.1;
+ helo=3De226-1.smtp-out.us-east-2.amazonses.com; pr=3DC
+Received: from e226-1.smtp-out.us-east-2.amazonses.com (23.251.226.1) by
+ BN3PEPF0000B373.mail.protection.outlook.com (10.167.243.170) with Microsof=
+t
+ SMTP Server (version=3DTLS1_3, cipher=3DTLS_AES_256_GCM_SHA384) id 15.21.7=
+09.2
+ via Frontend Transport; Sun, 29 Nov 2026 16:28:32 +0000
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+	s=3Dmah27rqqzj7fw47so3uwxywr7xf6pomu; d=3Dflywirecompany.online;
+	t=3D1795969712;
+	h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME=
+-Version:Date;
+	bh=3Dki8IkLRkJlJiBXc9rLGiwtAamZP13pNN0K9UsO8pO6Y=3D;
+	b=3DuEhwEfBYZTG9GvrY9H+JWjhx9KBLCJ/gkG2/BXAsuGi3gUsIdebNxGi2wZyUmSVT
+	5Z1Iwbe0rDHf9LlI/akrcQtNlpBr+1H3xeJ4eWaY4c905K2eGsbYG5OvnGFXIiA/Btn
+	m8PJAsNw5sqMKAIiHkk+r8NiN48maEKd0iTZ1H2CjKqvVSWS1NFj5b3pExLCB3rIHcC
+	eStkOEl9Jh6EcmHnJeRY1JHQJt/rLHk+y7BSnIaWse8vGs9gcwq0xuXcb++6OacRVPf
+	smrFKNzBcyQBZv8Du4D5wHz15T4rvQ+A5yE+5aTOj31FbYIT2lawiLLAwrT+q+0xrgE
+	KgLT8NGHbA=3D=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+	s=3Dkra23psoka5qyyh6gdejiiuof3nluwuz; d=3Damazonses.com; t=3D1795969712;
+	h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME=
+-Version:Date:Feedback-ID;
+	bh=3Dki8IkLRkJlJiBXc9rLGiwtAamZP13pNN0K9UsO8pO6Y=3D;
+	b=3DFNJ1wWzliAhO835cfRdwEX1a5M0v/P67N15p20LzOI+VJovO0WvZM/IXLSUo5KKM
+	SFlnbL7XvSnCED7wxL6nosfevvlkO6CIEfS117xWRZxdEfEcbAsY3YC+yz7PUZw0Rls
+	QkBbxZi3qdgF9iNBX4agwY2wrHPBvHptFVElBuGA=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dflywirecomp=
+any.online;
+	s=3Ddkim; t=3D1795969711; h=3Dfrom:subject:message-id:to:mime-version:cont=
+ent-type:
+	 content-transfer-encoding; bh=3Dki8IkLRkJlJiBXc9rLGiwtAamZP13pNN0K9UsO8pO=
+6Y=3D;
+	b=3DaOLeRp+JJAWvcwnEkY8IEMywEVEawHTE1qmmXUYIR8iTIu+X/eySuqKUbOb51FujsqdXiv
+	n4JEdWu9WPW3K2/OAONT4LR+ngyENQqbRu9IsQ+lU+bnvE7DchbW2jAE42DFxry4AOSqRM
+	A8qdY0nA4CfVtm2qF+ItRmy7unW1mkIVDgxcv3v61ic44KjSzFZD1sdunxug62zweP5DuO
+	+Uz6olxaqdy2+Ku7yXZ6hE4Or5dy5fauLyoi2DFzorhAdAhwz3pcGkkDlcYIvHk2YpVwZ1
+	t7vOD75Ow5oIkdgN9oIcWR13twr7WkKGDM4epAecULnb4dyN/wX7/CuiG20btw=3D=3D
+From: brianamartin@flywirecompany.online
+To: robert.cristiano@everestre.com
+Subject: [BOND-2026-2949] Inquiry - Continuous Customs Bond
+Message-ID: &lt;010f01a22822fef0-82175b2e-00ce-4ea7-bfec-396536b4c4b6-00000=
+0@us-east-2.amazonses.com&gt;
+Content-Type: text/plain; charset=3D&quot;utf-8&quot;
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sun, 29 Nov 2026 16:28:31 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=3D:A=
+mazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.1
+Return-Path:
+	010f01a22822fef0-82175b2e-00ce-4ea7-bfec-396536b4c4b6-000000@ses.flywireco=
+mpany.online
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: 0002cd24-7dd6-4542-acd6-e0c7e184c80c:0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF0000B373:EE_|SA1PR22MB5540:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4833046f-2a96-4524-b11b-08df4e35cf=
+40
+</pre>
+</font>
+</body>
+</html>=
+
+--0ee98378-9f12-4acf-9188-feaeb78e5234--
+
+--aba64b3e-7914-48b7-9220-05ab11331842
+Content-Type: message/delivery-status
+
+Reporting-MTA: dns;SA1PR22MB5540.namprd22.prod.outlook.com
+Received-From-MTA: dns;e226-1.smtp-out.us-east-2.amazonses.com
+Arrival-Date: Sun, 29 Nov 2026 16:28:33 +0000
+
+Original-Recipient: rfc822;robert.cristiano@everestre.com
+Final-Recipient: rfc822;robert.cristiano@everestre.com
+Action: failed
+Status: 5.7.129
+Diagnostic-Code: smtp;550 5.7.129 RESOLVER.RST.RestrictedToRecipientsPermission; not authorized to send to recipient because the sender isn't on the recipient's list of senders to accept mail from
+
+
+--aba64b3e-7914-48b7-9220-05ab11331842
+Content-Type: message/rfc822
+
+Received: from CH0PR03CA0094.namprd03.prod.outlook.com (2603:10b6:610:cd::9)
+ by SA1PR22MB5540.namprd22.prod.outlook.com (2603:10b6:806:3dd::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
+ 2026 16:28:33 +0000
+Received: from BN3PEPF0000B373.namprd21.prod.outlook.com
+ (2603:10b6:610:cd:cafe::82) by CH0PR03CA0094.outlook.office365.com
+ (2603:10b6:610:cd::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
+ 29 Nov 2026 16:28:33 +0000
+Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP is
+ 23.251.226.1) smtp.mailfrom=ses.flywirecompany.online; dkim=pass (signature
+ was verified) header.d=flywirecompany.online;dkim=pass (signature was
+ verified) header.d=amazonses.com;dkim=fail (signature did not verify)
+ header.d=flywirecompany.online;dmarc=pass action=none
+ header.from=flywirecompany.online;
+Received-SPF: Pass (protection.outlook.com: domain of
+ ses.flywirecompany.online designates 23.251.226.1 as permitted sender)
+ receiver=protection.outlook.com; client-ip=23.251.226.1;
+ helo=e226-1.smtp-out.us-east-2.amazonses.com; pr=C
+Received: from e226-1.smtp-out.us-east-2.amazonses.com (23.251.226.1) by
+ BN3PEPF0000B373.mail.protection.outlook.com (10.167.243.170) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.2
+ via Frontend Transport; Sun, 29 Nov 2026 16:28:32 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=mah27rqqzj7fw47so3uwxywr7xf6pomu; d=flywirecompany.online;
+	t=1795969712;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date;
+	bh=ki8IkLRkJlJiBXc9rLGiwtAamZP13pNN0K9UsO8pO6Y=;
+	b=uEhwEfBYZTG9GvrY9H+JWjhx9KBLCJ/gkG2/BXAsuGi3gUsIdebNxGi2wZyUmSVT
+	5Z1Iwbe0rDHf9LlI/akrcQtNlpBr+1H3xeJ4eWaY4c905K2eGsbYG5OvnGFXIiA/Btn
+	m8PJAsNw5sqMKAIiHkk+r8NiN48maEKd0iTZ1H2CjKqvVSWS1NFj5b3pExLCB3rIHcC
+	eStkOEl9Jh6EcmHnJeRY1JHQJt/rLHk+y7BSnIaWse8vGs9gcwq0xuXcb++6OacRVPf
+	smrFKNzBcyQBZv8Du4D5wHz15T4rvQ+A5yE+5aTOj31FbYIT2lawiLLAwrT+q+0xrgE
+	KgLT8NGHbA==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795969712;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:Feedback-ID;
+	bh=ki8IkLRkJlJiBXc9rLGiwtAamZP13pNN0K9UsO8pO6Y=;
+	b=FNJ1wWzliAhO835cfRdwEX1a5M0v/P67N15p20LzOI+VJovO0WvZM/IXLSUo5KKM
+	SFlnbL7XvSnCED7wxL6nosfevvlkO6CIEfS117xWRZxdEfEcbAsY3YC+yz7PUZw0Rls
+	QkBbxZi3qdgF9iNBX4agwY2wrHPBvHptFVElBuGA=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flywirecompany.online;
+	s=dkim; t=1795969711; h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=ki8IkLRkJlJiBXc9rLGiwtAamZP13pNN0K9UsO8pO6Y=;
+	b=aOLeRp+JJAWvcwnEkY8IEMywEVEawHTE1qmmXUYIR8iTIu+X/eySuqKUbOb51FujsqdXiv
+	n4JEdWu9WPW3K2/OAONT4LR+ngyENQqbRu9IsQ+lU+bnvE7DchbW2jAE42DFxry4AOSqRM
+	A8qdY0nA4CfVtm2qF+ItRmy7unW1mkIVDgxcv3v61ic44KjSzFZD1sdunxug62zweP5DuO
+	+Uz6olxaqdy2+Ku7yXZ6hE4Or5dy5fauLyoi2DFzorhAdAhwz3pcGkkDlcYIvHk2YpVwZ1
+	t7vOD75Ow5oIkdgN9oIcWR13twr7WkKGDM4epAecULnb4dyN/wX7/CuiG20btw==
+From: brianamartin@flywirecompany.online
+To: robert.cristiano@everestre.com
+Subject: [BOND-2026-2949] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a22822fef0-82175b2e-00ce-4ea7-bfec-396536b4c4b6-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sun, 29 Nov 2026 16:28:31 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.1
+Return-Path:
+ 010f01a22822fef0-82175b2e-00ce-4ea7-bfec-396536b4c4b6-000000@ses.flywirecompany.online
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: 0002cd24-7dd6-4542-acd6-e0c7e184c80c:0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF0000B373:EE_|SA1PR22MB5540:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4833046f-2a96-4524-b11b-08df4e35cf40
+
+Good morning,
+
+Flywire LLC is looking to purchase a customs bond and we'd love to get a quot=
+e from your agency. Details below per our client application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: Flywire LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2243657
+- Principal address: 1002 N PACIFIC AVE, SAN PEDRO, CA, 90731
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: BRIANA ROSE MARTIN (Organizer)
+- Contact email: brianamartin@flywirecompany.online
+- Phone: 18313255320
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Happy to provide anything else you may need.
+
+Best regards,
+BRIANA ROSE MARTIN
+Flywire LLC
+
+--aba64b3e-7914-48b7-9220-05ab11331842--

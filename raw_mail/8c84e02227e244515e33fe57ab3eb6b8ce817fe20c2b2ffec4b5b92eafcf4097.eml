@@ -1,0 +1,271 @@
+Return-Path: <>
+Delivered-To: alexandradouglas@progynygroup.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id mJ0DHEEJC2vuQDkAQ1DlOA
+	(envelope-from <>)
+	for <alexandradouglas@progynygroup.online>; Sat, 28 Nov 2026 12:02:57 -0500
+X-Original-To: alexandradouglas@progynygroup.online
+Received: from e226-244.smtp-out.us-east-2.amazonses.com (e226-244.smtp-out.us-east-2.amazonses.com [23.251.226.244])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 97C3C117B08
+	for <alexandradouglas@progynygroup.online>; Sat, 28 Nov 2026 12:02:56 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=E62xcwJj;
+	dkim=fail ("headers rsa verify failed") header.d=googlemail.com header.s=20260707 header.b=KdLIvNl6;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-244.smtp-out.us-east-2.amazonses.com designates 23.251.226.244 as permitted sender) smtp.helo=e226-244.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=progynygroup.online; s=dkim; cv=none;
+	t=1795885376;
+	b=a9N8GYDd6zOL4h1KH9gJmKmLF+OeMEtbKtYyaKDdyv4I1QJLtANW0ucuqWAWw+T4q5aA4j
+	UcpMbzvM1qeJPz+n7DL2eFUP9/kAoVb1VD4rstGRhL7nsWcg+z3FFY0DvuXFBnV4SBpeLK
+	0fDU9RvQ9cDPg+Ycrsr1SQtxt9Mo/Pm/T9e8CutUxNmB8yGF4OB3PSowr4SkuQCFVRLsTg
+	RVN8Xb+DPnVjkZ24DyP84b9Wx6rE0Ed1rjAH6eLRuC5MtBtqE0yAmP4EHsPf7ln+bJfc1U
+	XXPAQo/8DP5fEScMS+gL3xHYTbwOVWHQxKTXRhCWne8vkVjkTfzqTroPYiMcMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=progynygroup.online; s=dkim; t=1795885376;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=qxN9qUzMu+eLDNWfJIGECYPi+N/enJuGLI1zqITxX5k=;
+	b=Ul6Rj2MiX8t9w9zr4c7457B7MAh1wRp7Oc8rBW1q7hyVKu0wagNgHnjozr6AhkdnIEhTsr
+	GJo+RFgDffx4zl+SZoDJMZ65QJEAiwNxH7wr8yDFA85wPkQAFAf9BThD4NYZxw1Y4pp1/u
+	lR6LanFaM2RLEVAqiRmB5RncTr32TwSPqrlPtMgYqgq3nwONbX5LGTYgDl1UDgrVjSaTFy
+	iOIzd3IaKDzkUl3d3mGZ7ihTdUBwS9WdsglCJfTm93a1PBY8JPgmptwHj/0pfrzfIeDFLj
+	ZKErjUVLnMk69D3ivWOxCD4h1Iudu/kGJQ02P4UvR0YEAstMRKqecoF9h5/DsQ==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=E62xcwJj;
+	dkim=fail ("headers rsa verify failed") header.d=googlemail.com header.s=20260707 header.b=KdLIvNl6;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-244.smtp-out.us-east-2.amazonses.com designates 23.251.226.244 as permitted sender) smtp.helo=e226-244.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795885376;
+	h=MIME-Version:To:Message-ID:Date:From:Subject:References:In-Reply-To:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=9oh7xB8fzD47DPb0Ilv+hfaULD1rFOwwPmv3S/dU0zo=;
+	b=E62xcwJj5ShLnAe9MIJXprOwO44bgBP7brsihlMVmaPkboa/4sR6rb+RsQWkzvdT
+	QqBSIaeO+7Kg7/gjjxtschUGN/7PxQvCDwi2erOW6x2PoYASJ2t0u9jctw5d7SGG8wu
+	U5wClLy25Q3Ztl4DKbfLVyTvq/0Fgp7fVxpH8XPE=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=googlemail.com; s=20260707; t=1795885375; x=1796490175; darn=ses.progynygroup.online;
+        h=content-transfer-encoding:content-type:in-reply-to:references
+         :subject:from:date:message-id:auto-submitted:to:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=qxN9qUzMu+eLDNWfJIGECYPi+N/enJuGLI1zqITxX5k=;
+        b=KdLIvNl6WTLUJGiY8NbkYc+H+nH0xHPq7H8Dwo3v/yUVn5fKSm77QpxwJAdxkSrwt5
+         g6utpQqP0j5oy2fJdHLrdTM6BVyLLNnrbJnNw2WU0ydBmaugXIfzur/398L8PUQuS7sh
+         ZgdGHpoHu26HFCB8vnWH6b2oHmUwS+yWz3RrV3dq6JjQC+zZn55JQMTBNlr5Rr6WEfOE
+         RnmNFF9D3OBXxkaThpnu56UW/sHX7QltAm2PW59De9PwU8yDXeG0eWt78mEgU9s2x9/0
+         3rJdM8+n7Zc5I5x0vijQW1o5fSSNrwR52KcK9eSxVS3tb8i+jxI2akWd271GxZiL9JGp
+         kOtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795885375; x=1796490175;
+        h=content-transfer-encoding:content-type:in-reply-to:references
+         :subject:from:date:message-id:auto-submitted:to:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qxN9qUzMu+eLDNWfJIGECYPi+N/enJuGLI1zqITxX5k=;
+        b=TaQ8fUBC9nUrUwN2XJhiarnYWTNXR1ju7oY4o1LjrojkBHBuyCKrWdEG9344gqt+TZ
+         bBw25dBluBBauhBhopKz292k+sJeNwP3X6noJXtgJEjtPT86CBnHEZsI3JmE4wC7R5rp
+         WOtA9KuISG3kN4oo6BkaCgOOA7Hy1Ykdb89LXkDRtehR/BkviwasrnKx3NNESawrKnk5
+         ZKjvvUspXnW8oDsFhRDnfpRwyDjYF75tn4KyzNwxTEbxQXOqqbnwTzj8fNd0mEIb+6Gt
+         VmW8Rgxss//EYNwOe0NGj5zj0Nzp0+hb27Uc4tS5AliOOXb1SloWwXo4WwHmfVh03RAy
+         axzw==
+X-Gm-Message-State: APuU4Z8CH74CsPPnhPjLsU5gzGcVqVaLRLXbaEIY8oXvqkrWRXfbQ1ga
+	sh09Ub38DlmKNgLx3js7jg9ZCDDdX11heNp6sMEZS0IfEFvXVpQtZ9bkUd0Q3fjspT2H4BAhfja
+	B1KWlpUCvn8BwnSSE96kzR+1IozEJCeJccWys2SnGj8c5Wj/EQ8x2XFT+7A==
+X-Received: by 2002:a05:6808:14c5:b0:4d6:90d3:e189 with SMTP id 5614622812f47-57a0b750822mr28284459b6e.50.1795885375298;
+        Sat, 28 Nov 2026 09:02:55 -0800 (PST)
+MIME-Version: 1.0
+To: alexandradouglas@progynygroup.online
+Auto-Submitted: auto-replied
+Message-ID: <010f01a2231c21ed-005f6231-01ca-4e37-a6f6-49c60a6788c3-000000@us-east-2.amazonses.com>
+Date: Sat, 28 Nov 2026 17:02:56 +0000
+From: MAILER-DAEMON@us-east-2.amazonses.com
+Subject: Delivery Status Notification (Failure)
+References: <010f01a2231c1bc5-ba8dd96e-4725-40ef-8d65-4e72a014b55a-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a2231c1bc5-ba8dd96e-4725-40ef-8d65-4e72a014b55a-000000@us-east-2.amazonses.com>
+X-Failed-Recipients: ginfo@nankaiusa.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.244
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-2.03 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[progynygroup.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-1.18)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.244(-0.86)];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	MIME_GOOD(-0.10)[text/plain];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	ONCE_RECEIVED(0.10)[];
+	BOUNCE(-0.05)[mailer-daemon+subj];
+	FROM_NO_DN(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[progynygroup.online];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_COUNT_ZERO(0.00)[0];
+	URIBL_BLOCKED(0.00)[amazonses.com:dkim,amazonses.com:email,amazonses.com:url,e226-244.smtp-out.us-east-2.amazonses.com:rdns,e226-244.smtp-out.us-east-2.amazonses.com:helo,progynygroup.online:email,us-east-2.amazonses.com:from_mime,us-east-2.amazonses.com:mid,nankaiusa.com:url,nankaiusa.com:email];
+	RCPT_COUNT_ONE(0.00)[1];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	TO_DN_NONE(0.00)[];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	R_SPF_ALLOW(0.00)[+ip4:23.251.226.244:c];
+	DKIM_MIXED(0.00)[];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_TRACE(0.00)[amazonses.com:+,googlemail.com:-];
+	ARC_SIGNED(0.00)[progynygroup.online:s=dkim:i=1];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	R_DKIM_REJECT(0.00)[googlemail.com:s=20260707];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.244:from]
+X-Rspamd-Queue-Id: 97C3C117B08
+
+Hello alexandradouglas@progynygroup.online,
+
+We're writing to let you know that the group you tried to contact (ginfo) m=
+ay not exist, or you may not have permission to post messages to the group.=
+ A few more details on why you weren't able to post:
+
+ * You might have spelled or formatted the group name incorrectly.
+ * The owner of the group may have removed this group.
+ * You may need to join the group before receiving permission to post.
+ * This group may not be open to posting.
+
+If you have questions related to this or any other Google Group, visit the =
+Help Center at https://support.google.com/a/nankaiusa.com/bin/topic.py?topi=
+c=3D25838.
+
+Thanks,
+
+nankaiusa.com admins
+
+
+
+----- Original message -----
+
+X-Received: by 2002:a05:6808:14c5:b0:4d6:90d3:e189 with SMTP id 5614622812f=
+47-57a0b750822mr28284441b6e.50.1795885375060;
+        Sat, 28 Nov 2026 09:02:55 -0800 (PST)
+ARC-Seal: i=3D1; a=3Drsa-sha256; t=3D1795885375; cv=3Dnone;
+        d=3Dgoogle.com; s=3Darc-20260327;
+        b=3DP+W8r2rSWy76KmrohDkCGijssXKqQJ4HSvk3W2yGnGtJnxiaATfvfGvEl9h4KUi=
+7sM
+         BUtd9b36yFtaY34dejI5YtMD4RlNGoLh27+ZVpsGu+MdIoGO0BIXZMx6blnEZbFosm=
+XU
+         GZP+fCXXEV9Utvv62xEjQPgFwwfaExlbzk/6qJ9Rmh6o5h0fvDKUZaFMXkwSjvdtGW=
+E2
+         sine2/v69SUVHKJrbDLJcty91JScAO7U9cCAzaf/a509TFOY/HJHom3Wpa+t4ljpTG=
+lo
+         95pkU6b2jkEHgbTa3D66XhqN9gfs7sKc4rSkjvsVOcEt6Pcb19fWBV4zpe1/GGe/Ed=
+F6
+         ugqA=3D=3D
+ARC-Message-Signature: i=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dgoog=
+le.com; s=3Darc-20260327;
+        h=3Dfeedback-id:date:mime-version:content-transfer-encoding:message=
+-id
+         :subject:to:from:dkim-signature:dkim-signature:dkim-signature;
+        bh=3Dcf9pvXu7SoLbYA/VG+kNdzw2h7IcGOTr2WKIdylyPvs=3D;
+        fh=3DGpsskeYH764Ja/0A/lBKzlDytHMOC8ALEcFZY2jevQI=3D;
+        b=3DC7LXThgS5XYi5/cvE7jDmoFP9Vx/C3Eqj6J6olVFpyW4+istZ1NwPjJLLKshoS2=
+1tX
+         T+ORt67PtmQ35F6l6U5umTL+PyJ6nMjeC/q/pj4qiZXh+u1BYXI+zxxCjK4j1DqGge=
+JC
+         yk41zSR/3IcplwVTyKbbbbW7+AmqPbkfFgH7QOHyLLqhsyVLJEE94RScwl9zy43g0E=
+5X
+         bbtwtwaGj24MjFmnu+74w3KwqILiaoT0h9xsoH0Q41MWz/7eWDDvv7rEIehSqXJyo0=
+bH
+         MMmEXT3Z3uvxBPEMmVH/ks219ZSD/8mLlzpIFplevl8SLi32qfTtEO1KJXUESk9yaE=
+m9
+         Znsg=3D=3D;
+        dara=3Dgoogle.com
+ARC-Authentication-Results: i=3D1; mx.google.com;
+       dkim=3Dpass header.i=3D@progynygroup.online header.s=3Dmgca6wxceznxa=
+gzyafhq72n3i2g6kicb header.b=3DLcj6oIl+;
+       dkim=3Dpass header.i=3D@amazonses.com header.s=3Dkra23psoka5qyyh6gde=
+jiiuof3nluwuz header.b=3DYyWjH9Rk;
+       dkim=3Dfail header.i=3D@progynygroup.online header.s=3Ddkim header.b=
+=3DbP1FnFns;
+       spf=3Dpass (google.com: domain of 010f01a2231c1bc5-ba8dd96e-4725-40e=
+f-8d65-4e72a014b55a-000000@ses.progynygroup.online designates 23.251.226.3 =
+as permitted sender) smtp.mailfrom=3D010f01a2231c1bc5-ba8dd96e-4725-40ef-8d=
+65-4e72a014b55a-000000@ses.progynygroup.online;
+       dmarc=3Dpass (p=3DNONE sp=3DNONE dis=3DNONE) header.from=3Dprogynygr=
+oup.online
+Return-Path: <010f01a2231c1bc5-ba8dd96e-4725-40ef-8d65-4e72a014b55a-000000@=
+ses.progynygroup.online>
+Received: from e226-3.smtp-out.us-east-2.amazonses.com (e226-3.smtp-out.us-=
+east-2.amazonses.com. [23.251.226.3])
+        by mx.google.com with ESMTPS id 5614622812f47-57a3615d6bbsi36791731=
+b6e.119.2026.11.28.09.02.55
+        for <ginfo@nankaiusa.com>
+        (version=3DTLS1_3 cipher=3DTLS_AES_128_GCM_SHA256 bits=3D128/128);
+        Sat, 28 Nov 2026 09:02:55 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010f01a2231c1bc5-ba8dd96e-4725-40=
+ef-8d65-4e72a014b55a-000000@ses.progynygroup.online designates 23.251.226.3=
+ as permitted sender) client-ip=3D23.251.226.3;
+Authentication-Results: mx.google.com;
+       dkim=3Dpass header.i=3D@progynygroup.online header.s=3Dmgca6wxceznxa=
+gzyafhq72n3i2g6kicb header.b=3DLcj6oIl+;
+       dkim=3Dpass header.i=3D@amazonses.com header.s=3Dkra23psoka5qyyh6gde=
+jiiuof3nluwuz header.b=3DYyWjH9Rk;
+       dkim=3Dfail header.i=3D@progynygroup.online header.s=3Ddkim header.b=
+=3DbP1FnFns;
+       spf=3Dpass (google.com: domain of 010f01a2231c1bc5-ba8dd96e-4725-40e=
+f-8d65-4e72a014b55a-000000@ses.progynygroup.online designates 23.251.226.3 =
+as permitted sender) smtp.mailfrom=3D010f01a2231c1bc5-ba8dd96e-4725-40ef-8d=
+65-4e72a014b55a-000000@ses.progynygroup.online;
+       dmarc=3Dpass (p=3DNONE sp=3DNONE dis=3DNONE) header.from=3Dprogynygr=
+oup.online
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+	s=3Dmgca6wxceznxagzyafhq72n3i2g6kicb; d=3Dprogynygroup.online;
+	t=3D1795885374;
+	h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME=
+-Version:Date;
+	bh=3Dcf9pvXu7SoLbYA/VG+kNdzw2h7IcGOTr2WKIdylyPvs=3D;
+	b=3DLcj6oIl+r39wFSTlSPxPTxtfv3KvmzRuEI9DroNtZd8lC0LYL2sjD0wkknEPeLOo
+	OgRE0wxb9wfQrXF7w0AWK/UsNuwaY7K4QDZYcKbwMbSiW1mchpvJ+YtyGCrtX3ptCJa
+	JClcBlqnY7j1buLZJ6FoN17+I/+ivi8AOQechVPCZ3JTtmGgw69u+ikZovHPNDPIXG2
+	MWHAuU/DP9JZ7u6RL/VVYq54KWI5FyL8cXPHlXp33tx4KtMBKl8Ka1sYzX/KLpHSAYt
+	lUy5zp6aRZYEjKyx7y/6E13AzByVwpw6fmhXrf7R8vLaS8kOM69eyF4j8+/YLTRntAh
+	KF3pZKjdJw=3D=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+	s=3Dkra23psoka5qyyh6gdejiiuof3nluwuz; d=3Damazonses.com; t=3D1795885374;
+	h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME=
+-Version:Date:Feedback-ID;
+	bh=3Dcf9pvXu7SoLbYA/VG+kNdzw2h7IcGOTr2WKIdylyPvs=3D;
+	b=3DYyWjH9RkWllb+kUDnzDCNllqpqPzYKrPGDut4T330NGscA2P9ytYQNPR6I2+4J1d
+	z40NSUXP5TrAfu8tRXAp0ex+gDhIDyzqniBhUrwrZBLTe1s+GZookn4bJsttDerCvzF
+	GN1u5Msf4hg5gq5dm/P6Fq6JwdQGDLE5Pwba701M=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dprogynygrou=
+p.online;
+	s=3Ddkim; t=3D1795885374; h=3Dfrom:subject:message-id:to:mime-version:cont=
+ent-type:
+	 content-transfer-encoding; bh=3Dcf9pvXu7SoLbYA/VG+kNdzw2h7IcGOTr2WKIdylyP=
+vs=3D;
+	b=3DbP1FnFnszZCHhszfCvcQW5SD08iALPiIUyzQBseesnVxjMSu0Vt6/KeDXBad1zGBEDP8xs
+	M1S+dQPtO7y63WKel1Et9pJ9JXBiKUEMvHk4eRf4fHVzBRnLbXpqy8isOWXsoIsclrtrl5
+	j7Q9vKMNjwuNXUNXfFeoJVQ5etiNcAK6tz1LbnBxXtTeVPt9B5NDALIBc7qisyT4w4XGxH
+	HYSqRUInL7wOV4tQPYWbKLKH78keYNF4BuKbGXfa43rTpeaSYNhQGzeBviLiEcHmhUeRvB
+	PNq26RdLd2QsVR6/aR0JPzChz+xOLwTSdNVPyAcW+yXxM97NAyaZAN+N6Nq60Q=3D=3D
+From: alexandradouglas@progynygroup.online
+To: ginfo@nankaiusa.com
+Subject: [BOND-2026-2384] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a2231c1bc5-ba8dd96e-4725-40ef-8d65-4e72a014b55a-000000@u=
+s-east-2.amazonses.com>
+Content-Type: text/plain; charset=3D"utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sat, 28 Nov 2026 17:02:54 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=3D:A=
+mazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.3
+

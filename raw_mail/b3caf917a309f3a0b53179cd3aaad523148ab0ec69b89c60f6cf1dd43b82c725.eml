@@ -1,0 +1,177 @@
+Return-Path: <>
+Delivered-To: brianamartin@flywirecompany.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id aAvIN2JUDGtMoTAAQ1DlOA
+	(envelope-from <>)
+	for <brianamartin@flywirecompany.online>; Sun, 29 Nov 2026 11:35:46 -0500
+X-Original-To: brianamartin@flywirecompany.online
+Received: from e226-244.smtp-out.us-east-2.amazonses.com (e226-244.smtp-out.us-east-2.amazonses.com [23.251.226.244])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 7B07D118330
+	for <brianamartin@flywirecompany.online>; Sun, 29 Nov 2026 11:35:46 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=IeQd+kiP;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-244.smtp-out.us-east-2.amazonses.com designates 23.251.226.244 as permitted sender) smtp.helo=e226-244.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=flywirecompany.online; s=dkim; cv=none;
+	t=1795970146;
+	b=h9++5YMNFWfZEuLQYByYiJF/fWOQFUIXyB61IGxyjlImxW6O7DtnFUUxGClvWKEuR8uPwk
+	aWzgMI4E0NuyS+nhhA6zXBW+36ije2N+9aZLCuR0nqrE6I2RBqEf3fjLhVN4zz8fKn3R3/
+	m/C16TF5FPGXccFx+5rqkxPZ1mmtIGEQUMk+CR+ETcH13EZ/Z5GYuzMsbhiU+A8Zndety6
+	KsBsAhaFEAdEGOBHLauXZR+PpYHPSlXw8hjvAxL1o8CbUEVSSfF19TJOEKwq7Gn7Cj9qlh
+	ALQudBQYRhnGjwRlrnGfmaRU/xcX0PPs2/xSCz07ZF5EiTzWNA4p84xjw7A3Rg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=flywirecompany.online; s=dkim; t=1795970146;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=pe9CQbfQEIpKT4YzesLyef2AyxKDqCzXF1mPcp6/Xj4=;
+	b=KY/QgwoudHt9ywA/xGCerIG9UlGzdjKqz8dYewckn0tMyt2llBeijxlHQKik4H/8rd0CX1
+	D90gmoYgR44ot6RPevDjMyAFN2g6IfIPMLLu/SgYQqSQmCyMb7fLZWWShYCkg3tQh67yQ3
+	RDaLyX8TeFS/1+nX4yUUY0KCVuwBNTxBcFkUCXDGSV4jega+/sAGwBoHi87Kpmpekh6owo
+	X7Xw32CvO3aY+lghyOCYkZaZj7BRLfwLTShs5BwGqiA3BiPrgerc9Wej1d2vm5F26QGmaC
+	uI/rF8h16Y4UNctSK68ciR766MY87Tg6vvYhcutwRdPOyUv0lCjfaO73vQPq8A==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=IeQd+kiP;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-244.smtp-out.us-east-2.amazonses.com designates 23.251.226.244 as permitted sender) smtp.helo=e226-244.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795970146;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=PhKotzdCC3grvPZ9SKjsNMiswP3XSJ07mQ/qT4kTFGg=;
+	b=IeQd+kiPdZFqqXYSFwG3Cg7TXZTkVXDC8dqiL9NPYO9Vig7t1iazkADSIPV29KiH
+	Y16b3z4ZQEoILJv6+dY5oZTLYWBfynaLFza7iUMdZpBfOt5IC7dTciATNxdVHUghso3
+	33lfSOncfqD/QhMZKHmw9/fPF/UOenks3Yg1LUm0=
+Date: Sun, 29 Nov 2026 16:35:45 +0000
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: brianamartin@flywirecompany.online
+Message-ID: <010f01a228299e84-6adbaa19-9062-42c5-83c5-7d8cae85d7ce-000000@us-east-2.amazonses.com>
+Subject: Delivery Status Notification (Failure)
+MIME-Version: 1.0
+Content-Type: multipart/report; 
+	boundary="----=_Part_1425572_1844381276.1795970145950"; 
+	report-type=delivery-status
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.244
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-1.88 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[flywirecompany.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-1.18)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.244(-0.86)];
+	BOUNCE(-0.10)[DSN];
+	ONCE_RECEIVED(0.10)[];
+	MIME_GOOD(-0.10)[text/plain];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	R_DKIM_ALLOW(0.00)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCPT_MAILCOW_DOMAIN(0.00)[flywirecompany.online];
+	MIME_TRACE(0.00)[0:~,1:+,2:~,3:~,4:+];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	DKIM_TRACE(0.00)[amazonses.com:+];
+	RCVD_COUNT_ZERO(0.00)[0];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_NONE(0.00)[];
+	ARC_SIGNED(0.00)[flywirecompany.online:s=dkim:i=1];
+	R_SPF_ALLOW(0.00)[+ip4:23.251.226.244:c];
+	FROM_NO_DN(0.00)[];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	MISSING_XM_UA(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.244:from]
+X-Rspamd-Queue-Id: 7B07D118330
+
+------=_Part_1425572_1844381276.1795970145950
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Description: Notification
+
+An error occurred while trying to deliver the mail to the following recipients:
+thudson@statenational.com
+------=_Part_1425572_1844381276.1795970145950
+Content-Type: message/delivery-status
+Content-Transfer-Encoding: 7bit
+Content-Description: Delivery Status Notification
+
+Reporting-MTA: dns; amazonses.com
+
+Action: failed
+Remote-MTA: dns; amazonses.com
+Final-Recipient: rfc822; thudson@statenational.com
+Diagnostic-Code: Amazon SES did not send the message to this address because it is on the suppression list for your account. For more information about removing addresses from the suppression list, see the Amazon SES Developer Guide at https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html
+Status: 5.1.1
+
+
+------=_Part_1425572_1844381276.1795970145950
+Content-Type: message/rfc822
+Content-Description: Undelivered Message
+
+Received: from mail.pony-it.com (mail.pony-it.com [15.204.205.80])
+        by email-smtp.amazonaws.com
+        with SMTP (SimpleEmailService-d-8ACEOU9I9) id 3oMhBWIMDZib5j1QynNe
+        for thudson@statenational.com;
+        Sun, 29 Nov 2026 16:35:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1E14E117DFC
+	for <thudson@statenational.com>; Sun, 29 Nov 2026 11:35:43 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flywirecompany.online;
+	s=dkim; t=1795970145; h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=oj2u1cYowW/UBDzDGcSwcOemUEeyb1FalxdWghVsVM4=;
+	b=eNdfIRX/WgUeQC18RACvw/ZlQ4TAAXWujKUGw1J5pYa8NYqqwPQx6xL2l8tpUFLjShjbh1
+	v7Y6hWYe3AFs82mco/emTDSMYPNRQTnPHBkQDqusUVkHXbXn9N+YbMRZTDhvKVoDQu7seQ
+	4AHzu/MWM6vI4m/xj8GjdWcDn2fyyTjLaJJYEAA3CJnrINHSesNxL5bTw/cOsYJMdUzOdS
+	lR69u1255pzUSJMAC30Av1IpVigDcfT5wiWcrjQCWdMGuyU59F3VXu1DUlEmxdJiYtSIJw
+	PGD92y5dAxIh1q6LkpN1pV6FGFFPeEEYp0HM0sytaE9UMSSBp7OB50U4owUwlw==
+From: brianamartin@flywirecompany.online
+To: thudson@statenational.com
+Subject: [BOND-2026-2989] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a228299db0-602f6028-287f-4c2f-bf20-80cec7343de6-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+
+Hi there,
+
+We're reaching out on behalf of Flywire LLC =E2=80=94 we're in the market for=
+ a customs bond and would appreciate a quote from you. Details below per our =
+client application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: Flywire LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2243657
+- Principal address: 1002 N PACIFIC AVE, SAN PEDRO, CA, 90731
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: BRIANA ROSE MARTIN (Organizer)
+- Contact email: brianamartin@flywirecompany.online
+- Phone: 18313255320
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Let us know if you have any questions in the meantime.
+
+Thanks,
+BRIANA ROSE MARTIN
+Flywire LLC
+
+------=_Part_1425572_1844381276.1795970145950--

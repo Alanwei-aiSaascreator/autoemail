@@ -1,0 +1,245 @@
+Return-Path: <ryan@crcustomsbrokers.com>
+Delivered-To: marywladkowski@underarmourco.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id SNAEFVyXDGvIXBMAQ1DlOA
+	(envelope-from <ryan@crcustomsbrokers.com>)
+	for <marywladkowski@underarmourco.online>; Sun, 29 Nov 2026 16:21:32 -0500
+X-Original-To: marywladkowski@underarmourco.online
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 4B03A117DF8
+	for <marywladkowski@underarmourco.online>; Sun, 29 Nov 2026 16:21:31 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=crcustomsbrokers.com header.s=google header.b=mcAwHAKR;
+	dmarc=none;
+	spf=pass (mail.pony-it.com: domain of ryan@crcustomsbrokers.com designates 209.85.219.46 as permitted sender) smtp.mailfrom=ryan@crcustomsbrokers.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=underarmourco.online; s=dkim; cv=pass;
+	t=1795987291;
+	b=kJAaXvMBZ3WyEdvtYkPGq17fRCSGL4+1Hj4wt6ieN3QmmSWzIj22cOc0y222rOO9vX5InV
+	mZBDOXX3lMAfIp/UOPSTDTQvEQqCivKUMRWx1abF3vwjtX7Ge2QauLfzaufHpRiVEzucEI
+	JfIOrpE2NqduezqSK4H+7gveYH9JMKq9cKji+PUzCtPMaDISaYTqOZXgb9dV3kE/AKS6N1
+	RNHhP+w6RPfckD7lTPGIHiSNxt51vOi0pv3ZF6b5/8DQ/Qa4xePwrHiWmBLT6ngj3qmAVJ
+	hhUoBM4EJbj383+k9UT0yEiQzYR+dxGHy8yTLKisywj+osTA7vMB1rquIFdmIA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=underarmourco.online; s=dkim; t=1795987291;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=N2rmTmeGwlUNJd96zc1CLehTu0pKJvLurUfdUkB1VhQ=;
+	b=y9N+Von2tpLBvu40flEsvi11Ct2StzUFG1u3X8Qsj//CLWLflI/GWyCamWIbDW/Li2D+wg
+	bhOlqbiJQHptymL2jc0H71dQV67Ia1u0IRTHv6SxUZGLXpA7rWKgiQ3HikAzH9US3M3zA+
+	10frvwyRHuibQD2j5lTzEgXwfupAaNXVgDH/W5B4+IxqgPSMskqBEfw3YEMNy/fK+V8PLz
+	cJUEWVB8/AHC5AGh7PpZoBe8xqtz53AUAtw1NofvZGLhzHLJQtVTJ3PR5uVkr2s+hV0ULV
+	Fk7pf7Q3mnJN6uHEkvciaaKA/3iORLuteLCRfZbsCqi4PDy51fk9lA723fOwCg==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=crcustomsbrokers.com header.s=google header.b=mcAwHAKR;
+	dmarc=none;
+	spf=pass (mail.pony-it.com: domain of ryan@crcustomsbrokers.com designates 209.85.219.46 as permitted sender) smtp.mailfrom=ryan@crcustomsbrokers.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-92123971d1bso74439066d6.1
+        for <marywladkowski@underarmourco.online>; Sun, 29 Nov 2026 13:21:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795987290; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VMisQ4snArx8vqzfrupJZYKbxo7XxFx5gp47AJexLYHL3/nHFwQW2fLtPYQORVg9+0
+         3V5xSMLfi1nruLuyG6wNEkXzqpPAediwj+weedf/cXMEE5IFQjx/FWf5Nq5Nja8zmb6z
+         MdAwqXybgh+1MmmOnkeVJi6ZKwe5AvcKiRSEdz3S9F01nWUX6xc/nC8nTUCu1lzlRTto
+         S7jxR+PZV8YoTAnBAf9Gg34MAl46LPp1GbYg5WUwrSmbe7G5KgVK91iynRyih8wTG0Bx
+         4qekBPYXMdduVuLU6ALCW2iWHLAb29YFzvU1JZHyUR8oVnnIsjS9xnrBPF3b3mJdi50g
+         uT6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:from
+         :mime-version:dkim-signature;
+        bh=N2rmTmeGwlUNJd96zc1CLehTu0pKJvLurUfdUkB1VhQ=;
+        fh=kEEXwn+/D0+tQtqkj6aW1zExTtP74AvK4pagaxrkvGA=;
+        b=aPXv2KulnkfbygAKXXZ2daZ5X7yzpyVl2AaunBCHLRmh8J/crJ+8BaN80ZvfbN12j7
+         r0hVBWWz5fcohEFAP6nO2iz2Tj+G5kvrf+7zGNAiveHJshVycW87OFIW07Zne5SmYl51
+         ict+0LhI/19e79dsR0HlDqB31Y4VgMR34bNdX2BcUQhiASlT7aWdjvEFWVDrSPGoYjuF
+         qAvYcoTGIQUCwc7Z3l34zyJSilWxIRtap46uzVBCo4T79fgcwQG/Biec9L6KTm8T/hXc
+         HQSnzlRIpd916G8K+3C4p4++HcfIaU6D/gwb3TAttA50FxyylaGffwfl1Tcrh1jABRSn
+         D+zQ==;
+        darn=underarmourco.online
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=crcustomsbrokers.com; s=google; t=1795987290; x=1796592090; darn=underarmourco.online;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=N2rmTmeGwlUNJd96zc1CLehTu0pKJvLurUfdUkB1VhQ=;
+        b=mcAwHAKRqK6JNdEe7ZJ9qX83AogMl8NkvRIx8re7MFh6OyD57erUpyPZBGmp9Y/k20
+         c7zCCLnaNSEzBHywlItaC2A7yflonRuuNGl5K9AnYIRIlYU38B/2TaRxMtqqutGmkuin
+         d69exz4qj/P51ekI4eqfHmLPyzIHFKQAVVFaxyBCYOvdijrjiIN0beBr0SeUM9Xb9ps3
+         n1M/PpMCRm0zRM5rLpVt1sdr97eYRQSC6inbQDx9NXupt9pNbX3m6WkJIWWY7Fursmpt
+         vTGPk7pGpEnch6lKdqNGmA92m5XL+KVahjawuw3OR0nrpjbXhJowrZ968c+PeqhbHAf9
+         UOdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795987290; x=1796592090;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=N2rmTmeGwlUNJd96zc1CLehTu0pKJvLurUfdUkB1VhQ=;
+        b=24h7qf6G/63biKvamgshb6KN5fQQDVYDQsnENJ1g+anYlVFl6XX+xTWilph6NgP0vC
+         uTRVFaIAFGaxupcz4boI5xoeBksEPgpwQrnLcdzN9zbsZMTsYXKsYRVnfN1NdQqr03q0
+         SKbnm2Ocyr4x7uCSFaQecn3TQfDbyYPN1XM4kgIuaBLhQIVLUKMzJkF1UJkWLmZ+KU8q
+         l7U2oTJcqknZR+tYee94nD7HKx65e3bZruamhTOhqDu/RqPhL/3xTOBPo2A+5Hm4YIu6
+         A39P53aCV7DxXHBc2wAp/Kjm28Y2bvcLfW532X2y0xcQh7z4zhBDGIlCd9IFLO9BMk68
+         Xy/g==
+X-Gm-Message-State: APuU4Z++LWLyb02C9aH0oWCKOyAs2PykRwty0i1GtxeMXdEsEV9rMNAo
+	Xz2b25hPprOfn83GsML5FIPf6BdrvvSS6MfXCHY+lZip483mcB4QAAiFjZvRIfiH51cxx36Lgr1
+	E6/PCebi2rGVCKOprwyyhqZAJ5AxOaSLEhB6f9Pp6nAiU9syELO9Q
+X-Gm-Gg: AZFdTZcrQwKDVkbUDyLmBQSdbP8gNPqRpRHPByAM+iMwv1RC5cHH1klUVmUE90CbmWq
+	Jci1vEqFf8LxeCbVWRG5K/MTwPHm0YniB1c6KivQ0YrP/1oBRB9QWQNTqXXXOejVlgtRS5U5VDM
+	KkSmDekzgBCHSrlGSIgXHquKnwnGXjrhwdyJ6wn6NgP5MwGoIU2qgJondETh7jIagLUjoPADmsl
+	AcfxU7Jk9MmycYW0RoDe82CD+ado38K4PTvWsIyHxkZdEZw9ZJWEABkg/pURN7gNh4WwnoQ4WIF
+	15+E6wzqXKhEkZlPfVzeMOElIaWgrpCBG0ZCx4lIZxDRUlXRqffgdD6vywJB8zrFK6coJRFnlhl
+	7mpLxH0xGl32OQNq7JRRjE+q9bIO8r/fM3Ro=
+X-Received: by 2002:a05:6214:5243:b0:921:98:ab59 with SMTP id
+ 6a1803df08f44-92134b28bf7mr598292286d6.48.1795987290472; Sun, 29 Nov 2026
+ 13:21:30 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 29 Nov 2026 16:21:29 -0500
+MIME-Version: 1.0
+From: assistant@crcustomsbrokers.com
+In-Reply-To: <010f01a228154cb0-52e43ec3-0124-49ce-bea3-e7947a6839f0-000000@us-east-2.amazonses.com>
+References: <010f01a228154cb0-52e43ec3-0124-49ce-bea3-e7947a6839f0-000000@us-east-2.amazonses.com>
+Date: Sun, 29 Nov 2026 16:21:29 -0500
+X-Gm-Features: Aa3M54ot8E4swTa58990_LZniULELCRq_U5WJG2RBiUnJaoXqFX7484YvmwITHQ
+Message-ID: <CAAXE1E3R6wQcYu00aZEuisD8x2_BZvJ7q_P-NJNPQ8WK7RCGmg@mail.gmail.com>
+Subject: Re: [BOND-2026-2860] Inquiry - Continuous Customs Bond
+To: marywladkowski@underarmourco.online
+Cc: office@crcustomsbrokers.com
+Content-Type: multipart/alternative; boundary="000000000000785635066170e05d"
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-0.67 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[underarmourco.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	FORGED_SENDER(0.30)[assistant@crcustomsbrokers.com,ryan@crcustomsbrokers.com];
+	IP_REPUTATION_HAM(-0.27)[asn: 15169(-0.26), country: US(-0.01), ip: 209.85.219.46(0.00)];
+	MX_GOOD(-0.10)[aspmx.l.google.com];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	R_DKIM_ALLOW(0.00)[crcustomsbrokers.com:s=google];
+	RCVD_TLS_LAST(0.00)[];
+	DMARC_NA(0.00)[crcustomsbrokers.com];
+	TO_DN_NONE(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[underarmourco.online];
+	RCPT_COUNT_TWO(0.00)[2];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	FROM_NEQ_ENVFROM(0.00)[assistant@crcustomsbrokers.com,ryan@crcustomsbrokers.com];
+	DKIM_TRACE(0.00)[crcustomsbrokers.com:+];
+	ARC_SIGNED(0.00)[underarmourco.online:s=dkim:i=2];
+	RWL_MAILSPIKE_POSSIBLE(0.00)[209.85.219.46:from];
+	PREVIOUSLY_DELIVERED(0.00)[marywladkowski@underarmourco.online];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	R_SPF_ALLOW(0.00)[+ip4:209.85.128.0/17];
+	ASN(0.00)[asn:15169, ipnet:209.85.128.0/17, country:US];
+	ARC_ALLOW(0.00)[google.com:s=arc-20260327:i=1];
+	MISSING_XM_UA(0.00)[];
+	FROM_NO_DN(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[209.85.219.46:from]
+X-Rspamd-Queue-Id: 4B03A117DF8
+
+--000000000000785635066170e05d
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Mary,
+
+Thank you for reaching out. Our fee for preparing the continuous customs
+bond application and submitting the documents is $600.
+
+We=E2=80=99ll need a signed customs power of attorney, your articles of for=
+mation,
+IRS EIN confirmation, Form W-9, and a copy of the authorized signer=E2=80=
+=99s ID.
+Please upload these through DocuSign once we send the invitation. Do not
+send them by email.
+
+Before we send the invitation, please reply with your state business
+registration number and a publicly listed company contact we can use to
+verify the authorized signer. Please also tell us what you plan to import,
+the countries of origin, and your estimated annual import value.
+
+Thank you,
+C & R Customs Brokerage
+
+
+On Sun, 29 Nov 2026 16:13:34 +0000, marywladkowski@underarmourco.online
+wrote:
+
+Hello, Under Armour LLC is shopping for a customs bond at the moment, and
+your agency came up on our list. Could you send us a quote? Details below
+per our client application: 01 / BOND REQUEST - Service requested: New bond
+- Bond coverage: Continuous Customs Bond - Activity code: 1 - Importer -
+Requested bond limit: USD 50,000 02 / LEGAL ENTITY & IMPORTER ID - Exact
+legal entity: Under Armour LLC - Entity type: LLC - State of formation: CA
+- EIN: 43-2222338 - Principal address: 2150 E SOUTH ST STE 108, LONG BEACH,
+CA, 90805 03 / CONTACTS & AUTHORIZED SIGNER - Authorized signer: MARY
+HEBERT WLADKOWSKI (Organizer) - Contact email:
+marywladkowski@underarmourco.online - Phone: 15599376468 Please reply with:
+1. Your price for this bond and the estimated processing time 2. Your
+application requirements / intake checklist (entity & importer ID, contacts
+& owners, merchandise & trade profile, customs operations, bond history &
+compliance, and AD/CVD schedule if applicable) 3. Documents you need from
+us - we have Articles of Formation, IRS EIN letter (CP575), W-9 and
+principal ID available Kind regards, MARY HEBERT WLADKOWSKI Under Armour LL=
+C
+
+--000000000000785635066170e05d
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<p>Hi Mary,</p><p>Thank you for reaching out. Our fee for preparing the con=
+tinuous customs bond application and submitting the documents is $600.</p><=
+p>We=E2=80=99ll need a signed customs power of attorney, your articles of f=
+ormation, IRS EIN confirmation, Form W-9, and a copy of the authorized sign=
+er=E2=80=99s ID. Please upload these through DocuSign once we send the invi=
+tation. Do not send them by email.</p><p>Before we send the invitation, ple=
+ase reply with your state business registration number and a publicly liste=
+d company contact we can use to verify the authorized signer. Please also t=
+ell us what you plan to import, the countries of origin, and your estimated=
+ annual import value.</p><p>Thank you,<br>C &amp; R Customs Brokerage</p><b=
+r><br><div class=3D"gmail_quote">On Sun, 29 Nov 2026 16:13:34 +0000, marywl=
+adkowski@underarmourco.online wrote:<br><blockquote><div style=3D"white-spa=
+ce:pre-wrap">Hello,
+
+Under Armour LLC is shopping for a customs bond at the moment, and your age=
+ncy came up on our list. Could you send us a quote? Details below per our c=
+lient application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY &amp; IMPORTER ID
+- Exact legal entity: Under Armour LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2222338
+- Principal address: 2150 E SOUTH ST STE 108, LONG BEACH, CA, 90805
+
+03 / CONTACTS &amp; AUTHORIZED SIGNER
+- Authorized signer: MARY HEBERT WLADKOWSKI (Organizer)
+- Contact email: marywladkowski@underarmourco.online
+- Phone: 15599376468
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity &amp; importer =
+ID, contacts &amp; owners, merchandise &amp; trade profile, customs operati=
+ons, bond history &amp; compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN lett=
+er (CP575), W-9 and principal ID available
+
+Kind regards,
+MARY HEBERT WLADKOWSKI
+Under Armour LLC</div></blockquote></div>
+
+--000000000000785635066170e05d--

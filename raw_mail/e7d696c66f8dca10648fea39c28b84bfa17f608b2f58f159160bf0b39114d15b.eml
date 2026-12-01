@@ -1,0 +1,285 @@
+Return-Path: <customs@logisticsspecialist.net>
+Delivered-To: brianamartin@flywirecompany.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id uOIwNEjgDGvDCDAAQ1DlOA
+	(envelope-from <customs@logisticsspecialist.net>)
+	for <brianamartin@flywirecompany.online>; Sun, 29 Nov 2026 21:32:40 -0500
+X-Original-To: brianamartin@flywirecompany.online
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id BC763117E85
+	for <brianamartin@flywirecompany.online>; Sun, 29 Nov 2026 21:32:39 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=logisticsspecialist-net.20260707.gappssmtp.com header.s=20260707 header.b="ArMJD7M/";
+	dmarc=none;
+	spf=pass (mail.pony-it.com: domain of customs@logisticsspecialist.net designates 209.85.222.180 as permitted sender) smtp.mailfrom=customs@logisticsspecialist.net;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=flywirecompany.online; s=dkim; cv=pass;
+	t=1796005960;
+	b=T0Pp1R13teAzJQnsPwPo5a2BZOtFkBfKqY6nvACfpZ/7P6fbLlBeEGITvK5IOsi8AuqCWi
+	1KF1mlauVF8BgO7uktK0dS0DgGdIUbyBwfgE1zc7bk5PEq18FlptX8oJcKvRdfjfCwyBXa
+	aQmDbQwiPYOtHf1ZIEoesqORBD70+PFLYmefWsYBdJpzueu/yZeIQQp5imcNUPYJX7IczT
+	bVZi8xzAF9ueidOHOYsEzqJdaK6V3ITLPzHYDsAGxvADutWFNuKuIWzb/j0Cun8AcuBo5B
+	pNETuIS7P5Eq+gXHA/XgmaYz6rYGCp/zHsVJNLpTu7OquXUZ17qQNn2qqGtilQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=flywirecompany.online; s=dkim; t=1796005960;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=xWT+DoJQ1NcAauCHyactynbdXQRf9GtxCV/3zWhNLL0=;
+	b=OwI9bvfXv/W6TKoPxVnjna43oDeHJ6GAWkxzyV/GvpNI82rJCETAcbbraelBiP5UfM7/2O
+	k1zGpebGMm+vxt3fJwIQC8jDSnfxCtcp7htqde5aSxKw4EjVsAbjBqZRQMBewwIGIuz0Wr
+	qVAXlX8NX7QF0c5RY29hCTwZI9wko17O6V4PM73pgCmOkFWDCfJ0+PcKikdpRIa/jagcnf
+	EZs1DK4rWEEKlxcOOEuqbDsSsISMmnAJJOB8MtkU+5S8/1WjDMgjPCIyzJhpwtZ0Fw9wHD
+	1aky9HXpH+a+ciQBYdqklV9GxNqjVxDsUb7MknhaaY/gI5P7x0p8w9O3ZaWUFA==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=logisticsspecialist-net.20260707.gappssmtp.com header.s=20260707 header.b="ArMJD7M/";
+	dmarc=none;
+	spf=pass (mail.pony-it.com: domain of customs@logisticsspecialist.net designates 209.85.222.180 as permitted sender) smtp.mailfrom=customs@logisticsspecialist.net;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94961b68685so812729985a.3
+        for <brianamartin@flywirecompany.online>; Sun, 29 Nov 2026 18:32:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796005959; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sqqJkT1W1cmbu6yZXTRNwIu3KHcgQY4n8mim5sXRqZ5V5jkytrtMHPku/KaZBElFXP
+         XiiMTV6dKFG8xaUNlKEsDhNkpyZQVBO1KCgFObmhEmhHC9EEkynA0X2MIPAknShyjAz+
+         B+PnBIEEOjrjuAQfuKuGwhi8U8gGGPn2mRoI9S031ttTZmRKsflEO1VZz+yxsRWEZr6X
+         F4indhvj/wadEfWwdj3k/9Nmxu56rXI4jA1I9P6huFxeibA8vuC1nqR0GmVfICWu1XiZ
+         S2Q99uuXKPyVo48vgCz3iJ4YQ3h3KmVsFs4ZmwGARJcbGOT17V15RxNjeYNr2/O5kuYk
+         kBMA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=xWT+DoJQ1NcAauCHyactynbdXQRf9GtxCV/3zWhNLL0=;
+        fh=bTW/OEIxWxohtG5puF3QUjNeIZmwq97ZZUDAPIytxOw=;
+        b=TuyPh7iWnpLpDFACmdnks505KiF5bVHZhLMcnbKfcujaUWv0W7sB53i+grlul/2MYf
+         fSUTlZVv32e2pGb2Kbv6eQhwXyHP4EZMFSgQPPSrnUe2bQYiMxiMG8M18cZKAkA06Fu5
+         0bZ40EUyZxZ/a8rp7RgmBpoDN1N7bmOjhM2J8NSt8JXJFQM10A9NWY4X0WSL0jJS0ByM
+         7AXUK1MuBZ8mHtl27nWkDthUQQ5Z2dJXfmT9BEbYXpPQGKrCKPAy0ph14Qm47Mzdo2mk
+         9U635JDAXtL2lvEp+HZ08APvi/7Fw29XdVG8X0+viQmUfSbop0RZkNwcg26WvRN8ILe9
+         acjw==;
+        darn=flywirecompany.online
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=logisticsspecialist-net.20260707.gappssmtp.com; s=20260707; t=1796005959; x=1796610759; darn=flywirecompany.online;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xWT+DoJQ1NcAauCHyactynbdXQRf9GtxCV/3zWhNLL0=;
+        b=ArMJD7M/Tvsjo4DzpWOCf2TgzKCpz6bvZaZRHfzfA0uvJSFVajd67CAJ9/oFdfe3yE
+         F6jvkE8hreoNeMzxon1XrhqNPsH1cAAfdQU6fuNT+3SNEagnabCAOiuhqqwX3Yt8lVVv
+         4qBgwAZognXo8wH1sVdFY8gyTCSHrv+KMLwVY1Mgp2Epr9VmRz86d15X8kW88jzhhdra
+         2x3L/shDVruIr2uBNuRlG73e8LC4EbCaOgarxhk+1NVRBxKbBEYkv9Q7oKSSrPiwOJqM
+         IkRVvUhLQCchzbGFC8lGYh1pXcp8G/UB+sHTLiVG2ACXhNonimxc3jKw0GFnR+uQ51bx
+         Ihsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796005959; x=1796610759;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xWT+DoJQ1NcAauCHyactynbdXQRf9GtxCV/3zWhNLL0=;
+        b=RgJUINgyojzI/4sX2u1UYN0SzC9T0FZnBHDrKMdPvqZ79RH70eqqfsm/mNW6+tjbPs
+         u+kRrC6NMTJ00TWg4jo8u90EQPm2nfbDxp7jms5rJwQliVWs5ZtS5PapEEo5XVpUznfB
+         LbnPVw4asTz/DOPiqswU6yqG4Eek8j+hqN4wFf1nOiclg6Mr6FCaLogoB85tIiJ7BUfZ
+         Qdf/MR3S6x82gOt3Z+QKTn2wB0JVq5ftu+Fq/chZT4115bniPDxGneTMujwFFtYHyAEf
+         tgmr2AYZ7rFP3oVN2hc9OodqTzhfvcx269kSvPX4NM25vKxEdpP3BWB5dEd5xPXpeUJK
+         Tq3w==
+X-Gm-Message-State: APuU4Z8TjS3Zkyb8NZDVpM4gq+Dn4vom6qgp6dgYQimTymkt6tb8Zpi3
+	M8ggTsUmMqYTZ62g1Y0ZWS3X5An2svoeZCJ3GfMuhlUl3b1bMSHUcapZ46bNq9HuMoU+EZa8Nnd
+	j0tZuZFfYVV/xlL5VmBsOnmnVVPoeJcrJHuZ33Scoma0ar66nkuudIdw=
+X-Gm-Gg: AZFdTZcKuIIiA/6kBNpPVCox5AyQBBxllUuvArD6KWQqlWyPmJN+8TPUX4vA3mmLwG/
+	4wAymSuaxiY5RrxAftdkqt9VzBg302bgnwf51l1umoxGb0JcpyreqROsC5gVfLRTd7HRgESsCiF
+	qu2k4pPzV1sMoxwSfamE4hdP7BOgLL/Lnu/fD6mD3sOoRMb97j9UEI407B/Mstah2oBl+a1iyUq
+	cnsiqBCBP6iSagV5HRRA4vYgN/fzfHOy0f2E6q6MkZfGYsfP4p9BGZS/wC9DlcEGGmZVu6tTJGc
+	EUpNc8ife7GxiOwLi44g/Xg4h28rb5FBvzjFWzcva/P3+Ex+xoJazdziLt85ivK5xazvnYcQUN/
+	eX2e0Yc01SaCK+u+2O5cmTTYgt0NaQuj0d99dZxFMdIX+hFjttQs9ffqPGpM/Gq4gcPTUVA==
+X-Received: by 2002:a05:620a:6c15:b0:946:c54c:f8be with SMTP id
+ af79cd13be357-949ba823485mr5124793085a.8.1796005958528; Sun, 29 Nov 2026
+ 18:32:38 -0800 (PST)
+MIME-Version: 1.0
+References: <010f01a22828391d-e0cf8e8d-648d-4a0b-9afe-9d27f4f73951-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a22828391d-e0cf8e8d-648d-4a0b-9afe-9d27f4f73951-000000@us-east-2.amazonses.com>
+From: "R&R Customs Team" <customs@logisticsspecialist.net>
+Date: Sun, 29 Nov 2026 18:32:27 -0800
+X-Gm-Features: Aa3M54o2ai3hNyoVyS3NNulmMXCuduZJiAGJnmY7XA3dbbxP-4wEik76Ch86qGQ
+Message-ID: <CAO+19PCJXaroKFLRsPub+MSLCjyT9weBCMp+9vLoXtDXKenJqQ@mail.gmail.com>
+Subject: Re: [BOND-2026-2980] Inquiry - Continuous Customs Bond
+To: brianamartin@flywirecompany.online
+Content-Type: multipart/alternative; boundary="0000000000002c3d43066175390a"
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [0.03 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[flywirecompany.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	URI_COUNT_ODD(1.00)[1];
+	IP_REPUTATION_HAM(-0.27)[asn: 15169(-0.26), country: US(-0.01), ip: 209.85.222.180(0.00)];
+	MX_GOOD(-0.10)[aspmx.l.google.com];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	RCVD_TLS_LAST(0.00)[];
+	URIBL_BLOCKED(0.00)[flywirecompany.online:email,logisticsspecialist-net.20260707.gappssmtp.com:dkim,mail.gmail.com:mid,logisticsspecialist.net:from_mime,logisticsspecialist.net:from_smtp,mail-qk1-f180.google.com:rdns,mail-qk1-f180.google.com:helo];
+	RCPT_COUNT_ONE(0.00)[1];
+	R_DKIM_ALLOW(0.00)[logisticsspecialist-net.20260707.gappssmtp.com:s=20260707];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	RCPT_MAILCOW_DOMAIN(0.00)[flywirecompany.online];
+	DMARC_NA(0.00)[logisticsspecialist.net];
+	DKIM_TRACE(0.00)[logisticsspecialist-net.20260707.gappssmtp.com:+];
+	MISSING_XM_UA(0.00)[];
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[brianamartin@flywirecompany.online];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	ARC_SIGNED(0.00)[flywirecompany.online:s=dkim:i=2];
+	RWL_MAILSPIKE_POSSIBLE(0.00)[209.85.222.180:from];
+	ARC_ALLOW(0.00)[google.com:s=arc-20260327:i=1];
+	R_SPF_ALLOW(0.00)[+ip4:209.85.128.0/17];
+	RCVD_COUNT_ONE(0.00)[1];
+	ASN(0.00)[asn:15169, ipnet:209.85.128.0/17, country:US];
+	RCVD_IN_DNSWL_NONE(0.00)[209.85.222.180:from]
+X-Rspamd-Queue-Id: BC763117E85
+
+--0000000000002c3d43066175390a
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+We only offer bonds to our current customers.
+
+Thank you,
+
+R&R Customs Brokerage LLC
+CTPAT program at the certified
+The information provided is offered without liability on the part of R&R
+Customs Brokerage LLC and is based on the best available information. Any
+advice and/or information contained in this communication is not binding on
+US Customs and Border Protection (CBP) nor does it satisfy the requirements
+for "reasonable care" in conducting your customs business. This
+communication and any attachment and/or enclosures may contain information
+that is (legally) privileged or confidential and is intended only for the
+use of the individual or entity to whom it is addressed. If you are not the
+intended recipient, you are hereby notified that any use, dissemination,
+distribution, copying or disclosure of this communication and any
+attachments and/or enclosures is strictly prohibited. If you have received
+this communication in error, please notify us immediately then permanently
+destroy this communication without making a copy.
+
+On Sun, Nov 29, 2026 at 8:34=E2=80=AFAM <brianamartin@flywirecompany.online=
+> wrote:
+
+> Hello,
+>
+> Flywire LLC is looking to purchase a customs bond and we'd love to get a
+> quote from your agency. Details below per our client application:
+>
+> 01 / BOND REQUEST
+> - Service requested: New bond
+> - Bond coverage: Continuous Customs Bond
+> - Activity code: 1 - Importer
+> - Requested bond limit: USD 50,000
+>
+> 02 / LEGAL ENTITY & IMPORTER ID
+> - Exact legal entity: Flywire LLC
+> - Entity type: LLC
+> - State of formation: CA
+> - EIN: 43-2243657
+> - Principal address: 1002 N PACIFIC AVE, SAN PEDRO, CA, 90731
+> <https://www.google.com/maps/search/1002+N+PACIFIC+AVE,+SAN+PEDRO,+CA,+90=
+731?entry=3Dgmail&source=3Dg>
+>
+> 03 / CONTACTS & AUTHORIZED SIGNER
+> - Authorized signer: BRIANA ROSE MARTIN (Organizer)
+> - Contact email: brianamartin@flywirecompany.online
+> - Phone: 18313255320
+>
+> Please reply with:
+> 1. Your price for this bond and the estimated processing time
+> 2. Your application requirements / intake checklist (entity & importer ID=
+,
+> contacts & owners, merchandise & trade profile, customs operations, bond
+> history & compliance, and AD/CVD schedule if applicable)
+> 3. Documents you need from us - we have Articles of Formation, IRS EIN
+> letter (CP575), W-9 and principal ID available
+>
+> Happy to provide anything else you may need.
+>
+> Many thanks,
+> BRIANA ROSE MARTIN
+> Flywire LLC
+>
+
+--0000000000002c3d43066175390a
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">Hello,</div><div dir=3D"auto"><br></div><div dir=3D"auto"=
+>We only offer bonds to our current customers.=C2=A0<br clear=3D"all"><br c=
+lear=3D"all"><div dir=3D"auto"><div dir=3D"ltr" class=3D"gmail_signature" d=
+ata-smartmail=3D"gmail_signature"><div dir=3D"ltr">Thank you,<div><br></div=
+><div>R&amp;R Customs Brokerage LLC</div><div><a value=3D"+15622097893" sty=
+le=3D"color:rgb(17,85,204)"><span style=3D"color:rgb(34,34,34)">CTPAT progr=
+am at the certified<img src=3D"https://ci3.googleusercontent.com/mail-sig/A=
+IorK4y0axxJM-36wm8Gtd1N1xHhY9ZDX2viIBUiYCXjMQgzR7WxFYz2maF-7wLgp0isy0FX_CrX=
+8n2f0tX_"></span></a><br></div><div dir=3D"auto"><font size=3D"1">The infor=
+mation provided is offered without liability on the part of R&amp;R Customs=
+ Brokerage LLC and is based on the best available information. Any advice a=
+nd/or information contained in this communication is not binding on US Cust=
+oms and Border Protection (CBP) nor does it satisfy the requirements for &q=
+uot;reasonable care&quot; in conducting your customs business. This communi=
+cation and any attachment and/or enclosures may contain information that is=
+ (legally) privileged or confidential and is intended only for the use of t=
+he individual or entity to whom it is addressed. If you are not the intende=
+d recipient, you are hereby notified that any use, dissemination, distribut=
+ion, copying or disclosure of this communication and any attachments and/or=
+ enclosures is strictly prohibited. If you have received this communication=
+ in error, please notify us immediately then permanently destroy this commu=
+nication without making a copy.</font><br></div></div></div></div></div><di=
+v><br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" cla=
+ss=3D"gmail_attr">On Sun, Nov 29, 2026 at 8:34=E2=80=AFAM &lt;brianamartin@=
+flywirecompany.online&gt; wrote:<br></div><blockquote class=3D"gmail_quote"=
+ style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">He=
+llo,<br>
+<br>
+Flywire LLC is looking to purchase a customs bond and we&#39;d love to get =
+a quote from your agency. Details below per our client application:<br>
+<br>
+01 / BOND REQUEST<br>
+- Service requested: New bond<br>
+- Bond coverage: Continuous Customs Bond<br>
+- Activity code: 1 - Importer<br>
+- Requested bond limit: USD 50,000<br>
+<br>
+02 / LEGAL ENTITY &amp; IMPORTER ID<br>
+- Exact legal entity: Flywire LLC<br>
+- Entity type: LLC<br>
+- State of formation: CA<br>
+- EIN: 43-2243657<br>
+- Principal address: <a href=3D"https://www.google.com/maps/search/1002+N+P=
+ACIFIC+AVE,+SAN+PEDRO,+CA,+90731?entry=3Dgmail&amp;source=3Dg">1002 N PACIF=
+IC AVE, SAN PEDRO, CA, 90731</a><br>
+<br>
+03 / CONTACTS &amp; AUTHORIZED SIGNER<br>
+- Authorized signer: BRIANA ROSE MARTIN (Organizer)<br>
+- Contact email: brianamartin@flywirecompany.online<br>
+- Phone: 18313255320<br>
+<br>
+Please reply with:<br>
+1. Your price for this bond and the estimated processing time<br>
+2. Your application requirements / intake checklist (entity &amp; importer =
+ID, contacts &amp; owners, merchandise &amp; trade profile, customs operati=
+ons, bond history &amp; compliance, and AD/CVD schedule if applicable)<br>
+3. Documents you need from us - we have Articles of Formation, IRS EIN lett=
+er (CP575), W-9 and principal ID available<br>
+<br>
+Happy to provide anything else you may need.<br>
+<br>
+Many thanks,<br>
+BRIANA ROSE MARTIN<br>
+Flywire LLC<br>
+</blockquote></div></div>
+
+--0000000000002c3d43066175390a--

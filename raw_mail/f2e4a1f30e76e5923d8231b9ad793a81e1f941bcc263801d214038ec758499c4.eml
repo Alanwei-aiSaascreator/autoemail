@@ -1,0 +1,290 @@
+Return-Path: <bounces-206939350-1821774938@em.bondexchange.com>
+Delivered-To: amanuelafeworktiku@enproinc.live
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id ULz2LndBDmumXiUAQ1DlOA
+	(envelope-from <bounces-206939350-1821774938@em.bondexchange.com>)
+	for <amanuelafeworktiku@enproinc.live>; Mon, 30 Nov 2026 22:39:35 -0500
+X-Original-To: amanuelafeworktiku@enproinc.live
+Received: from aa.d.sender-sib.com (aa.d.sender-sib.com [185.41.28.128])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 2CF6A116341
+	for <amanuelafeworktiku@enproinc.live>; Mon, 30 Nov 2026 22:39:35 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=bondexchange.com header.s=brevo1 header.b=Bi+3SdSm;
+	spf=pass (mail.pony-it.com: domain of bounces-206939350-1821774938@em.bondexchange.com designates 185.41.28.128 as permitted sender) smtp.mailfrom=bounces-206939350-1821774938@em.bondexchange.com;
+	dmarc=pass (policy=quarantine) header.from=bondexchange.com
+ARC-Seal: i=1; a=rsa-sha256; d=enproinc.live; s=dkim; cv=none; t=1796096375;
+	b=JgtB/rOLhabT+RP8iD2ULsYAwQAuzbDehU3KhG5jtt+vPFwbEm23TbzUgNDy4AfLDI7LkW
+	2heohsi+3gNuqCJ2pS46yQey+CHcfdaCXvsKjna4c6zdGsVQSnbwGN2/CrIgK65YM/TaOh
+	CrafEQHI/TkibmvtqbykJAbSSPepvq4yMQSrdOiohY7TeNhyOObx7+e8eWV9+Ut7fWzyAC
+	FEV2TT7ycm5zxas8rENsHv7l9PCiIcnVE9kIalgnADjtUFsuImFG2ElRgvWQDw+h8afNpz
+	rAxQ1BWDU8Sr+KK84BuO3ZKw5QVaFdWlHCBSbkuG//u0tDKkGX83+y8QETHk9A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=enproinc.live;
+	s=dkim; t=1796096375; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:in-reply-to:in-reply-to:
+	 references:references:list-unsubscribe:list-unsubscribe-post:
+	 dkim-signature; bh=K6CiMk9VFX/0egYhWzUJVwZUqA0RqZmHLg81Vi40UkM=;
+	b=KnAc96zjHIiSAYaGv9VZSXYGaPt7NHqDTUq4r08UCypRXo/9DJ9dMRSD6ZHWvXHo2OhtnH
+	gHGlowCLxRwOzG+yHGR/Fekj9/sh1CxyhTO713SoAT0tyNutYEDiTsnPsLx9Qsqt8xqMl6
+	qxqgWc5LMFSabm58f7kk3AQy8Iyi+pSAbQJ4gGv+bGNo3UShW9O32GQofW5I0Z4Frv5Vgq
+	jQ4iRFQ9xiKa2V3KG+NdNoElbPBaa4/m1ppYCiUHWC1pJ4hnUyTvQAgnAW4xaDCSVRyZed
+	XoBs+btwpsZQSMJBce8iP0tRvos1jbko1EDCNNfGcLybUR2KU8s/YcD5UT77SA==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=bondexchange.com header.s=brevo1 header.b=Bi+3SdSm;
+	spf=pass (mail.pony-it.com: domain of bounces-206939350-1821774938@em.bondexchange.com designates 185.41.28.128 as permitted sender) smtp.mailfrom=bounces-206939350-1821774938@em.bondexchange.com;
+	dmarc=pass (policy=quarantine) header.from=bondexchange.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bondexchange.com;
+ q=dns/txt; s=brevo1; bh=K6CiMk9VFX/0egYhWzUJVwZUqA0RqZmHLg81Vi40UkM=;
+ h=from:reply-to:subject:date:to:mime-version:content-type:in-reply-to:references:list-unsubscribe:x-csa-complaints:list-unsubscribe-post:message-id:x-sib-id:feedback-id;
+        b=Bi+3SdSmCp3XSr/DGlywDR5qoQSkEF+/QIjpAQ1hVjmO2+Rp6NuZHq+RVqsaPY6ldDSyInT6Yc6W
+        tEZQ6t4kxzmXP3gu63iAJAGhgCH8mhSNe+XVS+wj5Q2gd2Tm8ZkLQjgEAP5v5j0xCZIGSaMoups1
+        hffsgFveiUhka822fZPiFG6Gr+gsX+Ia6rn0qLf7aujYvf0G+fE5tL8CB09bHWaVcl1eyrNMGKO9
+        pFV+hkj+Jny8xW1gkPkzZ7Phk2isbCx9m5krdR5gQqX2tCL6qAEZt+vYkTXyt3YwVUk7s8ayp6Zg
+        /G/uqRJuGI5aDJ+z5fP8Rb9wF2f/oKPWEtsxFg==
+To: <amanuelafeworktiku@enproinc.live>
+X-sib-id: roQrCglgOireuuU0_9ikFNnpKvXnn-M3LqPZEaTEjQa58IXd1g7flahq6L_jaU9EaMzKU7BZ56wU2WWfnKxFRyyoGp0t2TBhmir8ltkcKZuYNyoQKOnGpLMWnzLT3M8zfpy2nLv8Xp6te0wNAggkU179jvW75ZfABGr2wBhI0qlB3bFy5zsGjW4-syxSFQ
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Feedback-ID: 185.41.28.128:5937869_-1:5937869:Sendinblue
+From: "Jackson Blackburn - BondExchange - West" <west@bondexchange.com>
+X-Mailin-EID: MjA2OTM5MzUwfmFtYW51ZWxhZmV3b3JrdGlrdUBlbnByb2luYy5saXZlfjx0LjY2MmZkMThlOTZhNzU4YzJlYWY0YjdjYWQ0Yzc3MmE2QGluLmJvbmRleGNoYW5nZS5jb20%2BfmVtLmJvbmRleGNoYW5nZS5jb20%3D
+Date: Mon, 30 Nov 2026 22:39:31 -0500
+List-Unsubscribe: <https://r.em.bondexchange.com/tr/un/li/qE48edTCx5n2He7YZHKorAGyqGVl67sN0uKhdoCzHGSqcGt-1fnayXAKMUM07rI7Zm9EhxWF4oPXYJYm2OZihbsSC2fuRgeDET8eIFVSoRNEuioEvSOw1YEVHvnpGPDVFz_J8gU4sHM3uH8Sjl4YYbYn2GbvZ9HpF7nBDCS2G38xikUx6iXGxMivTxnfhRj1hyRaHD1U69dXVsdkoCLOTq1GAC7uRRW5HfzHT-W50MaRd7AL7aUR5K7U>
+X-CSA-Complaints: csa-complaints@eco.de
+Subject: Re: [BOND-2026-0739] Inquiry - Continuous Customs Bond
+Message-Id: <t.662fd18e96a758c2eaf4b7cad4c772a6@in.bondexchange.com>
+Origin-messageId: <t.662fd18e96a758c2eaf4b7cad4c772a6@in.bondexchange.com>
+Reply-To: "Jackson Blackburn - BondExchange - West" <west@bondexchange.com>
+Mime-Version: 1.0
+References: <010f01a21a962d33-b47d721a-9d40-42fa-b471-656814a56534-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a21a962d33-b47d721a-9d40-42fa-b471-656814a56534-000000@us-east-2.amazonses.com>
+Content-Type: multipart/alternative; boundary=eGWH1juE
+X-Last-TLS-Session-Version: TLSv1.3
+X-Rspamd-Queue-Id: 2CF6A116341
+X-Spamd-Result: default: False [-5.20 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	URI_COUNT_ODD(1.00)[3];
+	DMARC_POLICY_ALLOW(-0.50)[bondexchange.com,quarantine];
+	MV_CASE(0.50)[];
+	FORGED_SENDER(0.30)[west@bondexchange.com,bounces-206939350-1821774938@em.bondexchange.com];
+	IP_REPUTATION_HAM(-0.29)[asn: 200484(-0.28), country: FR(-0.01), ip: 185.41.28.128(0.00)];
+	R_SPF_ALLOW(-0.20)[+ip4:185.41.28.0/22:c];
+	R_DKIM_ALLOW(-0.20)[bondexchange.com:s=brevo1];
+	ONCE_RECEIVED(0.10)[];
+	RWL_MAILSPIKE_GOOD(-0.10)[185.41.28.128:from];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	REPLYTO_MX_GOOD(-0.10)[aspmx.l.google.com];
+	MX_GOOD(-0.10)[return-path.mx.brevosend.com];
+	HAS_LIST_UNSUB(-0.01)[];
+	ARC_SIGNED(0.00)[enproinc.live:s=dkim:i=1];
+	RCPT_COUNT_ONE(0.00)[1];
+	ARC_NA(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[enproinc.live];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	FROM_HAS_DN(0.00)[];
+	HAS_REPLYTO(0.00)[west@bondexchange.com];
+	MID_RHS_MATCH_FROMTLD(0.00)[];
+	TO_DN_NONE(0.00)[];
+	FROM_NEQ_ENVFROM(0.00)[west@bondexchange.com,bounces-206939350-1821774938@em.bondexchange.com];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_ZERO(0.00)[0];
+	MISSING_XM_UA(0.00)[];
+	ASN(0.00)[asn:200484, ipnet:185.41.28.0/22, country:FR];
+	DKIM_TRACE(0.00)[bondexchange.com:+];
+	REPLYTO_EQ_FROM(0.00)[]
+
+--eGWH1juE
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+
+Good evening Amanuel,
+
+Thank you for your request for a $50k Continuous Customs Bond. To proceed w=
+ith your quote please provide the following information:
+
+Complete and return the attached application
+2026 income statement and balance sheet
+Advise on ownership breakdown if more than one
+Are the goods imported by the principal subject to antidumping or counterva=
+iling duties?
+
+Please note that we have one carrier that provides customs bonds, We do not=
+ have a firm estimate on annual premium or processing time as the premium i=
+s determined by the surety and the processing time is dependent on how quic=
+kly we can get the information to the surety carrier and their requirements=
+ for issuing this policy.=20
+
+Thank you,=20
+
+Jackson Blackburn
+
+BondExchange - West
+
+1750 Creekside Oaks Dr Ste 130
+
+Sacramento, CA 95833
+
+P 855.420.6840
+
+F 704.364.3214
+
+https://bondexchange.com
+
+On Thu, Nov 26, 2026 at 8:19 PM, amanuelafeworktiku@enproinc.live wrote:
+Hello,
+
+
+
+Enpro LLC is looking to purchase a customs bond and would like to request a=
+ quote from your agency. Details below per our client application:
+
+
+
+01 / BOND REQUEST
+
+- Service requested: New bond
+
+- Bond coverage: Continuous Customs Bond
+
+- Activity code: 1 - Importer
+
+- Requested bond limit: USD 50,000
+
+
+
+02 / LEGAL ENTITY & IMPORTER ID
+
+- Exact legal entity: Enpro LLC
+
+- Entity type: LLC
+
+- State of formation: CA
+
+- EIN: 43-2207391
+
+- Principal address: 833 S SPRING ST STE 200, LOS ANGELES, CA, 90014
+
+
+
+03 / CONTACTS & AUTHORIZED SIGNER
+
+- Authorized signer: AMANUEL AFEWORK TIKU (Organizer)
+
+- Contact email: amanuelafeworktiku@enproinc.live
+
+- Phone: 2097764668
+
+
+
+Please reply with:
+
+1. Your price for this bond and the estimated processing time
+
+2. Your application requirements / intake checklist (entity & importer ID, =
+contacts & owners, merchandise & trade profile, customs operations, bond hi=
+story & compliance, and AD/CVD schedule if applicable)
+
+3. Documents you need from us - we have Articles of Formation, IRS EIN lett=
+er (CP575), W-9 and principal ID available
+
+
+
+Best regards,
+
+AMANUEL AFEWORK TIKU
+
+Enpro LLC
+
+--eGWH1juE
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+
+<!DOCTYPE html><html><head>
+    <meta charset=3D"utf-8"/>
+    <title>Re: [BOND-2026-0739] Inquiry - Continuous Customs Bond</title>
+    <style>img { max-width: 100%; height: auto; }</style>
+</head>
+<body style=3D"font-family: Arial, Helvetica, sans-serif; font-size: 14px; =
+color: #222222; margin: 0; padding: 16px;"><!--[if mso]> <img width=3D"1" h=
+eight=3D"1" src=3D"https://r.em.bondexchange.com/tr/op/vdmPz91Yc6FnzlDZwMjx=
+A554Q_CRq8daaNF2XPs4XS1Gu9IiVqC9teXKW-TAJ5r9eTDPcF4xywJCxZpBzcjAUpPVN1p62D3=
+OCscgY0Ecbg8dR0uYgzBh37J9pIksMVC4oZtkMUDd2ZowQziFp_NcMJFOXZMql9Gma3cx_uzFOA=
+366dByE8W3qcye65T30IRXVH5sHRm7E-Tc0f_WnTgMGINeA5EMRIJWdPc" /> <![endif]--><=
+!--[if !mso]><!--> <img style=3D"display:none" src=3D"https://r.em.bondexch=
+ange.com/tr/op/vdmPz91Yc6FnzlDZwMjxA554Q_CRq8daaNF2XPs4XS1Gu9IiVqC9teXKW-TA=
+J5r9eTDPcF4xywJCxZpBzcjAUpPVN1p62D3OCscgY0Ecbg8dR0uYgzBh37J9pIksMVC4oZtkMUD=
+d2ZowQziFp_NcMJFOXZMql9Gma3cx_uzFOA366dByE8W3qcye65T30IRXVH5sHRm7E-Tc0f_WnT=
+gMGINeA5EMRIJWdPc" /> <!--<![endif]-->
+    <div class=3D"inbox-body"><p style=3D"margin-top:0;margin-bottom:0;">Go=
+od evening Amanuel,</p><p style=3D"margin-top:0;margin-bottom:0;"><br/></p>=
+<p style=3D"margin-top:0;margin-bottom:0;">Thank you for your request for a=
+ $50k Continuous Customs Bond. To proceed with your quote please provide th=
+e following information:</p><p style=3D"margin-top:0;margin-bottom:0;"><br/=
+></p><ul style=3D"margin-top:0;margin-bottom:0;"><li>Complete and return th=
+e attached application</li><li>2026 income statement and balance sheet</li>=
+<li>Advise on ownership breakdown if more than one</li><li>Are the goods im=
+ported by the principal subject to antidumping or countervailing duties?</l=
+i></ul><p style=3D"margin-top:0;margin-bottom:0;"><br/></p><p style=3D"marg=
+in-top:0;margin-bottom:0;">Please note that we have one carrier that provid=
+es customs bonds, We do not have a firm estimate on annual premium or proce=
+ssing time as the premium is determined by the surety and the processing ti=
+me is dependent on how quickly we can get the information to the surety car=
+rier and their requirements for issuing this policy. </p><p style=3D"margin=
+-top:0;margin-bottom:0;"><br/></p></div>
+                <div class=3D"inbox-signature" style=3D"margin-top: 16px;">=
+Thank you, <br/>
+<br/>
+Jackson Blackburn<br/>
+BondExchange - West<br/>
+1750 Creekside Oaks Dr Ste 130<br/>
+Sacramento, CA 95833<br/>
+P 855.420.6840<br/>
+F 704.364.3214<br/>
+https://bondexchange.com</div>
+                <div class=3D"inbox-quoted" style=3D"margin-top: 24px; bord=
+er-left: 2px solid #cccccc; padding-left: 12px; color: #555555;"><p>On Thu,=
+ Nov 26, 2026 at 8:19 PM, amanuelafeworktiku@enproinc.live wrote:</p>Hello,=
+<br/>
+<br/>
+Enpro LLC is looking to purchase a customs bond and would like to request a=
+ quote from your agency. Details below per our client application:<br/>
+<br/>
+01 / BOND REQUEST<br/>
+- Service requested: New bond<br/>
+- Bond coverage: Continuous Customs Bond<br/>
+- Activity code: 1 - Importer<br/>
+- Requested bond limit: USD 50,000<br/>
+<br/>
+02 / LEGAL ENTITY &amp; IMPORTER ID<br/>
+- Exact legal entity: Enpro LLC<br/>
+- Entity type: LLC<br/>
+- State of formation: CA<br/>
+- EIN: 43-2207391<br/>
+- Principal address: 833 S SPRING ST STE 200, LOS ANGELES, CA, 90014<br/>
+<br/>
+03 / CONTACTS &amp; AUTHORIZED SIGNER<br/>
+- Authorized signer: AMANUEL AFEWORK TIKU (Organizer)<br/>
+- Contact email: amanuelafeworktiku@enproinc.live<br/>
+- Phone: 2097764668<br/>
+<br/>
+Please reply with:<br/>
+1. Your price for this bond and the estimated processing time<br/>
+2. Your application requirements / intake checklist (entity &amp; importer =
+ID, contacts &amp; owners, merchandise &amp; trade profile, customs operati=
+ons, bond history &amp; compliance, and AD/CVD schedule if applicable)<br/>
+3. Documents you need from us - we have Articles of Formation, IRS EIN lett=
+er (CP575), W-9 and principal ID available<br/>
+<br/>
+Best regards,<br/>
+AMANUEL AFEWORK TIKU<br/>
+Enpro LLC<br/>
+</div>
+       =20
+
+</body></html>
+
+--eGWH1juE--

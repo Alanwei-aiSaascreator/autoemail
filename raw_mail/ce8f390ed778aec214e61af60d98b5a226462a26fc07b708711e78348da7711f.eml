@@ -1,0 +1,158 @@
+Return-Path: <>
+Delivered-To: cynthiabulleck@jatendofoods.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id 2P+bJ3BjDGtOlz0AQ1DlOA
+	(envelope-from <>)
+	for <cynthiabulleck@jatendofoods.online>; Sun, 29 Nov 2026 12:40:00 -0500
+X-Original-To: cynthiabulleck@jatendofoods.online
+Received: from e226-241.smtp-out.us-east-2.amazonses.com (e226-241.smtp-out.us-east-2.amazonses.com [23.251.226.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id B89CA117D55
+	for <cynthiabulleck@jatendofoods.online>; Sun, 29 Nov 2026 12:39:59 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=blN1LC+c;
+	dkim=fail ("headers rsa verify failed") header.d=kartash.com header.s=google header.b="R0Ie/QIX";
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-241.smtp-out.us-east-2.amazonses.com designates 23.251.226.241 as permitted sender) smtp.helo=e226-241.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}")
+ARC-Seal: i=2; a=rsa-sha256; d=jatendofoods.online; s=dkim; cv=fail;
+	t=1795973999;
+	b=MndPZ2csPO8uFeLhS/HGNOPKlHX412jy/HSXKQfpkDn3UjN4PtLG4vO0vA9g374eawbcE6
+	q16DrgQBKcLQt9xlQG9MRVepm/au7XanPt/DTPK/rFOvKh1zr2+e49NKAEfG9oYBzoKGYX
+	BL/wgxDXsgGMukhjNXk8y9mR0TiiFEF7I71cNInvCyOfkVOxgb/f4ByPdEtYI8WsGE3mav
+	wqJRA4sM69FUMZEFKScjKIFwLogM/jtQG+irDkWSxHelwHnScSraaf/f9ULE1evPuCw8mC
+	KGt4dVx3li2h28aqJaetl6z1cO9MP3bFUHsaSdC5aKfU+dqeqNo6hnstVw3Jgg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=jatendofoods.online; s=dkim; t=1795973999;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=HfdUtkQhEeO2H7KFC9Z6Htk514cjvXQxwfJjS9eT43s=;
+	b=oHHyw31EYS9C5oAbanhR2ZTZIj/zKgDTddeUollJSFy2MwU6Wn7H5BLUZGFD7qmQGwzYHY
+	4hVMfaWuHVI/IERdPXmX0tC+oV97/MhXtQQoHjQ9XHO+sKmPNB0KDXnG9flbfrfGR8SUg5
+	ZOkbliwhWR7GlfkFPe3tmWtXrzv7Go5SFwayLrQb9whSJt8LIZxbnR0hCllNAfkYkDqkan
+	y3PX7vEQmofzeshiSNjzDScRwqFVC946XsKhECSkq2ymDSvCs+FPPJqmdx09iUUqKLDm4b
+	SOarZlTXsacx9SJUvN20hvdj5tb86M2Le+9NupBrIR3rndYKgMM+8MYK166/Mw==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=blN1LC+c;
+	dkim=fail ("headers rsa verify failed") header.d=kartash.com header.s=google header.b="R0Ie/QIX";
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-241.smtp-out.us-east-2.amazonses.com designates 23.251.226.241 as permitted sender) smtp.helo=e226-241.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}")
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795973999;
+	h=To:From:Date:Message-ID:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=HfdUtkQhEeO2H7KFC9Z6Htk514cjvXQxwfJjS9eT43s=;
+	b=blN1LC+cvr2L/QuAyzsgj8johHPR5b/VeV33NrTCpH65CnBMpgfneKgAZwQej8+J
+	GVu+MwCzNf/n4f5BFwCnX44QygMa8Y3jo4Dms/H8h3EmGcbPG4V/EAa9aoUQCL1fG0B
+	/3jx+ANvSVMjnQ5vpJnuBgiThBp/ShFZmv6ZVZNY=
+ARC-Seal: i=1; a=rsa-sha256; t=1795973998; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XRFaC2M4HCWiNSFmlvgnLzQQrA6N1UrJquFDDE6WuccC39dXBqeBqDRmNCI3Owi7xC
+         HgXHoNZUHUzk/5ESVKi9S/T8bsg0bseyBtWnHDTv3VW6nh4CT6dqn8cZE8tTx5/YtfB6
+         c0VkdPNG0FDV9yJ/PcEmwZrfGW7WjMHqy+3ygk33yVD9uhrJ6kcZYnOmN1EBf96z+HGR
+         wUzceXsM5s5TdR4CgJMwuKJ0DcK513OAmZXRgANRcusWFnv25hyM7RYEbEdr7AF+codW
+         T4g9tM0eIBkJX4ZNMOf0WDlvhqCvGFhw390LhrWCiScIyF+CcfJtvH/rc6gBRMeFLezx
+         3mXA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=auto-submitted:precedence:content-disposition
+         :content-transfer-encoding:mime-version:subject:message-id:date:from
+         :to:dkim-signature;
+        bh=HfdUtkQhEeO2H7KFC9Z6Htk514cjvXQxwfJjS9eT43s=;
+        fh=spBoGe+jNmPjEwY1K7dOP0jFWDNXvVC5RGfM5NeBzps=;
+        b=WDHmMvCuOpaT2tP4SxqmmUyCt/22LB5QpVY6kBH2OP73IjV0P+KmCSRhC+1SGt33d/
+         dkrU2zIwn8yvQJUGR4xmw8O5UKeXPp7VVh0qwXS+hir+vkAOpBl9npKRRgK9pmtsEe5b
+         7wI1hpHbeKThKBC58/Bc1w5YK/IS720bk6859h7zqh6bjLve/3cfMn2dTD19ZUr2gYPx
+         o6OQFtlHpyFT/Mbgg52HkaO435DlYjVRp3xHyl9U8fwRrWByVMd7pomP9s/DsIywSARw
+         +CFzlveSzSI+/w3Jhhnxmg8kzTdeYa7SL27uh8zH4OmitBSVOAbJvmlskxDO3Kkex1Fy
+         dqqQ==;
+        darn=ses.jatendofoods.online
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kartash.com; s=google; t=1795973998; x=1796578798; darn=ses.jatendofoods.online;
+        h=auto-submitted:precedence:content-disposition
+         :content-transfer-encoding:content-type:mime-version:subject
+         :message-id:date:from:to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HfdUtkQhEeO2H7KFC9Z6Htk514cjvXQxwfJjS9eT43s=;
+        b=R0Ie/QIXbIK1Ae3jfRt4wb4JwDBc1jW2JZnoy5lpblwvBjbzn9TDTcrg01JpS2e2pJ
+         DTAHCRukwdGPEWNaS7KghJ4zyAOzOTWubN0T1gz+LAXq4wo/UvzSfsOTVCMbGYVHV6OC
+         v7CqN7olaz9bXf26peehEHgqh6HnjkgLFGQJD8g1q1M2FP8VVYr1eoRW7JFpbJvVx3IR
+         4EyoT1l7jHhiP/s2saCnKiQgIpSq3BXFGR7Ah/YEySESWY30ZH3jUBiLCt47Hbc+IScN
+         hlyzK2lbtGEBEzgkAURRasVuQuW3FmHkBzEfW9LmtYdHgDxxdnPHA0ZreTD5fQvd2o8M
+         Z1rw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795973998; x=1796578798;
+        h=auto-submitted:precedence:content-disposition
+         :content-transfer-encoding:content-type:mime-version:subject
+         :message-id:date:from:to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=HfdUtkQhEeO2H7KFC9Z6Htk514cjvXQxwfJjS9eT43s=;
+        b=Q1lxEDrnUakXbGzE1KsnVumzv2q/IzR/XkYJcMXWKueVTjeqVmzJLEwBIfVI79SBU0
+         s0V7UlJHpezViR6lxb2tpF6CrP39t4hSXMFm9y8v3AJddoGk3QvmZ5bwpWDBHJzMYY/b
+         17khFwJJGYS0Vxb3uv1YQXM/q6zigQUR4R6W54oV6JczY4b1YGEjufHsEg/UsiIa8X+u
+         TJelI+h6Ve4fBbnZZR5EiqT9aZrEAwqSub4wGtfpw7WNcE/mRShfIQuhE1wLTmd0lauX
+         /v6GoENqXzeZ1JQMz6EV385FHb38VIz2wuGITv5VD5mijNMSQG7UX1HcQBtbPKtc4k7d
+         IjWQ==
+X-Gm-Message-State: APuU4Z9L3dkPlw30A1RQyXPTeHep51idaFBQ9Sp+50uVovLyyQYXb47n
+	hePhB8f3Wh5MrV4y6i7c6HkpyWcDqmCbqFNSln+ITc4hjF5F3xTfI7MIjO4PkeTHxVNgr7jx4Ee
+	X9/dlHNwxsTZbocuit9T0ab5usEwBUR6621ItYKls4Ev2kUYSp4FFSdtBWRUtFp5a8dXN3iH9e7
+	918tpma0qjOkbbDNOBLcYHXrT2ay2QcGs=
+X-Gm-Gg: AZFdTZdCKaOdJ6yWDkcUbtjRRfjTQhSE7lrCkGf3N8PJoUsZFFXhGAjWIlVY3S9At2A
+	rCxB14kTxqrtokAAdnsAG6fs40/539BkXR21VNaC/wP1eZzlRkTxwhBCtKhnjjeHTwGyLUM8uqn
+	2/yVHU1E08oYI2HuhZlTZm4bxvI+LKf0S9x4WHDuZMHnCaHqOLwKw2k8NZTXYILwvQ7sTj40q+d
+	m9dsPedoLZkbkrrFy/CVqgF1avbPTaIQywkWdJ/7eSb+Ae4RgV7BHh1VdQG439LTF2kJKpZ92FP
+	xOCVbnGflH2iJy8y+9J+mXfZTAbqJO04E12qhE7MUOp/RTDJ8KD1pcCDFR1RSW8qhDjAHhSjCuJ
+	HfAGWUQV5g7e95xCPmoxy
+X-Received: by 2002:a05:690e:441c:b0:67d:b34c:9f19 with SMTP id 956f58d0204a3-67df44bfeeamr6380644d50.106.1795973998364;
+        Sun, 29 Nov 2026 09:39:58 -0800 (PST)
+To: cynthiabulleck@jatendofoods.online
+From: MAILER-DAEMON@us-east-2.amazonses.com
+Date: Sun, 29 Nov 2026 17:39:59 +0000
+Message-ID: <010f01a2286469da-335c559c-a8ea-42bc-ad7d-c390cc74700d-000000@us-east-2.amazonses.com>
+Subject: This email address is not active Re: [BOND-2026-3384] Inquiry - Continuous Customs Bond
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Precedence: bulk
+X-Autoreply: yes
+Auto-Submitted: auto-replied
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.241
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-1.77 / 15.00];
+	IP_REPUTATION_HAM(-1.17)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.241(-0.85)];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(-0.50)[];
+	R_SPF_ALLOW(-0.20)[+ip4:23.251.226.241:c];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	MIME_HTML_ONLY(0.20)[];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	ONCE_RECEIVED(0.10)[];
+	ARC_REJECT(0.10)[signature check failed: fail, {[1] = sig:google.com:reject}];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	PRECEDENCE_BULK(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCPT_MAILCOW_DOMAIN(0.00)[jatendofoods.online];
+	ARC_SIGNED(0.00)[jatendofoods.online:s=dkim:i=2];
+	MIME_TRACE(0.00)[0:~];
+	R_DKIM_REJECT(0.00)[kartash.com:s=google];
+	DKIM_TRACE(0.00)[amazonses.com:+,kartash.com:-];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	RCVD_COUNT_ZERO(0.00)[0];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_NONE(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	SINGLE_SHORT_PART(0.00)[];
+	FROM_NO_DN(0.00)[];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	DKIM_MIXED(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.241:from]
+X-Rspamd-Queue-Id: B89CA117D55
+
+<div dir="ltr">This email address is not active<br><br></div>

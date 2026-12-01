@@ -46,14 +46,15 @@ def acquire_lock(lock_path: Path) -> bool:
 
 
 def holds_lock(lock_path: Path) -> bool:
-    """当前进程是否仍持有锁（守护每轮自检，异常情况兜底自行退出）。"""
-    key = str(lock_path)
-    if key not in _HELD:
-        return False
-    try:
-        return int(lock_path.read_text(encoding="ascii").strip() or 0) == os.getpid()
-    except (ValueError, OSError):
-        return False
+    """当前进程是否仍持有锁（守护每轮自检，异常情况兜底自行退出）。
+
+    注意：不能用 read_text 读回 PID 来判定。本进程对锁文件第 0 字节加了独占锁，
+    Windows 下任何读取（含本进程新建句柄的读取）都会命中锁区间而抛
+    PermissionError；旧实现因此恒返回 False，导致守护启动即自退（2026-12-01）。
+    OS 锁在进程存活期间不会被他人夺走，故只需看模块内句柄表：本进程成功
+    acquire 过且尚未 release，即视为持有。
+    """
+    return str(lock_path) in _HELD
 
 
 def release_lock(lock_path: Path) -> None:

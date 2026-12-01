@@ -1,0 +1,211 @@
+Return-Path: <>
+Delivered-To: taylorjackson@pegasystems.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id kKQDHR1nDGsTHwIAQ1DlOA
+	(envelope-from <>)
+	for <taylorjackson@pegasystems.online>; Sun, 29 Nov 2026 12:55:41 -0500
+X-Original-To: taylorjackson@pegasystems.online
+Received: from us-smtp-delivery-223.mimecast.com (us-smtp-delivery-223.mimecast.com [170.10.129.223])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 52000118144
+	for <taylorjackson@pegasystems.online>; Sun, 29 Nov 2026 12:55:40 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=erieinsurance.com header.s=mimecast20200617 header.b=PDVhOv5K;
+	dmarc=pass (policy=reject) header.from=erieinsurance.com;
+	spf=pass (mail.pony-it.com: domain of us-smtp-delivery-223.mimecast.com designates 170.10.129.223 as permitted sender) smtp.helo=us-smtp-delivery-223.mimecast.com
+ARC-Seal: i=1; a=rsa-sha256; d=pegasystems.online; s=dkim; cv=none;
+	t=1795974940;
+	b=UbayJHZ2lbav/mTNxGJWqUasmCvhiV/q3uvQXW+pKT3UxWrf1LoNPiC7XQdCEwnLo2UnsT
+	8+oph9mxS8+5wDjlsMByTLoSUbyEWUqd7tJ+Q4dip7WV8PDgLJGuRMsSItPNWWfzYNM8Rb
+	527pUflOtT2+4J/xUamTFJzCJpXukPmJfrNgmZ8N/I9d7oFTo99hisjKu124+SJD9dfSY6
+	7576tYMtxqiFDSst9/w+K4egIZCIdzDlJ+rUiK/DOAdjmP2sy28I77DRUaYqSyos9kIbLz
+	boNzEVMX787KCHaZ7gfUb4M+FH9rwGpHA6pkYAa9nGFxKze5a313IloZI6FZuQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=pegasystems.online; s=dkim; t=1795974940;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=KKCQemjD8/FLa/Y7qKmP9vQwUybeOyI3C6FO8eTWsX4=;
+	b=uv1uPRLh7WyeBxmLlCvaiDIlIrS9tqvc4LnilcHgaPCCKfJ5eL0JgR0MaypRwQBxJMfojD
+	sGhXa7R1BKSpfKdsIFl7SIURBUOGAji4VboTt/3R4xfYUCDBHrgl3HIh7o8jB9jx1a1RGg
+	VpQ3oBgiydzC85zOv1z+24yT/A1VQKkcjbLeBhPVzbJ8yXTU3LgiKrf6Pf4ZnU7l6/5MPs
+	WJXpAgLD5peF/2wmGQp1e8PGbbGEpELl2H7pzwrEV5LO0K1jpgmwPPIa3kZHicMSW40IMj
+	ZPJxlUvkxFIILykPYk7VY1jl8jTK0qB125h3Qf2xN7XAx0PqTlt8+fEZOYE/uQ==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=erieinsurance.com header.s=mimecast20200617 header.b=PDVhOv5K;
+	dmarc=pass (policy=reject) header.from=erieinsurance.com;
+	spf=pass (mail.pony-it.com: domain of us-smtp-delivery-223.mimecast.com designates 170.10.129.223 as permitted sender) smtp.helo=us-smtp-delivery-223.mimecast.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=erieinsurance.com;
+	s=mimecast20200617; t=1795974939;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KKCQemjD8/FLa/Y7qKmP9vQwUybeOyI3C6FO8eTWsX4=;
+	b=PDVhOv5K4bPGeHHvB3g1Hlw482YaG1NDaimBUOvT46YGM1NvpnGWNtDMqYjNu09r3pEhwc
+	EXp+bwSAXtf8/CU/3UHyMlA2EeoVUlDZtDC0KSjBxdyM24wQUULULENeT3figsDn+kCIEB
+	S3YK+xqdgNra3Et+EsTKIJH2kVOI5mQ=
+Received: from MW6PR02CU001.outbound.protection.outlook.com
+ (mail-westus2azhn15012013.outbound.protection.outlook.com [52.102.136.13])
+ by relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-691-UI2u-eNoOVWqW226eAI3nw-1; Sun,
+ 29 Nov 2026 17:55:37 +0000
+X-MC-Unique: UI2u-eNoOVWqW226eAI3nw-1
+X-Mimecast-MFC-AGG-ID: UI2u-eNoOVWqW226eAI3nw_1795974936
+Received: from CH5PR13MB7643.namprd13.prod.outlook.com (2603:10b6:610:2ef::22)
+ by SA1PR13MB4973.namprd13.prod.outlook.com (2603:10b6:806:18b::23) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
+ 2026 17:55:34 +0000
+Received: from CH5PR13MB7643.namprd13.prod.outlook.com ([::1]) by
+ CH5PR13MB7643.namprd13.prod.outlook.com ([fe80::8ee5:ce:6cf1:b6d0%4]) with
+ Microsoft SMTP Server id 15.21.0662.007; Sun, 29 Nov 2026 17:55:34 +0000
+From: "Mazzeo, Edward" <Edward.Mazzeo@ErieInsurance.com>
+To: "taylorjackson@pegasystems.online" <taylorjackson@pegasystems.online>
+Subject: Automatic reply: [BOND-2026-3488] Inquiry - Continuous Customs Bond
+Thread-Topic: [BOND-2026-3488] Inquiry - Continuous Customs Bond
+Thread-Index: AQHdgCrUCoN9hAubK0aJtfcUO1JlrLdFVVVg
+Date: Sun, 29 Nov 2026 17:55:34 +0000
+Message-ID: <7576c6d480994be29c31b52e8f190228@CH5PR13MB7643.namprd13.prod.outlook.com>
+References: <010f01a228725328-8bcb7fc8-b604-4bcb-a896-15f84e61d5ec-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a228725328-8bcb7fc8-b604-4bcb-a896-15f84e61d5ec-000000@us-east-2.amazonses.com>
+X-MS-Has-Attach: 
+X-Auto-Response-Suppress: All
+X-MS-Exchange-Inbox-Rules-Loop: edward.mazzeo@erieinsurance.com
+X-MS-TNEF-Correlator: 
+x-ms-exchange-parent-message-id: <010f01a228725328-8bcb7fc8-b604-4bcb-a896-15f84e61d5ec-000000@us-east-2.amazonses.com>
+auto-submitted: auto-generated
+x-ms-exchange-generated-message-source: Mailbox Rules Agent
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CH5PR13MB7643:EE_|SA1PR13MB4973:EE_
+x-ms-office365-filtering-correlation-id: 407217c3-629c-410b-9b93-08df4e41f7e1
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|50650200027|1800799024|376014|366016|10070799003|5133699003|22082099003|18002099003|12063799003|8096899003|3613699012|11063799006|10067099003|56012099006|261026140227099003|261028144727099003|261022105027099003|80100003
+x-microsoft-antispam-message-info: OOlLC1ZeQjSeUSqXE978ZRf2DAmYFVfgzXcqI02yDlc4+rXINw4PsQmzjKeE+cC0Gwu/PywKmou/pzfbLiyaTrV2ikSFNtsu2Uc44+QEXGXp/WgFOxQNHfXttM/hMLs2++GpGA8iy6Br3qX5XPLnHbUXiWmlGIRi4Ai066oiRuc5qv+0md7+8mWNOA6yiUOLn60yJicKCcIyhKtq+KcQ/po6UceBoexsWdmaYadUcxxpxfG8mVaqTCCWCacFz6MMayaeGFQe90W4ReQwsg74NbpRjvqUFpo2S1LnqukVEd1gQ1CkpCZgOxZ05w2xHwICffIdvNk9ucfg90H5+pzJtVCk6ml/KLAw3GP4Enpx1UG7642S1dtBgvOY8wY/j6IcwKXu6GNHUyWmTgJmcxiHPUCGKadvcmeBwSY53IU5iCL50ydayTe1a5lk/ljiKXIPGjYSutl7OeOiYcKdL7VeYo5/vB+kJzBkTysOT1ugMtLEc3GVXk/PUGyJ6hHumC9GCdyas9LCbzVH0s4zzmG8wjxc9xOBR2wfAph59UitoXldtf5ui8yC4fOIAjHWR4wjHOSHB9ZBr52vM7PAw17kiztuEj5sYA1r/xqaSv4pqm1gH/QQiYqvfVjjd7b23/OyD/En8KKCjCDnRTcnebnRFwV12hIi5DdQTlwv6JeqASMQr0VcMFkodsTKLz/9LPgyFBdmU8mO18BLUdx0gOkEMY/Jad+xWS/n/MqTfE93VTc=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH5PR13MB7643.namprd13.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(50650200027)(1800799024)(376014)(366016)(10070799003)(5133699003)(22082099003)(18002099003)(12063799003)(8096899003)(3613699012)(11063799006)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261022105027099003)(80100003);DIR:OUT;SFP:1501
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: /VPQQtEQak3B2mT5Znq7HUb899qYfBNWQQXgsf/o5+0Sspj3iXfOYKqWdI+dswdaxvrtLkisvsnxeql6BMIxrl4IIXx0CF7gWG8UAuXkSjVI0f6x9aOShAomU8yra55VBXFpxizlwvpNa2w/ZNXQZ0OnBMw9XzIiozK3SLb0brNnHi0pAA+J++b+dUP38q6CalnOKlhPg/Otl5Rf1G61/A1W3e/pozq/Gz8ompe7eKlZ4RXLMQWBUJZlCf2PcDZwPWJTmqv86FubWwvs3BroOfDSWBY6N5rcDsTUrNeT7fQuSsaDpBa6sUA5zIT3ySyJrxQa7nARUae2qP1D2zPa94u8Dw9rCEJIqPNHJ+fCxb5jth4MXw+BOLxFS/q6vRWE0Q/BvFkw/7glXjFKs8QyzpBbijBuj6vKLIJrHF+E441nHx19XCH2A0npTxvK97FL
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: R4m3PVzE6QMEETuyJ4+zcYeP0ysdji0Em0pNfhkfBg7V5Q1ju0B/4QF2Ewt581ok35+7YtlzwM4adyWDaaD0fTMhIjZbxNBV88cPdpXpPTx/nHEtHqI1CKO3ACelZb3Uem+8oqN5LLXa9PWldoz0nP5OQjT7QHa2utlHfOI46psKfc07wZH+n5l3U6eJB6/vA/2IArRgSPdrtHaJMqSz0HUAcjTR7QJbAvmfm6l3xUexF04t6V/Cj2DUL1Dozfs9gA66uJd870vv2lx0/WQbXxAPkoL6yNjox5Qi3cfEbxszf9H5t3KbfhCykwv4ZOHw2CRoL6+aFHeSCyViiMi4OQ==
+X-OriginatorOrg: erieinsurance.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CH5PR13MB7643.namprd13.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 407217c3-629c-410b-9b93-08df4e41f7e1
+X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Nov 2026 17:55:34.8235
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 7b65f535-32b5-4d73-9282-1c761c779561
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR13MB4973
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: ymbB4u-B_9zG2FwrCm_Rc_fN2ST6uQhaY3RaJuHjBvw_1795974936
+X-Mimecast-Originator: erieinsurance.com
+Content-Type: multipart/alternative;
+	boundary="_000_7576c6d480994be29c31b52e8f190228CH5PR13MB7643namprd13pr_"
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-4.82 / 15.00];
+	BAYES_HAM(-3.42)[94.25%];
+	DMARC_POLICY_ALLOW(-0.50)[erieinsurance.com,reject];
+	R_SPF_ALLOW(-0.20)[+a];
+	R_DKIM_ALLOW(-0.20)[erieinsurance.com:s=mimecast20200617];
+	IP_REPUTATION_HAM(-0.20)[asn: 30031(-0.19), country: US(-0.01), ip: 170.10.129.223(0.00)];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	RCVD_IN_DNSWL_LOW(-0.10)[170.10.129.223:from];
+	MIME_FROM_MX_GOOD(-0.10)[us-smtp-inbound-1.mimecast.com];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	ARC_SIGNED(0.00)[pegasystems.online:s=dkim:i=1];
+	ARC_NA(0.00)[];
+	ASN(0.00)[asn:30031, ipnet:170.10.128.0/23, country:US];
+	RCPT_MAILCOW_DOMAIN(0.00)[pegasystems.online];
+	RCVD_IN_DNSWL_NONE(0.00)[52.102.136.13:received];
+	TO_DN_EQ_ADDR_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	RCVD_TLS_LAST(0.00)[];
+	DKIM_TRACE(0.00)[erieinsurance.com:+]
+X-Rspamd-Queue-Id: 52000118144
+
+--_000_7576c6d480994be29c31b52e8f190228CH5PR13MB7643namprd13pr_
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+I will be out of the office Friday  Nov. 27th  afternoon . I will be availa=
+ble by Cell so text or call . Thank You
+
+Disclaimer
+
+This message (and any attachments) is confidential and is intended only for=
+ the addressee(s). This message may contain information that is protected b=
+y one or more legally recognized privileges. If the reader of this message =
+is not the intended recipient, I did not intend to waive, and I do not waiv=
+e, any legal privilege or the confidentiality of the message. If you receiv=
+e this message in error, please notify me immediately by return e-mail and =
+delete this message from your computer and network without saving it in any=
+ manner. The unauthorized use, dissemination, distribution, or reproduction=
+ of this message, including attachments, is prohibited and may be unlawful.
+
+--_000_7576c6d480994be29c31b52e8f190228CH5PR13MB7643namprd13pr_
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+=09{font-family:"Cambria Math";
+=09panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+=09{font-family:Aptos;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+=09{margin:0in;
+=09font-size:12.0pt;
+=09font-family:"Aptos",sans-serif;
+=09mso-ligatures:standardcontextual;}
+span.EmailStyle17
+=09{mso-style-type:personal-compose;
+=09font-family:"Times New Roman",serif;}
+.MsoChpDefault
+=09{mso-style-type:export-only;}
+@page WordSection1
+=09{size:8.5in 11.0in;
+=09margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+=09{page:WordSection1;}
+--></style>
+<style type=3D"text/css">.style1 {font-family: "Times New Roman";}</style><=
+/head><body lang=3D"EN-US" link=3D"#467886" vlink=3D"#96607D" style=3D"word=
+-wrap:break-word">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:10.0pt;font-family:&quot;Times New Roman&quot;,serif">I will be out of t=
+he office&nbsp;Friday&nbsp; Nov. 27th&nbsp; afternoon . I will be available=
+ by Cell so text or call . Thank You
+<o:p></o:p></span></p>
+</div>
+
+
+<br><br><p style=3D"font-family: Verdana; font-size:10pt; color:#666666;"><=
+b>Disclaimer</b></p><p style=3D"font-family: Verdana; font-size:8pt; color:=
+#666666;">This message (and any attachments) is confidential and is intende=
+d only for the addressee(s). This message may contain information that is p=
+rotected by one or more legally recognized privileges. If the reader of thi=
+s message is not the intended recipient, I did not intend to waive, and I d=
+o not waive, any legal privilege or the confidentiality of the message. If =
+you receive this message in error, please notify me immediately by return e=
+-mail and delete this message from your computer and network without saving=
+ it in any manner. The unauthorized use, dissemination, distribution, or re=
+production of this message, including attachments, is prohibited and may be=
+ unlawful. </p></body></html>
+
+--_000_7576c6d480994be29c31b52e8f190228CH5PR13MB7643namprd13pr_--
+

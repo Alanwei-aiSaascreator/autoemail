@@ -1,0 +1,270 @@
+Return-Path: <>
+Delivered-To: chanrathanachouk@ordinaryusa.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id qEQqIFleDGtOlz0AQ1DlOA
+	(envelope-from <>)
+	for <chanrathanachouk@ordinaryusa.online>; Sun, 29 Nov 2026 12:18:17 -0500
+X-Original-To: chanrathanachouk@ordinaryusa.online
+Received: from e226-243.smtp-out.us-east-2.amazonses.com (e226-243.smtp-out.us-east-2.amazonses.com [23.251.226.243])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id C07F611763E
+	for <chanrathanachouk@ordinaryusa.online>; Sun, 29 Nov 2026 12:18:16 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=UZ7gStZ1;
+	dkim=fail ("headers rsa verify failed") header.d=googlemail.com header.s=20260707 header.b=HhUa8iyy;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-243.smtp-out.us-east-2.amazonses.com designates 23.251.226.243 as permitted sender) smtp.helo=e226-243.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=ordinaryusa.online; s=dkim; cv=none;
+	t=1795972696;
+	b=cQ7HWMWdMmhIPPtBQC6oqvxZQx3fqK0eaxESn+qeOQlN4hBJVlDzrS38sQhKRBOx3EiI7T
+	k2vebGVIYBf2Qi5djvgbHcngJwTEUPTx73lQh9Xm6MqTCqWATwqZR6n9lw12XDETZ6fL0i
+	qiKWLGKL0vmTGepLhBk7FGSH1TSfNX2E5MqJhkYl/gwqsYb6cvseShGUCVptXJgN84LeHF
+	QJO1vS/Kgs+WegFuXXyBe02GPhtnLPROOa5crHbfU6sIYUO4qCUXRV35na8OeIiGXKqGMc
+	YOgZ93W99L/OKiwO+XeGQTRPvXgA89pyPblOLT0Z56/C+6q+zeqgjV+ejwUBrw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=ordinaryusa.online; s=dkim; t=1795972696;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=DnqWlVXeF5TDzLkjEXzD+DrnwoY78e28vYaIXs5D5c0=;
+	b=svJoCeHQqX9mYTvZ7/5/5kWVNe75aLO2QKilpz423TA0aq45TuSmhbRRR3BAcSg4eIdboY
+	TKlCpFCoRCXtgoEsSq9ySy5MKTTWi5w83PRnKcVPltczJS6+pTpoKdvwPJZUeL/rHU5lbc
+	MECgpfVS3/LktbeBCDT/CQ/3SniMKSBa2uC81Lim0jd/XXkxMmbMK2y7dCE09jlIChxxr6
+	aBcD/v9ykT05kaj5B7+OrkhGGO+sZC38rxci26+hhoUlKujtDyIegUAk41WdWtPUf3j7yW
+	3nPnd51eVnBeGRo9FcBIR2NdVqJE0lV1FlneOh9rtGxMQBoeHZukXOPPbjYsVg==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=UZ7gStZ1;
+	dkim=fail ("headers rsa verify failed") header.d=googlemail.com header.s=20260707 header.b=HhUa8iyy;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-243.smtp-out.us-east-2.amazonses.com designates 23.251.226.243 as permitted sender) smtp.helo=e226-243.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795972696;
+	h=MIME-Version:To:Message-ID:Date:From:Subject:References:In-Reply-To:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=CNlx8rdd9rLSH9x+jDxo+kMLNNOvQjKDPWCbaJ2LOeI=;
+	b=UZ7gStZ18Oy8EtzhPowjHuN0qYfRitt1+QMccTG0QsSKYkIjHxA4knkmTekgXUVR
+	B+bC2MivUoIgMEKxMgL3taX3ekiIEfgCtH5vfO7V9cf84yg4Wh5Nmob5A39T6Kz3IXK
+	+tvCauKTdrQ4rRqR85QR4jlZJG1JwRrnDyFwIMrQ=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=googlemail.com; s=20260707; t=1795972695; x=1796577495; darn=ses.ordinaryusa.online;
+        h=content-transfer-encoding:content-type:in-reply-to:references
+         :subject:from:date:message-id:auto-submitted:to:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=DnqWlVXeF5TDzLkjEXzD+DrnwoY78e28vYaIXs5D5c0=;
+        b=HhUa8iyyJRlMa3NYsQDv+Gup+XCxKPGfFB8dmZWbLNPlc89BKb66QaIa9PDu4uy7ne
+         ruYf2rTzMzK8OFIm+Ntp3GxafzkdgyLhvIS+chKUhxE2Y079OPIA2olkv2Mvg09qbc/a
+         EGai/9QPiXt+co2A7bk6bJACe1k0DM71bcr1m2CgKzQuvM9qUww0kKOXDSAYHjYG4D9D
+         UUgUzYywXhMpcmTlKYXUULGkFxy0Tw2ODwVz0iYRm831LtFfJ0BdZUUOEKRXfnyWWQt2
+         Yr/P0poTAGrwvF+8ak3HbR27IC3+ya6CDENRB/Dj0h5oAuOdQoRhIPgvWxBxVPVuhBFK
+         ldcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795972695; x=1796577495;
+        h=content-transfer-encoding:content-type:in-reply-to:references
+         :subject:from:date:message-id:auto-submitted:to:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DnqWlVXeF5TDzLkjEXzD+DrnwoY78e28vYaIXs5D5c0=;
+        b=aNJnyiZihaVubJKoPz5Y4A3O4NCmdZgNwbNGYrrtN3TFehuSoQxinxyUTQWDw5CGw8
+         jfUsnookCpsNeeL4fB+O1+R89uNTm3fNqQ2C67VRh98PD2nGtCYOATW+fIeFvwF2OdEU
+         bNF7ppShdYFFw8mUad7d6OaNtLdpPUp7eeY8WzO7ZKhe69B4bhLyu/iIAfyJ6qVpEU87
+         ND+q/8zhv77xd6wyYYMUWLFQNws2dFclPBmC7kV8KNchKQeJtOYmQCqsTKVVRQoa6tk4
+         UA+gN6lT5i1iDL00/33QgQptqzUq6uJ+J08RUUfbZdbe7yWgYVNUKbx1VhbKctNuMMpa
+         BQ/A==
+X-Gm-Message-State: APuU4Z92zaMWXL4BD0LP9cveTXQF0s04mUR5IKPS29W+trNtlt5s79jg
+	rOPgmOBFieSzGoMbJu+kOOIo3zXKCIxvVXDkcp/tkTdR7TDx+gy9iegmZfHYXDp+gNA1W6zSmDq
+	Qm4JakqdcYWdg8eW60Qa7FbY1fbShd+/OEmlG8OJD8/w5QCLFkHjDU6dd0A==
+X-Received: by 2002:a05:6870:e30c:b0:48f:e0e5:a1ed with SMTP id 586e51a60fabf-4bc85cfebc1mr26899057fac.50.1795972695480;
+        Sun, 29 Nov 2026 09:18:15 -0800 (PST)
+MIME-Version: 1.0
+To: chanrathanachouk@ordinaryusa.online
+Auto-Submitted: auto-replied
+Message-ID: <010f01a2285088e3-b83243bc-bb56-4808-b9a3-d86b986151de-000000@us-east-2.amazonses.com>
+Date: Sun, 29 Nov 2026 17:18:16 +0000
+From: MAILER-DAEMON@us-east-2.amazonses.com
+Subject: Delivery Status Notification (Failure)
+References: <010f01a228508237-a7ad7d29-bcdf-45a6-bcca-f46ed1adefaa-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a228508237-a7ad7d29-bcdf-45a6-bcca-f46ed1adefaa-000000@us-east-2.amazonses.com>
+X-Failed-Recipients: customsbroker@spiritchbinc.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.243
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-1.78 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[ordinaryusa.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-0.94)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.243(-0.61)];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	MIME_GOOD(-0.10)[text/plain];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	ONCE_RECEIVED(0.10)[];
+	BOUNCE(-0.05)[mailer-daemon+subj];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	ARC_NA(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[ordinaryusa.online];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	MIME_TRACE(0.00)[0:+];
+	R_DKIM_REJECT(0.00)[googlemail.com:s=20260707];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	DKIM_TRACE(0.00)[amazonses.com:+,googlemail.com:-];
+	RCVD_COUNT_ZERO(0.00)[0];
+	R_SPF_ALLOW(0.00)[+ip4:23.251.226.243:c];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_NONE(0.00)[];
+	ARC_SIGNED(0.00)[ordinaryusa.online:s=dkim:i=1];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	MISSING_XM_UA(0.00)[];
+	FROM_NO_DN(0.00)[];
+	DKIM_MIXED(0.00)[];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.243:from]
+X-Rspamd-Queue-Id: C07F611763E
+
+Hello chanrathanachouk@ordinaryusa.online,
+
+We're writing to let you know that the group you tried to contact (contact)=
+ may not exist, or you may not have permission to post messages to the grou=
+p. A few more details on why you weren't able to post:
+
+ * You might have spelled or formatted the group name incorrectly.
+ * The owner of the group may have removed this group.
+ * You may need to join the group before receiving permission to post.
+ * This group may not be open to posting.
+
+If you have questions related to this or any other Google Group, visit the =
+Help Center at https://support.google.com/a/spiritchbinc.com/bin/topic.py?t=
+opic=3D25838.
+
+Thanks,
+
+spiritchbinc.com admins
+
+
+
+----- Original message -----
+
+X-Received: by 2002:a05:6870:e30c:b0:48f:e0e5:a1ed with SMTP id 586e51a60fa=
+bf-4bc85cfebc1mr26899045fac.50.1795972695165;
+        Sun, 29 Nov 2026 09:18:15 -0800 (PST)
+ARC-Seal: i=3D1; a=3Drsa-sha256; t=3D1795972695; cv=3Dnone;
+        d=3Dgoogle.com; s=3Darc-20260327;
+        b=3DRE4huzIQ466/2DiQ7uMIyXTX2OdgRDxzWzW3yJCsExm4EKd1itua+PQlIf70yvB=
+cd4
+         DgXtIrP25AROSV7AnvPzFlPrLyMF+/SrMbOQU9j/t3Xxj7NhnhYSyOdPIq1OI6Ls2D=
+In
+         6XG9rs1T1CuQrlRoHE7nQBKUHxtCoQ8UQhq6nQAr46dRQrrhW1PCsyr8qJyRJ5iUwb=
+RR
+         OX81HRrskEMYoSd8rDtjd/riSjwoxV2vt61tWGVo0mqDTvOUst9Yy7Xli8OnLObJQ5=
+x6
+         2Ga9SMRpprNyGTge51k5kr5xaC0mDcow+s3Mdptg2gDRGy/r+24+QNcOWx0ML5WMZZ=
+1S
+         4o+Q=3D=3D
+ARC-Message-Signature: i=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dgoog=
+le.com; s=3Darc-20260327;
+        h=3Dfeedback-id:date:mime-version:content-transfer-encoding:message=
+-id
+         :subject:to:from:dkim-signature:dkim-signature:dkim-signature;
+        bh=3DDeYHgjltlq0KR1gq6PjINAI6IQ9AmkvvBU6bwDpeoCM=3D;
+        fh=3D+cHszpmDQ+9iBi+hhCM01IdmPNBMZzsLN3ZoTraIx4s=3D;
+        b=3Dc4HVrSV7ynfj1sOQxWLVz4LosNWvi3VMLvSjilIO2ad9ajDPmBxn5wLScZC+DMS=
+AOy
+         /4j7/l8kqTMksvU7F2Lk1Zn4pD0o5Pm+k0sT88sInH9MOYf61Wx9VGMdycDZNyb0gg=
+RP
+         CHp/L15yNPPvFhjxcz/QLhqvJbFJ9OmT5E0QzcZ34pLfpuSIDPqYMRna3rv9DbRTFQ=
+8/
+         4R0kTXGBRUG+5rI6f9jY2MGuT/t82CY+2V3XACRjiyN27wv8iU+TOeZvdB7PR9TDc9=
+nn
+         J/GM3DM2PW4ZbvBhy4TV14ywl7Oa4BYAQYngugWE7PZZSpxMztzWXFll7EZLaJceYi=
+rt
+         zRhw=3D=3D;
+        dara=3Dgoogle.com
+ARC-Authentication-Results: i=3D1; mx.google.com;
+       dkim=3Dpass header.i=3D@ordinaryusa.online header.s=3Dp47t74kdzu4snp=
+sunfds5vwa3j4rvwwd header.b=3DmxsbJH18;
+       dkim=3Dpass header.i=3D@amazonses.com header.s=3Dkra23psoka5qyyh6gde=
+jiiuof3nluwuz header.b=3DMysMg73U;
+       dkim=3Dfail header.i=3D@ordinaryusa.online header.s=3Ddkim header.b=
+=3DWU3aFlLu;
+       spf=3Dpass (google.com: domain of 010f01a228508237-a7ad7d29-bcdf-45a=
+6-bcca-f46ed1adefaa-000000@ses.ordinaryusa.online designates 23.251.226.1 a=
+s permitted sender) smtp.mailfrom=3D010f01a228508237-a7ad7d29-bcdf-45a6-bcc=
+a-f46ed1adefaa-000000@ses.ordinaryusa.online;
+       dmarc=3Dpass (p=3DNONE sp=3DNONE dis=3DNONE) header.from=3Dordinaryu=
+sa.online
+Return-Path: <010f01a228508237-a7ad7d29-bcdf-45a6-bcca-f46ed1adefaa-000000@=
+ses.ordinaryusa.online>
+Received: from e226-1.smtp-out.us-east-2.amazonses.com (e226-1.smtp-out.us-=
+east-2.amazonses.com. [23.251.226.1])
+        by mx.google.com with ESMTPS id 586e51a60fabf-4bc61e46ca5si50375529=
+fac.224.2026.11.29.09.18.15
+        for <customsbroker@spiritchbinc.com>
+        (version=3DTLS1_3 cipher=3DTLS_AES_128_GCM_SHA256 bits=3D128/128);
+        Sun, 29 Nov 2026 09:18:15 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010f01a228508237-a7ad7d29-bcdf-45=
+a6-bcca-f46ed1adefaa-000000@ses.ordinaryusa.online designates 23.251.226.1 =
+as permitted sender) client-ip=3D23.251.226.1;
+Authentication-Results: mx.google.com;
+       dkim=3Dpass header.i=3D@ordinaryusa.online header.s=3Dp47t74kdzu4snp=
+sunfds5vwa3j4rvwwd header.b=3DmxsbJH18;
+       dkim=3Dpass header.i=3D@amazonses.com header.s=3Dkra23psoka5qyyh6gde=
+jiiuof3nluwuz header.b=3DMysMg73U;
+       dkim=3Dfail header.i=3D@ordinaryusa.online header.s=3Ddkim header.b=
+=3DWU3aFlLu;
+       spf=3Dpass (google.com: domain of 010f01a228508237-a7ad7d29-bcdf-45a=
+6-bcca-f46ed1adefaa-000000@ses.ordinaryusa.online designates 23.251.226.1 a=
+s permitted sender) smtp.mailfrom=3D010f01a228508237-a7ad7d29-bcdf-45a6-bcc=
+a-f46ed1adefaa-000000@ses.ordinaryusa.online;
+       dmarc=3Dpass (p=3DNONE sp=3DNONE dis=3DNONE) header.from=3Dordinaryu=
+sa.online
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+	s=3Dp47t74kdzu4snpsunfds5vwa3j4rvwwd; d=3Dordinaryusa.online;
+	t=3D1795972694;
+	h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME=
+-Version:Date;
+	bh=3DDeYHgjltlq0KR1gq6PjINAI6IQ9AmkvvBU6bwDpeoCM=3D;
+	b=3DmxsbJH18vht+6xhG3zGelEFu6iJKLnR5sgR9QqJ+2dThF+uxWqhzGOdLCOFsraX/
+	86oieAtMW7oSePGHskTG5gRl4dNmcqgGIX47QWbUdSm/uII5RqZPY965TekWZ26vE3e
+	UePBdLfgUnCuIv9RN4oG6PvuUXk186aOrmdBPEnoKZeJz9AwzgBfBOpWkYP3f+4l3Jr
+	YV9Mg92ufTET4ye+JJwdqEgb9JMg+Repb8f48WdSGRpLN27XYDiOTOs0Uv+LfyMdW0f
+	RIRU07T0YnBZu7q2npsV7RdyYi0+ufu1dtHqRwGDlJZ+Rsu5Db8FqHWZokv0mdrPLOv
+	Nbpl4CEVVw=3D=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+	s=3Dkra23psoka5qyyh6gdejiiuof3nluwuz; d=3Damazonses.com; t=3D1795972694;
+	h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME=
+-Version:Date:Feedback-ID;
+	bh=3DDeYHgjltlq0KR1gq6PjINAI6IQ9AmkvvBU6bwDpeoCM=3D;
+	b=3DMysMg73UXB9vtU1PlAuDmpB17a6jCoS7nQ6mVx9dnC5xfD8zOjPLGAY5oPQ1u+al
+	FmX3tkevYSkozB+BHBXFwN2tMiSOGRjKCraR0s+VjTr1baAEKwFL8lWRefTZWPEXsrG
+	Uq3jaskXxlbLA6IkZImg2JNGegSQhNHJg30S+xdo=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dordinaryusa=
+.online;
+	s=3Ddkim; t=3D1795972694; h=3Dfrom:subject:message-id:to:mime-version:cont=
+ent-type:
+	 content-transfer-encoding; bh=3DDeYHgjltlq0KR1gq6PjINAI6IQ9AmkvvBU6bwDpeo=
+CM=3D;
+	b=3DWU3aFlLuwNOEqwou4lPbvZ2WrT7MqoE8IyRe5e1Esu/KxzMyJtNrpnN0bXJvFR3w/O2RHt
+	un7UPusLnTcHWnmoGqxGaOkSYHrtMiUbD/j8juNz/d/imMzwOYsi2qqz2MWrE722UILv9J
+	zb1sODUamNIF6fuI53UjqpsSqfrvzscUJPpID0n8+gJoQGLYNWC8ugHNba/OS6eLM6Ne1h
+	5QO6bRTOPCmbkbKHKK1Hdr96FC4K9ebEL8Q2Un6rB/dR5WFfj/0pwCGBsHKueRv8QGHdKr
+	31NK1u8mbntBsppEFMGR7+rDTVM4JtRce9pxw6ZiNVyPI7f1cBNPKb//KxpKPg=3D=3D
+From: chanrathanachouk@ordinaryusa.online
+To: customsbroker@spiritchbinc.com
+Subject: [BOND-2026-3243] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a228508237-a7ad7d29-bcdf-45a6-bcca-f46ed1adefaa-000000@u=
+s-east-2.amazonses.com>
+Content-Type: text/plain; charset=3D"utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sun, 29 Nov 2026 17:18:14 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=3D:A=
+mazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.1
+

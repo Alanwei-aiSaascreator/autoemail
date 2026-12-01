@@ -1,0 +1,177 @@
+Return-Path: <>
+Delivered-To: cynthiabulleck@jatendofoods.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id WDfhNAoYC2vuQDkAQ1DlOA
+	(envelope-from <>)
+	for <cynthiabulleck@jatendofoods.online>; Sat, 28 Nov 2026 13:06:02 -0500
+X-Original-To: cynthiabulleck@jatendofoods.online
+Received: from e226-241.smtp-out.us-east-2.amazonses.com (e226-241.smtp-out.us-east-2.amazonses.com [23.251.226.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 51F2411755F
+	for <cynthiabulleck@jatendofoods.online>; Sat, 28 Nov 2026 13:06:02 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=hvVp0peO;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-241.smtp-out.us-east-2.amazonses.com designates 23.251.226.241 as permitted sender) smtp.helo=e226-241.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=jatendofoods.online; s=dkim; cv=none;
+	t=1795889162;
+	b=SBNpyxIiHwjfXIY4rFKLO1LN1WZH56zXsdZTaqvQPvGHTlKmV7g0ggz1CW3mB7AqqZwfgI
+	XH/LR6u52zgv0FRdhv8bJb21YnQZw7IPY2zDYyakRsZGtSs6vyG6HHoF+sK4HiukZhbyUj
+	DPFMk/nUTIiay0FNPb5oAonofsaMk/mcMxGI36xSwmvAUvN7jTn6TWpqPo623xjtJvzZ42
+	3xce3oOzr/vyxPLSkdvQCPZ+Pl14iduwZI+xSYJG0OQKZeiF+ZRbnc6X+pn5dShn74EGc8
+	daTOIZGsy+Iwk0VU1WKxPHutdRMAfWK+Qy0PqTVUDM3+h+ZN3kf83Z0IfDyAcw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=jatendofoods.online; s=dkim; t=1795889162;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=GQ43BHjb8aEE9YFq1w5GiyTnvaf8CzdjwxfAhVD0Ngk=;
+	b=nCEePs/KUFOauKv+JYEwFyJoicptfHfZHy+rAXrbOh7UzlM2x6eeYSGxgrCmJOBCRn3f9+
+	kouVJ+4C/XQGvcVzBdqTtn2dCue6RbOBidDDTdivGj3oGMmIrAXN2l6094/dyPG3zBu+fE
+	06YlUNyzUThZcGvfiLd9fcM2rExcp5BqVol9UML+etPJrI7FnrYNNJ+tdgW4h8oQ1PTeai
+	h8ijMc/cV1tj1xEJHFK8dp6DnqdZYhBqKZkxfN2ASuje/rD6Canrt/7rzn1Jxr6hdZ5tZx
+	3Ag1dBI0IdP5LFTeqCS/7uKKGtf8Gwjdp/H9JCZ4Cr+JIrwQaFipj4FUBAjlhA==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=hvVp0peO;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-241.smtp-out.us-east-2.amazonses.com designates 23.251.226.241 as permitted sender) smtp.helo=e226-241.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795889162;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=8AmgajAsiGiGJXkE3EoHmaacJMdZIy9ArGDR6k/AOY4=;
+	b=hvVp0peO8qFZVBthezUBqBgw2RP8Y1Vd4AhoHjYZAmhvZI+yRVf5u0Mj0fCxnid7
+	EuyZs1nVOTk3uXg75kNDmsgNHHHSHXuygyzCuethduyTyH5EDPLQcsmf7rYaCmRCZZD
+	okfjuG5QNif4BkjRJ6EpRNfSVg4PiQ4RO6ENgqfg=
+Date: Sat, 28 Nov 2026 18:06:01 +0000
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: cynthiabulleck@jatendofoods.online
+Message-ID: <010f01a22355e63c-8c7922bf-9d1a-449e-8019-41809fc8bfd7-000000@us-east-2.amazonses.com>
+Subject: Delivery Status Notification (Failure)
+MIME-Version: 1.0
+Content-Type: multipart/report; 
+	boundary="----=_Part_867641_1987272823.1795889161809"; 
+	report-type=delivery-status
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.241
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-1.87 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[jatendofoods.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-1.17)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.241(-0.85)];
+	BOUNCE(-0.10)[DSN];
+	ONCE_RECEIVED(0.10)[];
+	MIME_GOOD(-0.10)[text/plain];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	R_DKIM_ALLOW(0.00)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	URIBL_BLOCKED(0.00)[e226-241.smtp-out.us-east-2.amazonses.com:rdns,e226-241.smtp-out.us-east-2.amazonses.com:helo,jatendofoods.online:email,us-east-2.amazonses.com:from_mime,us-east-2.amazonses.com:mid,amazonses.com:dkim,amazonses.com:url,masterpieceintl.com:email];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCPT_MAILCOW_DOMAIN(0.00)[jatendofoods.online];
+	MIME_TRACE(0.00)[0:~,1:+,2:~,3:~,4:+];
+	ARC_NA(0.00)[];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	ARC_SIGNED(0.00)[jatendofoods.online:s=dkim:i=1];
+	RCVD_COUNT_ZERO(0.00)[0];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_NONE(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	R_SPF_ALLOW(0.00)[+ip4:23.251.226.241:c];
+	FROM_NO_DN(0.00)[];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	DKIM_TRACE(0.00)[amazonses.com:+];
+	MISSING_XM_UA(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.241:from]
+X-Rspamd-Queue-Id: 51F2411755F
+
+------=_Part_867641_1987272823.1795889161809
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Description: Notification
+
+An error occurred while trying to deliver the mail to the following recipients:
+masterpiece_gpt@masterpieceintl.com
+------=_Part_867641_1987272823.1795889161809
+Content-Type: message/delivery-status
+Content-Transfer-Encoding: 7bit
+Content-Description: Delivery Status Notification
+
+Reporting-MTA: dns; amazonses.com
+
+Action: failed
+Remote-MTA: dns; amazonses.com
+Final-Recipient: rfc822; masterpiece_gpt@masterpieceintl.com
+Diagnostic-Code: Amazon SES did not send the message to this address because it is on the suppression list for your account. For more information about removing addresses from the suppression list, see the Amazon SES Developer Guide at https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html
+Status: 5.1.1
+
+
+------=_Part_867641_1987272823.1795889161809
+Content-Type: message/rfc822
+Content-Description: Undelivered Message
+
+Received: from mail.pony-it.com (mail.pony-it.com [15.204.205.80])
+        by email-smtp.amazonaws.com
+        with SMTP (SimpleEmailService-d-W6D70AGRL) id szqkssVRwzwk560oR3YD
+        for masterpiece_gpt@masterpieceintl.com;
+        Sat, 28 Nov 2026 18:06:01 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 235CC11755F
+	for <masterpiece_gpt@masterpieceintl.com>; Sat, 28 Nov 2026 13:05:59 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jatendofoods.online;
+	s=dkim; t=1795889160; h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=mz+mFdtzDhFYfL/Ta61VjyKp48LiwpXXk7RjeP3VQe0=;
+	b=DXLGQ2S8wjwlFwLW0r6W0e5k5BpSuI170e8cXHfIQVzlc9/b9x70vOazj9LuHAKyCj98cG
+	yVzvgrsgjo3xIGV+0jONgBGdJyCyr4UZR1BCPFyO6zw6tOhSKHY7w/6JZezdTP/XzuHO62
+	gER0Sb5xjQKIafNmo353fj9oR/79Ght98Xz0rDPeWWXGAZXHjJLBkiUyPGj+OTJSdLFLxv
+	tay3lMUwwqf1fUxFBFERQMioN504ujjfjWdvi0zD5gkOANWCXzLnZld0JUO4hfGt/CIIRo
+	+hWvGstAMxXZ+eD/8tQ6cjqOAl+hajxB/nQ/hU3rvKojJaAFdOh/5yxDMyDCXA==
+From: cynthiabulleck@jatendofoods.online
+To: masterpiece_gpt@masterpieceintl.com
+Subject: [BOND-2026-2711] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a22355e553-a53f7d50-ed41-4eea-bb5e-2e123cd9b5aa-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+
+Good morning,
+
+I'm writing to ask whether your agency could quote a customs bond for JA Tend=
+o Foods LLC. Details below per our client application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: JA Tendo Foods LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2417637
+- Principal address: 7273 MURRAY DR STE 3, STOCKTON, CA, 95210
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: CYNTHIA MARIE BULLECK (Organizer)
+- Contact email: cynthiabulleck@jatendofoods.online
+- Phone: 16505378868
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Happy to provide anything else you may need.
+
+Best,
+CYNTHIA MARIE BULLECK
+JA Tendo Foods LLC
+
+------=_Part_867641_1987272823.1795889161809--

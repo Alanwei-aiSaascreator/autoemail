@@ -1,0 +1,198 @@
+Return-Path: <>
+Delivered-To: chanrathanachouk@ordinaryusa.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id 0D10AHURC2vuQDkAQ1DlOA
+	(envelope-from <>)
+	for <chanrathanachouk@ordinaryusa.online>; Sat, 28 Nov 2026 12:37:57 -0500
+X-Original-To: chanrathanachouk@ordinaryusa.online
+Received: from e226-243.smtp-out.us-east-2.amazonses.com (e226-243.smtp-out.us-east-2.amazonses.com [23.251.226.243])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 49B1B1153B9
+	for <chanrathanachouk@ordinaryusa.online>; Sat, 28 Nov 2026 12:37:56 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=FqFc01FD;
+	dkim=fail ("headers rsa verify failed") header.d=dtdusa-com.20260707.gappssmtp.com header.s=20260707 header.b=SfT9ze8h;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-243.smtp-out.us-east-2.amazonses.com designates 23.251.226.243 as permitted sender) smtp.helo=e226-243.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}")
+ARC-Seal: i=2; a=rsa-sha256; d=ordinaryusa.online; s=dkim; cv=fail;
+	t=1795887476;
+	b=xyqHKqeUE/vpIYzw4M0qIihoh6OO6blocAoZ/falVgSOq9uKVI2m+1HbDWVwAID0r1pYRv
+	lb/xDtQSYKmCkIJvLD2HIf/nt+97PKdZ3Z00u3bmmIl5HmSDTOMReqYXT9pfrz48f3bFJM
+	DmYRDx5nhj/OwUmqQpnG03/g4cDn5D6iw5NqGOU8+a0vwOWAUJvaugKPLmzXAyd6rVbOSA
+	2cmZKGNEQRJZ+p3HSRfne7xu3rXinQYUy5fM77NLe9WV+hOWeAVr53lpz2LCN8blRapvew
+	3FJWqcwmoI1+7C8nfWxPlvxXJfXncHrYSqmPxnTQLJeojmuIxd/AQFzRqxwUDg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=ordinaryusa.online; s=dkim; t=1795887476;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=ZZkCSIc61csqFlJXvguoUWNea0yTVX75GVbTBGlUAX0=;
+	b=xbt5zAofOXeW+fGur4SXxFKqrkiFnE9QYetnPW2M+BClPOT47gUdDqiEco7ndP3tGj18QB
+	SqoT+OQQUqxn4mH/NpmiobB8ZJfrLpsY87NnfjoC7/Q8QnIVZYfDCj6a+eLG9TsJSN37x8
+	G1Wf9i+zvsNpC2SCnFMW7FWBQL2VEG6Dd5rCQMFCYYzrzlYMI135P9/wZvmKekvyh68DD6
+	5aPIVMOUfxHBUPFAjGCrheaz4xOgVOGaFCaG7oYZ+e4nuIFWCAOcfwQOy5CuH876ToUPXe
+	esRlLLEzPS7mg8UOa3KI1/w5QUsYUmmiLb39XDDIPZHTjhejFi5ad1STZZGXXw==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=FqFc01FD;
+	dkim=fail ("headers rsa verify failed") header.d=dtdusa-com.20260707.gappssmtp.com header.s=20260707 header.b=SfT9ze8h;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-243.smtp-out.us-east-2.amazonses.com designates 23.251.226.243 as permitted sender) smtp.helo=e226-243.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}")
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795887475;
+	h=To:From:Date:Message-ID:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=ZZkCSIc61csqFlJXvguoUWNea0yTVX75GVbTBGlUAX0=;
+	b=FqFc01FD0RO1NDlEO6uUWpUt/V+XzNjv6zS9l2w4DHibbTXp3o0zN+1CQjXj0LCb
+	SCFqnDNgTVng6lYtHqml5BtWlahWWcN/QIuTwsTK8OOIrro1M9SOPI3xDZDQYHd9R3f
+	zMYMXs+/4gSwrD/Jeh/BFvpjaEuW34fBRx2SdWhA=
+ARC-Seal: i=1; a=rsa-sha256; t=1795887474; cv=none;
+        d=google.com; s=arc-20260327;
+        b=H0zDqclNo64gOffjFl++gZs9N1mnCfkPwHMPWYf3dwQu+8CtpOF29LEj3Fx2ZxPD3V
+         RwUf5cTJGQYuYDzAlyMDrHNHbHE8GWe3xv0JWfid41Rfr5FOrBoWWedeL1ksAE/bLxXj
+         OGYrnH+8/E0AkrxBq6Of+96526bb/ISuj4NWmOTTLNl294Q53w4R5CG9IEy9kES52H2d
+         KJut8N6vpp4VHb1Q2frMChJDIJZKTEN5SXOL78FQWcJxkFY7B5/EIdsN5VuQnIarkYcV
+         Qu73sqFmiOfMr171nr/DIgjPJLo3OgFTq0CAu9DDNWDfGBpeCjvkMI8Apa8mXd26h0s9
+         nnMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-disposition:content-transfer-encoding:auto-submitted
+         :precedence:mime-version:subject:message-id:date:from:to
+         :dkim-signature;
+        bh=ZZkCSIc61csqFlJXvguoUWNea0yTVX75GVbTBGlUAX0=;
+        fh=5ck/kF6bz6r41RwTAkE8UfVnXULEQYkFr/8nE/NA1kU=;
+        b=BcXfmAmbsiT9kYTlYMY+bf2pu6D61uYmBi/Kbpd+sXE7SZoPKg3/X3W0JGGJ1kU4r0
+         0uAHMDxA19Whbpm6mTzi0wutvVK1R4K0qfx7hK/q2ZSbMa9hZ65CLh1AaYNog9km0T7f
+         c5iVyK13It7BAw9O0BgC63tlf5mZZtuSobgI4AEmj3ETWDbfh2A86TJYAOL+RiHvemYZ
+         +kzfT9gOFaiJK3dsrCOqIQhXQGT7bRypsdiQLyC/vQAzo/FanjjaKdwLZf3sXLlTXciS
+         FfGZh1DuC/60tWKjxSGTEnDL6O25ppJioaRAFFPmml1Kr9KvZFXXY/SwqwTGS+2HbjJR
+         Jh6Q==;
+        darn=ses.ordinaryusa.online
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dtdusa-com.20260707.gappssmtp.com; s=20260707; t=1795887474; x=1796492274; darn=ses.ordinaryusa.online;
+        h=content-disposition:content-transfer-encoding:content-type
+         :auto-submitted:precedence:mime-version:subject:message-id:date:from
+         :to:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZZkCSIc61csqFlJXvguoUWNea0yTVX75GVbTBGlUAX0=;
+        b=SfT9ze8hHTe0bHUFWeCKGYPmKgG4ZplowYLKT9/jH9/IvB4+yMmOWjoop2SUIT26MX
+         GLRTLAu+l1qSEDEIJPBDCfD/1YyWwvOxuKfNhmDx1IgMJVvMeKlFPo6KfNjsE5Ao9PHd
+         Ssqwv4VxWJcCZaZY6laoDtP13OhelDRjKNtp4WpyRaLb1o3emFU3whurtIZ1mvdqb28X
+         w2bx14F2ySRWXcR98FH+/0pSZ+SZdHdfRr7hfLofyH5bc8INiy3RDlFfz+UgrvnMaFpv
+         lOq0Di3fVw9TACCB/PbGXlcvXA4E+shkiqyBypgbJlZWzbQ1haxbtR/ESk+8B7N8yyTu
+         t8+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795887474; x=1796492274;
+        h=content-disposition:content-transfer-encoding:content-type
+         :auto-submitted:precedence:mime-version:subject:message-id:date:from
+         :to:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZZkCSIc61csqFlJXvguoUWNea0yTVX75GVbTBGlUAX0=;
+        b=qLrhghuFm9sNEio5VmJQQxTrnOTCkmJidUmhoGerDnxeozQAajT0+Y1eKAz61tqfgp
+         Meo/FHMpL8mKTiq5VXQjNyyUbEIx1ORdwXfw2dLiYJxwUI03KTFD/aHTwSMK8LGK65ZD
+         szXYyGxj9vVNX+6sGHAbnpcgycY0liUdvmFvuQXU8shUiPAsfowuj8uUYP5O+D/llNUv
+         WJ9clY+9UHv3j+ali31HKsd0MXbROft9Kzm5LDM47gi1jZG8PAy416G0LMiRyEiPZ/Nz
+         HWJCXZOW7cQox+/Pj5iwSD+XAajo/n/AA9qFy75JL6qcqZUvqAycI2yqEyjT8OPflBP1
+         Cdeg==
+X-Gm-Message-State: APuU4Z+Ze9pmULfHdQT2p34KVIJlhCVwf/Zg8ItHbei7p+OoOX+hnpOw
+	YfnsBBji1u1KBty5PotcjAX2+3BsZgMT+4jh+upJo8xofdJYCxv9hRNY1h/q/jvg+9rZcM13BCy
+	sZZ2g6Z3kIbCS1Wyw1fDQqcTgchS/N9WmyZQKbzt8xiGq3kalHkV75plhKZPmUJH9Dx5KIx7uL1
+	XE7rim+I6EApYIXtcMXpw6xzIZnRPK/ih/O1QmpTMDPo/K5hfoUoRnRlM02yD+nPhz9lbYjmPJD
+	XZkqRIBNlFGB2QwyTBpjazV3i2qcljIQVh6tJ99Ln5VnAcA1jEKYcTOOtAJ0PvYnHRBhA7QfBqM
+	WFC7kY61xjVpRbbuDd/TRA==
+X-Gm-Gg: AZFdTZdvfjFOT645/efou4uHdXMk2xjR3N8L3zsEEOPqqvnkXswrVeduC8zv3Y4hLHt
+	CrTB11oMrPRgIZbqk7+TTiJ2qHrQUu66nWp0oW/N1i5EhwKEAdgnZZ3abD4vtdXMLH8EBbfMMhk
+	ANzpGuG+SY+bNTDWVfRvLFzvMRnBX/oiUadrwwyrF7JUPx6qUyLjJyb8VFyiWbUG8SW2CBrfMGv
+	u6RgZnn4MQB++rXWliv3UnNiNwZg7ELGMqW0ZJ5a+Rjr9FTt0KjP1FjzzEmNH+94TVezIIwxLpg
+	d1T38s6DlRoIYJ6j+5lHfYdIetLIsRNmnBn+l56j4nr94COJXycmsg5SqS0w91yo11jtoSdvxFN
+	t/7XeeNWKkg/fojNXn7BFAgXJAfwez/zHJBxEP1y5wENUz9auuBX9
+X-Received: by 2002:a05:6402:2744:b0:6bb:1f5f:fe2b with SMTP id 4fb4d7f45d1cf-6bb1f60026fmr9748765a12.2.1795887474063;
+        Sat, 28 Nov 2026 09:37:54 -0800 (PST)
+To: chanrathanachouk@ordinaryusa.online
+From: MAILER-DAEMON@us-east-2.amazonses.com
+Date: Sat, 28 Nov 2026 17:37:55 +0000
+Message-ID: <010f01a2233c2bcc-c69b3dc2-f5f0-4885-a940-3670d5d6710e-000000@us-east-2.amazonses.com>
+Subject: Out of office until 11/30/2026 Re: [BOND-2026-2559] Inquiry - Continuous Customs Bond
+MIME-Version: 1.0
+Precedence: bulk
+X-Autoreply: yes
+Auto-Submitted: auto-replied
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.243
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-6.51 / 15.00];
+	BAYES_HAM(-4.98)[98.77%];
+	IP_REPUTATION_HAM(-0.92)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.243(-0.60)];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(-0.50)[];
+	R_SPF_ALLOW(-0.20)[+ip4:23.251.226.243:c];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	MIME_HTML_ONLY(0.20)[];
+	ARC_REJECT(0.10)[signature check failed: fail, {[1] = sig:google.com:reject}];
+	ONCE_RECEIVED(0.10)[];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	URIBL_BLOCKED(0.00)[e226-243.smtp-out.us-east-2.amazonses.com:rdns,e226-243.smtp-out.us-east-2.amazonses.com:helo,us-east-2.amazonses.com:from_mime,us-east-2.amazonses.com:mid,amazonses.com:dkim,dtdusa.com:url];
+	RCPT_COUNT_ONE(0.00)[1];
+	MIME_TRACE(0.00)[0:~];
+	RCPT_MAILCOW_DOMAIN(0.00)[ordinaryusa.online];
+	ARC_SIGNED(0.00)[ordinaryusa.online:s=dkim:i=2];
+	PRECEDENCE_BULK(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	RCVD_COUNT_ZERO(0.00)[0];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_NONE(0.00)[];
+	R_DKIM_REJECT(0.00)[dtdusa-com.20260707.gappssmtp.com:s=20260707];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	MISSING_XM_UA(0.00)[];
+	FROM_NO_DN(0.00)[];
+	DKIM_TRACE(0.00)[amazonses.com:+,dtdusa-com.20260707.gappssmtp.com:-];
+	DKIM_MIXED(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.243:from]
+X-Rspamd-Queue-Id: 49B1B1153B9
+
+<div dir=3D"ltr"><div dir=3D"ltr"><div><div><span style=3D"color:inherit">T=
+hank you for your email.<br><br></span>Please note that our office is close=
+d November 26 and 27, 2026, in observance of Thanksgiving.<br><br>Regular b=
+usiness hours will resume on Monday, November 30, 2026, at 9:00 a.m.=C2=A0<=
+/div><div><br></div><div>I will respond to your email upon my return. But i=
+f this is an urgent matter, please contact our hotline at <a value=3D"+1908=
+7070077" style=3D"color:rgb(17,85,204)">1-908-707-0077</a>, option 9, and w=
+e will get back to you as quickly as possible.<span style=3D"color:inherit"=
+><br><br>Thank you for your understanding.</span></div></div><div><br></div=
+></div></div><br/><br/>-- <br/><div dir=3D"ltr"><font color=3D"#000000"><br=
+></font><div><font color=3D"#000000">With best regards,</font></div><div><f=
+ont color=3D"#000000"><br></font></div><div><font color=3D"#000000">Brigitt=
+e Boyea</font></div><div><font color=3D"#000000"><b>General Manager NJ</b><=
+/font></div><div><br></div></div><br/>
+
+<br>
+
+
+
+
+
+
+<p>
+
+
+
+
+
+</p><p><b><font face=3D"Arial" size=3D"1"><font color=3D"#808080"><i>Our of=
+fices will be closed November 26=E2=80=9327 in observance of Thanksgiving a=
+nd Black Friday.</i></font><br><font color=3D"#ff0000">Now accepting bookin=
+gs for Miami Art Week 2026<br></font>Take the Miami Art Week Challenge and =
+Win Prizes!<a href=3D"https://www.dtdusa.com/miami-art-week-2026" target=3D=
+"_blank">=C2=A0Join Now=C2=A0=E2=86=92</a></font></b></p><p><a href=3D"http=
+://dtdusa.com" target=3D"_blank"><img width=3D"420" height=3D"210" src=3D"h=
+ttps://ci3.googleusercontent.com/mail-sig/AIorK4zzQ6OMcjlLzGr5ZltjaFMdoeIml=
+QLf4KsPZKctNN0XlMI2SHsPFxlXGRHghKJbUUDkpEu8-KHTLLpU" alt=3D"dtdusa.com" sty=
+le=3D"outline:0px;color:rgb(34,34,34);font-family:Arial,Helvetica,sans-seri=
+f;font-size:small"></a></p>

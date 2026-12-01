@@ -1,0 +1,197 @@
+Return-Path: <>
+Delivered-To: amberfinster@syndaxpharmaceuticalsglobal.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id 6BXRMBsNC2vuQDkAQ1DlOA
+	(envelope-from <>)
+	for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sat, 28 Nov 2026 12:19:23 -0500
+X-Original-To: amberfinster@syndaxpharmaceuticalsglobal.online
+Received: from us-smtp-delivery-220.mimecast.com (us-smtp-delivery-220.mimecast.com [170.10.129.220])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 3AD66116A1A
+	for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sat, 28 Nov 2026 12:19:23 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=none;
+	dmarc=fail reason="SPF not aligned (strict), No valid DKIM" header.from=propellerbonds.com (policy=quarantine);
+	spf=pass (mail.pony-it.com: domain of us-smtp-delivery-220.mimecast.com designates 170.10.129.220 as permitted sender) smtp.helo=us-smtp-delivery-220.mimecast.com
+ARC-Seal: i=1; a=rsa-sha256; d=syndaxpharmaceuticalsglobal.online;
+	s=dkim; cv=none; t=1795886363;
+	b=H/+sn+EOsAmmU7lhkc+sp56xjFwBaLPjR5ZAvBCbjPiy9XrFzhoCBdje+4KXmpo8fKlY/B
+	SYlnY3JaHjSlVGOmtdGeuh/mWBu+AbyhbOQ+8MAAVC/fUgyxPYGvYhcJjOYJqRbNQ2+LAy
+	BXVgSuhDMiCVx96kkdAUg18T6ZYQm8+nFJUH9f4B54Jk+75KL9F9TZYcdFeqBPIkipr6As
+	ItTgrk/RdoBEPJsL9zOSALNZsLCUZSX5fhpeYo12kJ7vUXdIQV2UkZElq1jwQLo0rSoAlw
+	BS84n3eAS/86TdoWZs7DSFID2rmHUBnmBvFzg1ahN7f8bcXkRtDW0i6nBM7sSA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=syndaxpharmaceuticalsglobal.online; s=dkim; t=1795886363;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Vjr3kylY3ZzkBPjQbuOwWXTomlhbosDa0+5dXNPyWsE=;
+	b=F3rL/6MzBYE1Iy0N8B8jmyo1fpcVUADi02vJzDzl9ap1bx2547+W/waxBB8LuVYnru+SQN
+	PDp2CxknuHCGVDEcylr3JfJdWs55l5LWmJ4cXTAk3aXTmi7zXKaO8xt3rFAz5lzB4ivGBI
+	WCjL0SAZOWAAiTSHVvp7E9NM7i8cog1Q9TSe95LKvuWFm7Zt857x06Q0Sc7RZc3t/zuZAq
+	JgZ8PpIsgWlcfG6n+jPLiVhByWwxPZkcrCsN+gvoqy+0i9atBLdW/CjAs6mOt36qWiFDYo
+	+6RdeHmNlsnacF2j/96ee6r2mdg9xS2dK4TbAHeHrsp3bB/OtZISVaPQelQFCg==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=none;
+	dmarc=fail reason="SPF not aligned (strict), No valid DKIM" header.from=propellerbonds.com (policy=quarantine);
+	spf=pass (mail.pony-it.com: domain of us-smtp-delivery-220.mimecast.com designates 170.10.129.220 as permitted sender) smtp.helo=us-smtp-delivery-220.mimecast.com
+X-MC-Rep: binary re
+Received: from BN1PR04CU002.outbound.protection.outlook.com
+ (mail-eastus2azhn15010018.outbound.protection.outlook.com [52.102.138.18])
+ by relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-151-hWqOCE6VNbaKJrrjFNEP4w-2; Sat,
+ 28 Nov 2026 17:19:21 +0000
+X-MC-Unique: hWqOCE6VNbaKJrrjFNEP4w-2
+X-Mimecast-MFC-AGG-ID: hWqOCE6VNbaKJrrjFNEP4w_1795886361
+Received: from DM6PR14MB3822.namprd14.prod.outlook.com (2603:10b6:5:1b5::16)
+ by CO6PR14MB4257.namprd14.prod.outlook.com (2603:10b6:5:343::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.6; Sat, 28 Nov
+ 2026 17:19:20 +0000
+Received: from DM6PR14MB3822.namprd14.prod.outlook.com ([::1]) by
+ DM6PR14MB3822.namprd14.prod.outlook.com ([fe80::3627:1704:f136:d7fc%7]) with
+ Microsoft SMTP Server id 15.21.0662.007; Sat, 28 Nov 2026 17:19:20 +0000
+From: support Propeller Bonds <support@propellerbonds.com>
+To: "amberfinster@syndaxpharmaceuticalsglobal.online"
+	<amberfinster@syndaxpharmaceuticalsglobal.online>
+Subject: Automatic reply: [BOND-2026-2463] Inquiry - Continuous Customs Bond
+Thread-Topic: [BOND-2026-2463] Inquiry - Continuous Customs Bond
+Thread-Index: AQHdf1yZ25mXG0rg0kuh4wSAD3xrQLdDunw8
+Date: Sat, 28 Nov 2026 17:19:20 +0000
+Message-ID: <9660430a81244720a97212f0c3c3d44f@DM6PR14MB3822.namprd14.prod.outlook.com>
+References: <010f01a2232ae824-e6927746-729b-4df2-8f9e-1a058a406d47-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a2232ae824-e6927746-729b-4df2-8f9e-1a058a406d47-000000@us-east-2.amazonses.com>
+X-MS-Has-Attach: 
+X-Auto-Response-Suppress: All
+X-MS-Exchange-Inbox-Rules-Loop: support@propellerbonds.com
+X-MS-TNEF-Correlator: 
+x-ms-exchange-parent-message-id: <010f01a2232ae824-e6927746-729b-4df2-8f9e-1a058a406d47-000000@us-east-2.amazonses.com>
+auto-submitted: auto-generated
+x-ms-exchange-generated-message-source: Mailbox Rules Agent
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM6PR14MB3822:EE_|CO6PR14MB4257:EE_
+x-ms-office365-filtering-correlation-id: 02c66067-af56-4b6b-94e6-08df4d73bd45
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|50650200027|366016|10070799003|1800799024|376014|261026140227099003|261022105027099003|10067099003|261028144727099003|12063799003|5133699003|8096899003|22082099003|18002099003|56012099006|260925021911599003|11063799006|260925022911599003|3613699012|260925021311599003|80100003
+x-microsoft-antispam-message-info: FCnfCFfdiYKDk29xHuiIsoCgvSEHoQ0QzEz3U0gAhpj6fdmhz6N9FNU5c+CyFXxEU2jtHUxPF4KFCuZQREyg+G3pj2zmIxA1eMze84MgV0CF6QbhO9pZZGHObvWIpkH819fD24dAsaYZ7XWSOlcTyvcoqkUaOWNGeNQKzPslC8VYhxh5TA6VrYhRatdjjpcFJo/uHMDXRisu7ul18L6bA9AP2M6fI4Rit/EiBUtWeY/m77jFPRQNUS7g+cnDhkssOlkQKSNa66YRBD+Eh4fQwVlV/SUjNYfMPFZ14Aj9O4WhLAQWc9QCGSG4OLmarozzXBCyV9vZrf1MDXAR6+brOSQfxT5q11N8448ZetFmo/TbzZfRDLnGoz1GLz6FZQkBrqCbGBL31FZFDO4n0kqbr/dLQv/TMCgD6OmmfIgRQKEtF966YHmhOlbItwZnxFu5ywqLzNu49XPNPsU69cX0ejAdhoCpRu/lFenUBBJJKzHdF97FoPWRFliSfTx4rL/D5F2fHyM7OskAByNREWEjF+hbxobJnQlXlFUaN19gzDieXvKiEy0yWo4eJI6mwuBDXc0X8KIuwC64KIL3EuYbIXOV8OVUiDZiZBNHr5CeSdRpRuJxlNllEKZI1X1g9yCdFTECYPK/hcJMe9X08vu8QWbqchbPMypug2PQUHoa+YXEFFXwOrjKtCw46R3DUyneVAX0TmOpeZjfPjCorIB6kUV+l+l0GJkUT3YuOFIh1os=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM6PR14MB3822.namprd14.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(50650200027)(366016)(10070799003)(1800799024)(376014)(261026140227099003)(261022105027099003)(10067099003)(261028144727099003)(12063799003)(5133699003)(8096899003)(22082099003)(18002099003)(56012099006)(260925021911599003)(11063799006)(260925022911599003)(3613699012)(260925021311599003)(80100003);DIR:OUT;SFP:1501
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: bwr6HuebdSlvPXQFp/+CN6O9nua2BsTubbNTeQQW/87R0pRA975Qiyedsah7Hg9eEfKg9t+VljG3GYngC7SrldyHQOW+8VjF4kB+k/j3CDJlhtCP354OwkkTZbxA4bLidMfiy+s1eJxMqQo57RKpO2oEY0LJhcvLYMfdMaNQbsd85SbFy6gJEbpPBYpuEcfSoHu4EJuUZwgSvEOuOngnVh3VUBCPzEH+qfjE+AZO5Nc4Xcu+SmtBSlCcgiyKqh7hE2RQvVx4MAJ3ewpaMa9x2elA1Ryaxi95OugoXPtsftoyrvUJdV/Z1QGURlHa5uYLRZ1RWlD6ctb4D6ZlSXymi9LAkOP/TXKoZwLKzsFi1GGcAN8qAUogVlhcJXu+lb4kdzlf1h6NDEM2Py62TI0Xu/BxL1X7tKi1dQ87JFx9egKpApqj+/4xh3UXmBtWSlm2
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: jNqmD8paJAvahOtShi+uzz2WwCBwBXAHQIFCcFesskjVW4leuW183ZuawZhT0WaH6O9Zkpfb8FigDAWUE3GyeZuk1QM1E00ZZD5/SL5K1ylux5eCsoG0j8YesbxDEHkczG//aONhJfx/qevDTbo3dtB/omWB67z2ouIqInutlqhvK0FxLQoeSEV7+y8QwWySI0PbTi5qrCiA7H1ZX3jwyqyLyZJPOFBVcm1fC8dSbXeyYpAUo+BR+WmAtuF68wJRhFNeY+H5FfORii84fcsM3G+cUjepV40dRa7YLsw68rJYBTbW/uUD2TF0UAs400ClPT4loUX/CEcBIRorfPDLgQ==
+X-OriginatorOrg: propellerbonds.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM6PR14MB3822.namprd14.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 02c66067-af56-4b6b-94e6-08df4d73bd45
+X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Nov 2026 17:19:20.1649
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 441d4a8f-7999-4d6a-9670-672cf8d03e35
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO6PR14MB4257
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: yDDuci6boADEBmrXREHZh3owk5jVfQkMy_BDZu3TV30_1795886361
+X-Mimecast-Originator: propellerbonds.com
+Content-Type: multipart/alternative;
+	boundary="_000_9660430a81244720a97212f0c3c3d44fDM6PR14MB3822namprd14pr_"
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [6.87 / 15.00];
+	DMARC_POLICY_QUARANTINE(8.00)[propellerbonds.com : SPF not aligned (strict), No valid DKIM,quarantine];
+	BAYES_HAM(-0.58)[75.50%];
+	R_SPF_ALLOW(-0.20)[+a];
+	MIME_FROM_MX_GOOD(-0.10)[us-smtp-inbound-2.mimecast.com];
+	RCVD_IN_DNSWL_LOW(-0.10)[170.10.129.220:from];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	IP_REPUTATION_HAM(-0.04)[asn: 30031(-0.18), country: US(-0.01), ip: 170.10.129.220(0.15)];
+	RCVD_TLS_LAST(0.00)[];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	MISSING_XM_UA(0.00)[];
+	TO_DN_EQ_ADDR_ALL(0.00)[];
+	ARC_NA(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	URIBL_BLOCKED(0.00)[propellerbonds.com:from_mime,us-smtp-delivery-220.mimecast.com:rdns,us-smtp-delivery-220.mimecast.com:helo,DM6PR14MB3822.namprd14.prod.outlook.com:mid];
+	ASN(0.00)[asn:30031, ipnet:170.10.128.0/23, country:US];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	RCPT_COUNT_ONE(0.00)[1];
+	R_DKIM_NA(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[syndaxpharmaceuticalsglobal.online];
+	ARC_SIGNED(0.00)[syndaxpharmaceuticalsglobal.online:s=dkim:i=1];
+	RCVD_IN_DNSWL_NONE(0.00)[52.102.138.18:received]
+X-Rspamd-Queue-Id: 3AD66116A1A
+
+--_000_9660430a81244720a97212f0c3c3d44fDM6PR14MB3822namprd14pr_
+Content-Type: text/plain; charset=WINDOWS-1252
+Content-Transfer-Encoding: quoted-printable
+
+Thank you for your email!
+
+The support team has received your email and is working diligently on your =
+request. You can expect a response in 24 hours or less excluding weekends a=
+nd holidays. You may also contact us at our support phone line: 815-595-208=
+8.
+
+Thank you for your patience!
+
+Have a wonderful day!
+
+
+
+--_000_9660430a81244720a97212f0c3c3d44fDM6PR14MB3822namprd14pr_
+Content-Type: text/html; charset=WINDOWS-1252
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+</head>
+<body>
+<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
+bri,Helvetica,sans-serif; font-size:12pt; color:rgb(0,0,0)">
+Thank you for your email!</div>
+<div style=3D"direction:ltr; text-align:left; margin:0px; font-family:Aptos=
+,Aptos_EmbeddedFont,Aptos_MSFontService,Calibri,Helvetica,sans-serif; font-=
+size:12pt; color:rgb(0,0,0)">
+<br>
+</div>
+<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
+bri,Helvetica,sans-serif; font-size:12pt; color:rgb(0,0,0)">
+The support team has received your email and is working diligently on your =
+request. You can expect a response in 24 hours or less excluding weekends a=
+nd holidays. You may also contact us at our support phone line: 815-595-208=
+8.</div>
+<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
+bri,Helvetica,sans-serif; font-size:12pt; color:rgb(0,0,0)">
+<br>
+</div>
+<div style=3D"text-align:left; text-indent:0px; margin:0px; font-family:Apt=
+os,Aptos_EmbeddedFont,Aptos_MSFontService,Calibri,Helvetica,sans-serif; fon=
+t-size:12pt; color:rgb(0,0,0)">
+Thank you for your patience!&nbsp;</div>
+<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
+bri,Helvetica,sans-serif; font-size:12pt; color:rgb(0,0,0)">
+<br>
+Have a wonderful day!</div>
+<div style=3D"text-align:left; text-indent:0px; margin:0px; font-family:Apt=
+os,Aptos_EmbeddedFont,Aptos_MSFontService,Calibri,Helvetica,sans-serif; fon=
+t-size:12pt; color:rgb(200,38,19)">
+<b><br>
+</b></div>
+<div style=3D"text-align:left; margin:0px; font-family:Aptos,Aptos_Embedded=
+Font,Aptos_MSFontService,Calibri,Helvetica,sans-serif; font-size:12pt; colo=
+r:rgb(0,0,0)">
+<br>
+</div>
+<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
+bri,Helvetica,sans-serif; font-size:12pt; color:rgb(0,0,0)">
+<br>
+</div>
+</body>
+</html>
+--_000_9660430a81244720a97212f0c3c3d44fDM6PR14MB3822namprd14pr_--
+

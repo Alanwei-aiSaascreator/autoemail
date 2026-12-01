@@ -1,0 +1,94 @@
+Return-Path: <noreply@afromero.com>
+Delivered-To: alexandradouglas@progynygroup.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id KJO3DxVZDGtMoTAAQ1DlOA
+	(envelope-from <noreply@afromero.com>)
+	for <alexandradouglas@progynygroup.online>; Sun, 29 Nov 2026 11:55:49 -0500
+X-Original-To: alexandradouglas@progynygroup.online
+Received: from mail.afromero.com (mail.afromero.com [216.100.193.115])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 4124D116D3C
+	for <alexandradouglas@progynygroup.online>; Sun, 29 Nov 2026 11:55:48 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=none;
+	dmarc=none;
+	spf=pass (mail.pony-it.com: domain of noreply@afromero.com designates 216.100.193.115 as permitted sender) smtp.mailfrom=noreply@afromero.com
+ARC-Seal: i=1; a=rsa-sha256; d=progynygroup.online; s=dkim; cv=none;
+	t=1795971348;
+	b=ApNpHA8L5aH5lPyPO7B9qzq2lFfWHX9RWz+zRGjNUYz8azTLsw8ZTrrAPgw07/5dxN4qks
+	TVojePfKAG2E9ogOu/0V5qNDlWgoenO17y0SC0EDad/LQHp0dSWkjmjnmIW2r7OlC2yDpG
+	stWesoPUp/VdeTH42/Q8Q9SlOzpipLYKBnRxCNQeHZ2xN1vjXfJ/Z+ZMx6TIdzPTJ4Pdhc
+	b2wViC3dL0MIpvEsF27UZfMZuJG9xxnmTHEkcUmLFBR4gPRach20/j4yNBH6tdmL/iT4CQ
+	gLcbh2H+Ycegx6IJcqSicwkIYMBllUlFLa31npZFaXmrF0z4h5F8p/1Js0DPnQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=progynygroup.online; s=dkim; t=1795971348;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type; bh=FhdZ+PoyU+dWmbS1Lc2Op2CBY7hfsjDe8m10JImlcPs=;
+	b=Wp9Oo980tyqNh7KtVF8fVjtoQmlP6YcjBh7CZQpwd/SE4TEoPDn3LalKhKNL0eVdmnPYvk
+	f/r29j8ojWz60TRRBsdHooQrpULjHsQXspA6R3Q9M5X6gyNMrvgUjbZ0E7cSI4SMi91QvO
+	/JhuSS3iyak+cRSuQq5KuC04tX4h7p35PWFYGLfxcwvmEu9krEOcs1KoQAzarm6VEiolkI
+	u37UF7oqQXm3XwftynStJ3qtuJ96abavILpRTDcFmBcjSZ6vS8lg7RcEvvHu2wbrOhaSBB
+	0JNy55rfldwsQ/paCYJYLeZxBX7WrqmRwImMMz2OggFdoasBX/wwu9kBGH7nxg==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=none;
+	dmarc=none;
+	spf=pass (mail.pony-it.com: domain of noreply@afromero.com designates 216.100.193.115 as permitted sender) smtp.mailfrom=noreply@afromero.com
+Received: from mail.afromero.com by mail.afromero.com (via RAW) (MDaemon PRO v26.0.4 trial)
+	for <alexandradouglas@progynygroup.online>; Sun, 29 Nov 2026 08:55:41 -0800
+Date: Sun, 29 Nov 2026 08:55:41 -0800
+Reply-To: alex@afromero.com
+From: "Alex Romero" <alex@afromero.com>
+Subject: [BOND-2026-3103] Inquiry - Continuous Customs Bond
+To: alexandradouglas@progynygroup.online
+X-MDaemon-Deliver-To: alexandradouglas@progynygroup.online
+Message-ID: <MDAEMON4602202611290855.AA5541661@mail.afromero.com>
+Mime-Version: 1.0
+X-Actual-From: alex@afromero.com
+X-Return-Path: <noreply@afromero.com>
+Precedence: Bulk
+X-MDAutoResponse: 1
+Content-Type: text/plain; charset=iso-8859-1
+X-MDCFSigsAdded: afromero.com
+X-Last-TLS-Session-Version: TLSv1.2
+X-Spamd-Result: default: False [-0.17 / 15.00];
+	IP_REPUTATION_HAM(-0.56)[asn: 7018(-0.16), country: US(-0.01), ip: 216.100.193.115(-0.39)];
+	MV_CASE(0.50)[];
+	FORGED_SENDER(0.30)[alex@afromero.com,noreply@afromero.com];
+	R_SPF_ALLOW(-0.20)[+a:mail.afromero.com];
+	MX_GOOD(-0.10)[mail.afromero.com];
+	MIME_GOOD(-0.10)[text/plain];
+	BAYES_HAM(-0.01)[46.95%];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_LAST(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[progynygroup.online];
+	RCPT_COUNT_ONE(0.00)[1];
+	ARC_NA(0.00)[];
+	DMARC_NA(0.00)[afromero.com];
+	FROM_HAS_DN(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	ARC_SIGNED(0.00)[progynygroup.online:s=dkim:i=1];
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[alexandradouglas@progynygroup.online];
+	REPLYTO_ADDR_EQ_FROM(0.00)[];
+	FROM_NEQ_ENVFROM(0.00)[alex@afromero.com,noreply@afromero.com];
+	REPLYTO_DOM_NEQ_TO_DOM(0.00)[];
+	PRECEDENCE_BULK(0.00)[];
+	MID_RHS_MATCH_FROMTLD(0.00)[];
+	R_DKIM_NA(0.00)[];
+	RCVD_COUNT_ONE(0.00)[1];
+	ASN(0.00)[asn:7018, ipnet:216.100.0.0/14, country:US];
+	HAS_REPLYTO(0.00)[alex@afromero.com]
+X-Rspamd-Queue-Id: 4124D116D3C
+
+Thank you for your email.  
+This is no longer a monitored email, if you need immediately assistance please contact 
+admin@afromero.com or rick@afromero.com 
+
+Thank you 
+AF ROMERO & CO ., INC
+

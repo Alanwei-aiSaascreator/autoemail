@@ -1,0 +1,940 @@
+Return-Path: <>
+Delivered-To: dinishafaulkner@donibrico.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id QLyHNagUC2vuQDkAQ1DlOA
+	(envelope-from <>)
+	for <dinishafaulkner@donibrico.online>; Sat, 28 Nov 2026 12:51:36 -0500
+X-Original-To: dinishafaulkner@donibrico.online
+Received: from e226-245.smtp-out.us-east-2.amazonses.com (e226-245.smtp-out.us-east-2.amazonses.com [23.251.226.245])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 606A1117B8B
+	for <dinishafaulkner@donibrico.online>; Sat, 28 Nov 2026 12:51:36 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=hWltYz2Y;
+	dkim=fail ("headers rsa verify failed") header.d=mbowersco.onmicrosoft.com header.s=selector2-mbowersco-onmicrosoft-com header.b=pf3g1d5q;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-245.smtp-out.us-east-2.amazonses.com designates 23.251.226.245 as permitted sender) smtp.helo=e226-245.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:microsoft.com:reject}")
+ARC-Seal: i=2; a=rsa-sha256; d=donibrico.online; s=dkim; cv=fail; t=1795888296;
+	b=qKYwjMiFeC7yQgy89VV+Y79cedpGPpHVnqKL6KgpnIJ+R8ue/DaIDxQEs/9uC4pPYnkKnq
+	w2yta2soPAw0SUdFlJdQ0OjspAAjUHH8x7KuUh3mUXq6Ebnol0CIVPUXRfgQYaTL9U7sYL
+	u0KPctKghYE2jrpDCkDcZKK3G9WpFYBzJaNOxrgh2iiry5Wyr+O66d25WrP6ojQKFvaC3S
+	YPaEuGS7Q1TwHbaL6z3Bx8b21AJwKSIEPWSggFT3l54ZtHLA6vv/w6cHGZNCDzNA9z1+TJ
+	bohy1iZx+DfxM2TDAzTJgnQfwYa8SesY09MHPEw4ROP3Cg2w/go3ly3J8FGRHg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=donibrico.online;
+	s=dkim; t=1795888296;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=V/V68eEXU8kt4aDcl/5lZ41xsrQzlbSsmKby3i2PqPM=;
+	b=wIaVqP7FzTobCoxQonYEmVMIhOPFakhxsQJWSa6yisGr6GL/K3QkG3jmd5TgJa7mm1QCVv
+	Xolxh4oVm4jW6GJbNZ/Ic7ABIeFFckevq+d7tZUH6+3nBDb9tp8x0FHxbK9FsGNpiIEtN+
+	3guxraxsXnd+RtTcFn5dNgZd+THF2cV/vJcQQPSkcVqvXSth+hfIT6FVmNurAQGvqd12Hi
+	/rvtoD3S02Pj0hcQTvHX6GbUhguZ+gxhN5i8Tb1ysBLvFS563RXuNarGMrxmhe2msH+Pyi
+	qxTJ5iKIi+bSFgRdcD8q0BB1GG6r4MFukuOJkZlIldfk7jHjU70CdRiq3m3QIw==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=hWltYz2Y;
+	dkim=fail ("headers rsa verify failed") header.d=mbowersco.onmicrosoft.com header.s=selector2-mbowersco-onmicrosoft-com header.b=pf3g1d5q;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-245.smtp-out.us-east-2.amazonses.com designates 23.251.226.245 as permitted sender) smtp.helo=e226-245.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:microsoft.com:reject}")
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795888296;
+	h=MIME-Version:From:To:Date:Content-Type:Message-ID:In-Reply-To:References:Subject:Feedback-ID;
+	bh=q7nGtUHNgiqxdSMlpHotxn43+rU6zMpDD/vVnLIEOQM=;
+	b=hWltYz2YpsuQlQQfGXcLDXgtqbKD9Y4mNm8W4KlCZ1JmaOQR8dVAsCT+TRMut22t
+	KNYp4mV7Zo3YP0XrbwAGOaq6cmRtS/Sl/ze6lDcbOf4N4rKsJVY6gxj9eDqBg24OOQQ
+	xAm93tiJtn/H1eh6fRYFezWGSkEbO0fdsWc+s+Ug=
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lSe+krru5TZ0c80+sgRWtDEvx2/PcwGWbuCg/dXrxdrPGQHWnGSv6RILnhGgMAnBmpa5WubkZ1wRt+mUS++Y7sr8mUCzujrwK56i6Bt1Vhtmwuqgxt0sCN88ROlYGejlvVU/twW4/yvJvNIpHKxAw1pxRF6AbA6EjSyATsEZGrvT8y0PFqJdH/uwhlqcLRFbo9I4kEvKY/5It22F3RTZn83uvNU3MP9GFeMgjpNQkoWNlPRLYc53zHUJwJ0apZlE9jn8wMOKxFpEP2VtY1ijyIPwVI2/MXkEoU81HpWuy2sy6ORwFXGBVAgI5jHu/uCB3mI+CyKCwo01fAua7id+Sw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=V/V68eEXU8kt4aDcl/5lZ41xsrQzlbSsmKby3i2PqPM=;
+ b=wRkJrZehlJnqqSKVrStWmb7l7HS7kJuu6x1MrvwSkn7d59hPZrT+IuB1P72HMdqq26pHL7JOMt4qpkkzXWLI+KqR3VbwGYnDFbYh/f2mhaq6M7UufZbE00Ra077z5on35Z6kvsym95NUfp7ejrpj+kjGVAR/Kl4S6QGqUOzvzlP6kzuZer4cAH+3IMtYsRFc7SQ1WxVmhBHNw84hQzlHd7m4HTSID9ec4/4ZvZ0F+m/3tKqJNo4IU0BS/G9p0mkan/Ystqg9cSAdWdVEDgQBQ8ZtwGuFWgF4D3eMUocvWd5E1mtZU54jS3/Z1xMrLlBhfbLxeH5FWBPm63pQbb7N3A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=pass
+ action=none header.from=mbowersco.com; dkim=pass header.d=mbowersco.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mbowersco.onmicrosoft.com; s=selector2-mbowersco-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=V/V68eEXU8kt4aDcl/5lZ41xsrQzlbSsmKby3i2PqPM=;
+ b=pf3g1d5qVPtwQlBMkHJSTItTVpYEsWqJW4LI+Jwe/Lb/1IAf/ECQ/m72BeMVdSLgYZR0Eyhynv7t7z1raBo9XATM4lbrT5thf/XLLcUC3FOFRpV2ll9vlXtfPetXlpy11irfLlCEv2IyZ4Av6ketnEgUI7eeZRo/QkTJhyK0iqI=
+MIME-Version: 1.0
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: dinishafaulkner@donibrico.online
+Date: Sat, 28 Nov 2026 17:51:36 +0000
+Content-Type: multipart/report; report-type=delivery-status;
+	boundary="6636a496-e931-48b6-8094-6c6aa41601c2"
+X-MS-Exchange-Message-Is-Ndr:
+Content-Language: en-US
+Message-ID: <010f01a22348b07e-d2c02209-7512-47a8-9646-23be59050699-000000@us-east-2.amazonses.com>
+In-Reply-To:
+ <010f01a22344e74c-f6668f35-cb42-4142-b20f-095f22eeac9a-000000@us-east-2.amazonses.com>
+References:
+ <010f01a22344e74c-f6668f35-cb42-4142-b20f-095f22eeac9a-000000@us-east-2.amazonses.com>
+Subject: Undeliverable: [BOND-2026-2609] Inquiry - Continuous Customs Bond
+Auto-Submitted: auto-replied
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR11MB7389:EE_
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|50650200027|61400799027|6049299003|1930700014|376014|366016|3613699012|32400700002|10067099003|56012099006|260925022911599003|260925021311599003|260925021911599003|261028144727099003|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261022115727099003|261022105027099003|261026140227099003|261022075727099003|261009223027099003|22082099003|18002099003|16102099003|9143799003|6133799003|13003099007|4053099003|8096899003|4133799003|12063799003;
+X-Microsoft-Antispam-Message-Info:
+	51wWMlPbKhfXCO4NPEz03h4CKHuTjWS2pAYDWy2/WDrWJMbFGC7AwhBH6PN5qhK16207v+lDl9npaf7uHeHP0+Zt/l1USkTgJHmk6Dcn5tFWvwMbHZ+ci+6HDVk/vTgF5705O0keVCXv+//+SwqmfaHvTD4Qt9P0ihiFvLY3E9w+aUH54Gz4KHZjdJhF+jqOtvXMqmQIFsK6Gz2CyoY4w+Dvgflhy0yIy37DDwUz4XNL8ztsBaafIX5VG6LThgj08JGhLN6kEc498Zp2ZWTGrHsEGf/r3JKjFr1juP+n0KtwXn481Mcp0M1bQIUlSLkouZ9AivrNo+2jRBddxHpwLoCqhKikLqREhx8DLLStZ2Ix9oIugWEg7cZgku0LZ5+7TPZ/qi27nqYGqEQMFi6Le4Gf5o4psFLyrKcsHsuEc40YICygqjOIQuQn7t79x8kG0K05KvM3A1Ap6QhftA8CVF91r/oRZbBDO2YKLkB045BlUcLIVid4D5+LsUoiB2QSzkdoJF4giaWaaQR6j9d/hZChfk88GgWKBD982Y1rJle+sIlkX9T4NP2bbCpdRkih+dg0xnmS4Qq4SfXjmNzkrGc0pOGhIY6isD/ieZHqtqMrPe96+nnUkJUQrBL6Rs9M7Xfr8ag4ZQeVV/EgtJ3L9EOfT7vSRYS+qcNjuegKuVFHffadDb4h7fbAXh1LfXFnR1rKMo3j7wHxKIHi0usaJwR7O2H+UYrVLoTEnM72Kxs8R8qxKkggZirgvz9kx/Sowt1AEA+JJHs7279u7+GTruhNUl+WRa5Dd1sJ8RvfK1arYLOuFKATV9v5onUJQcGgCoC4APlc1ZhSTfrEDrtViA==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(50650200027)(61400799027)(6049299003)(1930700014)(376014)(366016)(3613699012)(32400700002)(10067099003)(56012099006)(260925022911599003)(260925021311599003)(260925021911599003)(261028144727099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261022115727099003)(261022105027099003)(261026140227099003)(261022075727099003)(261009223027099003)(22082099003)(18002099003)(16102099003)(9143799003)(6133799003)(13003099007)(4053099003)(8096899003)(4133799003)(12063799003);DIR:OUT;SFP:1501;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	j0XWCYWiycixgX7YCamu2VGjIdFDekdblPMy75rUUvonm07niDNiIK/KaNgfhBvUGqaKgz8XioJRENF7m6b30L0Ve1xVlWpP6Kyt0opp6jSb0AjF3csoBK4GKguZlqhvcAznHNKcI0MqLYfK1RX6tmoMbbxjTAig2jCLIZL2Y2MeW5gTxcl9JqnUcjJl5tF0XnmcQW/ImAOKR0p5P3EJu8TwC0nj9E0roDMbil7nJJvDNx5d1K9htbOmFqX8zAc2iCA+ewhJKo2s86ZLOSbm0Jgaq7hZXXlaUS/Ch06J+eRcI9EWuJjcfCzfvQ/WC1wGmfeLDF8WFusSkII4qQiwjg==
+X-OriginatorOrg: mbowersco.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Nov 2026 17:47:32.6713
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB7389.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-Network-Message-Id:
+	5603c916-3f16-4f54-7bff-08df4d77ae11
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB7389
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.245
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-1.45 / 15.00];
+	BAYES_HAM(-4.97)[98.75%];
+	SEM_URIBL_FRESH15(3.00)[donibrico.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-1.18)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.245(-0.85)];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	ARC_REJECT(0.10)[signature check failed: fail, {[1] = sig:microsoft.com:reject}];
+	ONCE_RECEIVED(0.10)[];
+	BOUNCE(-0.10)[DSN];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	FROM_NO_DN(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	URIBL_BLOCKED(0.00)[donibrico.online:email,us-east-2.amazonses.com:from_mime,us-east-2.amazonses.com:mid,e226-245.smtp-out.us-east-2.amazonses.com:rdns,e226-245.smtp-out.us-east-2.amazonses.com:helo,outlook.com:url,amazonses.com:dkim,amazonses.com:email,mbowersco.com:email,pacxa.com:url];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[donibrico.online];
+	MIME_TRACE(0.00)[0:~,1:+,2:+,3:~,4:~,5:~,6:+];
+	RCPT_COUNT_ONE(0.00)[1];
+	ARC_SIGNED(0.00)[donibrico.online:s=dkim:i=2];
+	TO_DN_NONE(0.00)[];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	R_SPF_ALLOW(0.00)[+ip4:23.251.226.245:c];
+	DKIM_MIXED(0.00)[];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	RCVD_COUNT_ZERO(0.00)[0];
+	DKIM_TRACE(0.00)[amazonses.com:+,mbowersco.onmicrosoft.com:-];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	R_DKIM_REJECT(0.00)[mbowersco.onmicrosoft.com:s=selector2-mbowersco-onmicrosoft-com];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.245:from]
+X-Rspamd-Queue-Id: 606A1117B8B
+
+--6636a496-e931-48b6-8094-6c6aa41601c2
+Content-Type: multipart/alternative; differences=Content-Type;
+	boundary="d86ecae6-4e5f-435f-900c-f52988c3f874"
+
+--d86ecae6-4e5f-435f-900c-f52988c3f874
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+Delivery has failed to these recipients or groups:
+
+mike.bowers@mbowersco.com<mailto:mike.bowers@mbowersco.com>
+Your message couldn't be delivered. The Domain Name System (DNS) reported t=
+hat the recipient's domain does not exist.
+
+Contact the recipient by some other means (by phone, for example) and ask t=
+hem to tell their email admin that it appears that their domain isn't prope=
+rly registered at their domain registrar. Give them the error details shown=
+ below. It's likely that the recipient's email admin is the only one who ca=
+n fix this problem.
+
+For more information and tips to fix this issue see this article: https://g=
+o.microsoft.com/fwlink/?LinkId=3D389361.
+
+
+
+
+
+
+
+
+
+Diagnostic information for administrators:
+
+Generating server: CH3PR11MB7389.namprd11.prod.outlook.com
+
+mike.bowers@mbowersco.com
+Remote server returned '550 5.4.310 DNS domain prcmail.pacxa.com does not e=
+xist [Message=3DInfoDomainNonexistent] [LastAttemptedServerName=3Dprcmail.p=
+acxa.com] [PH1PEPF0002FC8D.namprd07.prod.outlook.com 2026-11-28T17:47:32.64=
+6Z 08DF4BAABB959550]'
+
+Original message headers:
+
+ARC-Seal: i=3D1; a=3Drsa-sha256; s=3Darcselector10001; d=3Dmicrosoft.com; c=
+v=3Dnone;
+ b=3DeVrUO0EEfjdJo5/JlOJpjb4YoVhIb6WVLPpg23P76uWW0L1X1+qTQlH1fo9xkhCLw2VqnE=
+LaF/gQGi/XLpQ5POvt2h5D0hdH85q+56Ixldx/r+2CapU+THXNkFNozuMopC5BM570ztELvyEOI=
+xgw4Zoc2yfZ9Onf7OzReBsZFO2tXKtdyyWdbk9Xo5UFv4mof241rkdPBDrDTb3tQHzvzlg+zOLE=
+dLF97WavYe+6zRUON5TbqzIdyVJ36L12Mb3wMIYULuZlnbODCGU+LGhoCEWg7oh7/K720smRz2G=
+46SAmV+TduJwW9CDxjUd3VfNyIZQaZ9Xw2rVaS6T2DFGwPQ=3D=3D
+ARC-Message-Signature: i=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dmicr=
+osoft.com;
+ s=3Darcselector10001;
+ h=3DFrom:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-A=
+ntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Ex=
+change-AntiSpam-MessageData-1;
+ bh=3DPuefOacA3e/YtT5sh4W4C0HhaHWy/DMaD/fKFbp4aAA=3D;
+ b=3Dn1NGMwdoWuR6U49U1bHNUO+Aejz94djDQEy47jGFzzoA0tuQbynnpGMM6KD21eekUBYWmY=
+B/eh0KAgzrzuCrVKwToOjRTRzojIa+hDbHq3Jd7S59TkBBDEBzU+2jCdcRPDKKyQaRs9F6tf2m7=
+7s3YXSxHj+Emg1svRrFAIv1wlynBwIktEOx29Nbgfmq6PkV3rVhO4xyjY4eQEpxMofS+xPIusud=
+sX+zpVHdP43FW2z6tvx5xfw2E0uJluIsLVrVlC33dMFfi+QQl4sfvNsz2DiFy+FQKf/ae/lfjqD=
+ulB5jHWxWf9LEaUl9LwSkvi2zkvtV7KjuYhLTQ4XSzVZP4g=3D=3D
+ARC-Authentication-Results: i=3D1; mx.microsoft.com 1; spf=3Dpass (sender i=
+p is
+ 23.251.226.2) smtp.rcpttodomain=3Dmbowersco.com
+ smtp.mailfrom=3Dses.donibrico.online; dmarc=3Dpass (p=3Dnone sp=3Dnone pct=
+=3D100)
+ action=3Dnone header.from=3Ddonibrico.online; dkim=3Dpass (signature was v=
+erified)
+ header.d=3Ddonibrico.online; dkim=3Dpass (signature was verified)
+ header.d=3Damazonses.com; dkim=3Dfail (signature did not verify)
+ header.d=3Ddonibrico.online; arc=3Dnone (0)
+Received: from MW4PR03CA0316.namprd03.prod.outlook.com (2603:10b6:303:dd::2=
+1)
+ by CH3PR11MB7389.namprd11.prod.outlook.com (2603:10b6:610:14d::9) with
+ Microsoft SMTP Server (version=3DTLS1_2,
+ cipher=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sat, 28 N=
+ov
+ 2026 17:47:29 +0000
+Received: from MWH0EPF000C618B.namprd02.prod.outlook.com
+ (2603:10b6:303:dd:cafe::d) by MW4PR03CA0316.outlook.office365.com
+ (2603:10b6:303:dd::21) with Microsoft SMTP Server (version=3DTLS1_3,
+ cipher=3DTLS_AES_256_GCM_SHA384) id 15.21.546.16 via Frontend Transport; S=
+at,
+ 28 Nov 2026 17:47:29 +0000
+Authentication-Results: mx.microsoft.com 1; spf=3Dpass (sender IP is
+ 23.251.226.2) smtp.mailfrom=3Dses.donibrico.online; dkim=3Dpass (signature=
+ was
+ verified) header.d=3Ddonibrico.online;dkim=3Dpass (signature was verified)
+ header.d=3Damazonses.com;dkim=3Dfail (signature did not verify)
+ header.d=3Ddonibrico.online;dmarc=3Dpass action=3Dnone
+ header.from=3Ddonibrico.online;compauth=3Dpass reason=3D100
+Received-SPF: Pass (protection.outlook.com: domain of ses.donibrico.online
+ designates 23.251.226.2 as permitted sender) receiver=3Dprotection.outlook=
+.com;
+ client-ip=3D23.251.226.2; helo=3De226-2.smtp-out.us-east-2.amazonses.com; =
+pr=3DC
+Received: from e226-2.smtp-out.us-east-2.amazonses.com (23.251.226.2) by
+ MWH0EPF000C618B.mail.protection.outlook.com (10.167.249.123) with Microsof=
+t
+ SMTP Server (version=3DTLS1_3, cipher=3DTLS_AES_256_GCM_SHA384) id 15.21.6=
+88.5
+ via Frontend Transport; Sat, 28 Nov 2026 17:47:29 +0000
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+        s=3Dmkns64cuyn5dbmakf4q6fii7nkdnikps; d=3Ddonibrico.online;
+        t=3D1795888048;
+        h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encodi=
+ng:MIME-Version:Date;
+        bh=3DPuefOacA3e/YtT5sh4W4C0HhaHWy/DMaD/fKFbp4aAA=3D;
+        b=3DZtfyx/pMVebZnZ97b+Nori80CwF1C05RuuacPdxLshSBn2hTur7KvX/BWT49T2X=
+i
+        rFX9ZSVJZGqAcOA4fx7BWGWFtWgvYUUySUeYDQs3KbZoxbWb914Ip7iA0YWFnJMW/Ad
+        BPIH/Ko3sewxhe3GmO0jjHEueCWQQdXtFK0e1y4aOYCDU/mjTTgI1o/0tTBfH9636Dl
+        8M/JXLtMfBNryw65Yrvtt2Nz91FukyfbICtcdQKITLru4IjZkTM0uUIbR9/4IOvo6bE
+        42GsqHLtZRQBL+L3Ob0rIjBvpqsATM9nqTJx4BY+VjploCTE4h2uAh1CWqkWx1IIuJH
+        1JmZgpussw=3D=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+        s=3Dkra23psoka5qyyh6gdejiiuof3nluwuz; d=3Damazonses.com; t=3D179588=
+8048;
+        h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encodi=
+ng:MIME-Version:Date:Feedback-ID;
+        bh=3DPuefOacA3e/YtT5sh4W4C0HhaHWy/DMaD/fKFbp4aAA=3D;
+        b=3DONsQQDSUfQ9cilwRnOqmGDwAePY+fw4xiUHeTK8JRAswendeu/Ot/Le4LmUIi1s=
+0
+        XKvFs/C/RBb1mwmJ0lBqEGq0bUH4GlQMMFE+3fqPlJM8NotwudEIFSZa73ZLRWOV1B5
+        JcMapZJMMyhJx7L4auP917yAHBpwbil5gfeNfvMM=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Ddonibrico.o=
+nline;
+        s=3Ddkim; t=3D1795888047; h=3Dfrom:subject:message-id:to:mime-versi=
+on:content-type:
+         content-transfer-encoding; bh=3DPuefOacA3e/YtT5sh4W4C0HhaHWy/DMaD/=
+fKFbp4aAA=3D;
+        b=3DoEhwMr4NILff6qFeAL1BvntjoyDm/VxFRdxbMgu22d13FvTWJ+Jlnk3HkkiUCQX=
+r4P8M7X
+        K5bqiC7PgUaWmkA+AJqUSeR8nxUAn4xih0BpO7njpmt2JpsFIMDIywaXZUByWf2FE6K=
+/GB
+        g2+ArzjPj5jEEahdqIQO5Mi8p0gswNC+I0dxe+WcKF6uQVd07P944RZSJRoA6nki6/F=
+w9h
+        ZIEODG3BL/w2l21oCYEJaj42uudtCh4wVrL9m5uThYhS35vIFoNxHx+C4t9d3TqUdPL=
+ILj
+        5wTZix5gRNMjPVbOjkJ1abdunWXlrK7dsXZx4TCHphaPGq1a892fHvPRMG03eg=3D=
+=3D
+From: dinishafaulkner@donibrico.online
+To: mike.bowers@mbowersco.com
+Subject: [BOND-2026-2609] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a22344e74c-f6668f35-cb42-4142-b20f-095f22eeac9a-000000@u=
+s-east-2.amazonses.com>
+Content-Type: text/plain; charset=3D"utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sat, 28 Nov 2026 17:47:27 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=3D:A=
+mazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.2
+Return-Path:
+        010f01a22344e74c-f6668f35-cb42-4142-b20f-095f22eeac9a-000000@ses.do=
+nibrico.online
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: 53be5561-d9bd-445b-8b78-495e0f8165ea:0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MWH0EPF000C618B:EE_|CH3PR11MB7389:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1be86e1e-9bf9-4edf-64f5-08df4d77ac=
+1e
+X-MS-Exchange-AtpMessageProperties: SA|SL
+X-Forefront-Antispam-Report:
+        CIP:23.251.226.2;CTRY:US;LANG:en;SCL:5;SRV:;IPV:NLI;SFV:SPM;H:e226-=
+2.smtp-out.us-east-2.amazonses.com;PTR:e226-2.smtp-out.us-east-2.amazonses.=
+com;CAT:SPM;SFS:(13230040)(704160611799003)(32142699015)(260918215300599003=
+)(260918224100599003)(3613699012)(55112099003)(10067099003)(5063699009)(560=
+12099006)(260925022911599003)(260925021311599003)(260925021911599003)(26102=
+8144727099003)(261102123227099003)(261021121427099003)(261021135927099003)(=
+261026121527099003)(261022105027099003)(261026140227099003)(261022075727099=
+003)(18002099003)(16102099003)(4113699003)(19002099009)(6133799003);DIR:INB=
+;
+X-Microsoft-Antispam:
+        BCL:0;ARA:13230040|704160611799003|32142699015|260918215300599003|2=
+60918224100599003|3613699012|55112099003|10067099003|5063699009|56012099006=
+|260925022911599003|260925021311599003|260925021911599003|26102814472709900=
+3|261102123227099003|261021121427099003|261021135927099003|2610261215270990=
+03|261022105027099003|261026140227099003|261022075727099003|18002099003|161=
+02099003|4113699003|19002099009|6133799003;
+X-Microsoft-Antispam-Message-Info:
+        =3D?us-ascii?Q?iJuBcVBKPtVR0VwXkTwF2QBHSbXPKn1OHc6SgSb+AOMH7ci3MsWD=
+NfE9Vini?=3D
+ =3D?us-ascii?Q?E3xrC2A68iXwJ5OGWsZCQZ8jppsaUhPY13TP0O/MFmiXW9pXW4FeUGc8ZwU=
+2?=3D
+ =3D?us-ascii?Q?M9md16uh3Jlo2HVC6CSlDKcGiFLkK+zTP+w7A95o5Nx6qFIxTYgVPhgAKFl=
+3?=3D
+ =3D?us-ascii?Q?ZogkXyGVkAH7DRVQuDGrAYQn3boMo9505/+KFtxngeK4x1DqFunz7AScVzY=
+M?=3D
+ =3D?us-ascii?Q?8nHmSvaN6URF4ao2cmnDJyl4FVxV6AllmH8zDyWIwbJ5wIF1bgE19Q5Ivmh=
+h?=3D
+ =3D?us-ascii?Q?wqBNHCzZG+o3ESfu0oDuxzX0ZbO/lpbwOLBZAXFiQj/ZAy9zL3W2d7Ig92X=
+0?=3D
+ =3D?us-ascii?Q?zfav2g8RCSPhJoAiFOxAR6OUWD+brcdCoNskvtRQvEglPJxLvmwgOeE9mvl=
+H?=3D
+ =3D?us-ascii?Q?mBtbRGSDWIqkQr7FE3olfmw8ysGVRavEx9am/q3P3HB957OLdClSS2D4dIr=
+L?=3D
+ =3D?us-ascii?Q?iPTo1KMOl2FFSU4obPrkXPzJLtnKAfnCALV2WbO41gEn+tbPigomictOoii=
+A?=3D
+ =3D?us-ascii?Q?WtwVvENGEraj/llDjLXeJVoHlGq/FoG01Aa8+1MaSJiDLAvPTh47D5xKwqR=
+U?=3D
+ =3D?us-ascii?Q?EjKxQnoMBSfehFIyweQ4IssYyImDq34kKqvmnmkmxeJ+om5MlIIULtM0NIo=
+j?=3D
+ =3D?us-ascii?Q?XJrdABvWXl8XYfF8APQAkrmLRmc/SSf35Vxz2yccSdiRK00dXj2BUllz1/P=
+H?=3D
+ =3D?us-ascii?Q?bTB3EkMxkr3eLMdSVcKvIUvnQ8XXBIryyjWmWBBfyqObTNAad5ATOgJrsfX=
+x?=3D
+ =3D?us-ascii?Q?ypftKlaHYDBGyemiLWjtflfzEAXK0A3lAmHVEpOPQfItX7x5FtCqqLutFrG=
+F?=3D
+ =3D?us-ascii?Q?Bk+G2jxe1Gi5YAwR/PFJHQFSNWRJOqA2bqIBWkfaXuVB6t4j4JR1YoATx/b=
+A?=3D
+ =3D?us-ascii?Q?EsvCqLVdBmKb3NBnKN9gj6Jd0zneefn5/ze56VwipipD+OjJiMTXKvh5wl9=
+y?=3D
+ =3D?us-ascii?Q?s3txXDGCx92HOtMfSYpvDjvuTYMrDZUc4A3DbxlpFDjMqIlYO4t7aEiCgLy=
+n?=3D
+ =3D?us-ascii?Q?Cp3Fx8w7yqW8gQlq5rXzi3rX8kUeYGu/C7haULZDZWN62kLX3R5Jl1gqDZE=
+Y?=3D
+ =3D?us-ascii?Q?8vbyUK67qntPaUlmn2nWqwonOnRmlZfGQF3NXaBccV0bBk+bIBkvBZPapTz=
+K?=3D
+ =3D?us-ascii?Q?qv6krK5gxN9lLpjPOXzBbuRzQ+o4QpIRgQkJ9JZuiH9fHIW0YeVmTofAK0v=
+m?=3D
+ =3D?us-ascii?Q?aYd8Wk3RP3CkXynVh33YMsJIoxsrCkcE6V5GLyakzPdTPcMqpEiTD4AB6iS=
+R?=3D
+ =3D?us-ascii?Q?SviW2vbOPZnSHT0GdBzj9s01Wc9NbhqJswr2OTCnzveibdNUVCdjS3COZye=
+l?=3D
+ =3D?us-ascii?Q?VESq5W78Y8mMgTBqHw1QWB0ZpR9A7dKA4YsYz45ziJ2pEwaEPNILjDeOHrI=
+m?=3D
+ =3D?us-ascii?Q?80cC+snZVakb3nFbpZvqqatF6mmoiVyQQcCGTZrChtVg5aQrJt/JxGCMHcU=
+x?=3D
+ =3D?us-ascii?Q?LdVEkS679cE1sh2Aq2a107euVGcWpNUvu/PqkHHIWiUMqg4jHqgJZWnLP4x=
+9?=3D
+ =3D?us-ascii?Q?9lvpMfmsk+GWbMdVB9X8Os2M96ziWfO8Rwu9s1ImeTGeryBuWow8VpzZRFX=
+O?=3D
+ =3D?us-ascii?Q?k9R5HVTqkcXX2Aa55qCmqbth6QoZpBCIE53BpWl+TKPv/ShJKCtK08h9ePE=
++?=3D
+ =3D?us-ascii?Q?Bbr3uzz9FFbSvgprlMyL/UF6tdzYWzdfThzzZXkAQ+qdu4OosniMBRRXqkP=
+v?=3D
+ =3D?us-ascii?Q?Gf8yPec5FixD/xvQQ23Uf2lUU6OTEl8HTQF63FjH1P6Ybus4bc+oQPdytxk=
+o?=3D
+ =3D?us-ascii?Q?zF06+Kgnx7qvMQPGHF31175a90YWkUgHogov1Nx+YS7lvYphHvgjx59yho3=
+2?=3D
+ =3D?us-ascii?Q?AWjuBAuDXMreYvWuRnG1EBNguCWlJLq2RHHciKW9+Dpil+1IAS7PbNyYBav=
+w?=3D
+ =3D?us-ascii?Q?l6sL9ZWA7t7L71jNjJXrt3hlpGRu6WgBqsMIJ+y1vZ9nVUltLEMLu3zz2ub=
+5?=3D
+ =3D?us-ascii?Q?TTz2PpIv1VeHunbyjNCSPgpsPpOuvh3ni6ANzxiahO7gH+U873DD88iaFck=
+x?=3D
+ =3D?us-ascii?Q?UQ922mFaVEtxj6x+ZPKQb54P4p5KkB7sislfy+LON0Syz3TdqdutdsNzely=
+Z?=3D
+ =3D?us-ascii?Q?D7XeFhubvMWt6ABAeIR24BZaH8Jy2VmBMfqwm2nqPKPy2nEUILCNMfO++hJ=
+p?=3D
+ =3D?us-ascii?Q?U4N85+jMXsI8PI4JTczuMgkUOGclo4h3mCCSoC0pUQBfiWaxYOvfeerFZHG=
+c?=3D
+ =3D?us-ascii?Q?kVOvvzSOPbtGvj4utovLyhIoe1UPH2EdDKlXtsUxoV+4C2tbBhKTaJXcgnd=
+W?=3D
+ =3D?us-ascii?Q?5ESrFRAYyKzZNv1jYTNdeAFfFDCtyHAKN9PaT37k2g0Lec/Pov5Meu6E3Hh=
+L?=3D
+ =3D?us-ascii?Q?XFpXeFHXocHWm4LQ9ws8PvKcjf9wWK1HD2cbjxkDHyVHYDIAcn3GAZ7bup3=
+2?=3D
+ =3D?us-ascii?Q?FrtqqmptVTYtDCFg7EotitDNiuAX39pvNQHeA82PgCiSddTLKrvstXht14w=
+0?=3D
+ =3D?us-ascii?Q?4IcarjpGsedj151gEZR1cgGKLvVJMg/ypCISgD+B5nepkmruA14x23WYScR=
+b?=3D
+ =3D?us-ascii?Q?JMPCRYIjhw8E+rj31uLZVjPWwR3sjczEkN0N8qIHh15d/WP54Rz3W9rvT8Q=
+t?=3D
+ =3D?us-ascii?Q?8AfNPiJUyGpJJwR+KPufBQTuvm/hiyZySvqfuvIfdMsPxrYJXi/yFbj46nv=
+1?=3D
+ =3D?us-ascii?Q?2ejOnUVt0GoIGTSMRUel+bokG/Ia/wutmCN4Ngqi2T6ZrC75QD9dtuslXmg=
+Q?=3D
+ =3D?us-ascii?Q?7c4SCdu+llctWtYYTfGwqCel3Qzd+3ZeOyUW3OTFan/hQhPCj0BaNMONtvD=
+G?=3D
+ =3D?us-ascii?Q?htq+EQ1K7C2w9qn8o4U4XdSX1KbGK7BmhkMAg+PFIJW56q7NFM1oOczrHO+=
+0?=3D
+ =3D?us-ascii?Q?opwVGp9QxtlPvo/bRC+u2p04yYuW5cZCp1szTPDOaAjkw7tlg8Lf3wjwmAw=
+h?=3D
+ =3D?us-ascii?Q?CfSGsSxYSCaPST8cz8OOXgyWNCcr+xerk6/LQBk=3D3D?=3D
+X-MS-Exchange-ATPSafeLinks-Stat: 0
+X-MS-Exchange-ATPSafeLinks-BitVector: 40000:0x0|0x0|0x0|0x0|0x0|0x40000;
+X-Exchange-RoutingPolicyChecked:
+        j+Ep6MNi6EceB8nB+99E9ZHdmux18uNymdBfS3ieOxdAaCZsTJZ3F45GXrpkcw+aXVp=
+OUn186qX4Aehj9Azsmcotxg8CALx8L3ObdgMXbWRqyvNQJ8/TLsyJmiZt3kIQeEldv1Kpxz4+Xz=
+aFfg5es6UjT5qI2J0hLrRC0EgZEfBmOLazDS9zp/pyCOZ82amjX7hYSLzx4xNkY5xwn1kmprtJ5=
+rlklwoQx1caF0cTkTFXV6TGdrMXX00WXj2xFQAXNWibDl+JYmYX7BQVoRdrOY8x3FpC2TbKwQJi=
+ifwrH89pYIKLyNN9S3nPnko7VRFFiiP138jDbbd2hr1/+WpQZw=3D=3D
+X-OriginatorOrg: mbowersco.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Nov 2026 17:47:29.1843
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1be86e1e-9bf9-4edf-64f5-08df4=
+d77ac1e
+X-MS-Exchange-CrossTenant-Id: 53be5561-d9bd-445b-8b78-495e0f8165ea
+X-MS-Exchange-CrossTenant-AuthSource:
+        MWH0EPF000C618B.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB7389
+X-OrganizationHeadersPreserved: CH3PR11MB7389.namprd11.prod.outlook.com
+X-CrossPremisesHeadersFilteredByDsnGenerator:
+        CH3PR11MB7389.namprd11.prod.outlook.com
+
+
+--d86ecae6-4e5f-435f-900c-f52988c3f874
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<Head></head><body>
+<p><b><font color=3D"#000066" size=3D"3" face=3D"Arial">Delivery has failed=
+ to these recipients or groups:</font></b></p>
+<font color=3D"#000000" size=3D"2" face=3D"Tahoma"><p><a href=3D"mailto:mik=
+e.bowers@mbowersco.com">mike.bowers@mbowersco.com</a><br>
+</font>
+<font color=3D"#000000" size=3D"3" face=3D"Arial">Your message couldn't be =
+delivered. The Domain Name System (DNS) reported that the recipient's domai=
+n does not exist.<p>Contact the recipient by some other means (by phone, fo=
+r example) and ask them to tell their email admin that it appears that thei=
+r domain isn't properly registered at their domain registrar. Give them the=
+ error details shown below. It's likely that the recipient's email admin is=
+ the only one who can fix this problem.</p><p>For more information and tips=
+ to fix this issue see this article: https://go.microsoft.com/fwlink/?LinkI=
+d=3D389361.</p><br>
+</font>
+<font color=3D"#000000" size=3D"2" face=3D"Tahoma"><br>
+</p>
+</font>
+<br><br><br><br><br><br>
+<font color=3D"#808080" size=3D"2" face=3D"Tahoma"><p><b>Diagnostic informa=
+tion for administrators:</b></p>
+<p>Generating server: CH3PR11MB7389.namprd11.prod.outlook.com<br>
+</p>
+<p>mike.bowers@mbowersco.com<br>
+Remote server  returned '550 5.4.310 DNS domain prcmail.pacxa.com does not =
+exist [Message=3DInfoDomainNonexistent] [LastAttemptedServerName=3Dprcmail.=
+pacxa.com] [PH1PEPF0002FC8D.namprd07.prod.outlook.com 2026-11-28T17:47:32.6=
+46Z 08DF4BAABB959550]'<br>
+</p>
+<p>Original message headers:</p>
+<pre>ARC-Seal: i=3D1; a=3Drsa-sha256; s=3Darcselector10001; d=3Dmicrosoft.c=
+om; cv=3Dnone;
+ b=3DeVrUO0EEfjdJo5/JlOJpjb4YoVhIb6WVLPpg23P76uWW0L1X1+qTQlH1fo9xkhCLw2VqnE=
+LaF/gQGi/XLpQ5POvt2h5D0hdH85q+56Ixldx/r+2CapU+THXNkFNozuMopC5BM570ztELvyEOI=
+xgw4Zoc2yfZ9Onf7OzReBsZFO2tXKtdyyWdbk9Xo5UFv4mof241rkdPBDrDTb3tQHzvzlg+zOLE=
+dLF97WavYe+6zRUON5TbqzIdyVJ36L12Mb3wMIYULuZlnbODCGU+LGhoCEWg7oh7/K720smRz2G=
+46SAmV+TduJwW9CDxjUd3VfNyIZQaZ9Xw2rVaS6T2DFGwPQ=3D=3D
+ARC-Message-Signature: i=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dmicr=
+osoft.com;
+ s=3Darcselector10001;
+ h=3DFrom:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-A=
+ntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Ex=
+change-AntiSpam-MessageData-1;
+ bh=3DPuefOacA3e/YtT5sh4W4C0HhaHWy/DMaD/fKFbp4aAA=3D;
+ b=3Dn1NGMwdoWuR6U49U1bHNUO+Aejz94djDQEy47jGFzzoA0tuQbynnpGMM6KD21eekUBYWmY=
+B/eh0KAgzrzuCrVKwToOjRTRzojIa+hDbHq3Jd7S59TkBBDEBzU+2jCdcRPDKKyQaRs9F6tf2m7=
+7s3YXSxHj+Emg1svRrFAIv1wlynBwIktEOx29Nbgfmq6PkV3rVhO4xyjY4eQEpxMofS+xPIusud=
+sX+zpVHdP43FW2z6tvx5xfw2E0uJluIsLVrVlC33dMFfi+QQl4sfvNsz2DiFy+FQKf/ae/lfjqD=
+ulB5jHWxWf9LEaUl9LwSkvi2zkvtV7KjuYhLTQ4XSzVZP4g=3D=3D
+ARC-Authentication-Results: i=3D1; mx.microsoft.com 1; spf=3Dpass (sender i=
+p is
+ 23.251.226.2) smtp.rcpttodomain=3Dmbowersco.com
+ smtp.mailfrom=3Dses.donibrico.online; dmarc=3Dpass (p=3Dnone sp=3Dnone pct=
+=3D100)
+ action=3Dnone header.from=3Ddonibrico.online; dkim=3Dpass (signature was v=
+erified)
+ header.d=3Ddonibrico.online; dkim=3Dpass (signature was verified)
+ header.d=3Damazonses.com; dkim=3Dfail (signature did not verify)
+ header.d=3Ddonibrico.online; arc=3Dnone (0)
+Received: from MW4PR03CA0316.namprd03.prod.outlook.com (2603:10b6:303:dd::2=
+1)
+ by CH3PR11MB7389.namprd11.prod.outlook.com (2603:10b6:610:14d::9) with
+ Microsoft SMTP Server (version=3DTLS1_2,
+ cipher=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sat, 28 N=
+ov
+ 2026 17:47:29 +0000
+Received: from MWH0EPF000C618B.namprd02.prod.outlook.com
+ (2603:10b6:303:dd:cafe::d) by MW4PR03CA0316.outlook.office365.com
+ (2603:10b6:303:dd::21) with Microsoft SMTP Server (version=3DTLS1_3,
+ cipher=3DTLS_AES_256_GCM_SHA384) id 15.21.546.16 via Frontend Transport; S=
+at,
+ 28 Nov 2026 17:47:29 +0000
+Authentication-Results: mx.microsoft.com 1; spf=3Dpass (sender IP is
+ 23.251.226.2) smtp.mailfrom=3Dses.donibrico.online; dkim=3Dpass (signature=
+ was
+ verified) header.d=3Ddonibrico.online;dkim=3Dpass (signature was verified)
+ header.d=3Damazonses.com;dkim=3Dfail (signature did not verify)
+ header.d=3Ddonibrico.online;dmarc=3Dpass action=3Dnone
+ header.from=3Ddonibrico.online;compauth=3Dpass reason=3D100
+Received-SPF: Pass (protection.outlook.com: domain of ses.donibrico.online
+ designates 23.251.226.2 as permitted sender) receiver=3Dprotection.outlook=
+.com;
+ client-ip=3D23.251.226.2; helo=3De226-2.smtp-out.us-east-2.amazonses.com; =
+pr=3DC
+Received: from e226-2.smtp-out.us-east-2.amazonses.com (23.251.226.2) by
+ MWH0EPF000C618B.mail.protection.outlook.com (10.167.249.123) with Microsof=
+t
+ SMTP Server (version=3DTLS1_3, cipher=3DTLS_AES_256_GCM_SHA384) id 15.21.6=
+88.5
+ via Frontend Transport; Sat, 28 Nov 2026 17:47:29 +0000
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+	s=3Dmkns64cuyn5dbmakf4q6fii7nkdnikps; d=3Ddonibrico.online;
+	t=3D1795888048;
+	h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME=
+-Version:Date;
+	bh=3DPuefOacA3e/YtT5sh4W4C0HhaHWy/DMaD/fKFbp4aAA=3D;
+	b=3DZtfyx/pMVebZnZ97b+Nori80CwF1C05RuuacPdxLshSBn2hTur7KvX/BWT49T2Xi
+	rFX9ZSVJZGqAcOA4fx7BWGWFtWgvYUUySUeYDQs3KbZoxbWb914Ip7iA0YWFnJMW/Ad
+	BPIH/Ko3sewxhe3GmO0jjHEueCWQQdXtFK0e1y4aOYCDU/mjTTgI1o/0tTBfH9636Dl
+	8M/JXLtMfBNryw65Yrvtt2Nz91FukyfbICtcdQKITLru4IjZkTM0uUIbR9/4IOvo6bE
+	42GsqHLtZRQBL+L3Ob0rIjBvpqsATM9nqTJx4BY+VjploCTE4h2uAh1CWqkWx1IIuJH
+	1JmZgpussw=3D=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+	s=3Dkra23psoka5qyyh6gdejiiuof3nluwuz; d=3Damazonses.com; t=3D1795888048;
+	h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME=
+-Version:Date:Feedback-ID;
+	bh=3DPuefOacA3e/YtT5sh4W4C0HhaHWy/DMaD/fKFbp4aAA=3D;
+	b=3DONsQQDSUfQ9cilwRnOqmGDwAePY+fw4xiUHeTK8JRAswendeu/Ot/Le4LmUIi1s0
+	XKvFs/C/RBb1mwmJ0lBqEGq0bUH4GlQMMFE+3fqPlJM8NotwudEIFSZa73ZLRWOV1B5
+	JcMapZJMMyhJx7L4auP917yAHBpwbil5gfeNfvMM=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Ddonibrico.o=
+nline;
+	s=3Ddkim; t=3D1795888047; h=3Dfrom:subject:message-id:to:mime-version:cont=
+ent-type:
+	 content-transfer-encoding; bh=3DPuefOacA3e/YtT5sh4W4C0HhaHWy/DMaD/fKFbp4a=
+AA=3D;
+	b=3DoEhwMr4NILff6qFeAL1BvntjoyDm/VxFRdxbMgu22d13FvTWJ+Jlnk3HkkiUCQXr4P8M7X
+	K5bqiC7PgUaWmkA+AJqUSeR8nxUAn4xih0BpO7njpmt2JpsFIMDIywaXZUByWf2FE6K/GB
+	g2+ArzjPj5jEEahdqIQO5Mi8p0gswNC+I0dxe+WcKF6uQVd07P944RZSJRoA6nki6/Fw9h
+	ZIEODG3BL/w2l21oCYEJaj42uudtCh4wVrL9m5uThYhS35vIFoNxHx+C4t9d3TqUdPLILj
+	5wTZix5gRNMjPVbOjkJ1abdunWXlrK7dsXZx4TCHphaPGq1a892fHvPRMG03eg=3D=3D
+From: dinishafaulkner@donibrico.online
+To: mike.bowers@mbowersco.com
+Subject: [BOND-2026-2609] Inquiry - Continuous Customs Bond
+Message-ID: &lt;010f01a22344e74c-f6668f35-cb42-4142-b20f-095f22eeac9a-00000=
+0@us-east-2.amazonses.com&gt;
+Content-Type: text/plain; charset=3D&quot;utf-8&quot;
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sat, 28 Nov 2026 17:47:27 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=3D:A=
+mazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.2
+Return-Path:
+	010f01a22344e74c-f6668f35-cb42-4142-b20f-095f22eeac9a-000000@ses.donibrico=
+.online
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: 53be5561-d9bd-445b-8b78-495e0f8165ea:0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MWH0EPF000C618B:EE_|CH3PR11MB7389:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1be86e1e-9bf9-4edf-64f5-08df4d77ac=
+1e
+X-MS-Exchange-AtpMessageProperties: SA|SL
+X-Forefront-Antispam-Report:
+	CIP:23.251.226.2;CTRY:US;LANG:en;SCL:5;SRV:;IPV:NLI;SFV:SPM;H:e226-2.smtp-=
+out.us-east-2.amazonses.com;PTR:e226-2.smtp-out.us-east-2.amazonses.com;CAT=
+:SPM;SFS:(13230040)(704160611799003)(32142699015)(260918215300599003)(26091=
+8224100599003)(3613699012)(55112099003)(10067099003)(5063699009)(5601209900=
+6)(260925022911599003)(260925021311599003)(260925021911599003)(261028144727=
+099003)(261102123227099003)(261021121427099003)(261021135927099003)(2610261=
+21527099003)(261022105027099003)(261026140227099003)(261022075727099003)(18=
+002099003)(16102099003)(4113699003)(19002099009)(6133799003);DIR:INB;
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|704160611799003|32142699015|260918215300599003|26091822=
+4100599003|3613699012|55112099003|10067099003|5063699009|56012099006|260925=
+022911599003|260925021311599003|260925021911599003|261028144727099003|26110=
+2123227099003|261021121427099003|261021135927099003|261026121527099003|2610=
+22105027099003|261026140227099003|261022075727099003|18002099003|1610209900=
+3|4113699003|19002099009|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	=3D?us-ascii?Q?iJuBcVBKPtVR0VwXkTwF2QBHSbXPKn1OHc6SgSb+AOMH7ci3MsWDNfE9Vin=
+i?=3D
+ =3D?us-ascii?Q?E3xrC2A68iXwJ5OGWsZCQZ8jppsaUhPY13TP0O/MFmiXW9pXW4FeUGc8ZwU=
+2?=3D
+ =3D?us-ascii?Q?M9md16uh3Jlo2HVC6CSlDKcGiFLkK+zTP+w7A95o5Nx6qFIxTYgVPhgAKFl=
+3?=3D
+ =3D?us-ascii?Q?ZogkXyGVkAH7DRVQuDGrAYQn3boMo9505/+KFtxngeK4x1DqFunz7AScVzY=
+M?=3D
+ =3D?us-ascii?Q?8nHmSvaN6URF4ao2cmnDJyl4FVxV6AllmH8zDyWIwbJ5wIF1bgE19Q5Ivmh=
+h?=3D
+ =3D?us-ascii?Q?wqBNHCzZG+o3ESfu0oDuxzX0ZbO/lpbwOLBZAXFiQj/ZAy9zL3W2d7Ig92X=
+0?=3D
+ =3D?us-ascii?Q?zfav2g8RCSPhJoAiFOxAR6OUWD+brcdCoNskvtRQvEglPJxLvmwgOeE9mvl=
+H?=3D
+ =3D?us-ascii?Q?mBtbRGSDWIqkQr7FE3olfmw8ysGVRavEx9am/q3P3HB957OLdClSS2D4dIr=
+L?=3D
+ =3D?us-ascii?Q?iPTo1KMOl2FFSU4obPrkXPzJLtnKAfnCALV2WbO41gEn+tbPigomictOoii=
+A?=3D
+ =3D?us-ascii?Q?WtwVvENGEraj/llDjLXeJVoHlGq/FoG01Aa8+1MaSJiDLAvPTh47D5xKwqR=
+U?=3D
+ =3D?us-ascii?Q?EjKxQnoMBSfehFIyweQ4IssYyImDq34kKqvmnmkmxeJ+om5MlIIULtM0NIo=
+j?=3D
+ =3D?us-ascii?Q?XJrdABvWXl8XYfF8APQAkrmLRmc/SSf35Vxz2yccSdiRK00dXj2BUllz1/P=
+H?=3D
+ =3D?us-ascii?Q?bTB3EkMxkr3eLMdSVcKvIUvnQ8XXBIryyjWmWBBfyqObTNAad5ATOgJrsfX=
+x?=3D
+ =3D?us-ascii?Q?ypftKlaHYDBGyemiLWjtflfzEAXK0A3lAmHVEpOPQfItX7x5FtCqqLutFrG=
+F?=3D
+ =3D?us-ascii?Q?Bk+G2jxe1Gi5YAwR/PFJHQFSNWRJOqA2bqIBWkfaXuVB6t4j4JR1YoATx/b=
+A?=3D
+ =3D?us-ascii?Q?EsvCqLVdBmKb3NBnKN9gj6Jd0zneefn5/ze56VwipipD+OjJiMTXKvh5wl9=
+y?=3D
+ =3D?us-ascii?Q?s3txXDGCx92HOtMfSYpvDjvuTYMrDZUc4A3DbxlpFDjMqIlYO4t7aEiCgLy=
+n?=3D
+ =3D?us-ascii?Q?Cp3Fx8w7yqW8gQlq5rXzi3rX8kUeYGu/C7haULZDZWN62kLX3R5Jl1gqDZE=
+Y?=3D
+ =3D?us-ascii?Q?8vbyUK67qntPaUlmn2nWqwonOnRmlZfGQF3NXaBccV0bBk+bIBkvBZPapTz=
+K?=3D
+ =3D?us-ascii?Q?qv6krK5gxN9lLpjPOXzBbuRzQ+o4QpIRgQkJ9JZuiH9fHIW0YeVmTofAK0v=
+m?=3D
+ =3D?us-ascii?Q?aYd8Wk3RP3CkXynVh33YMsJIoxsrCkcE6V5GLyakzPdTPcMqpEiTD4AB6iS=
+R?=3D
+ =3D?us-ascii?Q?SviW2vbOPZnSHT0GdBzj9s01Wc9NbhqJswr2OTCnzveibdNUVCdjS3COZye=
+l?=3D
+ =3D?us-ascii?Q?VESq5W78Y8mMgTBqHw1QWB0ZpR9A7dKA4YsYz45ziJ2pEwaEPNILjDeOHrI=
+m?=3D
+ =3D?us-ascii?Q?80cC+snZVakb3nFbpZvqqatF6mmoiVyQQcCGTZrChtVg5aQrJt/JxGCMHcU=
+x?=3D
+ =3D?us-ascii?Q?LdVEkS679cE1sh2Aq2a107euVGcWpNUvu/PqkHHIWiUMqg4jHqgJZWnLP4x=
+9?=3D
+ =3D?us-ascii?Q?9lvpMfmsk+GWbMdVB9X8Os2M96ziWfO8Rwu9s1ImeTGeryBuWow8VpzZRFX=
+O?=3D
+ =3D?us-ascii?Q?k9R5HVTqkcXX2Aa55qCmqbth6QoZpBCIE53BpWl+TKPv/ShJKCtK08h9ePE=
++?=3D
+ =3D?us-ascii?Q?Bbr3uzz9FFbSvgprlMyL/UF6tdzYWzdfThzzZXkAQ+qdu4OosniMBRRXqkP=
+v?=3D
+ =3D?us-ascii?Q?Gf8yPec5FixD/xvQQ23Uf2lUU6OTEl8HTQF63FjH1P6Ybus4bc+oQPdytxk=
+o?=3D
+ =3D?us-ascii?Q?zF06+Kgnx7qvMQPGHF31175a90YWkUgHogov1Nx+YS7lvYphHvgjx59yho3=
+2?=3D
+ =3D?us-ascii?Q?AWjuBAuDXMreYvWuRnG1EBNguCWlJLq2RHHciKW9+Dpil+1IAS7PbNyYBav=
+w?=3D
+ =3D?us-ascii?Q?l6sL9ZWA7t7L71jNjJXrt3hlpGRu6WgBqsMIJ+y1vZ9nVUltLEMLu3zz2ub=
+5?=3D
+ =3D?us-ascii?Q?TTz2PpIv1VeHunbyjNCSPgpsPpOuvh3ni6ANzxiahO7gH+U873DD88iaFck=
+x?=3D
+ =3D?us-ascii?Q?UQ922mFaVEtxj6x+ZPKQb54P4p5KkB7sislfy+LON0Syz3TdqdutdsNzely=
+Z?=3D
+ =3D?us-ascii?Q?D7XeFhubvMWt6ABAeIR24BZaH8Jy2VmBMfqwm2nqPKPy2nEUILCNMfO++hJ=
+p?=3D
+ =3D?us-ascii?Q?U4N85+jMXsI8PI4JTczuMgkUOGclo4h3mCCSoC0pUQBfiWaxYOvfeerFZHG=
+c?=3D
+ =3D?us-ascii?Q?kVOvvzSOPbtGvj4utovLyhIoe1UPH2EdDKlXtsUxoV+4C2tbBhKTaJXcgnd=
+W?=3D
+ =3D?us-ascii?Q?5ESrFRAYyKzZNv1jYTNdeAFfFDCtyHAKN9PaT37k2g0Lec/Pov5Meu6E3Hh=
+L?=3D
+ =3D?us-ascii?Q?XFpXeFHXocHWm4LQ9ws8PvKcjf9wWK1HD2cbjxkDHyVHYDIAcn3GAZ7bup3=
+2?=3D
+ =3D?us-ascii?Q?FrtqqmptVTYtDCFg7EotitDNiuAX39pvNQHeA82PgCiSddTLKrvstXht14w=
+0?=3D
+ =3D?us-ascii?Q?4IcarjpGsedj151gEZR1cgGKLvVJMg/ypCISgD+B5nepkmruA14x23WYScR=
+b?=3D
+ =3D?us-ascii?Q?JMPCRYIjhw8E+rj31uLZVjPWwR3sjczEkN0N8qIHh15d/WP54Rz3W9rvT8Q=
+t?=3D
+ =3D?us-ascii?Q?8AfNPiJUyGpJJwR+KPufBQTuvm/hiyZySvqfuvIfdMsPxrYJXi/yFbj46nv=
+1?=3D
+ =3D?us-ascii?Q?2ejOnUVt0GoIGTSMRUel+bokG/Ia/wutmCN4Ngqi2T6ZrC75QD9dtuslXmg=
+Q?=3D
+ =3D?us-ascii?Q?7c4SCdu+llctWtYYTfGwqCel3Qzd+3ZeOyUW3OTFan/hQhPCj0BaNMONtvD=
+G?=3D
+ =3D?us-ascii?Q?htq+EQ1K7C2w9qn8o4U4XdSX1KbGK7BmhkMAg+PFIJW56q7NFM1oOczrHO+=
+0?=3D
+ =3D?us-ascii?Q?opwVGp9QxtlPvo/bRC+u2p04yYuW5cZCp1szTPDOaAjkw7tlg8Lf3wjwmAw=
+h?=3D
+ =3D?us-ascii?Q?CfSGsSxYSCaPST8cz8OOXgyWNCcr+xerk6/LQBk=3D3D?=3D
+X-MS-Exchange-ATPSafeLinks-Stat: 0
+X-MS-Exchange-ATPSafeLinks-BitVector: 40000:0x0|0x0|0x0|0x0|0x0|0x40000;
+X-Exchange-RoutingPolicyChecked:
+	j+Ep6MNi6EceB8nB+99E9ZHdmux18uNymdBfS3ieOxdAaCZsTJZ3F45GXrpkcw+aXVpOUn186q=
+X4Aehj9Azsmcotxg8CALx8L3ObdgMXbWRqyvNQJ8/TLsyJmiZt3kIQeEldv1Kpxz4+XzaFfg5es=
+6UjT5qI2J0hLrRC0EgZEfBmOLazDS9zp/pyCOZ82amjX7hYSLzx4xNkY5xwn1kmprtJ5rlklwoQ=
+x1caF0cTkTFXV6TGdrMXX00WXj2xFQAXNWibDl+JYmYX7BQVoRdrOY8x3FpC2TbKwQJiifwrH89=
+pYIKLyNN9S3nPnko7VRFFiiP138jDbbd2hr1/+WpQZw=3D=3D
+X-OriginatorOrg: mbowersco.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Nov 2026 17:47:29.1843
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1be86e1e-9bf9-4edf-64f5-08df4=
+d77ac1e
+X-MS-Exchange-CrossTenant-Id: 53be5561-d9bd-445b-8b78-495e0f8165ea
+X-MS-Exchange-CrossTenant-AuthSource:
+	MWH0EPF000C618B.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB7389
+X-OrganizationHeadersPreserved: CH3PR11MB7389.namprd11.prod.outlook.com
+X-CrossPremisesHeadersFilteredByDsnGenerator:
+	CH3PR11MB7389.namprd11.prod.outlook.com
+</pre>
+</font>
+</body>
+</html>=
+
+--d86ecae6-4e5f-435f-900c-f52988c3f874--
+
+--6636a496-e931-48b6-8094-6c6aa41601c2
+Content-Type: message/delivery-status
+
+Reporting-MTA: dns;CH3PR11MB7389.namprd11.prod.outlook.com
+Received-From-MTA: dns;e226-2.smtp-out.us-east-2.amazonses.com
+Arrival-Date: Sat, 28 Nov 2026 17:47:29 +0000
+
+Final-Recipient: rfc822;mike.bowers@mbowersco.com
+Action: failed
+Status: 5.4.310
+Diagnostic-Code: smtp;550 5.4.310 DNS domain prcmail.pacxa.com does not exist [Message=InfoDomainNonexistent] [LastAttemptedServerName=prcmail.pacxa.com] [PH1PEPF0002FC8D.namprd07.prod.outlook.com 2026-11-28T17:47:32.646Z 08DF4BAABB959550]
+
+
+--6636a496-e931-48b6-8094-6c6aa41601c2
+Content-Type: message/rfc822
+
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=eVrUO0EEfjdJo5/JlOJpjb4YoVhIb6WVLPpg23P76uWW0L1X1+qTQlH1fo9xkhCLw2VqnELaF/gQGi/XLpQ5POvt2h5D0hdH85q+56Ixldx/r+2CapU+THXNkFNozuMopC5BM570ztELvyEOIxgw4Zoc2yfZ9Onf7OzReBsZFO2tXKtdyyWdbk9Xo5UFv4mof241rkdPBDrDTb3tQHzvzlg+zOLEdLF97WavYe+6zRUON5TbqzIdyVJ36L12Mb3wMIYULuZlnbODCGU+LGhoCEWg7oh7/K720smRz2G46SAmV+TduJwW9CDxjUd3VfNyIZQaZ9Xw2rVaS6T2DFGwPQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=PuefOacA3e/YtT5sh4W4C0HhaHWy/DMaD/fKFbp4aAA=;
+ b=n1NGMwdoWuR6U49U1bHNUO+Aejz94djDQEy47jGFzzoA0tuQbynnpGMM6KD21eekUBYWmYB/eh0KAgzrzuCrVKwToOjRTRzojIa+hDbHq3Jd7S59TkBBDEBzU+2jCdcRPDKKyQaRs9F6tf2m77s3YXSxHj+Emg1svRrFAIv1wlynBwIktEOx29Nbgfmq6PkV3rVhO4xyjY4eQEpxMofS+xPIusudsX+zpVHdP43FW2z6tvx5xfw2E0uJluIsLVrVlC33dMFfi+QQl4sfvNsz2DiFy+FQKf/ae/lfjqDulB5jHWxWf9LEaUl9LwSkvi2zkvtV7KjuYhLTQ4XSzVZP4g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 23.251.226.2) smtp.rcpttodomain=mbowersco.com
+ smtp.mailfrom=ses.donibrico.online; dmarc=pass (p=none sp=none pct=100)
+ action=none header.from=donibrico.online; dkim=pass (signature was verified)
+ header.d=donibrico.online; dkim=pass (signature was verified)
+ header.d=amazonses.com; dkim=fail (signature did not verify)
+ header.d=donibrico.online; arc=none (0)
+Received: from MW4PR03CA0316.namprd03.prod.outlook.com (2603:10b6:303:dd::21)
+ by CH3PR11MB7389.namprd11.prod.outlook.com (2603:10b6:610:14d::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sat, 28 Nov
+ 2026 17:47:29 +0000
+Received: from MWH0EPF000C618B.namprd02.prod.outlook.com
+ (2603:10b6:303:dd:cafe::d) by MW4PR03CA0316.outlook.office365.com
+ (2603:10b6:303:dd::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.546.16 via Frontend Transport; Sat,
+ 28 Nov 2026 17:47:29 +0000
+Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP is
+ 23.251.226.2) smtp.mailfrom=ses.donibrico.online; dkim=pass (signature was
+ verified) header.d=donibrico.online;dkim=pass (signature was verified)
+ header.d=amazonses.com;dkim=fail (signature did not verify)
+ header.d=donibrico.online;dmarc=pass action=none
+ header.from=donibrico.online;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of ses.donibrico.online
+ designates 23.251.226.2 as permitted sender) receiver=protection.outlook.com;
+ client-ip=23.251.226.2; helo=e226-2.smtp-out.us-east-2.amazonses.com; pr=C
+Received: from e226-2.smtp-out.us-east-2.amazonses.com (23.251.226.2) by
+ MWH0EPF000C618B.mail.protection.outlook.com (10.167.249.123) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
+ via Frontend Transport; Sat, 28 Nov 2026 17:47:29 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=mkns64cuyn5dbmakf4q6fii7nkdnikps; d=donibrico.online;
+	t=1795888048;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date;
+	bh=PuefOacA3e/YtT5sh4W4C0HhaHWy/DMaD/fKFbp4aAA=;
+	b=Ztfyx/pMVebZnZ97b+Nori80CwF1C05RuuacPdxLshSBn2hTur7KvX/BWT49T2Xi
+	rFX9ZSVJZGqAcOA4fx7BWGWFtWgvYUUySUeYDQs3KbZoxbWb914Ip7iA0YWFnJMW/Ad
+	BPIH/Ko3sewxhe3GmO0jjHEueCWQQdXtFK0e1y4aOYCDU/mjTTgI1o/0tTBfH9636Dl
+	8M/JXLtMfBNryw65Yrvtt2Nz91FukyfbICtcdQKITLru4IjZkTM0uUIbR9/4IOvo6bE
+	42GsqHLtZRQBL+L3Ob0rIjBvpqsATM9nqTJx4BY+VjploCTE4h2uAh1CWqkWx1IIuJH
+	1JmZgpussw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795888048;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:Feedback-ID;
+	bh=PuefOacA3e/YtT5sh4W4C0HhaHWy/DMaD/fKFbp4aAA=;
+	b=ONsQQDSUfQ9cilwRnOqmGDwAePY+fw4xiUHeTK8JRAswendeu/Ot/Le4LmUIi1s0
+	XKvFs/C/RBb1mwmJ0lBqEGq0bUH4GlQMMFE+3fqPlJM8NotwudEIFSZa73ZLRWOV1B5
+	JcMapZJMMyhJx7L4auP917yAHBpwbil5gfeNfvMM=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=donibrico.online;
+	s=dkim; t=1795888047; h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=PuefOacA3e/YtT5sh4W4C0HhaHWy/DMaD/fKFbp4aAA=;
+	b=oEhwMr4NILff6qFeAL1BvntjoyDm/VxFRdxbMgu22d13FvTWJ+Jlnk3HkkiUCQXr4P8M7X
+	K5bqiC7PgUaWmkA+AJqUSeR8nxUAn4xih0BpO7njpmt2JpsFIMDIywaXZUByWf2FE6K/GB
+	g2+ArzjPj5jEEahdqIQO5Mi8p0gswNC+I0dxe+WcKF6uQVd07P944RZSJRoA6nki6/Fw9h
+	ZIEODG3BL/w2l21oCYEJaj42uudtCh4wVrL9m5uThYhS35vIFoNxHx+C4t9d3TqUdPLILj
+	5wTZix5gRNMjPVbOjkJ1abdunWXlrK7dsXZx4TCHphaPGq1a892fHvPRMG03eg==
+From: dinishafaulkner@donibrico.online
+To: mike.bowers@mbowersco.com
+Subject: [BOND-2026-2609] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a22344e74c-f6668f35-cb42-4142-b20f-095f22eeac9a-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sat, 28 Nov 2026 17:47:27 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=:AmazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.2
+Return-Path:
+ 010f01a22344e74c-f6668f35-cb42-4142-b20f-095f22eeac9a-000000@ses.donibrico.online
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: 53be5561-d9bd-445b-8b78-495e0f8165ea:0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MWH0EPF000C618B:EE_|CH3PR11MB7389:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1be86e1e-9bf9-4edf-64f5-08df4d77ac1e
+X-MS-Exchange-AtpMessageProperties: SA|SL
+X-Forefront-Antispam-Report:
+ CIP:23.251.226.2;CTRY:US;LANG:en;SCL:5;SRV:;IPV:NLI;SFV:SPM;H:e226-2.smtp-out.us-east-2.amazonses.com;PTR:e226-2.smtp-out.us-east-2.amazonses.com;CAT:SPM;SFS:(13230040)(704160611799003)(32142699015)(260918215300599003)(260918224100599003)(3613699012)(55112099003)(10067099003)(5063699009)(56012099006)(260925022911599003)(260925021311599003)(260925021911599003)(261028144727099003)(261102123227099003)(261021121427099003)(261021135927099003)(261026121527099003)(261022105027099003)(261026140227099003)(261022075727099003)(18002099003)(16102099003)(4113699003)(19002099009)(6133799003);DIR:INB;
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|704160611799003|32142699015|260918215300599003|260918224100599003|3613699012|55112099003|10067099003|5063699009|56012099006|260925022911599003|260925021311599003|260925021911599003|261028144727099003|261102123227099003|261021121427099003|261021135927099003|261026121527099003|261022105027099003|261026140227099003|261022075727099003|18002099003|16102099003|4113699003|19002099009|6133799003;
+X-Microsoft-Antispam-Message-Info:
+ =?us-ascii?Q?iJuBcVBKPtVR0VwXkTwF2QBHSbXPKn1OHc6SgSb+AOMH7ci3MsWDNfE9Vini?=
+ =?us-ascii?Q?E3xrC2A68iXwJ5OGWsZCQZ8jppsaUhPY13TP0O/MFmiXW9pXW4FeUGc8ZwU2?=
+ =?us-ascii?Q?M9md16uh3Jlo2HVC6CSlDKcGiFLkK+zTP+w7A95o5Nx6qFIxTYgVPhgAKFl3?=
+ =?us-ascii?Q?ZogkXyGVkAH7DRVQuDGrAYQn3boMo9505/+KFtxngeK4x1DqFunz7AScVzYM?=
+ =?us-ascii?Q?8nHmSvaN6URF4ao2cmnDJyl4FVxV6AllmH8zDyWIwbJ5wIF1bgE19Q5Ivmhh?=
+ =?us-ascii?Q?wqBNHCzZG+o3ESfu0oDuxzX0ZbO/lpbwOLBZAXFiQj/ZAy9zL3W2d7Ig92X0?=
+ =?us-ascii?Q?zfav2g8RCSPhJoAiFOxAR6OUWD+brcdCoNskvtRQvEglPJxLvmwgOeE9mvlH?=
+ =?us-ascii?Q?mBtbRGSDWIqkQr7FE3olfmw8ysGVRavEx9am/q3P3HB957OLdClSS2D4dIrL?=
+ =?us-ascii?Q?iPTo1KMOl2FFSU4obPrkXPzJLtnKAfnCALV2WbO41gEn+tbPigomictOoiiA?=
+ =?us-ascii?Q?WtwVvENGEraj/llDjLXeJVoHlGq/FoG01Aa8+1MaSJiDLAvPTh47D5xKwqRU?=
+ =?us-ascii?Q?EjKxQnoMBSfehFIyweQ4IssYyImDq34kKqvmnmkmxeJ+om5MlIIULtM0NIoj?=
+ =?us-ascii?Q?XJrdABvWXl8XYfF8APQAkrmLRmc/SSf35Vxz2yccSdiRK00dXj2BUllz1/PH?=
+ =?us-ascii?Q?bTB3EkMxkr3eLMdSVcKvIUvnQ8XXBIryyjWmWBBfyqObTNAad5ATOgJrsfXx?=
+ =?us-ascii?Q?ypftKlaHYDBGyemiLWjtflfzEAXK0A3lAmHVEpOPQfItX7x5FtCqqLutFrGF?=
+ =?us-ascii?Q?Bk+G2jxe1Gi5YAwR/PFJHQFSNWRJOqA2bqIBWkfaXuVB6t4j4JR1YoATx/bA?=
+ =?us-ascii?Q?EsvCqLVdBmKb3NBnKN9gj6Jd0zneefn5/ze56VwipipD+OjJiMTXKvh5wl9y?=
+ =?us-ascii?Q?s3txXDGCx92HOtMfSYpvDjvuTYMrDZUc4A3DbxlpFDjMqIlYO4t7aEiCgLyn?=
+ =?us-ascii?Q?Cp3Fx8w7yqW8gQlq5rXzi3rX8kUeYGu/C7haULZDZWN62kLX3R5Jl1gqDZEY?=
+ =?us-ascii?Q?8vbyUK67qntPaUlmn2nWqwonOnRmlZfGQF3NXaBccV0bBk+bIBkvBZPapTzK?=
+ =?us-ascii?Q?qv6krK5gxN9lLpjPOXzBbuRzQ+o4QpIRgQkJ9JZuiH9fHIW0YeVmTofAK0vm?=
+ =?us-ascii?Q?aYd8Wk3RP3CkXynVh33YMsJIoxsrCkcE6V5GLyakzPdTPcMqpEiTD4AB6iSR?=
+ =?us-ascii?Q?SviW2vbOPZnSHT0GdBzj9s01Wc9NbhqJswr2OTCnzveibdNUVCdjS3COZyel?=
+ =?us-ascii?Q?VESq5W78Y8mMgTBqHw1QWB0ZpR9A7dKA4YsYz45ziJ2pEwaEPNILjDeOHrIm?=
+ =?us-ascii?Q?80cC+snZVakb3nFbpZvqqatF6mmoiVyQQcCGTZrChtVg5aQrJt/JxGCMHcUx?=
+ =?us-ascii?Q?LdVEkS679cE1sh2Aq2a107euVGcWpNUvu/PqkHHIWiUMqg4jHqgJZWnLP4x9?=
+ =?us-ascii?Q?9lvpMfmsk+GWbMdVB9X8Os2M96ziWfO8Rwu9s1ImeTGeryBuWow8VpzZRFXO?=
+ =?us-ascii?Q?k9R5HVTqkcXX2Aa55qCmqbth6QoZpBCIE53BpWl+TKPv/ShJKCtK08h9ePE+?=
+ =?us-ascii?Q?Bbr3uzz9FFbSvgprlMyL/UF6tdzYWzdfThzzZXkAQ+qdu4OosniMBRRXqkPv?=
+ =?us-ascii?Q?Gf8yPec5FixD/xvQQ23Uf2lUU6OTEl8HTQF63FjH1P6Ybus4bc+oQPdytxko?=
+ =?us-ascii?Q?zF06+Kgnx7qvMQPGHF31175a90YWkUgHogov1Nx+YS7lvYphHvgjx59yho32?=
+ =?us-ascii?Q?AWjuBAuDXMreYvWuRnG1EBNguCWlJLq2RHHciKW9+Dpil+1IAS7PbNyYBavw?=
+ =?us-ascii?Q?l6sL9ZWA7t7L71jNjJXrt3hlpGRu6WgBqsMIJ+y1vZ9nVUltLEMLu3zz2ub5?=
+ =?us-ascii?Q?TTz2PpIv1VeHunbyjNCSPgpsPpOuvh3ni6ANzxiahO7gH+U873DD88iaFckx?=
+ =?us-ascii?Q?UQ922mFaVEtxj6x+ZPKQb54P4p5KkB7sislfy+LON0Syz3TdqdutdsNzelyZ?=
+ =?us-ascii?Q?D7XeFhubvMWt6ABAeIR24BZaH8Jy2VmBMfqwm2nqPKPy2nEUILCNMfO++hJp?=
+ =?us-ascii?Q?U4N85+jMXsI8PI4JTczuMgkUOGclo4h3mCCSoC0pUQBfiWaxYOvfeerFZHGc?=
+ =?us-ascii?Q?kVOvvzSOPbtGvj4utovLyhIoe1UPH2EdDKlXtsUxoV+4C2tbBhKTaJXcgndW?=
+ =?us-ascii?Q?5ESrFRAYyKzZNv1jYTNdeAFfFDCtyHAKN9PaT37k2g0Lec/Pov5Meu6E3HhL?=
+ =?us-ascii?Q?XFpXeFHXocHWm4LQ9ws8PvKcjf9wWK1HD2cbjxkDHyVHYDIAcn3GAZ7bup32?=
+ =?us-ascii?Q?FrtqqmptVTYtDCFg7EotitDNiuAX39pvNQHeA82PgCiSddTLKrvstXht14w0?=
+ =?us-ascii?Q?4IcarjpGsedj151gEZR1cgGKLvVJMg/ypCISgD+B5nepkmruA14x23WYScRb?=
+ =?us-ascii?Q?JMPCRYIjhw8E+rj31uLZVjPWwR3sjczEkN0N8qIHh15d/WP54Rz3W9rvT8Qt?=
+ =?us-ascii?Q?8AfNPiJUyGpJJwR+KPufBQTuvm/hiyZySvqfuvIfdMsPxrYJXi/yFbj46nv1?=
+ =?us-ascii?Q?2ejOnUVt0GoIGTSMRUel+bokG/Ia/wutmCN4Ngqi2T6ZrC75QD9dtuslXmgQ?=
+ =?us-ascii?Q?7c4SCdu+llctWtYYTfGwqCel3Qzd+3ZeOyUW3OTFan/hQhPCj0BaNMONtvDG?=
+ =?us-ascii?Q?htq+EQ1K7C2w9qn8o4U4XdSX1KbGK7BmhkMAg+PFIJW56q7NFM1oOczrHO+0?=
+ =?us-ascii?Q?opwVGp9QxtlPvo/bRC+u2p04yYuW5cZCp1szTPDOaAjkw7tlg8Lf3wjwmAwh?=
+ =?us-ascii?Q?CfSGsSxYSCaPST8cz8OOXgyWNCcr+xerk6/LQBk=3D?=
+X-MS-Exchange-ATPSafeLinks-Stat: 0
+X-MS-Exchange-ATPSafeLinks-BitVector: 40000:0x0|0x0|0x0|0x0|0x0|0x40000;
+X-Exchange-RoutingPolicyChecked:
+ j+Ep6MNi6EceB8nB+99E9ZHdmux18uNymdBfS3ieOxdAaCZsTJZ3F45GXrpkcw+aXVpOUn186qX4Aehj9Azsmcotxg8CALx8L3ObdgMXbWRqyvNQJ8/TLsyJmiZt3kIQeEldv1Kpxz4+XzaFfg5es6UjT5qI2J0hLrRC0EgZEfBmOLazDS9zp/pyCOZ82amjX7hYSLzx4xNkY5xwn1kmprtJ5rlklwoQx1caF0cTkTFXV6TGdrMXX00WXj2xFQAXNWibDl+JYmYX7BQVoRdrOY8x3FpC2TbKwQJiifwrH89pYIKLyNN9S3nPnko7VRFFiiP138jDbbd2hr1/+WpQZw==
+X-OriginatorOrg: mbowersco.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Nov 2026 17:47:29.1843
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1be86e1e-9bf9-4edf-64f5-08df4d77ac1e
+X-MS-Exchange-CrossTenant-Id: 53be5561-d9bd-445b-8b78-495e0f8165ea
+X-MS-Exchange-CrossTenant-AuthSource:
+ MWH0EPF000C618B.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB7389
+X-OrganizationHeadersPreserved: CH3PR11MB7389.namprd11.prod.outlook.com
+X-CrossPremisesHeadersFilteredByDsnGenerator:
+ CH3PR11MB7389.namprd11.prod.outlook.com
+
+Good morning,
+
+I'm writing to ask whether your agency could quote a customs bond for Don Ibr=
+ico LLC. Details below per our client application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: Don Ibrico LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2417659
+- Principal address: 411 DONDEE ST STE B, PACIFICA, CA, 94044
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: DINISHA NICHELLE FAULKNER (Organizer)
+- Contact email: dinishafaulkner@donibrico.online
+- Phone: 15594693210
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Feel free to reach out if anything else comes up.
+
+Regards,
+DINISHA NICHELLE FAULKNER
+Don Ibrico LLC
+
+--6636a496-e931-48b6-8094-6c6aa41601c2--

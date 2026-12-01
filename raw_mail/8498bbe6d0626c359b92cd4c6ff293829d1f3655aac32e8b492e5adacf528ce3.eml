@@ -1,0 +1,198 @@
+Return-Path: <>
+Delivered-To: alexandradouglas@progynygroup.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id WARGMCcLC2vuQDkAQ1DlOA
+	(envelope-from <>)
+	for <alexandradouglas@progynygroup.online>; Sat, 28 Nov 2026 12:11:03 -0500
+X-Original-To: alexandradouglas@progynygroup.online
+Received: from us-smtp-delivery-221.mimecast.com (us-smtp-delivery-221.mimecast.com [170.10.129.221])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id F277E117A8C
+	for <alexandradouglas@progynygroup.online>; Sat, 28 Nov 2026 12:11:02 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=alliant.com header.s=mimecast20241023 header.b=aPqJY+jL;
+	dmarc=pass (policy=reject) header.from=alliant.com;
+	spf=pass (mail.pony-it.com: domain of us-smtp-delivery-221.mimecast.com designates 170.10.129.221 as permitted sender) smtp.helo=us-smtp-delivery-221.mimecast.com
+ARC-Seal: i=1; a=rsa-sha256; d=progynygroup.online; s=dkim; cv=none;
+	t=1795885863;
+	b=YchnXVLwzt6AB7NBfrfKgRIpL57o4OyuZhKDuV+bLmD4lfiYeSMf84fJCQx2ilgKcdQ4bV
+	O0WKTvwQVcatK8B7VWu5ZhZtEEhXCWHutNwz92kQ4aEwoSai/FAHqRb0rDlNH7jmgB0tJs
+	HHQM8rWzgwRZNhJEiWTQdylHPxNnvCC20lxValquMS5EseozUF3R//WJIByoA06xrKx8NM
+	aS09SZzHo0zAmRdyJWZs5O4XESbdbjXIi/PRLE9+D7h1wdOcz8iJndNtaCbUUx50SxVRZr
+	PgDKYckkKG95vax0RfcVbn1O/Dr2aiNv8XBNYUh7SqdJvWz1FFMRkf1BQ/Dkzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=progynygroup.online; s=dkim; t=1795885863;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=xUmy/i1KIruPjXOJcOjTVNPEa65/6x2NLCL6lKa3f4A=;
+	b=gI2M5ZFWNvnlCFqoH1IHW4eWCxf396m7tz/JM0SiDu6M0csmVRG+U9+qFOGPeT23KcXzwC
+	JWnOS7KdLxE1+26ndx99K1WZEXn6JoTWMu+uMeGEO/QjHkRn8RVlcT1DRV7RWykQTUBVpS
+	56xK2yZUXS6LMNgqBasXwJlsbBIVinjjeUsfpohgXVa/mqmE2hTZbKqznu9PWEaotLlttK
+	/t8VVfk24SsABL0xOSbkSm2Soj7ZWmukmV7HWzrT7yHge6Ed4LHWNkL9IZBadZOcV24+10
+	m97xe4wTu4c8Vjhjdgb9Uvn8PXNnf4rhcURpOZ/4xfi+aHH36nYJNYBnBEjf7w==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=alliant.com header.s=mimecast20241023 header.b=aPqJY+jL;
+	dmarc=pass (policy=reject) header.from=alliant.com;
+	spf=pass (mail.pony-it.com: domain of us-smtp-delivery-221.mimecast.com designates 170.10.129.221 as permitted sender) smtp.helo=us-smtp-delivery-221.mimecast.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alliant.com;
+	s=mimecast20241023; t=1795885862;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xUmy/i1KIruPjXOJcOjTVNPEa65/6x2NLCL6lKa3f4A=;
+	b=aPqJY+jLoGDrvDsyWLpITwchwSEGa8b9iop+RMFyq1Y1986/XttHMtLbhJS8VBd+lgkanu
+	uGjGCCsmzHszgZwbGBprYrN4voeYAFZONm8PW7iE/CdUJ8sxxSLBKRWwUKsgUpKSUoszL7
+	Ub6u8kwOmI8RNIgDqAvqTQfWNWG8DbqvdJx+bAFSDLoiWfjhtqWtqdeOQOMkcQ8vjemQM+
+	bJo5Ei/cBz/2vs4SjFf0S4jI6P0xEt3J90Bp85mkI5jSB56v9jy9Ik00awQt3nW1AyDkkN
+	hT1no1kJ9UI4BDV+Ydc7hWrzpj6ZxtwaI4F5ooYp4wLU+n8P6P/dx1p9MYUiEg==
+X-MC-Rep: binary re
+Received: from BN1PR04CU002.outbound.protection.outlook.com
+ (mail-eastus2azhn15010016.outbound.protection.outlook.com [52.102.138.16])
+ by relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-39-zTlU99sqPBSc0ZpOknyjeA-2; Sat,
+ 28 Nov 2026 17:03:31 +0000
+X-MC-Unique: zTlU99sqPBSc0ZpOknyjeA-2
+X-Mimecast-MFC-AGG-ID: zTlU99sqPBSc0ZpOknyjeA_1795885411
+Received: from PH0PR14MB5177.namprd14.prod.outlook.com (2603:10b6:510:eb::8)
+ by SABPR14MB958896.namprd14.prod.outlook.com (2603:10b6:806:4ef::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sat, 28 Nov
+ 2026 17:03:30 +0000
+Received: from PH0PR14MB5177.namprd14.prod.outlook.com ([::1]) by
+ PH0PR14MB5177.namprd14.prod.outlook.com ([fe80::a65b:3ccd:1018:65c%5]) with
+ Microsoft SMTP Server id 15.21.0662.007; Sat, 28 Nov 2026 17:03:30 +0000
+From: Rachelle Rheault <rrheault@alliant.com>
+To: "alexandradouglas@progynygroup.online"
+	<alexandradouglas@progynygroup.online>
+Subject: Automatic reply: [BOND-2026-2386] Inquiry - Continuous Customs Bond
+Thread-Topic: [BOND-2026-2386] Inquiry - Continuous Customs Bond
+Thread-Index: AQHdf1pjAVeVlZBhd0ugvN9EMJXHOrdDthS9
+Date: Sat, 28 Nov 2026 17:03:30 +0000
+Message-ID: <7c49c8f32cb34bbb80594a62014406f4@PH0PR14MB5177.namprd14.prod.outlook.com>
+References: <010f01a2231c7a7f-befdf6ca-53d4-4fad-8762-8e323437b553-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a2231c7a7f-befdf6ca-53d4-4fad-8762-8e323437b553-000000@us-east-2.amazonses.com>
+X-MS-Has-Attach: 
+X-Auto-Response-Suppress: All
+X-MS-Exchange-Inbox-Rules-Loop: rrheault@alliant.com
+X-MS-TNEF-Correlator: 
+x-ms-exchange-parent-message-id: <010f01a2231c7a7f-befdf6ca-53d4-4fad-8762-8e323437b553-000000@us-east-2.amazonses.com>
+auto-submitted: auto-generated
+x-ms-exchange-generated-message-source: Mailbox Rules Agent
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PH0PR14MB5177:EE_|SABPR14MB958896:EE_
+x-ms-office365-filtering-correlation-id: 411df81a-3dec-467c-1595-08df4d7186f3
+x-exclaimerhostedsignatures-messageprocessed: true
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|50650200027|366016|376014|1800799024|10070799003|11063799006|5133699003|18002099003|22082099003|12063799003|8096899003|3613699012|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003|80100003
+x-microsoft-antispam-message-info: iN0Ar/9kwNmEJVRHwUlDIJYAzCqUadRBtnjNFRsYMviCpcQHGuz5mTQ5xv5TrAQu8zBmxYCgJC4rF4uRhEIr65tVIGpQlqpFfoC7z6wKsu4wi8Ash1STvb/QtAZR1m42us+usNttRWJNZPnDiUO/I5duvvvB7y8UZExRXmy60pYXEpu4y0bnrX2iYGNxmseBcNE9MSqvAuOJPHsyVhIgEITjtq0CZ8qTVvGNS49GK6eNyeSFIPmVNRsH3XVt1DdUSpHCd6olssa5OeiltXDcaadqX8+T3KfKfwVhp6gCa6Y8/H5htqE46sPIQHIGViJjyJv/OcsgpcuX2+JGpTay5BSaR9DaGSENONTnAA0J5Bjzcty64RaMUW38OaGe9reFEWzDdv044ugZorKrrxvgWc0E8Ky9AqEMDo4q/LYuOk9oiPggo5q9HFw4RV7537T0Tz9yPGvsGvEzMhmdouFkaOy3cVeggXqVbI0wvBgURMLITxu6aePCQaYfHqtK6UeRI1Qe6mbPMylB2iQkObPCEbZb0cCRIy3w9qTewuZOQhf7h9gkpzBEJDVnn9wobbELipxXcQvBPRRQ0pmHyaZu02OIl4vBN8EIlkdQwbXadI/ZPS1dOkSe5qAVTWLsXFfHGTXVv6eKklz8J+EP1IS8QxZMLvoc6MQ8wpxgfSFRWms6UyDbUd8bHoDX4Xl1Hk9ikVkG9zYQQdk3LRG9tq5nBf34WIiHudpOn3q9Im3YFiw=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR14MB5177.namprd14.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(50650200027)(366016)(376014)(1800799024)(10070799003)(11063799006)(5133699003)(18002099003)(22082099003)(12063799003)(8096899003)(3613699012)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(80100003);DIR:OUT;SFP:1501
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: toXiXubGwe1EtXC3azIu1VHFr6mFtI6VGeCiQeYCQgEyy5QW8hLAT1ZzDwpgjhBXBhbOJbgM54MzjZsghqag3oKHqnZ697reDeanux99xSKGS/ZKSgYzhW9gmVvQmv0bM377qgbmD3gLmIS54YA3Pms7kwDjSPw3etWQo5WytDEDJVJ7dqzk6tq6iH2yxrX3vrLONYpKiB5cEK8wJBRIgkjdYWA/SuATcJeS1C9blHzekPRLrhvuYebChIsHireJ5YhvARE+R1mVUPkMkXAVnMEmJM63bFn69NrNj4tl/1Ai2dstgwuWcXjjfZSCp/S2twH6Px/2irXOkU4fI28cEzMcX38RJIddTJzS0CtTrmYGyfqZaniHRxpwIB59iY5OkPII81La7QpNEpTVAByHKqVSll6V0Fi4yz8e6lCfAbnSRxMqEvK0XrdOS6FEWH9v
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: QkQt2+nJOU2712neBtkfrkbNT/7RaDQZ3mYmKaORNYYVSTKf/SAMPV7Csg1a2a5EzHm8qVkluLTZUeUG4hA4M52XbdUFvV2uSbacMZWKEU0wCoVXI5B1TXmeKO3+lqryVDI+B/8jIn5p6kFeILIrPK8Uuvcr6j4yHEMKkB9UQpIuKEevWNsAi4vgpAi9WKk84Aa+4uXGHPfdxDXddG+pNJW+vBimluOZK3XtZqQG/h5dsEgyQWzJcG/FfrvnfZiyVW4tWHvqloY3rVYIQtOzLIg3id36CyuHnVZHb/aTcK72CklmAo4zy34KnVnZ2AGAUwriORS2D5Ct/0UF14Tf3A==
+X-OriginatorOrg: alliant.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR14MB5177.namprd14.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 411df81a-3dec-467c-1595-08df4d7186f3
+X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Nov 2026 17:03:30.0466
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 1b075f8c-e7ed-42d5-9042-2b7bd52cec8b
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SABPR14MB958896
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: ZbEjar6QzNKuEDuG4Q5ILSsi8NGtUDdXqY0SUAl2sRE_1795885411
+X-Mimecast-Originator: alliant.com
+Content-Type: multipart/alternative;
+	boundary="_000_7c49c8f32cb34bbb80594a62014406f4PH0PR14MB5177namprd14pr_"
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-1.67 / 15.00];
+	DMARC_POLICY_ALLOW(-0.50)[alliant.com,reject];
+	BAYES_HAM(-0.27)[68.73%];
+	R_DKIM_ALLOW(-0.20)[alliant.com:s=mimecast20241023];
+	R_SPF_ALLOW(-0.20)[+a];
+	IP_REPUTATION_HAM(-0.19)[asn: 30031(-0.18), country: US(-0.01), ip: 170.10.129.221(0.00)];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	MIME_FROM_MX_GOOD(-0.10)[us-smtp-inbound-2.mimecast.com];
+	RCVD_IN_DNSWL_LOW(-0.10)[170.10.129.221:from];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	ARC_NA(0.00)[];
+	ASN(0.00)[asn:30031, ipnet:170.10.128.0/23, country:US];
+	RCPT_COUNT_ONE(0.00)[1];
+	FROM_HAS_DN(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[progynygroup.online];
+	URIBL_BLOCKED(0.00)[alliant.com:dkim,alliant.com:from_mime,PH0PR14MB5177.namprd14.prod.outlook.com:mid,us-smtp-delivery-221.mimecast.com:rdns,us-smtp-delivery-221.mimecast.com:helo];
+	RCVD_TLS_LAST(0.00)[];
+	TO_DN_EQ_ADDR_ALL(0.00)[];
+	ARC_SIGNED(0.00)[progynygroup.online:s=dkim:i=1];
+	RCVD_IN_DNSWL_NONE(0.00)[52.102.138.16:received];
+	RCVD_COUNT_THREE(0.00)[3];
+	DKIM_TRACE(0.00)[alliant.com:+]
+X-Rspamd-Queue-Id: F277E117A8C
+
+--_000_7c49c8f32cb34bbb80594a62014406f4PH0PR14MB5177namprd14pr_
+Content-Type: text/plain; charset=WINDOWS-1252
+Content-Transfer-Encoding: quoted-printable
+
+Thank you for your email. Our office is closed for the Thanksgiving holiday=
+ and will reopen on Monday, November 30. I will respond to your email as so=
+on as I am able.
+
+--_000_7c49c8f32cb34bbb80594a62014406f4PH0PR14MB5177namprd14pr_
+Content-Type: text/html; charset=WINDOWS-1252
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:o=3D"urn:schemas-microsoft-com:office:office" xmlns:w=3D"urn:sc=
+hemas-microsoft-com:office:word" xmlns:m=3D"http://schemas.microsoft.com/of=
+fice/2004/12/omml" xmlns=3D"http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+=09{font-family:"Cambria Math";
+=09panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+=09{font-family:Aptos;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+=09{margin:0in;
+=09font-size:12.0pt;
+=09font-family:"Aptos",sans-serif;
+=09mso-ligatures:standardcontextual;}
+span.EmailStyle17
+=09{mso-style-type:personal-compose;
+=09font-family:"Aptos",sans-serif;
+=09color:black;}
+.MsoChpDefault
+=09{mso-style-type:export-only;}
+@page WordSection1
+=09{size:8.5in 11.0in;
+=09margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+=09{page:WordSection1;}
+--></style>
+</head>
+<body lang=3D"EN-US" link=3D"#467886" vlink=3D"#96607D" style=3D"word-wrap:=
+break-word">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"color:b=
+lack">Thank you for your email. Our office is closed for the Thanksgiving h=
+oliday and will reopen on Monday, November 30. I will respond to your email=
+ as soon as I am able.</span><o:p></o:p></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><o:p>&nbsp;</o:p></p>
+</div>
+</body>
+</html>
+
+--_000_7c49c8f32cb34bbb80594a62014406f4PH0PR14MB5177namprd14pr_--
+

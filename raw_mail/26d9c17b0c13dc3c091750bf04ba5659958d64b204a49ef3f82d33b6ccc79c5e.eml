@@ -1,0 +1,178 @@
+Return-Path: <>
+Delivered-To: chanrathanachouk@ordinaryusa.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id WAFXDs0QC2vuQDkAQ1DlOA
+	(envelope-from <>)
+	for <chanrathanachouk@ordinaryusa.online>; Sat, 28 Nov 2026 12:35:09 -0500
+X-Original-To: chanrathanachouk@ordinaryusa.online
+Received: from e226-242.smtp-out.us-east-2.amazonses.com (e226-242.smtp-out.us-east-2.amazonses.com [23.251.226.242])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 69BCB1153B9
+	for <chanrathanachouk@ordinaryusa.online>; Sat, 28 Nov 2026 12:35:08 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b="Hk/VPMo4";
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-242.smtp-out.us-east-2.amazonses.com designates 23.251.226.242 as permitted sender) smtp.helo=e226-242.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=ordinaryusa.online; s=dkim; cv=none;
+	t=1795887308;
+	b=rvIrPMqtbjDD00WpAtqbOocc5JODzithQjEMlB2gv8dYlFnSdyqQWQZZ7zwqzu2lWxGaGM
+	5x2OtVmAvvWffxNWGzsHe4ORhyLVnbKldefKLaPCdcj1pO7jxKOSSAPwHb3nCCqqC8+kou
+	TyxlCX/4I3020tCVsZ4zXnpyk8H5MzKVBpMP+LSv6UpdsjpW+x4YBjhz3ALW+wijf1sEV6
+	j92UOqywe0EA3BOSiBGHnK80oqHqQDQSf21QnG/qKCSPZVyhH1xe46awKUv2L1qDsMU3fp
+	MDcvHoMzNCUAbP6MtToWzrwiugOO/WxBREWKEreSFQx1ZRatRy0sY5NNvC96qg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=ordinaryusa.online; s=dkim; t=1795887308;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=PG0zQl8ry+URszMY+EuY160NLN1dEF/X18KVdukKanY=;
+	b=yrDb3C83TP+fAO7nvxXPMD/vDnCnGJ7233MToWNfGcE4/sWyjsGTifgLUMafMF72XNjBJy
+	P8mWWlbZOq1V2mLLyck2LpLwlipOjwy/6jnaGj/Km5+iUNmMtAdTowTmnlZuKsKne4vzv5
+	gzAbRINUEvQgCuReLoWcv2b8b/p7aQqX3uDWwxneqS5bUzdhmkLJ6hU34MvuNjriEkYlYQ
+	GGyXrJYdhVl8Gf2lOqvucqyX9igjqhZurXUPd4P1JFShY21PZN+sm0t5caQr1PXYMLwfaH
+	yqRhXORy4F51bwW4CSbP9yNNra75RmUXyc9d3p7y4G/MtwZ5WRXeKRMDBeHOMg==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b="Hk/VPMo4";
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-242.smtp-out.us-east-2.amazonses.com designates 23.251.226.242 as permitted sender) smtp.helo=e226-242.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795887307;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=RNMsoggVLADJWG3TG9QhG84h+snaSpux27CrLuDRZSA=;
+	b=Hk/VPMo4uoh+X/3JzuGIt7U67fuDeKGR93HlfqjVTXL+hvBf6qGXYpULclY8xEdx
+	bsRLlDIl8B3NnP/M7qmJx97nBw6/hX/hQ6lqtiH4Wq6P7ZrhPZ16FnKc8SmJsSk1a1W
+	QoLIX6dGzJpfIxkr0r7PpOP8OAF5TmEhnESZyv0k=
+Date: Sat, 28 Nov 2026 17:35:07 +0000
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: chanrathanachouk@ordinaryusa.online
+Message-ID: <010f01a223399bb9-f07f7e5c-3faa-48b1-a866-c89a63558dae-000000@us-east-2.amazonses.com>
+Subject: Delivery Status Notification (Failure)
+MIME-Version: 1.0
+Content-Type: multipart/report; 
+	boundary="----=_Part_3637025_1500259186.1795887307730"; 
+	report-type=delivery-status
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.242
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-1.87 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[ordinaryusa.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-1.17)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.242(-0.85)];
+	BOUNCE(-0.10)[DSN];
+	ONCE_RECEIVED(0.10)[];
+	MIME_GOOD(-0.10)[text/plain];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	R_DKIM_ALLOW(0.00)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	URIBL_BLOCKED(0.00)[us-east-2.amazonses.com:from_mime,us-east-2.amazonses.com:mid,amazonses.com:dkim,amazonses.com:url,ordinaryusa.online:email,cellardintl.com:email,e226-242.smtp-out.us-east-2.amazonses.com:rdns,e226-242.smtp-out.us-east-2.amazonses.com:helo];
+	ARC_SIGNED(0.00)[ordinaryusa.online:s=dkim:i=1];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCPT_MAILCOW_DOMAIN(0.00)[ordinaryusa.online];
+	MIME_TRACE(0.00)[0:~,1:+,2:~,3:~,4:+];
+	ARC_NA(0.00)[];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	RCVD_COUNT_ZERO(0.00)[0];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_NONE(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	R_SPF_ALLOW(0.00)[+ip4:23.251.226.242:c];
+	FROM_NO_DN(0.00)[];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	DKIM_TRACE(0.00)[amazonses.com:+];
+	MISSING_XM_UA(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.242:from]
+X-Rspamd-Queue-Id: 69BCB1153B9
+
+------=_Part_3637025_1500259186.1795887307730
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Description: Notification
+
+An error occurred while trying to deliver the mail to the following recipients:
+customerservice@cellardintl.com
+------=_Part_3637025_1500259186.1795887307730
+Content-Type: message/delivery-status
+Content-Transfer-Encoding: 7bit
+Content-Description: Delivery Status Notification
+
+Reporting-MTA: dns; amazonses.com
+
+Action: failed
+Remote-MTA: dns; amazonses.com
+Final-Recipient: rfc822; customerservice@cellardintl.com
+Diagnostic-Code: Amazon SES did not send the message to this address because it is on the suppression list for your account. For more information about removing addresses from the suppression list, see the Amazon SES Developer Guide at https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html
+Status: 5.1.1
+
+
+------=_Part_3637025_1500259186.1795887307730
+Content-Type: message/rfc822
+Content-Description: Undelivered Message
+
+Received: from mail.pony-it.com (mail.pony-it.com [15.204.205.80])
+        by email-smtp.amazonaws.com
+        with SMTP (SimpleEmailService-d-RLS4ECGSL) id gCZCtvSRvFOUGVJEiHAe
+        for customerservice@cellardintl.com;
+        Sat, 28 Nov 2026 17:35:07 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6E1971153B9
+	for <customerservice@cellardintl.com>; Sat, 28 Nov 2026 12:35:06 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ordinaryusa.online;
+	s=dkim; t=1795887307; h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=HtRUclWAbjup5qB2xdkt3WyOaGgVB0lAcMc4EUMmff8=;
+	b=YdsjBLF0ZVzCwzXLFZtR/z2Q2gClRbn1UhdH1ogRA47q0zCMGGz9OByCojjHVpx3kubB4F
+	V0s4Vx+hvyIStEh0+lpH4Ijl7Gk686N0QPH4oO0p1fZfGLhKIBC4qWWGRTofY+WxGxSc3X
+	/42bdsHjNlmpbX6/rfZ1u4nUoGeDqixgwwzV6qmpBpihqGLA3GpSkLD02CGdb79qGCHdSU
+	TQ/X/o/EKPF0Ie5FCdIPqpPCM1jDGjQrZS/dKbAEl1acgr+Pz0xO8ZUSj0JV5O/hE6xdEm
+	wt0at4uYyx0srOX83mUxO9J7N6eFR6Syeri56Rrk+P++Spe++Qbgp857kQrJLg==
+From: chanrathanachouk@ordinaryusa.online
+To: customerservice@cellardintl.com
+Subject: [BOND-2026-2546] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a223399ab0-2935fd72-20cb-4ae9-a9a2-24e8beaffffc-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+
+Hello,
+
+The Ordinary LLC is shopping for a customs bond at the moment, and your agenc=
+y came up on our list. Could you send us a quote? Details below per our clien=
+t application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: The Ordinary LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2416938
+- Principal address: 1699 AIRLINE HWY, HOLLISTER, CA, 95023
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: CHANRATHANA JENNIFER CHOUK (Organizer)
+- Contact email: chanrathanachouk@ordinaryusa.online
+- Phone: 15599376472
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Please let us know if you need anything else from our side.
+
+Thanks,
+CHANRATHANA JENNIFER CHOUK
+The Ordinary LLC
+
+------=_Part_3637025_1500259186.1795887307730--

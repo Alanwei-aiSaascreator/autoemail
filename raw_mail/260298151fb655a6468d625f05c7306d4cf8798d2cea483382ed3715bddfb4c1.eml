@@ -1,0 +1,225 @@
+Return-Path: <info@islandpetmovers.com>
+Delivered-To: brianamartin@flywirecompany.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id MF17AQ5jDGtOlz0AQ1DlOA
+	(envelope-from <info@islandpetmovers.com>)
+	for <brianamartin@flywirecompany.online>; Sun, 29 Nov 2026 12:38:22 -0500
+X-Original-To: brianamartin@flywirecompany.online
+Received: from mout.perfora.net (mout.perfora.net [74.208.4.194])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 3667F117D55
+	for <brianamartin@flywirecompany.online>; Sun, 29 Nov 2026 12:38:21 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=islandpetmovers.com header.s=s1-ionos header.b=qRo3RH3g;
+	dmarc=pass (policy=reject) header.from=islandpetmovers.com;
+	spf=pass (mail.pony-it.com: domain of info@islandpetmovers.com designates 74.208.4.194 as permitted sender) smtp.mailfrom=info@islandpetmovers.com
+ARC-Seal: i=1; a=rsa-sha256; d=flywirecompany.online; s=dkim; cv=none;
+	t=1795973901;
+	b=JSt0fvRwJu7SDSw+IxotHEePQ7o0udAQW54HrxfRW8jIbUXXLySmyr/2fzqaTuBf6vtXj9
+	cC3aLdLWTLadtQN7dQVMV2YkHTO9m5mPgfm8QtPEU0+GIwd+eEdG4t9tTUi7CNe2XcePFR
+	1MDj3EFAIjOhlKiCfi8RswqGP5L0MADYHnH0awVTUxcxfPOVgjtAqiPVy7RqTXfdETWBBD
+	IF4DFbuOBYeUt38Nv2X0t9kRV7ESnBUhKRcu7fgVNsVGNaDpCdZMEf6QZDGKyOduRWFPZj
+	uwf4oRPF6zzu0IRHaX24HNXULlNvmIak9hK0v9Yybo2ujFlIq4Pkh2C3gYArxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=flywirecompany.online; s=dkim; t=1795973901;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=3X1PbVakp5V1EBeI63V3WNaNW8FBNAMsqVZDdHQhW9M=;
+	b=muskR06VVRvcIM47LRBKC0Y66YQ5CtXuMa8oPkXDwMMqMGygdnE99z0w2ZAuHMVr6bjDJB
+	OqWeRHK1SPIRxtN9OxKryI/Nr4vEsJmX98pbR7Gk+Sc7YP0lkW/emMXg39hyF97vyRH8kN
+	l9lTngyeYm5tERcZHjql0Rfd3TDSJDASgCSxfLO6uKmSOT00fk/ynjKCY+ob24BHlSYBEb
+	8Svg0OPjnWoWxrEPTPkeE4Nzwz7tAXxmHtR/KfyYWvZUH6NQWzY3PXfxgWo90Oip8/Pn2T
+	gmxC1v9Z6a5HA0Jc56USmxoIAFeqnX4+lf8XClaNRrtnXe92aHQCyrpd+TOURw==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=islandpetmovers.com header.s=s1-ionos header.b=qRo3RH3g;
+	dmarc=pass (policy=reject) header.from=islandpetmovers.com;
+	spf=pass (mail.pony-it.com: domain of info@islandpetmovers.com designates 74.208.4.194 as permitted sender) smtp.mailfrom=info@islandpetmovers.com
+DKIM2-Signature:  i=1; m=1; t=1795973896;
+ mf=PGluZm9AaXNsYW5kcGV0bW92ZXJzLmNvbT4=;
+ rt=PGJyaWFuYW1hcnRpbkBmbHl3aXJlY29tcGFueS5vbmxpbmU+;
+ d=islandpetmovers.com;
+ s=s1-ionos:rsa-sha256:T/O+0i/aKBd5XB7Or5KiytRcT2NL
+   +0Kr4nEDf2NUcOmYLKCuMTk8wK2e6kW6kYI/rny2ZY8EEPIbUs+IgN5npWJ+0U64byb6EMvEMMO
+   QQpPq7wW8cSs3ho+ia6clZqOYihHWgbFjSVW8IfEVVKEhajSiBtl2YRzEMIIFYsrnKfyZI5q0Ua
+   79AGQ3ShQmFAsY1vUf4+R5fCGjAIPU2EPZ5Pzp6jw1Ci+Tt9epKWoDOVTtn3TTTrbIm1HfWh2xW
+   suRkm9aWQp9yqD5mp+AkwECEIDcxK3Y+DUZ3jz8orTfw0inGAPSVlb3Kl3NMxWh+7rAfoL/WDAL
+   2qoFWAUBo1VtXw==;
+Message-Instance:  m=1;
+ h=sha256:
+   NRARg6+2QvLMWZo9VVK4jhOy7cX6+xHfD3hHhepO+RA=:
+   yczzrPDyNI5IEi2Lv4klhjOsDFeT9vAJV1f1EZYYIlg=,
+  sha512:
+   bffE/56TMr0I2O4oeuYmhkOBVhOUAOsWUlQ6LTt+S2aRsfeubpNNRqbZZ+o0ClxraRUQp8BVKiTQVzRzFRZDVw==:
+   q6/nASknEYwK0WUlLYjXuJ+9vCFRHIraLLO9CVsi/54LCiyaAynaL/U2RCCWt7SQjb0GIgmuAV/PZCi+h0+4uQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=islandpetmovers.com; s=s1-ionos; t=1795973896; x=1796578696;
+	i=info@islandpetmovers.com;
+	bh=3X1PbVakp5V1EBeI63V3WNaNW8FBNAMsqVZDdHQhW9M=;
+	h=X-UI-Sender-Class:From:To:References:In-Reply-To:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=qRo3RH3g8SKX4J55aRdJySZVS4W2PmJ5+BwdVMq+Ya3Z/tFM40/O9FZWoKgqc6Ln
+	 bBaz6lRcrEWpL61G0TpRwZb4zg5XZgRf4yneekizJEphdevOZTsvWWbTXR5dBFHJR
+	 Rct1pATiBgCbvq+q1aZp3cAeEt8eidNJYnoQHFYcxiAQJj3gcPAht7YjjA2XKr3hH
+	 1NLb3JLivy6AcskCDKlF8ZA3JEDV/rP35PDrN9sS2Pe1sLTcsqQqSmr/Koa+BwB/d
+	 BMqlH1LtUyNtln75kz/Y3KblW5KNuaEDMklYNjfvQL6RoFo6ydZjyR9nru4vjh8nI
+	 4IDkMd02WJ/ULd0W5A==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelay.perfora.net (mreueus004
+ [74.208.114.78]) with ESMTPSA (Nemesis) id 1MulRf-1yPPVD1bPf-00yH6k for
+ <brianamartin@flywirecompany.online>; Sun, 29 Nov 2026 18:38:16 +0100
+From: "Island Pet Movers - Info" <info@islandpetmovers.com>
+To: <brianamartin@flywirecompany.online>
+References: <010f01a22824d263-d64480b0-9cb2-40fa-b68b-ba39d56df050-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a22824d263-d64480b0-9cb2-40fa-b68b-ba39d56df050-000000@us-east-2.amazonses.com>
+Subject: RE: [BOND-2026-2960] Inquiry - Continuous Customs Bond
+Date: Sun, 29 Nov 2026 07:38:15 -1000
+Message-ID: <0ec301dd8028$6b001e80$41005b80$@islandpetmovers.com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: AQFqFDwkYYzX8mfdQrLWq/GYf1DjLLgsKEzg
+Content-Language: en-us
+X-Provags-ID: V03:K1:CjLcr9KusZrVbOS5jqH+NR3YKCAMymxtMQCVP7VocekjW8JzSqq
+ 9LKSCG/teKrxRnJmmr/Ji5Ncnku+gkGC4LkKn8PEzSqWBCU/4tGsHuk6m3o06rVCtpZ1HOi
+ 3f6qSgerIusMgXGt/VaP+6urF6HecNrb57cDq4bM8JbDVyP/51ISj0L2MT2qiZGkcQBG3UA
+ pRZuzWMocZDPTrSO1VCKw==
+UI-OutboundReport: notjunk:1;M01:P0:bxXP+EaGq8g=;JXmVrdmvzxUfKFaO1gfAYeneBo+
+ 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
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-0.71 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[flywirecompany.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	ONCE_RECEIVED(0.20)[];
+	IP_REPUTATION_HAM(-0.11)[asn: 8560(-0.11), country: DE(-0.00), ip: 74.208.4.194(0.00)];
+	RWL_MAILSPIKE_GOOD(-0.10)[74.208.4.194:from];
+	MX_GOOD(-0.10)[mx00.ionos.com];
+	MIME_GOOD(-0.10)[text/plain];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	R_DKIM_ALLOW(0.00)[islandpetmovers.com:s=s1-ionos];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCPT_MAILCOW_DOMAIN(0.00)[flywirecompany.online];
+	DMARC_POLICY_ALLOW(0.00)[islandpetmovers.com,reject];
+	DKIM_TRACE(0.00)[islandpetmovers.com:+];
+	ARC_SIGNED(0.00)[flywirecompany.online:s=dkim:i=1];
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[brianamartin@flywirecompany.online];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	ASN(0.00)[asn:8560, ipnet:74.208.0.0/16, country:DE];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	R_SPF_ALLOW(0.00)[+ip4:74.208.4.192/26];
+	RCVD_COUNT_ONE(0.00)[1];
+	RCVD_IN_DNSWL_NONE(0.00)[74.208.4.194:from]
+X-Rspamd-Queue-Id: 3667F117D55
+
+Hello
+
+Sorry this is not a service we offer - thank you.
+
+~Kari Mendoza, MBA, LCB
+=20
+Island Pet Movers  - Founder
+AVI Customs Brokers, LCB
+
+-----Original Message-----
+From: brianamartin@flywirecompany.online =
+<brianamartin@flywirecompany.online>=20
+Sent: Sunday, November 29, 2026 6:31 AM
+To: info@islandpetmovers.com
+Subject: [BOND-2026-2960] Inquiry - Continuous Customs Bond
+
+Hello,
+
+I'm writing to ask whether your agency could quote a customs bond for =
+Flywire LLC. Details below per our client application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: Flywire LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2243657
+- Principal address: 1002 N PACIFIC AVE, SAN PEDRO, CA, 90731
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: BRIANA ROSE MARTIN (Organizer)
+- Contact email: brianamartin@flywirecompany.online
+- Phone: 18313255320
+
+Please reply with:
+1. Your price for this bond and the estimated processing time 2. Your =
+application requirements / intake checklist (entity & importer ID, =
+contacts & owners, merchandise & trade profile, customs operations, bond =
+history & compliance, and AD/CVD schedule if applicable) 3. Documents =
+you need from us - we have Articles of Formation, IRS EIN letter =
+(CP575), W-9 and principal ID available
+
+Happy to provide anything else you may need.
+
+Many thanks,
+BRIANA ROSE MARTIN
+Flywire LLC
+

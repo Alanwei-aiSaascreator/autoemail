@@ -1,0 +1,385 @@
+Return-Path: <>
+Delivered-To: cynthiabulleck@jatendofoods.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id 2KiPIZJjDGtOlz0AQ1DlOA
+	(envelope-from <>)
+	for <cynthiabulleck@jatendofoods.online>; Sun, 29 Nov 2026 12:40:34 -0500
+X-Original-To: cynthiabulleck@jatendofoods.online
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazhn15010016.outbound.protection.outlook.com [52.102.139.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 78D08117D55
+	for <cynthiabulleck@jatendofoods.online>; Sun, 29 Nov 2026 12:40:33 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=gwrueff.com header.s=selector1 header.b=D3WdXGUD;
+	dmarc=pass (policy=quarantine) header.from=gwrueff.com;
+	spf=pass (mail.pony-it.com: domain of DM1PR04CU001.outbound.protection.outlook.com designates 52.102.139.16 as permitted sender) smtp.helo=DM1PR04CU001.outbound.protection.outlook.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=jatendofoods.online; s=dkim; cv=pass;
+	t=1795974034;
+	b=av/0ve/ikFDBRhBiJg3PjHIhUa1/6WBd73kwUBIYFOYOzKmGGJysS+3uxW5cMFIPU8xyhT
+	AzBayaa6T6YEzQ0eolmSmwIBbeosI+LMqDq0alPCZIWoJfsE/wNatZpME6W7SLrJV2vDMZ
+	Iql3InrijqL3hDPM/n7jCyq87kWFwHTE5vthO3WolZoJzPj5M9b61xmP34DcBMn51qA8ga
+	JSCRtAkDarbwcKSR9IYWfXi9hvQH2C/D5EDAPJ3POrUjAJDlspvYkUISjKgdO6AkN2euO/
+	uY10OaI0Fv6BuX0kDupgUu3Aj0/Y/zNkLR4ULSWMJ4sVuMYF7pq3a8EfemqyHA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=jatendofoods.online; s=dkim; t=1795974034;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=OeFGyEuc38MhlAiij01rwPPbrovHwYhIUQgGGIiVzjM=;
+	b=VU1mhqzRUlvdPiZGfIn/bOY/2jQmiKYe2pC3av50kBecf6Y17OLsCYCxKfQetEM69HeJeU
+	jELCL0YRM0EvfsP6pbvbtZtvP2t+G1w28v/GOFWDSeccX643AmHbuYy534WVbp5+HRnEdk
+	r+BSfACvV77aalBluVwQ+q1LTzk+/q8e/umeiRLeeANZDcoWy1RCiFx+XDTuV1En74i4Ok
+	GTldbarmO4PNeaWAwsMh2ko8Z2Zwg6m9+du19G0rWI8AeGamBFOf98cW0GheBk/qwFtgww
+	d9N/niCsWkwnqshbv0FXEBoGizL9IMn0j0AOxbZPkYAZLqkwqZp/f8xw5sbrAQ==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=gwrueff.com header.s=selector1 header.b=D3WdXGUD;
+	dmarc=pass (policy=quarantine) header.from=gwrueff.com;
+	spf=pass (mail.pony-it.com: domain of DM1PR04CU001.outbound.protection.outlook.com designates 52.102.139.16 as permitted sender) smtp.helo=DM1PR04CU001.outbound.protection.outlook.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=E/mFl2ImUDtrtjPafUkUTfqul7b4LY8JOSpaXz+sfw4d1NntaypiqxZ4AkesoMJCLBu192WL9PB6h2H4rfMizBi8mHT8s6uuBVvfAoD41dW8xeTefmAAkPLjt3kNJzWhpQs04K/XY00RBScFDQTWs/3L9n3lQYlB2Bb9xjzXH1T+Az3XrY4sAoCXS9euQOFKg/tGOjfasRCx/Efiy7emoQFtwsUSt392Ea+kCLVr61Fu5jNefqq6GY8iPKWKe3F29ryhVwwSMv1SWMMGzR6UxXDfnIiCupNoaAcr0LSRsDHZszkoobxPRfVlcXaG3rN0GjEeqV8W+XaQXfEkhTA4OQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OeFGyEuc38MhlAiij01rwPPbrovHwYhIUQgGGIiVzjM=;
+ b=MWAqP2fqc7IUePm2RrtZaXeER9wmKyWgHfQYCU5t9EBwWd3d9HqkiTuadSZdLidZzwA0D99cJWk3R8r5yoth1/qP+qs1/l0M3pr4hWkPxFmivuBfUcnu/dWfMo6sI5S+C98E3lpjrWYjaFCvWkJRmEVSS3TwdfoUe1zc16MIUmkLhNi6/HI+vX+WupLE1F/eUbM7sDraaY9+q5HvqyGYr4Hbp61fJsc/0RJcMr/hkbbOasURHj4RqbVvOaPZ92AW3kljwvEb2g3/DUBF2RZrpPtMCjFIXjG+OtWyWwNhChNNEl7wt450Xi1FdZonltRKNJE2Rq3xMLeT/IQOgQCiDA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=pass
+ action=none header.from=gwrueff.com; dkim=pass header.d=gwrueff.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gwrueff.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=OeFGyEuc38MhlAiij01rwPPbrovHwYhIUQgGGIiVzjM=;
+ b=D3WdXGUDt7oRUBHPpK8vBUCe5442dvtFWCrHPsWF3SS73jGV7feqy3hdg1/iSbOsdyoT5E6y4/LOw3lY/jkFKyN8YnpwRpFxZnnvUAjWowA3a9MMjXwLAWO5h/AxdRhl7CL772g0HTfLXTzmhUbJGUmIuaXl3w4CzJdHT2a9cgyr8DPN6pLOABAdF80lStUnmhs96VLuMxOfA09waJmpbcnm8o1nuZWLAiPIaGd113nA0zQAIiQA8jEc1Ph0R8Jfdi9IcbPfvzaW2lyzhR8aV/ZhRuz8TC2xOFj4gY+MU3rTjCWcGcRdUw+m8yUBcq753dxZakCLL8v9js/+ASdn4w==
+Received: from PH9PR16MB058812.namprd16.prod.outlook.com
+ (2603:10b6:510:414::5) by SJ2PR16MB5167.namprd16.prod.outlook.com
+ (2603:10b6:a03:4f4::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
+ 2026 17:40:31 +0000
+Received: from PH9PR16MB058812.namprd16.prod.outlook.com ([::1]) by
+ PH9PR16MB058812.namprd16.prod.outlook.com ([fe80::4de2:a5a1:bd4f:9e78%6])
+ with Microsoft SMTP Server id 15.21.0662.007; Sun, 29 Nov 2026 17:40:31 +0000
+From: Chris Melan <chris.melan@gwrueff.com>
+To: "cynthiabulleck@jatendofoods.online" <cynthiabulleck@jatendofoods.online>
+Subject: Automatic reply: [BOND-2026-3387] Inquiry - Continuous Customs Bond
+Thread-Topic: [BOND-2026-3387] Inquiry - Continuous Customs Bond
+Thread-Index: AQHdgCi65H7gtUlkwkeb2FpZg5fPSLdFUSRx
+Date: Sun, 29 Nov 2026 17:40:31 +0000
+Message-ID:
+ <d5045e9f0b844816be21d199b0b8a2ba@PH9PR16MB058812.namprd16.prod.outlook.com>
+References:
+ <010f01a22864c9c3-b2642b6c-dfed-48de-8baa-5467c2bcfc76-000000@us-east-2.amazonses.com>
+In-Reply-To:
+ <010f01a22864c9c3-b2642b6c-dfed-48de-8baa-5467c2bcfc76-000000@us-east-2.amazonses.com>
+X-MS-Has-Attach:
+X-Auto-Response-Suppress: All
+X-MS-Exchange-Inbox-Rules-Loop: chris.melan@gwrueff.com
+X-MS-TNEF-Correlator:
+x-ms-exchange-parent-message-id:
+ <010f01a22864c9c3-b2642b6c-dfed-48de-8baa-5467c2bcfc76-000000@us-east-2.amazonses.com>
+auto-submitted: auto-generated
+x-ms-exchange-generated-message-source: Mailbox Rules Agent
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PH9PR16MB058812:EE_|SJ2PR16MB5167:EE_
+x-ms-office365-filtering-correlation-id: 400afec0-24c4-494a-9030-08df4e3fdd35
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|50650200027|366016|1800799024|10070799003|376014|3613699012|10067099003|56012099006|260925022911599003|260925021311599003|260925021911599003|261026140227099003|261028144727099003|261022105027099003|261021123027099003|261021135927099003|18002099003|22082099003|5133699003|8096899003|12063799003|80100003;
+x-microsoft-antispam-message-info:
+ 278lGwm+xl8lDNbke03gnzZT08m1FvVH0KQ3uJYtwjArRyAHQriAvSQAaWosFIsUGdGZ8stjMzl/fS8Wq7RoYXHG3XVMwdqGNzcxQqMa2+QFKqL4pbAVYW95+0fr5XtYdAvpVTVtjWVn+t/9XcUSrnxh4TReAkqzn/qQinNGnHIBFgrdiwHMEnLeFnIVQASpncaRdxuU/GmqMGaYWZuIgHTZIwu7r7MumEgeg9F3+NyP8JGGhNA9UCzAlSjzZEXZwGPnDf2YrMUG1HJ11icN+GYpVInJggr3gYwbgnGemcyDBk3mOboOUhfoBTktTBP9uxo9cHDdneR2m1uXKt7D0C2xYW+Rhkx6bK9ZBFtmWIMeM0qvX58CC++ZiFOMPw4navcx3tg0AkgIGZhpvlef0ldxtaKySRK/88+IhrAcrj69QFnDGxJrQ2yIh1956d5jREC5E3xkwvuReQC8WXswjlaqZOFbD6lYE54RjTaEO86iLzgh6gICpdkDoi2rswqfldoRNOrTja5VoCorkwGT92NHIduGDW/IkEzzGSBoEWu3U0j/s2hSCECZG2ZHZFdyq43u7sSutjh/6smbYe4J6BizonzouC9WmqSUWMWmrjgZekf7ebJGao3X6i8uPCjvAVDfN7dlCmPIgjDcHd/r+hqOIFlR9wxnqPWOzO/dttU=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH9PR16MB058812.namprd16.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(50650200027)(366016)(1800799024)(10070799003)(376014)(3613699012)(10067099003)(56012099006)(260925022911599003)(260925021311599003)(260925021911599003)(261026140227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021135927099003)(18002099003)(22082099003)(5133699003)(8096899003)(12063799003)(80100003);DIR:OUT;SFP:1501;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ p32yH0nB/mDwnMkEVFcG852SIzBKW/a83iCzJo0Bkb3j0m3XI35B81nJ1K9a3ZD1x7qbQA/XSu8/oCzwkG53QYYEuVZRHvVkmOI1Q8kiKY0w/BBSCEZB8/J8YAApKvmfiEb69Go9j2pKoXmWmkG9sN/y8u1UAzWbny0+xlTyfi5IYuiaf/aBYwyukYLMab3eTKHpXVVCZrE76m+NslrmKqVKPLVVyNEWegr5ZUJG5c2Cs1A620kX5sYjB84O/lwUXPsWVnDFVMZZja02MmKFtWZCB/T3k2xGp+S3PL566Cv4Y9tSXxMhWg9FsvoqdyO/4+fXIhYKpv9U3pcFSGlL2J21+hRxnuJ0mLshxjxHCWuqce4AsAedJOdJz+QSICQRs2WRCbAS1hBFCAtG8LftKgVBr3B9A3Q5+6o2575Q43Xbl3xG3sGFVijefnXE/CCB
+Content-Type: multipart/alternative;
+	boundary="_000_d5045e9f0b844816be21d199b0b8a2baPH9PR16MB058812namprd16_"
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked:
+	UTe7lXEjzaI98TFqqxdMz9YqIqsSosLCpaMpwC4vinpMluZ5I2HiDDFAc3EROzag7DCC+o8zYZ2iZPTQvGI3VOHNR0vgneCCjcJIK0n/KXKWf003XWbIyeKhtXmpG19gZsZsRFoSPedUuIXCGMJoSKavall473QlmJ1fnHUUj5rWwI4fQMUKipnqQMep5x1iLy6n2Pm1lj4mG6jtcgO7eodKd3ppYdWflogumybGHRw1BcGaYfUjo5bFROTbWBIkQY/quHy5C6HzOyKASdDVY5fZ6JYy5MmHo7xkrfV1yvZc2+9ZBgD5ZD9l6xQZWX9dURgcpzIOljhh3RXN9EvbjA==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	VHmEfEc4Lop4R2trXOoq4M/uavohC5BZ5yBGNJHg27pgKFIUevPW11zQ6Oh6hevtkLaeYfGfcfkpw0ylFvSBXSFqTYTODprZD7iRGaMn3bS0fRMn9JoF5fobzsmlQ+aoVn+2U+9cXevorU3nKSBK4eB3b1qnaXLCL61s9MAo67DQ2f0vMEZztxcPF+iX+WmYQqf2Z/FZO+KwmL1lXQFfYZ0cPsjh6/Ife4c0NYmBdKI9PwdOFjt2vVWv+4lSY77kv6nvboXIiGTDSkHor7ZuqmrEWNgjMKzjNQhMlVc255IRUO5OJ/is6HV9I+TM3xtxCKmMeTsL9TMJ+eMQORGzaiWY7KIb06pU4oOylbEN0VHdM7jM+R4G7MARAFq429P/3mRYNW3Jq/37cRQauPAibF6JPD2y0i5+x5JnUnZEaKi2iHovQfHQoL6uIrDzrlem6Kcgp+5r4Jwo7mMl7Hl/3/zstcmj1+jKI3spKFDpbakYyGaVnb9b23SeqDutWyDPVHYrkl2ciUiKaNekplhbohBHEKV6omQO69P9Od2Ji7ZZwEI7uywe7QBFwHU8Eun/1AcoUH9pawAZuM6Ia9+Phg0xB0/PFzePo7ZBkw8lOoIuGXiiXCUHJ1eOJByK4LTH3UbxgZ/cdLj59eEz9neUdgMQuTRJL5Qv6fQO0QF4joCtl6vhq2dl73wYJm9X34bWV4J7Eu0mRa+51lpWJLKXMA==
+X-OriginatorOrg: gwrueff.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PH9PR16MB058812.namprd16.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 400afec0-24c4-494a-9030-08df4e3fdd35
+X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Nov 2026 17:40:31.0988
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 2b7cf71a-8df0-4833-9fb8-040c14374ee0
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR16MB5167
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [1.97 / 15.00];
+	BAD_REP_POLICIES(2.00)[];
+	MANY_INVISIBLE_PARTS(0.50)[6];
+	IP_REPUTATION_HAM(-0.35)[asn: 8075(-0.34), country: US(-0.01), ip: 52.102.139.16(0.00)];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	MIME_FROM_MX_GOOD(-0.10)[mx2-us1.ppe-hosted.com];
+	BAYES_SPAM(0.02)[51.55%];
+	RCPT_COUNT_ONE(0.00)[1];
+	ASN(0.00)[asn:8075, ipnet:52.96.0.0/12, country:US];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	R_SPF_ALLOW(0.00)[+ip4:52.102.0.0/16];
+	ARC_SIGNED(0.00)[jatendofoods.online:s=dkim:i=2];
+	ARC_ALLOW(0.00)[microsoft.com:s=arcselector10001:i=1];
+	DMARC_POLICY_ALLOW(0.00)[gwrueff.com,quarantine];
+	RCPT_MAILCOW_DOMAIN(0.00)[jatendofoods.online];
+	RCVD_IN_DNSWL_NONE(0.00)[52.102.139.16:from];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_HAS_DN(0.00)[];
+	RWL_MAILSPIKE_POSSIBLE(0.00)[52.102.139.16:from];
+	TO_DN_EQ_ADDR_ALL(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	R_DKIM_ALLOW(0.00)[gwrueff.com:s=selector1];
+	DKIM_TRACE(0.00)[gwrueff.com:+]
+X-Rspamd-Queue-Id: 78D08117D55
+
+--_000_d5045e9f0b844816be21d199b0b8a2baPH9PR16MB058812namprd16_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+**Please note:  Geo. Wm. Rueff, Inc. will be closed Thursday, November 26, =
+ 2026 & Friday, November 27, 2026 in observance of Thanksgiving Day**
+
+
+
+
+Thank you,
+
+Chris Melan
+
+Geo. Wm. Rueff, Inc.<https://www.gwrueff.com/>
+1824 Williams Blvd
+Kenner, LA 70062
+
+Telephone (504) 586-8994
+Facsimile (504) 581-1997
+
+Chris.Melan@GWRueff.com  <mailto:Chris.Melan@GWRueff.com>
+
+Customs Broker since 1870
+License #1 issued by US Customs Service
+
+C-TPAT<https://www.cbp.gov/border-security/ports-entry/cargo-security/ctpat=
+> certified & validated
+
+Linkedin Profile<https://www.linkedin.com/in/chris-melan-961b85169/>
+
+
+This e-mail, along with any files transmitted with it, is confidential and =
+intended solely for the use of the addressee.
+If you have received this communication in error, please immediately notify=
+ us and delete the original material from your computer.
+
+
+
+
+--_000_d5045e9f0b844816be21d199b0b8a2baPH9PR16MB058812namprd16_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:o=3D"urn:schemas-microsoft-com:office:office" xmlns:w=3D"urn:sc=
+hemas-microsoft-com:office:word" xmlns:m=3D"http://schemas.microsoft.com/of=
+fice/2004/12/omml" xmlns=3D"http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Aptos;
+	panose-1:2 11 0 4 2 2 2 2 2 4;}
+@font-face
+	{font-family:"Bahnschrift Condensed";
+	panose-1:2 11 5 2 4 2 4 2 2 3;}
+@font-face
+	{font-family:"Segoe UI";
+	panose-1:2 11 5 2 4 2 4 2 2 3;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;
+	mso-ligatures:standardcontextual;}
+span.EmailStyle17
+	{mso-style-type:personal-compose;
+	font-family:"Calibri",sans-serif;
+	color:#833C0B;
+	font-weight:bold;
+	font-style:italic;
+	text-decoration:underline;}
+.MsoChpDefault
+	{mso-style-type:export-only;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style>
+</head>
+<body lang=3D"EN-US" link=3D"#467886" vlink=3D"#96607D" style=3D"word-wrap:=
+break-word">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><b><i><u><span style=
+=3D"font-size:14.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:#833C=
+0B">**Please note:</span></u></i></b><b><i><u><span style=3D"font-size:14.0=
+pt;font-family:&quot;Calibri&quot;,sans-serif;color:#7030A0">
+</span></u></i></b><b><i><span style=3D"font-size:14.0pt;font-family:&quot;=
+Calibri&quot;,sans-serif;color:#7030A0">&nbsp;</span></i></b><b><i><span st=
+yle=3D"font-size:14.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:#C=
+45911">Geo. Wm. Rueff, Inc.
+</span></i></b><b><i><span style=3D"font-size:14.0pt;font-family:&quot;Cali=
+bri&quot;,sans-serif;color:black">will
+</span></i></b><b><i><span style=3D"font-size:14.0pt;font-family:&quot;Cali=
+bri&quot;,sans-serif;color:#833C0B">be</span></i></b><b><i><span style=3D"f=
+ont-size:14.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:#C45911"> =
+closed
+</span></i></b><b><i><span style=3D"font-size:14.0pt;font-family:&quot;Cali=
+bri&quot;,sans-serif;color:black">Thursday, November 26,
+<sup>&nbsp;</sup>2026 &amp; Friday, November 27, 2026 </span></i></b><b><i>=
+<span style=3D"font-size:14.0pt;font-family:&quot;Calibri&quot;,sans-serif;=
+color:#833C0B">in</span></i></b><b><i><span style=3D"font-size:14.0pt;font-=
+family:&quot;Calibri&quot;,sans-serif;color:#7030A0">
+</span></i></b><b><i><span style=3D"font-size:14.0pt;font-family:&quot;Cali=
+bri&quot;,sans-serif;color:#C45911">observance</span></i></b><b><i><span st=
+yle=3D"font-size:14.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:#E=
+D7D31">
+</span></i></b><b><i><span style=3D"font-size:14.0pt;font-family:&quot;Cali=
+bri&quot;,sans-serif;color:black">of
+</span></i></b><b><i><span style=3D"font-size:14.0pt;font-family:&quot;Cali=
+bri&quot;,sans-serif;color:#833C0B">Thanksgiving Day**</span></i></b><span =
+style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal" style=3D"margin-bottom:8.0pt;line-height:115%;text-a=
+utospace:none">
+<span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p>&nbsp;</o:p=
+></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-fa=
+mily:&quot;Times New Roman&quot;,serif;color:#002060"><o:p>&nbsp;</o:p></sp=
+an></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-fa=
+mily:&quot;Times New Roman&quot;,serif;color:#002060"><o:p>&nbsp;</o:p></sp=
+an></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-fa=
+mily:&quot;Times New Roman&quot;,serif">Thank you,<span style=3D"color:#002=
+060"><o:p></o:p></span></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-fa=
+mily:&quot;Calibri&quot;,sans-serif"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><b><span style=3D"font=
+-family:&quot;Times New Roman&quot;,serif;color:#002060">Chris Melan</span>=
+</b><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p><=
+/span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><b><span style=3D"font=
+-size:2.0pt;font-family:&quot;Times New Roman&quot;,serif;color:#002060">&n=
+bsp;</span></b><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><=
+o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-fa=
+mily:&quot;Times New Roman&quot;,serif;color:#002060"><a href=3D"https://ww=
+w.gwrueff.com/"><span style=3D"color:blue">Geo. Wm. Rueff, Inc.</span></a><=
+/span><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p=
+></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-fa=
+mily:&quot;Times New Roman&quot;,serif;color:#002060">1824 Williams Blvd<o:=
+p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-fa=
+mily:&quot;Times New Roman&quot;,serif;color:#002060">Kenner, LA 70062</spa=
+n><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></s=
+pan></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:2.0pt;font-family:&quot;Times New Roman&quot;,serif;color:#002060">&nbsp=
+;</span><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p></o=
+:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-fa=
+mily:&quot;Times New Roman&quot;,serif;color:#002060">Telephone (504) 586-8=
+994</span><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p><=
+/o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-fa=
+mily:&quot;Times New Roman&quot;,serif;color:#002060">Facsimile (504) 581-1=
+997</span><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p><=
+/o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:2.0pt;font-family:&quot;Times New Roman&quot;,serif;color:#002060">&nbsp=
+;</span><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p></o=
+:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-fa=
+mily:&quot;Times New Roman&quot;,serif;color:#002060"><a href=3D"mailto:Chr=
+is.Melan@GWRueff.com"><span style=3D"color:blue">Chris.Melan@GWRueff.com&nb=
+sp;
+</span></a></span><span style=3D"font-family:&quot;Calibri&quot;,sans-serif=
+"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:2.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:#002060">&nbsp;</=
+span><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p>=
+</span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><b><span style=3D"font=
+-family:&quot;Times New Roman&quot;,serif;color:#002060">Customs Broker sin=
+ce 1870</span></b><span style=3D"font-family:&quot;Calibri&quot;,sans-serif=
+"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><b><i><span style=3D"f=
+ont-family:&quot;Times New Roman&quot;,serif;color:#002060">License #1 issu=
+ed by US Customs Service</span></i></b><span style=3D"font-family:&quot;Cal=
+ibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:2.0pt;font-family:&quot;Times New Roman&quot;,serif;color:#002060">&nbsp=
+;</span><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p></o=
+:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><i><span style=3D"font=
+-family:&quot;Times New Roman&quot;,serif;color:#002060"><a href=3D"https:/=
+/www.cbp.gov/border-security/ports-entry/cargo-security/ctpat"><span style=
+=3D"color:blue">C-TPAT</span></a> certified &amp; validated</span></i><span=
+ style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p=
+>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><i><span style=3D"font=
+-size:4.0pt;font-family:&quot;Times New Roman&quot;,serif;color:#002060">&n=
+bsp;</span></i><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><=
+o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-fa=
+mily:&quot;Bahnschrift Condensed&quot;,sans-serif;color:#002060"><a href=3D=
+"https://www.linkedin.com/in/chris-melan-961b85169/"><span style=3D"color:b=
+lue">Linkedin Profile</span></a></span><span style=3D"font-family:&quot;Cal=
+ibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><i><span style=3D"font=
+-size:4.0pt;font-family:&quot;Times New Roman&quot;,serif;color:#002060">&n=
+bsp;</span></i><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><=
+o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><i><span style=3D"font=
+-size:2.0pt;font-family:&quot;Times New Roman&quot;,serif;color:#002060">&n=
+bsp;</span></i><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><=
+o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:8.0pt;font-family:&quot;Times New Roman&quot;,serif;color:#002060">This =
+e-mail, along with any files transmitted with it, is confidential and inten=
+ded solely for the use of the addressee.&nbsp;
+</span><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:=
+p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:8.0pt;font-family:&quot;Times New Roman&quot;,serif;color:#002060">If yo=
+u have received this communication in error, please immediately notify us a=
+nd delete the original material from your computer.</span><span style=3D"fo=
+nt-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-fa=
+mily:&quot;Times New Roman&quot;,serif"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:8.0pt;font-family:&quot;Segoe UI&quot;,sans-serif"><o:p>&nbsp;</o:p></sp=
+an></p>
+</div>
+</body>
+</html>
+
+--_000_d5045e9f0b844816be21d199b0b8a2baPH9PR16MB058812namprd16_--

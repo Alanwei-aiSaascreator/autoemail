@@ -1,0 +1,198 @@
+Return-Path: <ryan@crcustomsbrokers.com>
+Delivered-To: cynthiabulleck@jatendofoods.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id WCuMBACjDGsObRgAQ1DlOA
+	(envelope-from <ryan@crcustomsbrokers.com>)
+	for <cynthiabulleck@jatendofoods.online>; Sun, 29 Nov 2026 17:11:12 -0500
+X-Original-To: cynthiabulleck@jatendofoods.online
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 70F0C116389
+	for <cynthiabulleck@jatendofoods.online>; Sun, 29 Nov 2026 17:11:10 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=crcustomsbrokers.com header.s=google header.b=Kk269BMM;
+	dmarc=none;
+	spf=pass (mail.pony-it.com: domain of ryan@crcustomsbrokers.com designates 209.85.160.181 as permitted sender) smtp.mailfrom=ryan@crcustomsbrokers.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=jatendofoods.online; s=dkim; cv=pass;
+	t=1795990270;
+	b=eYWwaYPezN+rbVocvgAdAceg0bNWplAm4POtRtMjfLaodz1ZXkr9GG1u4G3Skt2oWjx0Iq
+	oV6RS7k4scRIWv/yiG2AtnOOcu4ugkfBM9Yb7Ib/qMKhfbP369AOZwhpVGptlFlSfQxSrM
+	p/LGNr5kMDYAN8QmpYrNgT8kZipRAVZ0p6wAtZVZKMtIRYjUvkDpa9+rj2CeZaXja+ZJHr
+	6sHytOPAt8qYjxoU6YNR9sb/YgRsh0Whq1FUFInKuO8mTGVl4nAH0uM+hlzxZ+rFGn41cO
+	lGgv2BD9M/FKaRS0iGqmLOBJkjti1tHI5/jQ68NGWPLkL/TjTo/L4AyzHqYAXA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=jatendofoods.online; s=dkim; t=1795990270;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=55bAN73m//1JR4NluwbpMb/NNzGeA6gJNK576RuwYWI=;
+	b=kg55JRU0wgMnQn7dnNyhsdcXMJTTk+/XEzPdFznLVR6TZikR1XvtZEfw++Dgxyhur0KZpL
+	znM3mRdpP60C1NTDx0h5DrS7+1bxkbcrXPJRwzcjeCu4xoESCWK1nEE3Y9tKbIHtrwUhW2
+	R9sSMlimIngV2PKPFJXaGfVNvYjHuvrbWMXZtcPkXHVJYnv36XFUGDWVhpE1V/WIvvzCba
+	ZDvxlirDgeZ6zF3fW8Aed8hop4a/7gxQk4B9OCub7YXIir3wJsk6H65kzzyMTq8tHqwY6A
+	ES259cOLHRHWdYhI+LbH1p1k2CvpZHyVwGTfwVsOEVfLk1OwyQdkrU77vZ6sVw==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=crcustomsbrokers.com header.s=google header.b=Kk269BMM;
+	dmarc=none;
+	spf=pass (mail.pony-it.com: domain of ryan@crcustomsbrokers.com designates 209.85.160.181 as permitted sender) smtp.mailfrom=ryan@crcustomsbrokers.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-5365d725440so87787921cf.0
+        for <cynthiabulleck@jatendofoods.online>; Sun, 29 Nov 2026 14:11:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795990269; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rV/l0EOmEMgrhlJYyknlDK49BmI1O8OMYAf4NBXokZ2lw9Sxjcn1nQImD/Q+ZaHhG+
+         Vc2g1CsLjg4i30fXPNtyO9hgVEeudz55BScIaB49iCsVj/AQw31avzPQdn6/g8LJq4XQ
+         2OPi23iBy+GdFx7ooycW7X24NSm/Bvrk4S3bGdonNTdmo6Febs74vad7fYHJ9NaJ8lXz
+         FYYIcgumRbM5kOYFB6lj3Z52J1vkD8tuthRKxM63Y0yX73ddpTWXvn3KCiYc7k41m00g
+         dNn7PvIguBJlHHv9xaYuDPxKeMk7g0H+2ZiSQbZkcKhgNsc/JEoZgGmGJ82yovnfvxCU
+         oJog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:from
+         :mime-version:dkim-signature;
+        bh=55bAN73m//1JR4NluwbpMb/NNzGeA6gJNK576RuwYWI=;
+        fh=yEB3CugYdJ9GnO9z7cj2wLCKu9K5fZChgn26Ifpd/44=;
+        b=OidgRi5g1db6PsX1/7gmy432Kda12U0PoSCrya3rPOpHljmOzuvBd/8bYYSzW4fOU/
+         8/Be4pO53PxV7gMXL0MGdG4URNfyupUHH5wv+g+SkZZcxxsVKWFuQEs2sTixwITk+RuC
+         eE3LwD21W3KtBPfIq798YEt11wLAWwjE87O2FBVYOOXXgqFlwR5+3WF3uduh9130ZZxm
+         ReEqCgpmkQNTgZ8Jet4tFA0vM37deRR/NB/WKwrRx3ecalbaZFSQpTe4rta4Ya+lAy2Y
+         BvpjIYR/OqUiTLMlMIoQnj2e0A1h1KKfbCgogX1pC0O6MYc9EC1vvo8g0emwEXrz9PuA
+         nHOw==;
+        darn=jatendofoods.online
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=crcustomsbrokers.com; s=google; t=1795990269; x=1796595069; darn=jatendofoods.online;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=55bAN73m//1JR4NluwbpMb/NNzGeA6gJNK576RuwYWI=;
+        b=Kk269BMMzfah93yJrZtS45+Pph/o5fjSyUoLQPGGMFmsDVqW0zcM5FiHA8pqOw/IaE
+         h6g+sSfkjbcJw6utufi4vbQ0d4nad9XAxEDQV2CE0rORtXMxLoZOAhMe6ATPpKpHS09n
+         Uww4p6Q2MVcfS4Y2+Qzev3THtrSuvURAecnPNvMQffe3FElCNSe+5OxGNiT2ZJgIaYW/
+         VZTnjtjSHC5d0S54xHFgs7vSt0ZB/vwN4AFOqa438Md21Bi/uLKcTjjMozIy/A7+rT3t
+         T4mytezfBf8qE7G0MNzZjjQgyNismu5qdPAEFzSVxjom+kvlKt2wiJgFZO5fXr8+yXnr
+         vgaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795990269; x=1796595069;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=55bAN73m//1JR4NluwbpMb/NNzGeA6gJNK576RuwYWI=;
+        b=1+F9CDp/7aLGO5W5qcH04nrCNXxfIgk471+8e5xCDYLtJxJg15nDkDGPlnyJAfJ5pE
+         BrNaWjFv4NPDugN2EwkccoRDJNvHdrRcDPG+sfRpTqyPFMnuXjnCf9hLw8+TiFX1gsRG
+         PeqDOoI4Abu/tWR17JtgNvz+FOymgkzrTMeD0R5fCBkEDu5Si2R4ew/qkb3wGsYM+C2E
+         JJyU2LGBNYIQwh/LV/za+5T+UxL4TcCgLslU4Y6OyxCraqq7KPIlJgTEq3CwEBHp6JDB
+         iT1ztDqmj9jyFbdThJOffXFWuUsa/tXSqyo1NN8hL8YvNx4Dkr4eJcJDChrfyyfRPrOt
+         zUvQ==
+X-Gm-Message-State: APuU4Z9BI2BaBjeSt4UoP8skjvHYLP2+WpyYFtI9IhrCr/YfbRGIBumE
+	ze/+wWQFzgwmVP7BQKKDTQ9CRZ1jW9bxwCalPGBVEcsO/SGeadjsbbcDsILlh80wGkM8fjLw9/B
+	YNwFkrmR4WH+SilQHeq/3SRvyaK0TQ9R5U9Ln469IwcjdUihogJP2
+X-Gm-Gg: AZFdTZfaSa3STkcnXyPrZ6E2SJaI4/yRrbd/nrJx5weMHuV7JSfeThDFISA+3oNShyg
+	PD/O/z5ZxHeahC1tfJzI0NwcJUqsQfEnGuO5X20ZNszFXoASGiiGRdbNLUDNaLsNOVJltK7PO/l
+	N+FWF3WT2LQkQZeVq9CRnWWUsQxtOOuoh2hu1//GqdDNk2TovvIWVhe9vJRETVMe6vxFT9of7dW
+	m5kUhtYcCLt4zv9gfGB5zkKTSMe4m7cpPNP8y4k3NayUeJn9Xbu67V0uL1jbvqX3pqMsaqIviUI
+	dMbKPElkiHiXLPGI3SGOUaV6bC4CoM07WsKSdB9smHqCZM4Tkxu6qJoK91x4Bcn0p28FMYYvXCZ
+	4Ju7g+HlsebZdjc7PedG2Nk8l34fNn+TqsGg=
+X-Received: by 2002:ac8:5754:0:b0:532:9282:ea51 with SMTP id
+ d75a77b69052e-55d76a65977mr598834831cf.38.1795990269343; Sun, 29 Nov 2026
+ 14:11:09 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 29 Nov 2026 17:11:08 -0500
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 29 Nov 2026 14:09:50 -0800
+MIME-Version: 1.0
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Sun, 29 Nov 2026 17:07:43 -0500
+From: assistant@crcustomsbrokers.com
+In-Reply-To: <010f01a22930caab-f990f3e6-1efc-41bc-a307-147a1611cdeb-000000@us-east-2.amazonses.com>
+References: <010f01a22354f3ba-56fd1cc9-9367-4363-a41d-274ac73d106f-000000@us-east-2.amazonses.com>
+ <CAAXE1E0U6KLTy3Vq3teoFVXiV0JFn9HwT3MbBu_x-iLgcU0N=A@mail.gmail.com> <010f01a22930caab-f990f3e6-1efc-41bc-a307-147a1611cdeb-000000@us-east-2.amazonses.com>
+Date: Sun, 29 Nov 2026 17:11:08 -0500
+X-Gm-Features: Aa3M54oV3ntmtMWLOmNU4j_k58EhmRHUh1MYWTGlbN1jtZLueStPXJMRy_cXohc
+Message-ID: <CAAXE1E3iPwn2earHyDd=kDk-dV8M2s8S+hB1f879byc-0nKr4Q@mail.gmail.com>
+Subject: Re: [BOND-2026-2705] Application documents
+To: cynthiabulleck@jatendofoods.online
+Cc: office@crcustomsbrokers.com
+Content-Type: multipart/alternative; boundary="000000000000064a1d06617192e9"
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-7.17 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	ARC_ALLOW(-1.00)[google.com:s=arc-20260327:i=1];
+	FORGED_SENDER(0.30)[assistant@crcustomsbrokers.com,ryan@crcustomsbrokers.com];
+	IP_REPUTATION_HAM(-0.27)[asn: 15169(-0.26), country: US(-0.01), ip: 209.85.160.181(0.00)];
+	R_SPF_ALLOW(-0.20)[+ip4:209.85.128.0/17];
+	R_DKIM_ALLOW(-0.20)[crcustomsbrokers.com:s=google];
+	MX_GOOD(-0.10)[aspmx.l.google.com];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	RWL_MAILSPIKE_GOOD(-0.10)[209.85.160.181:from];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	ARC_SIGNED(0.00)[jatendofoods.online:s=dkim:i=2];
+	FROM_NO_DN(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	ASN(0.00)[asn:15169, ipnet:209.85.128.0/17, country:US];
+	RCPT_MAILCOW_DOMAIN(0.00)[jatendofoods.online];
+	RCVD_IN_DNSWL_NONE(0.00)[209.85.160.181:from];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	TO_DN_NONE(0.00)[];
+	FROM_NEQ_ENVFROM(0.00)[assistant@crcustomsbrokers.com,ryan@crcustomsbrokers.com];
+	RCVD_COUNT_THREE(0.00)[4];
+	PREVIOUSLY_DELIVERED(0.00)[cynthiabulleck@jatendofoods.online];
+	DMARC_NA(0.00)[crcustomsbrokers.com];
+	RCVD_TLS_LAST(0.00)[];
+	RCPT_COUNT_TWO(0.00)[2];
+	DKIM_TRACE(0.00)[crcustomsbrokers.com:+]
+X-Rspamd-Queue-Id: 70F0C116389
+
+--000000000000064a1d06617192e9
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Cynthia,
+
+Thank you for checking. We don=E2=80=99t need a commercial invoice or a sig=
+ned
+power of attorney at this stage. First, please send your state business
+registration number, your physical operating address, and a publicly listed
+company contact we can use to verify the authorized signer.
+
+For the surety=E2=80=99s review, please confirm what goods you plan to impo=
+rt,
+their countries of origin, the estimated total value of imports over the
+next 12 months, whether you=E2=80=99ve had a U.S. customs bond before, and =
+your
+requested effective date.
+
+After verification, we=E2=80=99ll send DocuSign for the signed power of att=
+orney,
+articles of formation, IRS EIN confirmation, Form W-9, and the authorized
+signer=E2=80=99s ID. The surety may also request financial statements or ot=
+her
+supporting documents. Please don=E2=80=99t send sensitive documents by emai=
+l.
+
+Thank you,
+C & R Customs Brokerage
+
+--000000000000064a1d06617192e9
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<p>Hi Cynthia,</p><p>Thank you for checking. We don=E2=80=99t need a commer=
+cial invoice or a signed power of attorney at this stage. First, please sen=
+d your state business registration number, your physical operating address,=
+ and a publicly listed company contact we can use to verify the authorized =
+signer.</p><p>For the surety=E2=80=99s review, please confirm what goods yo=
+u plan to import, their countries of origin, the estimated total value of i=
+mports over the next 12 months, whether you=E2=80=99ve had a U.S. customs b=
+ond before, and your requested effective date.</p><p>After verification, we=
+=E2=80=99ll send DocuSign for the signed power of attorney, articles of for=
+mation, IRS EIN confirmation, Form W-9, and the authorized signer=E2=80=99s=
+ ID. The surety may also request financial statements or other supporting d=
+ocuments. Please don=E2=80=99t send sensitive documents by email.</p><p>Tha=
+nk you,<br>C &amp; R Customs Brokerage</p>
+
+--000000000000064a1d06617192e9--

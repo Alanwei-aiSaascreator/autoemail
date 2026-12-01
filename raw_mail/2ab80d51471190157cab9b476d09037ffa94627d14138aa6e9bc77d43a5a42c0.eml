@@ -1,0 +1,230 @@
+Return-Path: <Mercedes@integritysurety.com>
+Delivered-To: taylorjackson@pegasystems.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id eEuxDTGaDWu7hg4AQ1DlOA
+	(envelope-from <Mercedes@integritysurety.com>)
+	for <taylorjackson@pegasystems.online>; Mon, 30 Nov 2026 10:45:53 -0500
+X-Original-To: taylorjackson@pegasystems.online
+Received: from outbound-ip173b.ess.barracuda.com (outbound-ip173b.ess.barracuda.com [209.222.82.107])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id AF1DA11806A
+	for <taylorjackson@pegasystems.online>; Mon, 30 Nov 2026 10:45:52 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=integritysurety.com header.s=selector1 header.b=orojRnqp;
+	spf=pass (mail.pony-it.com: domain of Mercedes@integritysurety.com designates 209.222.82.107 as permitted sender) smtp.mailfrom=Mercedes@integritysurety.com;
+	dmarc=pass (policy=quarantine) header.from=integritysurety.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=pegasystems.online; s=dkim; cv=pass;
+	t=1796053552;
+	b=Kef2TtZ2jsDzDQChXNZGQVOOQoTgAXs6AZ4hfbpVoYzc3RVPNPEiLzfG3Azz+3fktu5pnH
+	9O/l/AC7UhF4aLCLC3XTu/Uq4MYTkHzaCDDsVoCwkIdlixWf5Cf2le54UeoywG3ch+6Vbf
+	FfKGASu6vWD+ULH6tIMz5fGivRtk/y4b7310UQ4vx94sHRofjrmTnWSPZmqSK0EzLGo9Vi
+	mvUqksvZ5JYi55b6/Hlja7VsCqGE/u/oaKOLTrWb57q9hV2P06cjTDG6EpImBhh2cDvHcs
+	UkJz7yq3K8ek6EYh6Xi8u4W7uuZAwSLoejPCOxn6LDmHo1VRiTqP83DCnyZpiw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=pegasystems.online; s=dkim; t=1796053552;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=2P20r6QYZuSNCNgaac4ODFLlIIw8LZNsgReIYBqtl9Q=;
+	b=IkRsf8kw/OHOUYJqB2fhiLyit+0LfgZ3WWVJMW1DTWYPvnrNJ6uI5dYsNx8yq6kZdn/a4P
+	L1FTTnIcBIk8rvnBmv7zI3W93yUgkR7QoPADdsh2XaF9xE1+Wyl3A5/5MjDp121I/Qh0Wz
+	OF4niJJIcQNNIy9fPcDBRy1H1BPrbNcCJS/k6eFn051v/9/D0SGmPdWEow9qyLZMww4i7c
+	gs0MXImrlxLC7c1gdner+SRZXDTJnKsRS0tqzL4G0vXaWk/I5gTqEAjgEidB23K6LFoBjM
+	+HiG0eWAr26ioan1SXuguoW+yecBTwZz/OrkvtBxzbHI7oSWRTdaDd3VSJt2ug==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=integritysurety.com header.s=selector1 header.b=orojRnqp;
+	spf=pass (mail.pony-it.com: domain of Mercedes@integritysurety.com designates 209.222.82.107 as permitted sender) smtp.mailfrom=Mercedes@integritysurety.com;
+	dmarc=pass (policy=quarantine) header.from=integritysurety.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11020117.outbound.protection.outlook.com [52.101.201.117]) by mx-outbound17-100.us-east-2b.ess.aws.cudaops.com (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO); Mon, 30 Nov 2026 15:45:51 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=p2X2bmItJL16PBhIV+ysON7umtM1O8Sth/k77DmJfLGOTghcwXsIrbwPu8L5WxbOWxyqYMzM3uRkW8kbbPH2lK6hqTM/IA6WYCNP6CbYLOYRey8kf+fdPdVx3fzlTBQOIwBrmx8qw+2oiPbatYOqriUa3KcbKIpK/kajluuafrDHyUulIJqIHC5XT1GxyTuRcTUoW5POkL7FmoX+BNErtof5f9kWM5WBgNni6KoYAi9BBkXgNLxkjfwRFfpgPSUra7NQP+paMgYi2XmXbBA3gBkpOY+aOvn3s6uLzpXbcPK/qJ90iA01UJZIyYyu/Xhidz104rsL4pGEQQmxpZ8bwA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2P20r6QYZuSNCNgaac4ODFLlIIw8LZNsgReIYBqtl9Q=;
+ b=Hl4Hh+IDYKCvQ8RN0LhBPx2ZY3po3aivDfWVDRe4AGaCAoJH1or5rUbruS2MvFysg7ZP9zZYz0SP8ftQMOxsqGv/1ToO5dI8LZCDpQ42q9AIkJk8Xf8cNFcxWTpFtGDcXUKyCb5niF+wzSK+dvgMbiyuuea7TMsWu26K2Smc7jpa26qtpR3bpXyJm3c9yDv+iSlMcbM59NrQaFdptrN5H2k223saUpYu2Qha9ieOli18qgr8ERO0c4pNrRDVYMpkgGwvALngk0aFXX751n9IdO09IqzNM+BSau9RE+r5IQD1UkoOymXpzKZQwL4G5oyTkxeRBhaCPxj8JPY2xFiO6A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=integritysurety.com; dmarc=pass action=none
+ header.from=integritysurety.com; dkim=pass header.d=integritysurety.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=integritysurety.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2P20r6QYZuSNCNgaac4ODFLlIIw8LZNsgReIYBqtl9Q=;
+ b=orojRnqp4gmuRSl4SDm2BU1HG9n14Q2yiQW9NVQEIwmEihQ/UsRKbM2g2KV6Fr8eYnbjZVl/N4uExl+6w2P249SOC4NtW9RLTVB2HPYjDFovyU6g/WjqCxGJ3wvB0mqI0FX4MR3Tx+VeBvJofXBrEmxe5d8PiSGev0B4AxXT/2w=
+Received: from LV1PR04MB993596.namprd04.prod.outlook.com
+ (2603:10b6:408:3f7::23) by CH8PR04MB994021.namprd04.prod.outlook.com
+ (2603:10b6:610:35b::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 15:44:41 +0000
+Received: from LV1PR04MB993596.namprd04.prod.outlook.com
+ ([fe80::3b75:39e2:ed72:c5ce]) by LV1PR04MB993596.namprd04.prod.outlook.com
+ ([fe80::3b75:39e2:ed72:c5ce%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 15:44:41 +0000
+From: Mercedes Trokey-Moudy <Mercedes@integritysurety.com>
+To: "taylorjackson@pegasystems.online" <taylorjackson@pegasystems.online>
+Subject: RE: [BOND-2026-1351] Inquiry - Continuous Customs Bond
+Thread-Topic: [BOND-2026-1351] Inquiry - Continuous Customs Bond
+Thread-Index: AQHdfkYxlbcpMe+wukeDhTZ91FzSBrdGxt0w
+Date: Mon, 30 Nov 2026 15:44:41 +0000
+Message-ID:
+ <LV1PR04MB993596B7060DAF5C6713F05CA1C04E2@LV1PR04MB993596.namprd04.prod.outlook.com>
+References:
+ <010f01a21c09dc76-6869b120-65fd-49ab-9f49-8706b121bc5c-000000@us-east-2.amazonses.com>
+In-Reply-To:
+ <010f01a21c09dc76-6869b120-65fd-49ab-9f49-8706b121bc5c-000000@us-east-2.amazonses.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: LV1PR04MB993596:EE_|CH8PR04MB994021:EE_
+x-ms-office365-filtering-correlation-id: 9cd5f939-7215-4a3e-abb3-08df4ef8d942
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|376014|23010399003|1800799024|6133799003|18002099003|22082099003|3613699012|10067099003|260925021911599003|260925021311599003|260925022911599003|56012099006|261026140227099003|261026121527099003|261028144727099003|261021121427099003|261022075727099003|261022105027099003|261102123227099003|38070700021;
+x-microsoft-antispam-message-info:
+ LAt++l3CKxmxah4yxsz0osHD93bNo/uowcrlLGPJP8meDlyZeGcL/sy4Kqquu68BIKGLObeIBVSlG53WS7PWCdimZSdIM+AIthOC7jC/UmCp0felHjgXsBoBz2AxSuJiZgQYr58HEUpSfVrl7fCHeXsDCrEScI5rUSOFk+3USzKHwcb9E+AtCn1bQ49sllIsKKjCdfNZ2h0W4LuYBiNwZtwYsDzkHaQshedCTU80b/IvRGCvDW/lxMdIZCfFu1+fQi0GIsuR7fOyMQNA9Wz2JNTyeFARu3SkxuyHcaSQNJWK7ON6+2HLOk1nUWVNq/DLL6gw7gWUDWkamwKGq1tLw0ODohWsPs111h7KqPnznUyenzPSgNsyqW2lC/GZO+m+fl9ETwCUMBHyEHkxADo4Ko753v0a0k+QMrymlvN/MCE6bTyVucUgy2assBApEGxLL3eFNdyjOtQxJb+vAF2rfZlB39efpizziKaNcTHTlg13sH7PgLi1CjclU/9gcYVmW7IGI/N93PMRurwyahM36lIMHRvhxOprOnjAsHzg+loay32GLpOsIQPatrC4wu359cHnJESmkAk9BnpXlBn3FyUu87KxcF26fLp+F74kKibe2mURFc2oKH8x8RPOKpKrESGwREC05HrDkisyl0702X3Pkgb4MIP2D/cwwB5etHCNNDwdb9M+L93LeNJD1uYgZbMeAfg2X8Wo5zxr4NT5k8x0oV1IhPtVTQzVVXZ6MrWtAa+VvL5M3rwNW54EQuwa
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV1PR04MB993596.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(6133799003)(18002099003)(22082099003)(3613699012)(10067099003)(260925021911599003)(260925021311599003)(260925022911599003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261022075727099003)(261022105027099003)(261102123227099003)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?Q3o0c2wxc2VENmNvTEp2cE1YQUxOVHNtRUEvdzVJa2Y5QVAzbmJHNzRFMUh4?=
+ =?utf-8?B?eDJZSk1BS3FXWlJRY0l6Vmpxb1djNmtjeU5uRGFZQlJnTTdQNDR3Tnd0VnY0?=
+ =?utf-8?B?akxScUlKSThNYUxoemxtYlJ6SUMwVEZnc0E3NjUwbUJXbTQ1MEtqY2c4cTJQ?=
+ =?utf-8?B?UlBLMVIwYW1YV0ovZWJDa3lvcTNHLyt4aHQxaW9UWUYwL0Y5dlNEVVpIb0RM?=
+ =?utf-8?B?NDl4aWd6Y2tjWVlDUXg3T0FEYWwybTBWS2VRcW1XdW9ZNjFsd3d4NitrMzgr?=
+ =?utf-8?B?M1BrOEN5Q05SbkZGWk5ZbFdyTzcxcXh6TGkyZFpHb0F0NXkyQnh4cmZSeEtr?=
+ =?utf-8?B?MXd2bVpOQU40Z2VlNzBBUGxodjdlRFdOcFRXTkpBMnZwZ2NDeDI5NDlUems4?=
+ =?utf-8?B?VVZ0OFNYK0hRZ1B4Qyttc0k5SGQ0WC80blhDdlVTY3hWb3NHdFdDRlFoa01i?=
+ =?utf-8?B?Rjl4V2NlYVY4am9qc0lyU004ckl5WjJrNm9mR24zTllNNXYyZjlZcmpzYWds?=
+ =?utf-8?B?bk0zbnJoL2FPc05vaFJHZURtTnhjcXJGQWxDdllzcDA1eEVmMVNHTFZMalVR?=
+ =?utf-8?B?SndvRjE4d0FWbzU0cUtnb2R2Wm9CTlViY0J2emZNdkFxbC9kczI5K0Q0d0lx?=
+ =?utf-8?B?S1h1ZG82a3BTRzJYNHpnaWt1bVhvNFJzS3M0d2VYZ0Njd2ZoMXBHek8xeGtM?=
+ =?utf-8?B?NEVPY09ha081RnNSa3dFQXRGbG4rdHc5Z1lzTEQ0U1FZaUN2WFdQcHgvRGVq?=
+ =?utf-8?B?bktDc0FlMFR5enZMNldTWGwxZ2M5QXoxMGc3Nm8rVWtvU2o4aHpIbmY0cEVv?=
+ =?utf-8?B?TlUzR0ZpcGZwbU5idEVzUFM1Q0NVYnBXOXR5QnJUNk5HcklUVFNwbTRkRy9j?=
+ =?utf-8?B?dHAxSEZLQ2JiL0hmRU5oSUp5S0VGNHFCZnJYMmtrc3ZWTHN3bm1SbHBhemJF?=
+ =?utf-8?B?MENBWFRpMS92OXY0eERmdkIwekxPRFdwWkx3T2dySzJiQWlhaElNOTl0MkRz?=
+ =?utf-8?B?Mk14eVM0c1M4bVI0WWlMZVRjeUx3RkNncGVqV1JkMzVJcUNOWGEveGxueGZS?=
+ =?utf-8?B?U0x0TXU5ZlB1VDBybTJmMWtLLzUybGdwUXlqNXhvR1Jhd0htSDFiN1N5Nkdu?=
+ =?utf-8?B?em02UGVaUy9TbWhDZ1BtamR3MEhEQmVkK01SWWpvTDRmRlhxdkQ0a0xGYXV5?=
+ =?utf-8?B?MFZHazdWSjhhREM4NzFRVWx3Qk9POHFLQ3AzVjJhbzFPU2haRXptVTloR1l4?=
+ =?utf-8?B?LzEvenZTMVM2emZPQUJNYXBLbUpseURYTWlBNTdmdWxTNHVkbVJIaTl5NnRS?=
+ =?utf-8?B?dTh4eDhnT25WZnhrRkx2VW40RUhVWnoxTFVrclZ1aEFqdFpQT29nL25Lekh4?=
+ =?utf-8?B?dDBkOHBZNnRONFFLanRENExQK2VvNXVsc0xSRk14YlpSemk4NDRhMTBwaFdS?=
+ =?utf-8?B?UE5ZQUVpUk56dVFDcjd1NWcySVhHU1lLZVNOVVFFaWNkK1E2N3BCOHVyUGtr?=
+ =?utf-8?B?NU5OamtzeTNTeHkzcG0wNW12b0xKQXY1QXBLQWU2U04yZGRJU1h2bVJ2V1JW?=
+ =?utf-8?B?QWdQdURNYjhCQkpYN1BrT1paYUhaVWVJUHlUcGh6SVZnYURqZk5vMnBwY05U?=
+ =?utf-8?B?MGozdjVjTWR3RGxCL3hXM2s0dG14ajRTbE5TcEttdWh1aHdJNGRKUitzdHVS?=
+ =?utf-8?B?MGFWbit2SGZRY1gvNSsyUmhGdUlwNEJVdFVBcTNKaTdhWlJyMEpLTWN0TFVB?=
+ =?utf-8?B?VHl3TFFEV1N6ZFRxOFRLOGlTbG5vQjR6YWVPcFdCQ3FwT3BUSXlpVWxrUnFF?=
+ =?utf-8?B?TGRQeG5aOGFLVUxJRmVWc05MR0ZZVkVuY2JFc0JqYjZXUVp1c2xXeE9QUXdD?=
+ =?utf-8?B?QmxEd3BzZTJWam16Sk9tVzJwc2xpS0huUUVEZ0Z3Q3hlTVJLMHd1YW1LOHNp?=
+ =?utf-8?B?MWdmL2FNbjZRaWhCMS9yS25USnN0d0Jxd09OaU1ReEg3aVlEa2VhSXJtNjlM?=
+ =?utf-8?B?ejVBQ0lYdHhaZWNoQnFIaEdRQTZUN0Y3endzcmxxSjJjZEF2Vy9nb2xHRmJr?=
+ =?utf-8?B?amw2d2g1U2J6UzNvVVJ6MnZjbmZ2c2NEVDF5RlIxK1QvN1diRDFLRGcyYnJG?=
+ =?utf-8?B?SUpGMVpJaDgzR3VDeStQN2xXTmg5SGpkWWYrN2JoYXJpcnBPS2dxMWs5eTZZ?=
+ =?utf-8?B?ZFRjNHoyc2srWEhDSTNxazRTUzZ5ZFA1eTNNY0QxUFJFck9VN3h3RHZNWVFW?=
+ =?utf-8?B?NzZINU5mOUI4MW1SODVHQ00rOXAxNVM3eGZqWlVaU2htWEhvakZkSkloOE05?=
+ =?utf-8?B?b25xNWRXdmF0MGxCaysvank1N0hRN3U2ZEYyZEZXdkoyYmY5bVlIY2RwNTY2?=
+ =?utf-8?Q?qHe2ctUUfxsm9+60=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked:
+	gV/Yx4Ki6BzoJ39JfyLVGOLKzJy8iyLDLlHokACYfuRbX8g+1Bq9U1I6ovY4XuK+5qEfMZ8QV7NY5+MFwdsltNVnh1d5ZsPutEN36VjCwnu39CEOjjI+Ti5vH/DHSxAfBjBNA4DhD+NqyJ0Xm9PVgYmZzRgf6rVzQ1X168DBB/01vEHUm3bATiV3CncDpd4s3o37byE8151mlfl31ctPBP4W06KWrj1sDD3ViIUaIzBba/mfzBowTKLK4ZPp4Wvf9rSZSXmUi9UI1Qe1xzkfSTMG1n9zPT4ZSJX/vH7MAMP/T40YGP9Hq9uAMsoXslyDaCnJCIMvujkwfc/X7uENpQ==
+X-OriginatorOrg: integritysurety.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: LV1PR04MB993596.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9cd5f939-7215-4a3e-abb3-08df4ef8d942
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 15:44:41.3546
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 0c7e7103-e68b-4ac3-a7bc-694187a5d2d5
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 9mj+9GoEHTnz/UJzF7C7cHUoSi4zd1zghCFPtaAMcIBu1+X1db/AeexY7UvF+DkP2AAt28Qhp+xCrcC1gwYDgVFdXzRk/IOc4ajg5GRVUaI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR04MB994021
+X-BESS-ID: 1796053539-104452-8509-2741-3
+X-BESS-VER: 2019.1_20261116.1548
+X-BESS-Apparent-Source-IP: 52.101.201.117
+X-BESS-Parts: H4sIAAAAAAACA4uuVkqtKFGyUioBkjpK+cVKVobm5uZAVgZQ0NLEwMgy1TDJKM
+	nM0MzU0tDS2Mzc1CQpMSXV3MzALNVQqTYWADaN+WpBAAAA
+X-BESS-Outbound-Spam-Score: 0.00
+X-BESS-Outbound-Spam-Report: Code version 3.2, rules version 3.2.2.277957 [from 
+	cloudscan15-189.us-east-2a.ess.aws.cudaops.com]
+	Rule breakdown below
+	 pts rule name              description
+	---- ---------------------- --------------------------------
+	0.00 BSF_BESS_OUTBOUND      META: BESS Outbound 
+X-BESS-Outbound-Spam-Status: SCORE=0.00 using account:ESS130555 scores of KILL_LEVEL=7.0 tests=BSF_BESS_OUTBOUND
+X-BESS-BRTS-Status:1
+X-Last-TLS-Session-Version: TLSv1.2
+X-Rspamd-Queue-Id: AF1DA11806A
+X-Spamd-Result: default: False [-7.92 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	ARC_ALLOW(-1.00)[microsoft.com:s=arcselector10001:i=1];
+	DMARC_POLICY_ALLOW(-0.50)[integritysurety.com,quarantine];
+	IP_REPUTATION_HAM(-0.32)[asn: 16509(-0.31), country: US(-0.01), ip: 209.222.82.107(0.00)];
+	R_DKIM_ALLOW(-0.20)[integritysurety.com:s=selector1];
+	R_SPF_ALLOW(-0.20)[+ip4:209.222.82.0/24:c];
+	MIME_BASE64_TEXT(0.10)[];
+	MX_GOOD(-0.10)[d246704a.ess.barracudanetworks.com];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_IN_DNSWL_LOW(-0.10)[209.222.82.107:from];
+	FROM_HAS_DN(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ASN(0.00)[asn:16509, ipnet:209.222.82.0/24, country:US];
+	MISSING_XM_UA(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	ARC_SIGNED(0.00)[pegasystems.online:s=dkim:i=2];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[pegasystems.online];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_EQ_ADDR_ALL(0.00)[];
+	URIBL_BLOCKED(0.00)[outbound-ip173b.ess.barracuda.com:rdns,outbound-ip173b.ess.barracuda.com:helo,integritysurety.com:dkim,integritysurety.com:from_smtp,integritysurety.com:from_mime,integritysurety.com:email,LV1PR04MB993596.namprd04.prod.outlook.com:mid,pegasystems.online:email];
+	RCVD_IN_DNSWL_NONE(0.00)[52.101.201.117:received];
+	RCVD_COUNT_THREE(0.00)[3];
+	DKIM_TRACE(0.00)[integritysurety.com:+]
+
+T3VyIG9mZmljZSBkb2VzbuKAmXQgb2ZmZXIgQ3VzdG9tcyBCb25kcy4gSSB3b3VsZCBzdWdnZXN0
+IHJlYWNoaW5nIG91dCB0byBDQSBTaGVhIGFzIHRoZXkgYXJlIEN1c3RvbXMgYm9uZCBzcGVjaWFs
+aXN0Lg0KDQoNClRoYW5rcywNCk1lcmNlZGVzIFRyb2tleS1Nb3VkeQ0KSW50ZWdyaXR5IFN1cmV0
+eSBMTEMNCjE3NTQ0IE1pZHZhbGUgQXZlIE4sIFN0ZSAzMDAsIFNlYXR0bGUgV0EgOTgxMzMNCnBo
+OiAyMDYuNTQ2LjEzOTcgZXh0ICMxIGZheDogODg4LTMxNS01NDAzDQpDQSBMaWNlbnNlICMgMEcw
+MDc0OSBJbnRlZ3JpdHkgU3VyZXR5ICYgSW5zdXJhbmNlIFNlcnZpY2VzIExMQw0KDQoNCkhvdyBh
+cmUgd2UgZG9pbmc/IFdlIHdvdWxkIGxvdmUgeW91ciBmZWVkYmFjayENCkNsaWNrIEhlcmUNCg0K
+DQotLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KRnJvbTogdGF5bG9yamFja3NvbkBwZWdhc3lz
+dGVtcy5vbmxpbmUgPHRheWxvcmphY2tzb25AcGVnYXN5c3RlbXMub25saW5lPiANClNlbnQ6IEZy
+aWRheSwgTm92ZW1iZXIgMjcsIDIwMjYgMTI6MDYgQU0NClRvOiBzdWJtaXNzaW9ucyA8c3VibWlz
+c2lvbnNAaW50ZWdyaXR5c3VyZXR5LmNvbT4NClN1YmplY3Q6IFtCT05ELTIwMjYtMTM1MV0gSW5x
+dWlyeSAtIENvbnRpbnVvdXMgQ3VzdG9tcyBCb25kDQoNCkhlbGxvLA0KDQpQZWdhc3lzdGVtcyBM
+TEMgaXMgbG9va2luZyB0byBwdXJjaGFzZSBhIGN1c3RvbXMgYm9uZCBhbmQgd291bGQgbGlrZSB0
+byByZXF1ZXN0IGEgcXVvdGUgZnJvbSB5b3VyIGFnZW5jeS4gRGV0YWlscyBiZWxvdyBwZXIgb3Vy
+IGNsaWVudCBhcHBsaWNhdGlvbjoNCg0KMDEgLyBCT05EIFJFUVVFU1QNCi0gU2VydmljZSByZXF1
+ZXN0ZWQ6IE5ldyBib25kDQotIEJvbmQgY292ZXJhZ2U6IENvbnRpbnVvdXMgQ3VzdG9tcyBCb25k
+DQotIEFjdGl2aXR5IGNvZGU6IDEgLSBJbXBvcnRlcg0KLSBSZXF1ZXN0ZWQgYm9uZCBsaW1pdDog
+VVNEIDUwLDAwMA0KDQowMiAvIExFR0FMIEVOVElUWSAmIElNUE9SVEVSIElEDQotIEV4YWN0IGxl
+Z2FsIGVudGl0eTogUGVnYXN5c3RlbXMgTExDDQotIEVudGl0eSB0eXBlOiBMTEMNCi0gU3RhdGUg
+b2YgZm9ybWF0aW9uOiBDQQ0KLSBFSU46IDQzLTIyNzIzNDQNCi0gUHJpbmNpcGFsIGFkZHJlc3M6
+IDkyODEgT0ZGSUNFIFBBUksgQ0lSIFNURSAxNTgsIEVMSyBHUk9WRSwgQ0EsIDk1NzU4DQoNCjAz
+IC8gQ09OVEFDVFMgJiBBVVRIT1JJWkVEIFNJR05FUg0KLSBBdXRob3JpemVkIHNpZ25lcjogVEFZ
+TE9SIFNJTU1PTkUgSkFDS1NPTiAoT3JnYW5pemVyKQ0KLSBDb250YWN0IGVtYWlsOiB0YXlsb3Jq
+YWNrc29uQHBlZ2FzeXN0ZW1zLm9ubGluZQ0KLSBQaG9uZTogMTc0NzIxODc1MzANCg0KUGxlYXNl
+IHJlcGx5IHdpdGg6DQoxLiBZb3VyIHByaWNlIGZvciB0aGlzIGJvbmQgYW5kIHRoZSBlc3RpbWF0
+ZWQgcHJvY2Vzc2luZyB0aW1lIDIuIFlvdXIgYXBwbGljYXRpb24gcmVxdWlyZW1lbnRzIC8gaW50
+YWtlIGNoZWNrbGlzdCAoZW50aXR5ICYgaW1wb3J0ZXIgSUQsIGNvbnRhY3RzICYgb3duZXJzLCBt
+ZXJjaGFuZGlzZSAmIHRyYWRlIHByb2ZpbGUsIGN1c3RvbXMgb3BlcmF0aW9ucywgYm9uZCBoaXN0
+b3J5ICYgY29tcGxpYW5jZSwgYW5kIEFEL0NWRCBzY2hlZHVsZSBpZiBhcHBsaWNhYmxlKSAzLiBE
+b2N1bWVudHMgeW91IG5lZWQgZnJvbSB1cyAtIHdlIGhhdmUgQXJ0aWNsZXMgb2YgRm9ybWF0aW9u
+LCBJUlMgRUlOIGxldHRlciAoQ1A1NzUpLCBXLTkgYW5kIHByaW5jaXBhbCBJRCBhdmFpbGFibGUN
+Cg0KQmVzdCByZWdhcmRzLA0KVEFZTE9SIFNJTU1PTkUgSkFDS1NPTg0KUGVnYXN5c3RlbXMgTExD
+DQo=

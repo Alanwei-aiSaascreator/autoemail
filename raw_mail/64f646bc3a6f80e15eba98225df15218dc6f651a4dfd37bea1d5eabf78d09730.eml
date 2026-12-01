@@ -1,0 +1,230 @@
+Return-Path: <>
+Delivered-To: chanrathanachouk@ordinaryusa.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id 6NOgJSBdDGtOlz0AQ1DlOA
+	(envelope-from <>)
+	for <chanrathanachouk@ordinaryusa.online>; Sun, 29 Nov 2026 12:13:04 -0500
+X-Original-To: chanrathanachouk@ordinaryusa.online
+Received: from outbound-ip1a.ess.barracuda.com (outbound-ip1a.ess.barracuda.com [209.222.82.168])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id ACE35117A79
+	for <chanrathanachouk@ordinaryusa.online>; Sun, 29 Nov 2026 12:13:03 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=none;
+	dmarc=fail reason="No valid SPF, No valid DKIM" header.from=bocintl.com (policy=none);
+	spf=none (mail.pony-it.com: domain of outbound-ip1a.ess.barracuda.com has no SPF policy when checking 209.222.82.168) smtp.helo=outbound-ip1a.ess.barracuda.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=ordinaryusa.online; s=dkim; cv=pass;
+	t=1795972384;
+	b=Dghqg7B51gNwBh7aV1HVSVunnuy6zYbZeFaZvpJOyT2HUx3qcFo4OBLIj/GrCONWhvGwWB
+	+kXscgMMS5LJ4ekC+D74LJTkRrhPitSJp6oAiyF4pFnFXucB7X3GiO3mFCKAxhOPluxpEh
+	LMCKHF55ST/rrQ5V/x46WkBEwnkPCQvFWvEkyn1/mPB5LgQrFoqbWVU8/3ZR8EcyQwnl0l
+	oIx4/RFLs/3tlqAfjH+3Su2AYTabrYHBlAxAspdzCLEMlQpXpHd6YwdeFrYwB9J9HJ2EH1
+	saH+J5ejtVA9NqJwAqAm7VqIe3Cc/UWY9/yVj1DoXEUoJoAsJlLhcPFO8q9/lg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=ordinaryusa.online; s=dkim; t=1795972384;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wExLaS3rc7cHsrswOpSKEy4C+lkDzP5Dt3/aKU5nquU=;
+	b=zfBVSK/hHb4EfVWazh5gKeY4KKMqorNxymsHY/yBdzxsDD/bjb4RJCbTccGxviwG/g7P6P
+	QXXC1xKNTdO2mHTbJDyp+XDLgAgOgiSnjqKeaxdVf5c3MCvUP2PeQpn2CnpfeF+cfVHCuG
+	nSp1ieLj+HhcstW/ru7xd1hlpG52E1VdaqgPkdEzvxPIUN2QMcwJO+cwV47ftgAW8Q0EFT
+	/+/rHFJa65R0dtUVuQJNWOUDM/o23MlbDUG36Dos7eYhC3tQI+kGXw+EUUQOv50GDoNoIK
+	qvxDJLEV4pvGEeMNcPYf15XN0wgveDbjOpPgMOQxet7V/56OdXkCXgoWNmxKYQ==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=none;
+	dmarc=fail reason="No valid SPF, No valid DKIM" header.from=bocintl.com (policy=none);
+	spf=none (mail.pony-it.com: domain of outbound-ip1a.ess.barracuda.com has no SPF policy when checking 209.222.82.168) smtp.helo=outbound-ip1a.ess.barracuda.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazhn15011022.outbound.protection.outlook.com [52.102.139.22]) by mx-outbound-ea9-161.us-east-2a.ess.aws.cudaops.com (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO); Sun, 29 Nov 2026 17:12:59 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=abYA0pIyeeIL4Ceml2+Eg8fDT3eCJcvaijcDGPfKIKaoJ69BzU9o7YS8d5RKDDFauL6FxKGTm0swFwYSP9xinnZ22pQp2snQnsjwN2BejmeXRA/xyuP84kTfVzevHSeksQQFMbDB4Kcdj1CdT5HNQPDh9M4XRnqM2owGx2PYqWb9ejOdRBHXZirqRy+S4IkLmDtuzKo4ZkysKWBvyVYWOqalJx2D//JpH2SPgEtCwK8GPUE6MadYDI0VnjAS116y+BfSAPt0jjPONJ/YSjpfvciJGCyMmNdrJQMHFgE+bjgXuMJltjLAC8FbvBlzB+1l1ShLMFgxcVqwf4DyP5c9jg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wExLaS3rc7cHsrswOpSKEy4C+lkDzP5Dt3/aKU5nquU=;
+ b=qWnGgCOQcCMUBVFv8eRWl/PkOBs0Bu94IMd/6Ut4oUmoTZK4a+xh864FntAYBFE1H685c9KrD7FoVRbKRIAGhwx+lFHzMfxkp5EV3LUCRIcVsraoUk02Th0PTo1uTiMWKZhGQKUe1TTOkQnewWIl5D9dgdExs4CYtjIngBh1H2NPwGqJxtm9nzGV33VokxP6JWIqrpZoa0G8M8+zrxah3T4J5zeYXeIy2BiDNSmq07i2nZ32NzBMlrm/2JUUgCOD4RKhk+1gMx5at478HOGP5iJHSwmFdGBT0WnJrhxlk+HG5I9YsUJTPFOcuhZ2jHlrW0cn3GRvoq9FGUty2zd9IQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=pass
+ action=none header.from=bocintl.com; dkim=pass header.d=bocintl.com; arc=none
+Received: from DS4PR13MB7607.namprd13.prod.outlook.com (2603:10b6:8:322::21)
+ by IA4PR13MB109222.namprd13.prod.outlook.com (2603:10b6:207:10a::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
+ 2026 17:12:58 +0000
+Received: from DS4PR13MB7607.namprd13.prod.outlook.com ([::1]) by
+ DS4PR13MB7607.namprd13.prod.outlook.com ([fe80::60bd:90fe:1660:410f%5]) with
+ Microsoft SMTP Server id 15.21.0662.007; Sun, 29 Nov 2026 17:12:57 +0000
+From: Wayne Laporte <Wayne.Laporte@bocintl.com>
+To: "chanrathanachouk@ordinaryusa.online"
+	<chanrathanachouk@ordinaryusa.online>
+Subject: Automatic reply: [BOND-2026-3211] Inquiry - Continuous Customs Bond
+Thread-Topic: [BOND-2026-3211] Inquiry - Continuous Customs Bond
+Thread-Index: AQHdgCTh3R3708c2rk29LCFwdZlrP7dFSXjU
+Date: Sun, 29 Nov 2026 17:12:57 +0000
+Message-ID:
+ <18a84f0ed6ab4e9ea34c1e1e683011d3@DS4PR13MB7607.namprd13.prod.outlook.com>
+References:
+ <010f01a2284b9786-b0214815-b450-42d5-888c-36da484ffa64-000000@us-east-2.amazonses.com>
+In-Reply-To:
+ <010f01a2284b9786-b0214815-b450-42d5-888c-36da484ffa64-000000@us-east-2.amazonses.com>
+X-MS-Has-Attach:
+X-Auto-Response-Suppress: All
+X-MS-Exchange-Inbox-Rules-Loop: wayne.laporte@bocintl.com
+X-MS-TNEF-Correlator:
+x-ms-exchange-parent-message-id:
+ <010f01a2284b9786-b0214815-b450-42d5-888c-36da484ffa64-000000@us-east-2.amazonses.com>
+auto-submitted: auto-generated
+x-ms-exchange-generated-message-source: Mailbox Rules Agent
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DS4PR13MB7607:EE_|IA4PR13MB109222:EE_
+x-ms-office365-filtering-correlation-id: a3b1f495-07b0-43e4-0bb7-08df4e3c03ce
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|50650200027|1800799024|376014|366016|10070799003|3613699012|10067099003|56012099006|261022105027099003|261026140227099003|261028144727099003|18002099003|22082099003|5133699003|8096899003|12063799003|80100003;
+x-microsoft-antispam-message-info:
+ FcMOu09jEblkcJ7ub0JiOgcuU74ZxH9+E/K7QYHHr2KJAeqLqinA9s+MhKJn6rEdg8W8nrIfSQV3ATZyz5nEJcRQIM+Vc46sOoA2YSaMYmRf+5FDq3E9tEOZ3jPsh1C3FocsFylBaki1ng+9t4eWDkKLt7hifJrSRzMA5F9sUiNfAsRwj+vcoGPYOjgPFHaA10jy51lMB2TPkXWx1eoIL4arGO7Srpys31R4fOu+KzSkWTgmVVg2W1uQgGM8vBGWzWzgPYJJvXBIkLmIPImOSu47fXQpKC43qCXZifQoD3XcGq/wCSjuPTwO3cdNsnRhvw4iW7KCOI768oPDu4NYjLRTa1KXuSXDb3Y25gf/xAp4TXqeneugMRJMN7q9M5eh0dO3oR6UQ8COO2h2p5TLHqYc029HXt6kvwS/xZx4pY/U98Vn2Em+Rq8vnkk6STPS3afXS78iN8Yp7/58gL37E+Fk853vI0fHuhyemqPiiJbUE3BfhzwY/SMcK3kAwdvX8T8TMRV7H1ufFtaokxZ6svYPLacXN90RIHKR+wIKuGOVynIXdiu56DIdGNYW/MClwWsYYA3gPi4ijPa3+nYj8xI1x4fkoV9rzNDDFvm6m5BIzXaG4X6Sv40T50rHLX44kLavdTMvsI/6GNuqA6361kplhvgdYyuQVmELeLJmAKkXlmQ0kOuy0NnGvmhAzkc/+IC9P2ozx3NE7VLdyNDGjQ==
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR13MB7607.namprd13.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(50650200027)(1800799024)(376014)(366016)(10070799003)(3613699012)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261028144727099003)(18002099003)(22082099003)(5133699003)(8096899003)(12063799003)(80100003);DIR:OUT;SFP:1501;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ p13dizpCX8O4n8duHFV/OEfPXYr5WFXla3HHqWK9EDWMNj5MPP87446/nPOCBdPObwl2Mm2Ldga5UC6FwXClOfNxaQXn0PvhYD+ctJGna0fWC1MNDSE8V8xTb0r4DKzsDulyp/EAkwZ87AQmHolfAmEweeJWQtxaRn0WRYV/aJq9bYoxu1zfT6csIE33tC8fEs28BLYYo+KPC455xNmI9SIrDF38enDhbi3TKXMDqJysjepOVs/6abHXfcT/JsB4bkf8JmsYxv6xMntFxM1+oMPGBTaj9yQ7sTRgMh5gGQEzr5+qQtMX/CsfEb0kLNZJK1Cvrck3ulrII3/iq5kdtVLg6WtPezB5uN9tEbPULEQIZCEZ2SC+1Pi2Y7O54zBYo8r5iWmSIQSHRuAk4qxK2KMb23z4F4tDSln3E6ZXtM/ZXuxLa5j7LW6jefU/B9Cj
+Content-Type: multipart/alternative;
+	boundary="_000_18a84f0ed6ab4e9ea34c1e1e683011d3DS4PR13MB7607namprd13pr_"
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked:
+	CtpneT9j+kpZNGGGeaj62xl+SD1Jjl03tI2ulrgw0u53EqH2F1zhbdWtZvLWJ9DUHXKVjK2uOtrlptOv62sMbmIOLHSUsx6Oxa8J2rK5G7et4kavo0JaaxJ0CxntimexFcqYDzaNZeFxYtD3J4qVtTwRE41x3VFJNLLS6/G2Ti/RQsbwrR7ZSOgFWayXzj18WnWkta0PIKMS+7zSlygs8uYhMafBfCeuotRMWjdWeVI6dBPznZIklggddUgntKP82w6dCGAeniObY1EXZ298N0wig3uMKccqyQpYfmizn/OPBjYI9vBoema5Y6VFnlL65SxwT9/By5tJXE2s3Wl6fQ==
+X-OriginatorOrg: bocintl.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR13MB7607.namprd13.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a3b1f495-07b0-43e4-0bb7-08df4e3c03ce
+X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Nov 2026 17:12:57.8490
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: aacd69c8-839e-4fe6-8970-0760e6080b12
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR13MB109222
+X-BESS-ID: 1795972379-102465-30340-258941-1
+X-BESS-VER: 2019.3_20261116.1548
+X-BESS-Apparent-Source-IP: 52.102.139.22
+X-BESS-Parts: H4sIAAAAAAACAzXLMQoDMQxE0buo3kJWxra0VwkpbCSzTUgRF4Gwd4+LTTN8Bt
+	79S/GZtNNcu9HrTbtkXnGsL3ItUYfIKEiB6M4wJHFoltaNzu3Pj/m8eCpql3fz1kIhfM
+	NwzQyEmHPtSZsY6Hz8AJk+8NmAAAAA
+X-BESS-Outbound-Spam-Score: 0.00
+X-BESS-Outbound-Spam-Report: Code version 3.2, rules version 3.2.2.277935 [from 
+	cloudscan18-201.us-east-2b.ess.aws.cudaops.com]
+	Rule breakdown below
+	 pts rule name              description
+	---- ---------------------- --------------------------------
+	0.00 EMPTY_ENV_FROM         HEADER: Empty Envelope From Address 
+	0.00 HTML_MESSAGE           BODY: HTML included in message 
+	0.00 OOBOUNCE_MESSAGE       META: Out-of-Office bounce message 
+	0.00 BSF_BESS_OUTBOUND      META: BESS Outbound 
+X-BESS-Outbound-Spam-Status: SCORE=0.00 using account:ESS17642 scores of KILL_LEVEL=7.0 tests=EMPTY_ENV_FROM, HTML_MESSAGE, OOBOUNCE_MESSAGE, BSF_BESS_OUTBOUND
+X-BESS-BRTS-Status:1
+X-Last-TLS-Session-Version: TLSv1.2
+X-Spamd-Result: default: False [-6.15 / 15.00];
+	BAYES_HAM(-4.62)[97.85%];
+	ARC_ALLOW(-1.00)[microsoft.com:s=arcselector10001:i=1];
+	IP_REPUTATION_HAM(-0.32)[asn: 16509(-0.31), country: US(-0.01), ip: 209.222.82.168(0.00)];
+	DMARC_POLICY_SOFTFAIL(0.10)[bocintl.com : No valid SPF, No valid DKIM,none];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	MIME_FROM_MX_GOOD(-0.10)[d282334a.ess.barracudanetworks.com];
+	RCVD_IN_DNSWL_LOW(-0.10)[209.222.82.168:from];
+	ASN(0.00)[asn:16509, ipnet:209.222.82.0/24, country:US];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	RCPT_COUNT_ONE(0.00)[1];
+	R_SPF_NA(0.00)[no SPF record];
+	RCPT_MAILCOW_DOMAIN(0.00)[ordinaryusa.online];
+	R_DKIM_NA(0.00)[];
+	TO_DN_EQ_ADDR_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	ARC_SIGNED(0.00)[ordinaryusa.online:s=dkim:i=2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	RCVD_TLS_LAST(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[52.102.139.22:received]
+X-Rspamd-Queue-Id: ACE35117A79
+
+--_000_18a84f0ed6ab4e9ea34c1e1e683011d3DS4PR13MB7607namprd13pr_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+
+**** OUT OF OFFICE ****
+
+I will be out of the office for the US Thanksgiving holiday, Thursday, Nove=
+mber 26 and Friday, November 27. I will return to work Monday morning, Nove=
+mber 30.
+
+I will reply to your email as soon as I can.
+
+Thank you, Wayne
+
+
+--_000_18a84f0ed6ab4e9ea34c1e1e683011d3DS4PR13MB7607namprd13pr_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:o=3D"urn:schemas-microsoft-com:office:office" xmlns:w=3D"urn:sc=
+hemas-microsoft-com:office:word" xmlns:m=3D"http://schemas.microsoft.com/of=
+fice/2004/12/omml" xmlns=3D"http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Aptos;
+	panose-1:2 11 0 4 2 2 2 2 2 4;}
+@font-face
+	{font-family:"Segoe UI";
+	panose-1:2 11 5 2 4 2 4 2 2 3;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;
+	mso-ligatures:standardcontextual;}
+span.EmailStyle17
+	{mso-style-type:personal-compose;
+	font-family:"Aptos",sans-serif;}
+.MsoChpDefault
+	{mso-style-type:export-only;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style>
+</head>
+<body lang=3D"EN-US" link=3D"#467886" vlink=3D"#96607D" style=3D"word-wrap:=
+break-word">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:11.0pt"><br>
+**** OUT OF OFFICE ****<br>
+<br>
+I will be out of the office for the US Thanksgiving holiday, Thursday, Nove=
+mber 26 and Friday, November 27. I will return to work Monday morning, Nove=
+mber 30.<br>
+<br>
+I will reply to your email as soon as I can.<br>
+<br>
+Thank you, Wayne<o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-autospace:none"><span style=3D"font-si=
+ze:8.0pt;font-family:&quot;Segoe UI&quot;,sans-serif"><o:p>&nbsp;</o:p></sp=
+an></p>
+</div>
+</body>
+</html>
+
+--_000_18a84f0ed6ab4e9ea34c1e1e683011d3DS4PR13MB7607namprd13pr_--

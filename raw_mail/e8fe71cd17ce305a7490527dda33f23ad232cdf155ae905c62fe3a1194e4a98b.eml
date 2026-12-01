@@ -1,0 +1,118 @@
+Return-Path: <>
+Delivered-To: marywladkowski@underarmourco.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id cGJsIE8AC2tk1TUAQ1DlOA
+	(envelope-from <>)
+	for <marywladkowski@underarmourco.online>; Sat, 28 Nov 2026 11:24:47 -0500
+X-Original-To: marywladkowski@underarmourco.online
+Received: from e226-243.smtp-out.us-east-2.amazonses.com (e226-243.smtp-out.us-east-2.amazonses.com [23.251.226.243])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id C75351176BC
+	for <marywladkowski@underarmourco.online>; Sat, 28 Nov 2026 11:24:46 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=pxXHq25Y;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-243.smtp-out.us-east-2.amazonses.com designates 23.251.226.243 as permitted sender) smtp.helo=e226-243.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=underarmourco.online; s=dkim; cv=none;
+	t=1795883086;
+	b=xMS+x5O6BhTMUvfJZVftDaboU7fzYYZ/v8R6U5i0+cg9DFnTRrB5VAsVt6lQqCbNKHBgND
+	mzBHhKU4dqnafft9pwbW8S9RzEX4cQely9zkLwz2nJ8WU6S5u97tCXkD9MwEw8AwnseQX4
+	k5pBxCIizmkt9vDUev55yd343zdarsAZhb2HzsPP5G340/lg00SFyFcl6Q9Zf7dMEyIP3w
+	0J2PvLHyumgUstcL1E5Vm/pTG8vn5w5QQJ3kAxSnnq39zmZK7VM+Aoqvm0zD0/ZtegT8wD
+	q9pBzEVwDpILSaVH4n+lX0Uz5XeM4C5fWYyVIWp/LEG0nrB/6CLZKs3g8VnOTA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=underarmourco.online; s=dkim; t=1795883086;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:dkim-signature;
+	bh=PPYlJHhqu7RSBEmGyVVKZi8CDmrDMEVJDZPqWGR/F74=;
+	b=mGCetgTxK3JhQRRDxFgtZt20y5DU4pH/zjV/FVHq3xy4WzIjvBrdO4Tm+SBe5RqgP55YKM
+	C7EsZQQhT0XtA9303q4f6g15V5I+t7wFZabUPsrbX/qF3YGWvl9HfTK8joFftI8B7y4FSN
+	2heRdxbR182KAG6b/haPOFqTH/JeL7qnqKa8tOIvVaqmn5k/UNFQqQu5hPv+b3MUZ4xLfo
+	AH9D8QaeLEOLgFo7rlvr2OA9kcTSwTH7KpGeJp59VjiHRmm9R7uzrw/uRL+7kfVREkm5Wn
+	0Vg+FKYvberYpJ4Jg+9ph9q4YE3qgFClyeRcH48peiNoNQayhAmmKpVi0SXrVA==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=pxXHq25Y;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-243.smtp-out.us-east-2.amazonses.com designates 23.251.226.243 as permitted sender) smtp.helo=e226-243.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795883086;
+	h=Subject:To:From:In-Reply-To:Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=PPYlJHhqu7RSBEmGyVVKZi8CDmrDMEVJDZPqWGR/F74=;
+	b=pxXHq25YB7O+YjoZvxYBFsYzkOnDNaGFM5nMjlaNgho/r8dw4E5l9HlGmZdA8YC2
+	/QvA71GCi0xvpSLzpy1yqaSuU1m4nsh6St0N5tUZ+GFUr5N9fnQdqTTjf0ngZR2a9Q6
+	y5Ni8mFplyDfwooP43QVRcJGgsq2rhHhLkutGGjo=
+X-Authority-Analysis: v=2.4 cv=WI55XGsR c=1 sm=1 tr=0 ts=6b0b004d
+ a=eCgFnaI+2d5YQbmoFvOvrA==:117 a=kj9zAlcOel0A:10 a=7j0FZ4iXMVMA:10
+ a=Kd-FO9T5AAAA:8 a=T3cWNC6jA6oo6SsO09YA:9 a=CjuIK1q_8ugA:10 a=HfgA5y6Dz8UA:10
+ a=Qzt0FRFQUfIA:10 a=CGOBwzuDNZ6GGpVdzUSn:22
+Subject: Re: [BOND-2026-2202] Inquiry - Continuous Customs Bond
+To: marywladkowski@underarmourco.online
+From: MAILER-DAEMON@us-east-2.amazonses.com
+In-Reply-To: <010f01a222f92628-24702bfa-107c-4bb9-816e-a1d9a6e4ce43-000000@us-east-2.amazonses.com>
+Precedence: bulk
+Date: Sat, 28 Nov 2026 16:24:46 +0000
+Message-ID: <010f01a222f931b6-6d7bbdad-77b6-4e54-a50e-dbb428508b15-000000@us-east-2.amazonses.com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+		charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-CMAE-Envelope: MS4xfLa8srv2AWfs+Fm6GET4IJBSZwLxymdhrzEYNheiKPnoPsbAES3v2bX32zsOfwq6uU2kfpvCO3XM0OPLEMBAjRxenopKSaspevc2XfB+pzSbr+mvE5hK
+ 5ai7NVo6ta0CveroAmpCUtZU4vD3Msl7FXyAhQafe/cish098Tk1pynFM7W7KxUdcPkJdB1g3F8SNG/c7C21bzKcAv7D75RXMzo7TNR44SnfFwKILrAreT9J
+ 7ytIJQ58RMikLhexn0IHXiPJVcnkZXYLJ9Kb8v9pI1k=
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.243
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-7.41 / 15.00];
+	BAYES_HAM(-5.49)[99.98%];
+	IP_REPUTATION_HAM(-0.92)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.243(-0.60)];
+	DMARC_POLICY_ALLOW(-0.50)[amazonses.com,quarantine];
+	R_SPF_ALLOW(-0.20)[+ip4:23.251.226.243:c];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	MIME_GOOD(-0.10)[text/plain];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	ONCE_RECEIVED(0.10)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	FROM_NO_DN(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	RCVD_COUNT_ZERO(0.00)[0];
+	RCPT_MAILCOW_DOMAIN(0.00)[underarmourco.online];
+	TO_DN_NONE(0.00)[];
+	PRECEDENCE_BULK(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.243:from];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	ARC_SIGNED(0.00)[underarmourco.online:s=dkim:i=1];
+	URIBL_BLOCKED(0.00)[us-east-2.amazonses.com:from_mime,us-east-2.amazonses.com:mid,amazonses.com:dkim,e226-243.smtp-out.us-east-2.amazonses.com:rdns,e226-243.smtp-out.us-east-2.amazonses.com:helo,bigapplecustoms.com:email];
+	MID_RHS_MATCH_FROM(0.00)[];
+	DKIM_TRACE(0.00)[amazonses.com:+]
+X-Rspamd-Queue-Id: C75351176BC
+
+Please do not send any email to this address, it is no longer being used. My new "old" email address is now back in use because Spectrum is incompetent. Please send all email to:
+
+andy@bigapplecustoms.com
+
+
+
+Apologies for any inconvenience and
+
+Thank you!
+
+
+
+
+
+
+
+
+
+
+

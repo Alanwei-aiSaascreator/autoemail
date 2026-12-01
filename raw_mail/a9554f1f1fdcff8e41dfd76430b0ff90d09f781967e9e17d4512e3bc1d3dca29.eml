@@ -1,0 +1,322 @@
+Return-Path: <kevinhowden@barinco.com>
+Delivered-To: amanuelafeworktiku@enproinc.live
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id 6AbWOux0DmuhwgwAQ1DlOA
+	(envelope-from <kevinhowden@barinco.com>)
+	for <amanuelafeworktiku@enproinc.live>; Tue, 01 Dec 2026 02:19:08 -0500
+X-Original-To: amanuelafeworktiku@enproinc.live
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id D693B10A5DF
+	for <amanuelafeworktiku@enproinc.live>; Tue, 01 Dec 2026 02:19:07 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=barinco.com header.s=google header.b=jrQM31gu;
+	spf=pass (mail.pony-it.com: domain of kevinhowden@barinco.com designates 209.85.221.44 as permitted sender) smtp.mailfrom=kevinhowden@barinco.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=enproinc.live; s=dkim; cv=pass; t=1796109548;
+	b=OHCAte2ekkb8rLoKnjDgOsRadBTY44zKvsV8mNeYAPGtX59sjK70A+kj/xoxW2fUjbIzLi
+	NkBStihdwsZP5O8ApB5FQE2xgxJKTYELcpaJ7Rzq0Ovp+L5VD5kl0y1UxzbMLUfe+pUylS
+	rRH7AIhjyy2D8yVnQSeuOU6DIAVma0DdAQzcDCzjhdhDQGo0NeHNUd9joNtjRZcTd3eTtB
+	oxY3tucug4dvad0in1VwN0uQUKLEL5wDZCBpFgu4VovQ7r5DloebQfIPraISGo456sJDNh
+	bA4By8R5nBIqT+9uF0EQW//BpjY+yYyFMfeashEb2EbBNkGP+iumVOl3rqdzZw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=enproinc.live;
+	s=dkim; t=1796109548;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=Y5iT+/AxlhUB7l6gAFBXrZ+/x4lcmOIJLwJ4L6gt6n8=;
+	b=QtaiB/E7QOOIp2N13NhunbqoOzMtmylOgnnvB93fQzUs6WiaI8Ia3dizGd+M35IQ8qMcVf
+	M7tJyQL+1Q5N1Yf0NFxZKTbSN7TEM2g09rO3CAFKchn4MjwklAkPlnmrJCa8lm7uO2017A
+	JBr2oXGFz+Ax18rcG1OQcXmUMWratxgMpssxJUn+nHTjp+Z9VED5VqyUs3wA6aWLGkGBXQ
+	3UAJ/wMa/PE0KkpgeuAv3VXvdhBmOrMehjRYOMAoXYp3HtOyNOmTyKJjj15w6P4Rzg7nr+
+	MO84BuAMxPuG/aF6kwkxiopNMQ2mo+MQgp1KJOhmgMP4hImxo+MlSJVc4olZIw==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=barinco.com header.s=google header.b=jrQM31gu;
+	spf=pass (mail.pony-it.com: domain of kevinhowden@barinco.com designates 209.85.221.44 as permitted sender) smtp.mailfrom=kevinhowden@barinco.com;
+	dmarc=none;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so10214536f8f.1
+        for <amanuelafeworktiku@enproinc.live>; Mon, 30 Nov 2026 23:19:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796109547; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Pb357O8wmMX/nf3eTiWDYKYmMyCZBLXkTG4v7Y1LHIFoctkhAzfArHtMKLW4XH+gHs
+         aX4d7+BJoTq8c6ypv4KWV8InoVpwyf14Q5UjkA9uKYGiteaKqZlqO5/NzdWphfhJMk4F
+         xzX9KANfVYJ9CmqwgaphJW+Dabkh9Zr7kXNrx/cmKRXYhDztpKcMe7Q8gTe2jhh/wImy
+         2xQSecNNYq8WAPyxuRjA3SEwdzZDkTSmiikChrxyX3pq56NCZch32/nJftSzlqnE5bhI
+         3ArrA0usRfzPsLl9NqxYcT8aq/D3Zxku/82O+9+SHKVysE0ChhlnxTDVqVnRm79iXpaB
+         c+Yg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Y5iT+/AxlhUB7l6gAFBXrZ+/x4lcmOIJLwJ4L6gt6n8=;
+        fh=6gm2+Roy6sbCuYr8EgcoXQdh82s7veNTL72M3TyptKA=;
+        b=SCX8QOeDUn0ruvQ9aQ/IBz77ojuxio+sg4OroUPlu+55o3HjimqSKMfLFh4HGmSQKi
+         59EF/mtJxX21BNfdFZ8lxVG/vPkFjCwCgE4bX8OxGHnTczf/IxTVeX2vfow+FbZ68y6h
+         PqzIWgfKr21m09R8or0ZPriw4x5auhaD9hTL6bWlCEYILnJemKr2uvcbVPkimNKPSkx0
+         fu62qvJIHsOm/htvemzuoRYUG422bdkACs5DYlD5Jzwvl1d31XzI2QhbpKnysQbo7yF/
+         FZwogz++/kcWlLoxESIuIDFvQ4VC/zqGlPX3ctqPcVHKYTuC4R9h+30kXBfiJHS65qD1
+         xXBA==;
+        darn=enproinc.live
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=barinco.com; s=google; t=1796109547; x=1796714347; darn=enproinc.live;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y5iT+/AxlhUB7l6gAFBXrZ+/x4lcmOIJLwJ4L6gt6n8=;
+        b=jrQM31gusd6ZkXYxUflaHNTq0+AxMzDGfkpkH4gsYfUd56+P9fTknVlCOXNYroBB8g
+         admALuXHNjtAec5rW+p3v0+GfpEM8Y5wzciXUctxtXitWh2UGHK8Oi62Rt79T9KBYdo5
+         b30l36Lek10Fz34uF5UGMnx2iaAj7nSkkf19eAW0asdfXx8cqZJLQa8uhApl5YO1QOzz
+         EewWV4ttksnl6vMFdUDUoulB1ERRPdWN0vCzuqLnN0/dETkRuw0am9H+zAT8zm+wrWuu
+         Q0BFR2kU0rkGdlyIy+Pv2ECS/NGZHl302AbAD12ZAwPbr1o7S+w+Dy1X1+nB+OUNS7PY
+         BLLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796109547; x=1796714347;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Y5iT+/AxlhUB7l6gAFBXrZ+/x4lcmOIJLwJ4L6gt6n8=;
+        b=uGiLC9L5gqfFw4ZnW3beodYKn30H+2oWxUryJRBpf+t9HKbJvtmCYMC3czNS2bw0bw
+         jnBEUFankR6mAh7HkpC1nCSVb4ugUUoUU+POzl56AowRzzv3TK1FXSHUIsDCJ91/Y53y
+         3HLHpQ04BNTAnx0wdtQyDYu/hUnzz01Gl2kSU8ti+Ds+zjy7IEy69PvhAKCy/i3Z1N/X
+         G5p5dpgrs8r5LPX/vYmFM9LLZxcOtkWK96VnpaUCmCEm3DhFyKqn8dkqvszrbTKSEZl6
+         QDQ+M1rlMD2Cc6GaCTO0K6SrA6RMKJElg3BjYPIKfcPomZ1fGOxW4CSDjNYl8OJh55NB
+         Zw9A==
+X-Gm-Message-State: APuU4Z/3XZKDGAoUVzVhcCKsxAca+l71nMdDt7mNrSV7GNTWmO2MEnG3
+	fk7YfZH44BLt4m7bJl7wHJb2rDjVEJnGNJuqJhTSh13Mfn/tTn04hoWiJ8xXccEHRIH3SYILgGv
+	3BwOeMvjXQR3DP1gucZgcufTdYUQLnIUliTHXfhl+r8OIuZP3Stln4mQ3GA==
+X-Gm-Gg: AZFdTZfL3ltVquBXn3RXjiv2nwt5rtxuSjI7KLQKSSNo6s5dTl3o19l/L1Xtayelwtj
+	jL+aqwMjkNnG5PaXE2YQb2RcJNs5NrIJkUEaprPCDFZ7BTnvGHlTP+sB/C3/FsRFKm81oWGtAwI
+	JuQ2pAsTMi2wmRZUyNMXQ46Rj1GE0XzKN58OyXH2rCWKhSWM46ObXGYusFZ1UdWQjoUHJcCigRn
+	dgGTOxytvbnIWRudcwyy00pQiFe80agKzrbek+XhKI0cearUxEcOtdsJSeUbrL6RQnqtkryU9V+
+	Hm9oVbAhCO59fIJONhSQ4Vcm2eWrcZabycX7wzQXAE5xc5QHAYnXwGFfHSvgV50ADYG9YEOK1Lg
+	tI2qKukK6TAGM2jr36VdKQi7p6ME29fYS+0wRtAwzKrVNxzMRFftFl9DwJIv1GQJUEZO3nKgHK5
+	Izasb3dsZ8NdQJUnwHcYuhZ5p5gJByBnHlZWqGchEoR8nWwATh5yo=
+X-Received: by 2002:a05:600c:3ac9:b0:4a2:a3b:7aa8 with SMTP id
+ 5b1f17b1804b1-4bb887e068emr723866465e9.3.1796109546649; Mon, 30 Nov 2026
+ 23:19:06 -0800 (PST)
+MIME-Version: 1.0
+References: <010f01a22f3963a8-e00e1cd2-e0a4-4bd6-92e8-c60dac513c56-000000@us-east-2.amazonses.com>
+In-Reply-To: <010f01a22f3963a8-e00e1cd2-e0a4-4bd6-92e8-c60dac513c56-000000@us-east-2.amazonses.com>
+From: Kevin Howden <kevinhowden@barinco.com>
+Date: Mon, 30 Nov 2026 23:18:29 -0800
+X-Gm-Features: Aa3M54quk909df4s5l1M6ygyS1qIvVXhswWnnmR6AanYVTDDggApCCxHnZ9ZRIM
+Message-ID: <CA+SPOMVcAr9bTHHZP0GE2=NpTx_7eaF-Eeno11RjYn_aM7uXGw@mail.gmail.com>
+Subject: Re: [Admin] [BOND-2026-3507] Inquiry - Continuous Customs Bond
+To: amanuelafeworktiku@enproinc.live
+Cc: admin@barinco.com
+Content-Type: multipart/alternative; boundary="000000000000818fe306618d5796"
+X-Last-TLS-Session-Version: TLSv1.3
+X-Rspamd-Queue-Id: D693B10A5DF
+X-Spamd-Result: default: False [-7.37 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	ARC_ALLOW(-1.00)[google.com:s=arc-20260327:i=1];
+	IP_REPUTATION_HAM(-0.27)[asn: 15169(-0.26), country: US(-0.01), ip: 209.85.221.44(0.00)];
+	R_DKIM_ALLOW(-0.20)[barinco.com:s=google];
+	R_SPF_ALLOW(-0.20)[+ip4:209.85.128.0/17:c];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	MX_GOOD(-0.10)[smtp.google.com];
+	ASN(0.00)[asn:15169, ipnet:209.85.128.0/17, country:US];
+	RCVD_COUNT_ONE(0.00)[1];
+	ARC_SIGNED(0.00)[enproinc.live:s=dkim:i=2];
+	RWL_MAILSPIKE_POSSIBLE(0.00)[209.85.221.44:from];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	FROM_HAS_DN(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[enproinc.live];
+	RCVD_IN_DNSWL_NONE(0.00)[209.85.221.44:from];
+	TO_DN_NONE(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	DMARC_NA(0.00)[barinco.com];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[amanuelafeworktiku@enproinc.live];
+	RCPT_COUNT_TWO(0.00)[2];
+	DKIM_TRACE(0.00)[barinco.com:+]
+
+--000000000000818fe306618d5796
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello, are you also inquiring about brokerage services? We only provide
+bonding to our clients. If you are looking for customs clearance services
+as well we just have a few starting questions:
+
+   -
+
+   Do you require a continuous bond?
+   -
+
+   Is this for a single entry or do you have multiple entries planned?
+   -
+
+   What is your anticipated volume for 2026-2027?
+   -
+
+   Do you require FDA, USDA, EPA or other specialized clearances?
+
+Please let me know if you have any questions or if you would like to set up
+some time to discuss.
+
+I hope you have a great day.
+
+Best, Kevin Howden Director of Operations Barinco International Corp
+kevinhowden@barinco.com (323) 776-7212 (424) 243-6944
+
+On Mon, Nov 30, 2026 at 9:27=E2=80=AFPM <amanuelafeworktiku@enproinc.live> =
+wrote:
+
+> Hello team,
+>
+> We're reaching out on behalf of Enpro LLC =E2=80=94 we're in the market f=
+or a
+> customs bond and would appreciate a quote from you. Details below per our
+> client application:
+>
+> 01 / BOND REQUEST
+> - Service requested: New bond
+> - Bond coverage: Continuous Customs Bond
+> - Activity code: 1 - Importer
+> - Requested bond limit: USD 50,000
+>
+> 02 / LEGAL ENTITY & IMPORTER ID
+> - Exact legal entity: Enpro LLC
+> - Entity type: LLC
+> - State of formation: CA
+> - EIN: 43-2207391
+> - Principal address: 833 S SPRING ST STE 200, LOS ANGELES, CA, 90014
+>
+> 03 / CONTACTS & AUTHORIZED SIGNER
+> - Authorized signer: AMANUEL AFEWORK TIKU (Organizer)
+> - Contact email: amanuelafeworktiku@enproinc.live
+> - Phone: 2097764668 <(209)%20776-4668>
+>
+> Please reply with:
+> 1. Your price for this bond and the estimated processing time
+> 2. Your application requirements / intake checklist (entity & importer ID=
+,
+> contacts & owners, merchandise & trade profile, customs operations, bond
+> history & compliance, and AD/CVD schedule if applicable)
+> 3. Documents you need from us - we have Articles of Formation, IRS EIN
+> letter (CP575), W-9 and principal ID available
+>
+> Please let us know if you need anything else from our side.
+>
+> Thanks,
+> AMANUEL AFEWORK TIKU
+> Enpro LLC
+>
+
+--000000000000818fe306618d5796
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div><p style=3D"margin:0.75rem 0px 0px;padding:0px;font-s=
+tyle:normal;font-variant:normal;font-size-adjust:none;font-kerning:auto;fon=
+t-feature-settings:normal;font-stretch:normal;font-size:16px;line-height:1.=
+714;font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-system,&quo=
+t;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,sa=
+ns-serif;color:rgb(41,42,46);white-space:pre-wrap">Hello, are you also inqu=
+iring about brokerage services? We only provide bonding to our clients. If =
+you are looking for customs clearance services as well we just have a few s=
+tarting questions:</p><ul class=3D"gmail-ak-ul" style=3D"margin:10px 0px 0p=
+x;padding:0px 0px 0px 24px;box-sizing:border-box;display:flow-root;color:rg=
+b(41,42,46);font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-sys=
+tem,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&=
+quot;,sans-serif;font-size:16px;white-space:pre-wrap"><li><p style=3D"margi=
+n:0px;padding:0px;font-style:normal;font-variant:normal;font-size-adjust:no=
+ne;font-kerning:auto;font-feature-settings:normal;font-stretch:normal;font-=
+size:16px;line-height:1.714;font-family:&quot;Atlassian Sans&quot;,ui-sans-=
+serif,-apple-system,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot=
+;Helvetica Neue&quot;,sans-serif">Do you require a continuous bond?</p></li=
+><li style=3D"margin-top:4px"><p style=3D"margin:0px;padding:0px;font-style=
+:normal;font-variant:normal;font-size-adjust:none;font-kerning:auto;font-fe=
+ature-settings:normal;font-stretch:normal;font-size:16px;line-height:1.714;=
+font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-system,&quot;sy=
+stem-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,sans-s=
+erif">Is this for a single entry or do you have multiple entries planned?</=
+p></li><li style=3D"margin-top:4px"><p style=3D"margin:0px;padding:0px;font=
+-style:normal;font-variant:normal;font-size-adjust:none;font-kerning:auto;f=
+ont-feature-settings:normal;font-stretch:normal;font-size:16px;line-height:=
+1.714;font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-system,&q=
+uot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,=
+sans-serif">What is your anticipated volume for 2026-2027?</p></li><li styl=
+e=3D"margin-top:4px"><p style=3D"margin:0px;padding:0px;font-style:normal;f=
+ont-variant:normal;font-size-adjust:none;font-kerning:auto;font-feature-set=
+tings:normal;font-stretch:normal;font-size:16px;line-height:1.714;font-fami=
+ly:&quot;Atlassian Sans&quot;,ui-sans-serif,-apple-system,&quot;system-ui&q=
+uot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,sans-serif">Do =
+you require FDA, USDA, EPA or other specialized clearances?</p></li></ul><p=
+ style=3D"margin:0.75rem 0px 0px;padding:0px;font-style:normal;font-variant=
+:normal;font-size-adjust:none;font-kerning:auto;font-feature-settings:norma=
+l;font-stretch:normal;font-size:16px;line-height:1.714;font-family:&quot;At=
+lassian Sans&quot;,ui-sans-serif,-apple-system,&quot;system-ui&quot;,&quot;=
+Segoe UI&quot;,Ubuntu,&quot;Helvetica Neue&quot;,sans-serif;color:rgb(41,42=
+,46);white-space:pre-wrap">Please let me know if you have any questions or =
+if you would like to set up some time to discuss.</p><p style=3D"margin:0.7=
+5rem 0px 0px;padding:0px;font-style:normal;font-variant:normal;font-size-ad=
+just:none;font-kerning:auto;font-feature-settings:normal;font-stretch:norma=
+l;font-size:16px;line-height:1.714;font-family:&quot;Atlassian Sans&quot;,u=
+i-sans-serif,-apple-system,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubunt=
+u,&quot;Helvetica Neue&quot;,sans-serif;color:rgb(41,42,46);white-space:pre=
+-wrap">I hope you have a great day.</p><p style=3D"margin:0.75rem 0px 0px;p=
+adding:0px;font-style:normal;font-variant:normal;font-size-adjust:none;font=
+-kerning:auto;font-feature-settings:normal;font-stretch:normal;font-size:16=
+px;line-height:1.714;font-family:&quot;Atlassian Sans&quot;,ui-sans-serif,-=
+apple-system,&quot;system-ui&quot;,&quot;Segoe UI&quot;,Ubuntu,&quot;Helvet=
+ica Neue&quot;,sans-serif;color:rgb(41,42,46);white-space:pre-wrap">Best,
+Kevin Howden
+Director of Operations
+Barinco International Corp
+<a href=3D"mailto:kevinhowden@barinco.com">kevinhowden@barinco.com</a>
+(323) 776-7212
+(424) 243-6944</p></div></div><br><div class=3D"gmail_quote gmail_quote_con=
+tainer"><div dir=3D"ltr" class=3D"gmail_attr">On Mon, Nov 30, 2026 at 9:27=
+=E2=80=AFPM &lt;amanuelafeworktiku@enproinc.live&gt; wrote:<br></div><block=
+quote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1=
+px solid rgb(204,204,204);padding-left:1ex">Hello team,<br>
+<br>
+We&#39;re reaching out on behalf of Enpro LLC =E2=80=94 we&#39;re in the ma=
+rket for a customs bond and would appreciate a quote from you. Details belo=
+w per our client application:<br>
+<br>
+01 / BOND REQUEST<br>
+- Service requested: New bond<br>
+- Bond coverage: Continuous Customs Bond<br>
+- Activity code: 1 - Importer<br>
+- Requested bond limit: USD 50,000<br>
+<br>
+02 / LEGAL ENTITY &amp; IMPORTER ID<br>
+- Exact legal entity: Enpro LLC<br>
+- Entity type: LLC<br>
+- State of formation: CA<br>
+- EIN: 43-2207391<br>
+- Principal address: 833 S SPRING ST STE 200, LOS ANGELES, CA, 90014<br>
+<br>
+03 / CONTACTS &amp; AUTHORIZED SIGNER<br>
+- Authorized signer: AMANUEL AFEWORK TIKU (Organizer)<br>
+- Contact email: amanuelafeworktiku@enproinc.live<br>
+- Phone: <a href=3D"tel:(209)%20776-4668" value=3D"+12097764668" target=3D"=
+_blank">2097764668</a><br>
+<br>
+Please reply with:<br>
+1. Your price for this bond and the estimated processing time<br>
+2. Your application requirements / intake checklist (entity &amp; importer =
+ID, contacts &amp; owners, merchandise &amp; trade profile, customs operati=
+ons, bond history &amp; compliance, and AD/CVD schedule if applicable)<br>
+3. Documents you need from us - we have Articles of Formation, IRS EIN lett=
+er (CP575), W-9 and principal ID available<br>
+<br>
+Please let us know if you need anything else from our side.<br>
+<br>
+Thanks,<br>
+AMANUEL AFEWORK TIKU<br>
+Enpro LLC<br>
+</blockquote></div>
+
+--000000000000818fe306618d5796--

@@ -1,0 +1,175 @@
+Return-Path: <>
+Delivered-To: dinishafaulkner@donibrico.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id mBC/C6FhDGtOlz0AQ1DlOA
+	(envelope-from <>)
+	for <dinishafaulkner@donibrico.online>; Sun, 29 Nov 2026 12:32:17 -0500
+X-Original-To: dinishafaulkner@donibrico.online
+Received: from e226-245.smtp-out.us-east-2.amazonses.com (e226-245.smtp-out.us-east-2.amazonses.com [23.251.226.245])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 171FD117D55
+	for <dinishafaulkner@donibrico.online>; Sun, 29 Nov 2026 12:32:16 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=Wzh3NEre;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-245.smtp-out.us-east-2.amazonses.com designates 23.251.226.245 as permitted sender) smtp.helo=e226-245.smtp-out.us-east-2.amazonses.com
+ARC-Seal: i=1; a=rsa-sha256; d=donibrico.online; s=dkim; cv=none; t=1795973536;
+	b=FL9kCMin1xQXF+mjt5qIox0WGYPp9mHb+0tclzUmMEGIHL3/HXqy6SenO+c023f/NIuSb+
+	vogvCABgbZ0mTCd0Ve6quQwfXsiNpYBfEOLJjtpHnNvkE4/+pX4PYT/AUXO/C4eSEMZs2X
+	6K8GuePBuJz/I6pQgpGRQHT9/Q4FMNGzU3PzeAmEta/MpKrSg1ClUWxrpUXZN/4sC4OLhi
+	BCizqDvUTf+vb3gq+vqkFP6WVK3TM2+yTrlzssjX2r6d2XWVRrYwfisnkxmXJmMgxCUPCV
+	Joz2JXcjMu+EASZOUqwVT9y6s+VX+ZmyTir07GJh+EJlpvvz7Tkd9ksSLpfCdg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=donibrico.online;
+	s=dkim; t=1795973536;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 dkim-signature; bh=7xigNf4q9jOjy8orJUHW01aWKywyMTJEMt6IW7SzZ3s=;
+	b=jSCstlEQjRWflZ4qY6dy2ZG7tBxnpdpB2aZekP0sJNROExHZV48nUopQW0ArjSn6hh0an/
+	0VNat+VlWOuTagf3ZsysqTFkwf1PbI6e+WapR+BKtKZrLiNf+tppxkXI17zSuJOzHIZM5R
+	Z2NL6ouLDSqQMYptx4Mvmf8lgFdzEBAtb6CqanLnywVy0JDIlr3FbYS73MA+q6XVlazEXo
+	CBMMfhS9AIfSBgnBU9RYH36kFH3mGtchPtM70ErR0pALsct2V8rAcq+tBaJ6YXhxJUbTAd
+	pEyQrgl3Bfun7Sav+FSqOUhk72KVgZSBsweqd0HXm6EMX3GW+TwOOq3adM6CkA==
+ARC-Authentication-Results: i=1;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=Wzh3NEre;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-245.smtp-out.us-east-2.amazonses.com designates 23.251.226.245 as permitted sender) smtp.helo=e226-245.smtp-out.us-east-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795973535;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=Cdqek/8w6wPmRhTuYcFKdZiVv9RGDED1hmLMFVsO/QI=;
+	b=Wzh3NErehDe0yBbuYbvbznIh3Z3XTGs8FM8cst3b8nqpmvDdVL7U0GeGng2vNpu/
+	U7RskSM8eXAxxeoQJVThiOQ6Swq2UBMMW4RIfoWW1daVqo/s/Ig+1rQ6ljV0HcFk0FN
+	NV5zbTWX/MhfqAI5vlMtosXnCnOzgk6xmanJ4QPQ=
+Date: Sun, 29 Nov 2026 17:32:15 +0000
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: dinishafaulkner@donibrico.online
+Message-ID: <010f01a2285d56e1-517067b1-d466-4f63-9a68-11bf4ea531e5-000000@us-east-2.amazonses.com>
+Subject: Delivery Status Notification (Failure)
+MIME-Version: 1.0
+Content-Type: multipart/report; 
+	boundary="----=_Part_2022780_224769394.1795973535486"; 
+	report-type=delivery-status
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.245
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-1.88 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[donibrico.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-1.18)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.245(-0.85)];
+	ONCE_RECEIVED(0.10)[];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	MIME_GOOD(-0.10)[text/plain];
+	BOUNCE(-0.10)[DSN];
+	R_DKIM_ALLOW(0.00)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	ARC_NA(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[donibrico.online];
+	ARC_SIGNED(0.00)[donibrico.online:s=dkim:i=1];
+	MIME_TRACE(0.00)[0:~,1:+,2:~,3:~,4:+];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	DKIM_TRACE(0.00)[amazonses.com:+];
+	RCVD_COUNT_ZERO(0.00)[0];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_NONE(0.00)[];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	R_SPF_ALLOW(0.00)[+ip4:23.251.226.245];
+	FROM_NO_DN(0.00)[];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	MISSING_XM_UA(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.245:from]
+X-Rspamd-Queue-Id: 171FD117D55
+
+------=_Part_2022780_224769394.1795973535486
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Description: Notification
+
+An error occurred while trying to deliver the mail to the following recipients:
+info@mastercargoinc.com
+------=_Part_2022780_224769394.1795973535486
+Content-Type: message/delivery-status
+Content-Transfer-Encoding: 7bit
+Content-Description: Delivery Status Notification
+
+Reporting-MTA: dns; amazonses.com
+
+Action: failed
+Remote-MTA: dns; amazonses.com
+Final-Recipient: rfc822; info@mastercargoinc.com
+Diagnostic-Code: Amazon SES did not send the message to this address because it is on the suppression list for your account. For more information about removing addresses from the suppression list, see the Amazon SES Developer Guide at https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html
+Status: 5.1.1
+
+
+------=_Part_2022780_224769394.1795973535486
+Content-Type: message/rfc822
+Content-Description: Undelivered Message
+
+Received: from mail.pony-it.com (mail.pony-it.com [15.204.205.80])
+        by email-smtp.amazonaws.com
+        with SMTP (SimpleEmailService-d-AQGQWRRSL) id mXc6qTarozGejepEjZBS
+        for info@mastercargoinc.com;
+        Sun, 29 Nov 2026 17:32:15 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2D3D1117D55
+	for <info@mastercargoinc.com>; Sun, 29 Nov 2026 12:32:12 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=donibrico.online;
+	s=dkim; t=1795973534; h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=6n4ms2nwMofx+7Wc4NlTAIYB+biVUt1UopuvUwUmCQE=;
+	b=QAkGFxBS11ThGAOAZkfEl3P3E1BsbhPkO3cRxfRJdxCQRCjeoFqQmetgiEEsS/Tpdh0uH/
+	qzP2BMexT0etgqpcvvWLHdsF8dORouCn59/kp9pmQaEipHlA94elg0Zd6E0hYv+mehkuK1
+	o6LSEi4Ars9QHJQWioW9Y4NW8ZOwvRgbYUX6Rp8NlwuSdeWsNxNPzLdtLSLwJ/y7hnncIN
+	VFHjkJCXHO0gTs2WVphVbUAbGaIKfA4haKxr857I+xpCyd1kEn6dd4tyUYH0fU0Vpg3YuE
+	ozZjdefBys9r2j81EpTLobplkuDuOPy049YpxJxUI3jMqh1v5hJZuQKTf/AQ6A==
+From: dinishafaulkner@donibrico.online
+To: info@mastercargoinc.com
+Subject: [BOND-2026-3333] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a2285d55ee-fd6865ea-46ef-4f8b-b792-b009a7df3b40-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+
+Hello team,
+
+I'm writing to ask whether your agency could quote a customs bond for Don Ibr=
+ico LLC. Details below per our client application:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: Don Ibrico LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2417659
+- Principal address: 411 DONDEE ST STE B, PACIFICA, CA, 94044
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: DINISHA NICHELLE FAULKNER (Organizer)
+- Contact email: dinishafaulkner@donibrico.online
+- Phone: 15594693210
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Please let us know if you need anything else from our side.
+
+Many thanks,
+DINISHA NICHELLE FAULKNER
+Don Ibrico LLC
+
+------=_Part_2022780_224769394.1795973535486--

@@ -1,0 +1,228 @@
+Return-Path: <>
+Delivered-To: amberfinster@syndaxpharmaceuticalsglobal.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id wHyMDnQMC2vuQDkAQ1DlOA
+	(envelope-from <>)
+	for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sat, 28 Nov 2026 12:16:36 -0500
+X-Original-To: amberfinster@syndaxpharmaceuticalsglobal.online
+Received: from dispatchb-us1.ppe-hosted.com (dispatchb-us1.ppe-hosted.com [67.231.154.188])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 6B208116A1A
+	for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sat, 28 Nov 2026 12:16:35 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=truittinsurance.com header.s=selector-1787081601 header.b="BC/E675m";
+	dkim=pass header.d=truittinsurance.com header.s=selector1 header.b=L6SU1WDO;
+	dmarc=pass (policy=none) header.from=truittinsurance.com;
+	spf=pass (mail.pony-it.com: domain of dispatchb-us1.ppe-hosted.com designates 67.231.154.188 as permitted sender) smtp.helo=dispatchb-us1.ppe-hosted.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=syndaxpharmaceuticalsglobal.online;
+	s=dkim; cv=pass; t=1795886195;
+	b=EaqkRse7Jj+Mzfkn4Yy6qcad1vY5Tt41Yiv3iOVSYsU9uRgmV5yQbLr9L/DcBMbRzpEGZN
+	sRKgJcekazoQg+nQ9wHHLpO8LqxoCxdy4QsHXbZPlireP7HFHechq8DhGSEtNTkXlzz6UN
+	41anhJnX9Q3rv//arw2p47IoG6zRAphCHMOBZqU9/hWjpxXihn+pQgf2q2kfg7MRTItHEF
+	pTokey+nASmb21qCMZfPesG+FlFPwrrgG3qPEvCtaGbo3O46hLhuVWcz4buf5CSH1LAajf
+	3hpd4fIf3MDcjEPoJEZIuzt7kaPJniG3eK/C5v6ArWIqTO+tOSkhkCVkEcD3Mw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=syndaxpharmaceuticalsglobal.online; s=dkim; t=1795886195;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=2btbKFMuwLi46tebBXf5bUoTCtDcCnI88vq97gwzCW8=;
+	b=M3PP4uLD5cY6RC76TdWDZOukPyOaR2Oq3IqHktxx9fC+PNTkjPs7OOCMd/RJ5ChoKmOfbo
+	744/ozwt8PATYxobC27gScu8NxdcKWPI5nkGZOd3enat0VKy1LnpkKnnRHJ83/yI0C9KFB
+	5Q0rIdcPgcLlQnceVhA2hvOYo5fW6vwC1VLZcWSU2oq7EA0qIwg+6V+W4wxHv0LpyblkHr
+	Q6mBQ6pB+A5ZG7ikQwdmdBQ4L6i8R1LtSbhObCpU8mUbpLLPJQOQkjj8b3pTd5c4OwqOBS
+	Udhr8eGYeQlh2p3L28nflugebFctJcGh8RWFhWNy+8NbsLkgQNIEtsKyDf7GEg==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=truittinsurance.com header.s=selector-1787081601 header.b="BC/E675m";
+	dkim=pass header.d=truittinsurance.com header.s=selector1 header.b=L6SU1WDO;
+	dmarc=pass (policy=none) header.from=truittinsurance.com;
+	spf=pass (mail.pony-it.com: domain of dispatchb-us1.ppe-hosted.com designates 67.231.154.188 as permitted sender) smtp.helo=dispatchb-us1.ppe-hosted.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=truittinsurance.com;
+ h=content-type:content-type:date:date:from:from:in-reply-to:in-reply-to:message-id:message-id:mime-version:mime-version:references:references:subject:subject:to:to;
+ s=selector-1787081601; bh=2btbKFMuwLi46tebBXf5bUoTCtDcCnI88vq97gwzCW8=;
+ b=BC/E675mtWVC7DIsdKtUidTJ2ez14t2onmOqiv3KbB02It8fPOcU51Dvh45oHNq9nvWMDKzIIBM4CtcT3wUWJtEnpgy1Z/RfR4a5MFLj0q7Dl+TvMUvnFnqLMJ1qmYTJNfbv7SoWilGYMPbuCy7T+DoRPlcPQ4zItnqDpwOyNpnH33SqdKua+zQBBn4OwVNJntGFqJKZsG08vIj0LRkbn1C0esniThoEa9170T1zWwXDHq+Ux4/gbgMO+CXL38cADx2JeVRzpeNQ9G2rekBc0XEvxYVlBYMcVf/hLjVEIo3L++8mdtpgN1sMAOM9EtZkfFaACew6Drsq+dypSdrRjQ==
+X-Virus-Scanned: Proofpoint Essentials engine
+X-PPE-OUT-FORWARDED: us4-us1
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazhn15010018.outbound.protection.outlook.com [52.102.139.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id 57BE5C00080
+	for <amberfinster@syndaxpharmaceuticalsglobal.online>; Sat, 28 Nov 2026 17:16:29 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=yWs1eZaNO5C5SHpp/kuWV1GCs6ZIYwBdJbFH/nLPbNT1bw4XvTEzNuFeqiyr5JT+VGQT6iC80gCYeppqfJmulhCB5FhfYQcnDggWFetLXXj8Di8Eq3nKuegOq0JhpGsj9LxCTKQJ6Dbq8PPJ2EURX5TcSpM3zrz9vKeazhZZ1u9yKDawD1KnKuYaXFbtWHWuha6ZjV5Si+ywgVA5BiSjb8yBMwDo1zpQA7BOzUD7DwJW1OpDv4PF8qZi2ZtO8vLs3+UJ32R0/7CPlh07kJBKQU92ZOaqW70cSWxSAIFPC4ZqBuc+Rh+dV+ZcjDAPe8ARpTB8Uu/Tz0I0ytawa4dyDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2btbKFMuwLi46tebBXf5bUoTCtDcCnI88vq97gwzCW8=;
+ b=ESTbvGRK+5nWyk7ORrcosVEBMFo9bGI+joPlESSP8OipU9qvF0QCyYCNprPtPiqA+lQT4a0pHaYsdzfx/bRLfMtBPfdxhSmSEadyqcSIp31LhQuHgTP6ZibpCj4Bcjc+2WYJWC7OFFtaIUAzAF/uKrbjHlBb9b8Fa2e2ij7DwPP73cEsf+LmcPLL6YiLxvZLhgGu+bJxmB47H3zzDFdJH06L7u42D1+Cvt0SIkOxtxguhpjCrDz0sqAKRoAmM8AexIrk5gC6u1NVuL+eAByQZewWx5TzQ2IYIVhxG1c8NlMSsuyh2TZkYdMHoP++O27i3Cx+zrxSUwlKQlPB+8FQZQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=pass
+ action=none header.from=truittinsurance.com; dkim=pass
+ header.d=truittinsurance.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=truittinsurance.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2btbKFMuwLi46tebBXf5bUoTCtDcCnI88vq97gwzCW8=;
+ b=L6SU1WDOciXv21JM/Y0F3NJ3aYhlvV/8+Cew7IQZEbYU5ngZ5RVgFLawZ4Lam5Pz8jNjVMqTTW5z0D0udCFbsyDaV+R3WKTu6k3vSpL/D8XxJiLG1nkzwP1lrfvH8Bk2UvsKHQjVaZBWGtxnCEqJ4hyN6vH9+dKrSmQJ/o6KKYk=
+Received: from DS2PR22MB486798.namprd22.prod.outlook.com (2603:10b6:8:3c3::8)
+ by CH9PR22MB996750.namprd22.prod.outlook.com (2603:10b6:610:344::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Sat, 28 Nov
+ 2026 17:16:27 +0000
+Received: from DS2PR22MB486798.namprd22.prod.outlook.com ([::1]) by
+ DS2PR22MB486798.namprd22.prod.outlook.com ([fe80::25ad:dd21:9a2f:5037%5])
+ with Microsoft SMTP Server id 15.21.0662.007; Sat, 28 Nov 2026 17:16:27 +0000
+From: Desiree Spies <desiree@truittinsurance.com>
+To: "amberfinster@syndaxpharmaceuticalsglobal.online"
+	<amberfinster@syndaxpharmaceuticalsglobal.online>
+Subject: Automatic reply: [BOND-2026-2451] Inquiry - Continuous Customs Bond
+Thread-Topic: [BOND-2026-2451] Inquiry - Continuous Customs Bond
+Thread-Index: AQHdf1wzZWWlLitig0eG4ESA7uQKKbdDua/T
+Date: Sat, 28 Nov 2026 17:16:27 +0000
+Message-ID:
+ <db194e686fb94da49c616ff2ed436751@DS2PR22MB486798.namprd22.prod.outlook.com>
+References:
+ <010f01a223285639-889e26c5-69d7-4efb-80e6-9188c7c568bc-000000@us-east-2.amazonses.com>
+In-Reply-To:
+ <010f01a223285639-889e26c5-69d7-4efb-80e6-9188c7c568bc-000000@us-east-2.amazonses.com>
+X-MS-Has-Attach:
+X-Auto-Response-Suppress: All
+X-MS-Exchange-Inbox-Rules-Loop: desiree@truittinsurance.com
+X-MS-TNEF-Correlator:
+x-ms-exchange-parent-message-id:
+ <010f01a223285639-889e26c5-69d7-4efb-80e6-9188c7c568bc-000000@us-east-2.amazonses.com>
+auto-submitted: auto-generated
+x-ms-exchange-generated-message-source: Mailbox Rules Agent
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DS2PR22MB486798:EE_|CH9PR22MB996750:EE_
+x-ms-office365-filtering-correlation-id: 364222b1-3f47-4d57-37a8-08df4d735680
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|50650200027|1800799024|366016|376014|10070799003|22082099003|18002099003|5133699003|12063799003|8096899003|3613699012|56012099006|260925021311599003|10067099003|260925022911599003|80100003;
+x-microsoft-antispam-message-info:
+ bOHWEJBby80xkgUcd7zPgCHKlYdovqZ91j00krKfn+Srupi/OYV4qDv1T/owF1zJR0/F/RbdNoJX8MJ0xnKrhuC68HZ3HyZuZh/gAMW/NUqkeOBZDRdrjokoad/TC688gqBukziDklUTUjipk47yyE+7Fj5ojW7Zb63i4BoQr/5asFZPC8AVHqKSz7tfC82lut6lJrMBTXyucog2dpmzwb3KsCVa+VrQKjh3YlJuU/4pNWDlxYJW/RgUPbst52siAY7gPhJKDrfc5lsXi/vewtzT8r6FWn9/tGutu33LQuigi5RtbeL+sxAIVy8kENtkSsxo3Hc5xCpcOf+DFrYEcoV8ZMMoAjIyvhGqy1KjL3k2nZ9msYj7GQ/tAjgs68xe82Koc21PUKccpeMUIIgcwD45Q6i+Vb1MIG1PpyPNqCki8dR8Quz2diWKYrV1GpbA8i4f6WW0Gz0+M9A8Jwax1b0yljx2Fx9Yn6bM9LDsEIwAgfe9ADKXMI7Q/7vUvhrf+kR/H/mX89f5CH9v3Fe8sHJXEBwDrR5bOdGdhBy6z2ucnYLFGCOIuZD/K3qrYNNiDmJDXww+NaJZbhdiHNe/67ByCnceHijFmnRavbv755nTgo7gs3luOiFgNHOYLf8sfbDOOBq4CfcMDCiP/Yi44ac2o2+SdMke6oRSKoFhFRqwaeN5VAnYjGbrR7sDawLbBheV554ZRNrD2aCrpWLVHzE7ZPI1UDXUKznl2v/B5A4=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS2PR22MB486798.namprd22.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(50650200027)(1800799024)(366016)(376014)(10070799003)(22082099003)(18002099003)(5133699003)(12063799003)(8096899003)(3613699012)(56012099006)(260925021311599003)(10067099003)(260925022911599003)(80100003);DIR:OUT;SFP:1501;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ j+LAh+BChQVwmO5RkSFS8m1IOATCGD5tEFcjIkuIjm6rwGpQeQbkCc33nzctCmHFYqZkPvVKz2D/FBN0M7bXfHM92ia+pF5Cu5fycoonFUkEeqxRfroAWHMdCQaOod9AkE2XKjV9HlDyNdmGGAIkE7NpC0ExcTedMYr4gEz0XgNEzfjFladYtrtq4gKn9pFP6tzfyS/fb5nktRyozaSAzfUGI4kizTQR/pR6yQqOGXhAiir1MWP98zaTvSqAn4uI8bmZkSsCuytVjTdgxnUX66gM0i1uDI6tLlgQgSSy2Ch67/uD7jljVQhqOz9b2dxQJDEN79KCF/MuliiPJLdp2lCh6yR7w251mtnw24m3FOpO24KalmNK6ZLNiaKj1mP82z8vOu3au5cXmSCmI9ltKeQdaVlinJ+L7pZqO3BFO7W5D4SEEoklzF0yaOoRlQRu
+Content-Type: multipart/alternative;
+	boundary="_000_db194e686fb94da49c616ff2ed436751DS2PR22MB486798namprd22_"
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked:
+	Cz7P40a4Dgn61H1DeKQ6TD3dWBc2eseNpN21FjQnh9mvVCxiNHJbeiQeG/5xpxOEl7PAM+5d8tJzisObKv6y4LVsizkgzb7ZGP6VpBvG86crHmVSYyIUTsWGXnHiPZ5WaFk+zNn15SadlxqBz1qPyxH0zBzYRBrHcwg0zCJiJOhovmhZ78tpIc+2lMmm2LGdnGqdmTlMg/PhOoZzeFqeK+adOOK/zb8+x3hzzZwXg6IzKW/9+1X0kZH7NVQCDCnVWWq8N3la7ui2e73MCTV/Ml9ulhbQwhaqE3mFjl/pYQRmrtsZODGj3XRAGQ8DvBGw2qR/Uy/bQmZzIaUB+Az/yA==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	p4iX+zOyLF2ISt3SEubIif2SWHiZ5pXuN9moqLymzOsG37jqN1zAPKC8JIxk5EfzDE24NjAuo+s53k9EVosG/1pIs9g+Dxk4xFVUaGspBogn2PjdIf6PipFKFqvye3LQiT2Bv1FdMZ6H+43tLDn6FPBbZ1VHFwJS3YavDJsgi8KdfW9tJolosjxbQ6xbP1wEWOJxk7UPujtQyZARDUz3bVPebILephjvwA68OSVMX+deVkt8+UoiceIHDVN4JWu55HU3PyAOEJq63ZkVZDiM6PWRn2K58PDhgnoOvQipnLxFhcl5C+ownktFib/OtU5tiActUhFqwEsfdFvYGp+cmeuDoap0ByDFgfGhnTkbgky5rA0cdnCqptiQGyv9THYmAiIX/XnU7pajQrCknVOxsyQPq/sC9eRdT9U9tYZSwgwtG4gHwrKJDlLlXTdCnVrADrIAY4v++JNg1EYUun7cr7PDniDwY5cACo+u31ttyiNhK8ATVxZLqNc6O2QVR/VeEC1vNtKuAk/vZ4Mptgk3q2Jd7ct9W0fg2a3c6BSfDETkfXJn4eTTN4vYPZAI4DFrrWLPVEg7cLzKmst+6XYFeQgMBkJ4aZoSrCUTCezBzV71yztKCM+0bQlbWkchaWKpTdsGArH+vmNGpEhZn6R26GdH+qkTRlMEa8O5ZH6ElJW9IonB0ByVgfHqzh8wc4kg
+X-OriginatorOrg: truittinsurance.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DS2PR22MB486798.namprd22.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 364222b1-3f47-4d57-37a8-08df4d735680
+X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Nov 2026 17:16:27.7626
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 8d6ba60f-4b9a-41dc-9fb3-325fe2159e86
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH9PR22MB996750
+X-MDID: 1795886191-BccFKtlKXZkM
+X-PPE-STACK: {"stack":"us1"}
+X-MDID-O: us1;at1;1795886191;BccFKtlKXZkM;<>;98991f9bff0f3a2d8b6f826451bb671d
+X-PPE-TRUSTED: V=1;DIR=OUT;
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-8.22 / 15.00];
+	BAYES_HAM(-5.37)[99.70%];
+	ARC_ALLOW(-1.00)[microsoft.com:s=arcselector10001:i=1];
+	DMARC_POLICY_ALLOW(-0.50)[truittinsurance.com,none];
+	RWL_MAILSPIKE_EXCELLENT(-0.40)[67.231.154.188:from];
+	IP_REPUTATION_HAM(-0.25)[asn: 22843(-0.24), country: US(-0.01), ip: 67.231.154.188(0.00)];
+	R_SPF_ALLOW(-0.20)[+a:dispatch-us.ppe-hosted.com];
+	R_DKIM_ALLOW(-0.20)[truittinsurance.com:s=selector-1787081601,truittinsurance.com:s=selector1];
+	MIME_FROM_MX_GOOD(-0.10)[truittinsurance-com.mail.protection.outlook.com];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	RCVD_IN_DNSWL_LOW(-0.10)[67.231.154.188:from];
+	ASN(0.00)[asn:22843, ipnet:67.231.154.0/24, country:US];
+	FROM_HAS_DN(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	MIME_TRACE(0.00)[0:+,1:+,2:~];
+	ARC_SIGNED(0.00)[syndaxpharmaceuticalsglobal.online:s=dkim:i=2];
+	URIBL_BLOCKED(0.00)[DS2PR22MB486798.namprd22.prod.outlook.com:mid,truittinsurance.com:dkim,truittinsurance.com:email,truittinsurance.com:from_mime];
+	RCPT_MAILCOW_DOMAIN(0.00)[syndaxpharmaceuticalsglobal.online];
+	PREVIOUSLY_DELIVERED(0.00)[amberfinster@syndaxpharmaceuticalsglobal.online];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_EQ_ADDR_ALL(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[52.102.139.18:received];
+	RCVD_COUNT_THREE(0.00)[3];
+	DKIM_TRACE(0.00)[truittinsurance.com:+]
+X-Rspamd-Queue-Id: 6B208116A1A
+
+--_000_db194e686fb94da49c616ff2ed436751DS2PR22MB486798namprd22_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+"We have restructured our office a bit here at Truitt. Please send all futu=
+re requests to service@truittinsurance.com or to chrisw@truittinsurance.com=
+.
+
+
+Thank you so very much! And thank you for your business!"
+
+
+Chris Walker
+
+
+
+
+Chris Walker
+
+Chief Operations Officer
+
+Truitt World Headquarters
+
+1 (205) 254 3005 ext. 1126 (o)
+
+1 (205) 520 3651 (c)
+
+--_000_db194e686fb94da49c616ff2ed436751DS2PR22MB486798namprd22_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+</head>
+<body>
+&quot;We have restructured our office a bit here at Truitt. Please send all=
+ future requests to service@truittinsurance.com or to chrisw@truittinsuranc=
+e.com.<br>
+<br>
+<br>
+Thank you so very much! And thank you for your business!&quot;<br>
+<br>
+<br>
+Chris Walker<br>
+<br>
+<br>
+<br>
+<br>
+Chris Walker<br>
+<br>
+Chief Operations Officer<br>
+<br>
+Truitt World Headquarters<br>
+<br>
+1 (205) 254 3005 ext. 1126 (o)<br>
+<br>
+1 (205) 520 3651 (c)
+</body>
+</html>
+
+--_000_db194e686fb94da49c616ff2ed436751DS2PR22MB486798namprd22_--

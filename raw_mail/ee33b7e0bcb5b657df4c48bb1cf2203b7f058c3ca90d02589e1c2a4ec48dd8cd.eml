@@ -1,0 +1,1082 @@
+Return-Path: <>
+Delivered-To: alexandradouglas@progynygroup.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id KPqnNQNaDGtOlz0AQ1DlOA
+	(envelope-from <>)
+	for <alexandradouglas@progynygroup.online>; Sun, 29 Nov 2026 11:59:47 -0500
+X-Original-To: alexandradouglas@progynygroup.online
+Received: from e226-243.smtp-out.us-east-2.amazonses.com (e226-243.smtp-out.us-east-2.amazonses.com [23.251.226.243])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 136EA117D28
+	for <alexandradouglas@progynygroup.online>; Sun, 29 Nov 2026 11:59:47 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=O8mKRQ4X;
+	dkim=fail ("headers rsa verify failed") header.d=yourcardealerbond.com header.s=selector2 header.b="TJT6qqk/";
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-243.smtp-out.us-east-2.amazonses.com designates 23.251.226.243 as permitted sender) smtp.helo=e226-243.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:microsoft.com:reject}")
+ARC-Seal: i=2; a=rsa-sha256; d=progynygroup.online; s=dkim; cv=fail;
+	t=1795971587;
+	b=LB2tHqiGBRc7etumhQ6evgZb6PY9o7cPwfzlbtHdAar3M08O/TfAZ6PURn0v/uIjumqame
+	wfyYaeoXFc6gKJuysVYt7ESUBjEMb9ZZibEpX4EC0f/iysME2rax/LKLP7NpW5aTjm2aWU
+	STJGI19op8KdhZeaTUF5X24pEdtG1VtWl70wYk3pZ1D5j2uWxP9ZSrWacW5CEwHSwqQJWn
+	6fUgOezHKvV5ZIMbefFVMj30B2OJHmKG5bSkTwuHrP9tzMptl2zfX/bfQ6ErLdbfyhtWgb
+	lAdLtv/as1O7oYULKeLB5gsyoP2TgAoRo+YoBF3bn8VV/HXSBBy+Ac4a+mlSkg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=progynygroup.online; s=dkim; t=1795971587;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=PA4GFkYQaPVVXMmIuXR8BIMvZ9J6cqxZIImhuji0d1c=;
+	b=GBkVu7GTDXkLjjNyyd+PV5RWuHXjaUHQLZ/zUCXSyilN3RDRXB3WbHmHwAtgtC3y57nwM6
+	CCa/TOAbXvNvEX+XoCx8JxQfwGo+iRHXaswZfMqjvypNAySAfeYjZJIkF8xf8ixvwEnrE6
+	dEaP3mTzv9b8KJwcpVAFP10Qz0+QxmuSoJxgqi4geOTK2VQJOUv2gQQdwyiv+80I5S0/TA
+	JYcZzohjynAdCC6QimEyxCdmu51brJvuV6w4lSxNXaAKHR14I58+vgG/11Y5I3m8DDJv2A
+	ZTigzQKSRBq1Ajvvv1ZfYVVSmt0a6twRXc8XaS56tHrr2RpfN4M1UoDFr7GSgw==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=O8mKRQ4X;
+	dkim=fail ("headers rsa verify failed") header.d=yourcardealerbond.com header.s=selector2 header.b="TJT6qqk/";
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-243.smtp-out.us-east-2.amazonses.com designates 23.251.226.243 as permitted sender) smtp.helo=e226-243.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:microsoft.com:reject}")
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795971586;
+	h=MIME-Version:From:To:Date:Content-Type:Message-ID:In-Reply-To:References:Subject:Feedback-ID;
+	bh=dqNW/2ITse8C8WPK2sGvRYW7PVQoqjWluARhAlRNnKQ=;
+	b=O8mKRQ4X5zKoKz1h0OjngoFXqUm2Pl7CPDPLSMAA/iomUO9fCc4H3i7IGak5GXlo
+	AWqCemmdzg6/HZQ13Vk8iaji3RoLBcIe0pIWKCI8tJHIavhZ42we3nbuBqwToaF2NiX
+	9V3xQSwEluLsZ4/eHwnN2EKG2xM3tk8gwPvhOV7U=
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=PNcBXW9L22T3zx7+SHIMxAa2EEn1/qD+EkW3TTmKgcooPec9miC5Qmn6k8+qo6PMmfXfaKnDltbtJEvjXXp6bNUYVyb54atex98RUa59m6dtfgJC/JGwVzqa5TafrA12NyCo6Agb1+IWCpFThmTvOEaxt5jKxAdrgFT4wteCrjGKEJnrUmvDty1OKsZ/eHhth+KGYoEgAAOsUtbSJY8WWsaEO+wQ4bSQh+BqUl9xYkxBRxRwu8dJovF/XW2Y9TSdhY0BBC7UUdfaiX49wIWPR8BQi0czhkXSzu1pAihuQ2+xPseN/J24hT7rLtYxn/T5QV2BkoqxH+aTxyoKEpM7Ww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=PA4GFkYQaPVVXMmIuXR8BIMvZ9J6cqxZIImhuji0d1c=;
+ b=w9MQXAqaxdEMDdVp3Vbq7DKRqqimHRQlnnUQMwoqhLMb6Z1m5mRR7yTVERBieo0EX3ZfpKBvhYYMW0O+wYk9qATXQ9bu6XxZk4kVfR7FDDNLDQFDiYx5YciCKsuydcscxsrfOP8qdXcwHGDxeupCUPjUgLAqBQwaMS/ypegfNh+pVoanTz1xYqN0XM+S45fRfitKdMikxJXzUtYDBEo85pOgtMXaH+RMJ1KgYsDoHy1F1uS71rLA3nQcp59utFfhOF5q2gffANt3HgLUasWXKOdyfZtRO3xWpC1y4AbBoIJ2XBMnqWkPjd/Nf8WF+G5dEMtqoMBxMXfPi+IaUlIPdg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=pass
+ action=none header.from=yourcardealerbond.com; dkim=pass
+ header.d=yourcardealerbond.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yourcardealerbond.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=PA4GFkYQaPVVXMmIuXR8BIMvZ9J6cqxZIImhuji0d1c=;
+ b=TJT6qqk/P+IdT/4vyES0RqC+TFaBoS0diqkFHLYfafjhQjmWIorD69l56Sp/z+Z5tXKJBJMssw7067yiXNBSdDV1/Zng8bIufuaMouCpnnyGJlPvC2bkvzRY///dkWmx8xxK2AIRQDjIQqn0uhWBojxKd+UAnP8nHcPFPiQqsGgqVJdPw9j7GesIFXLUL5Y56Bb3MWQrY0ceC3TAKSZS3WG9xa9OJPPsMXOKZAeijYEePVZ1hgR07wrz8Owc0JfIBTVl+xyovxe7ItSF6H4yk1sNf8Eg1p4vFLpvzGgKaEIV90XfkRuuK9mx4TVOAPxxFUq+IhwoyCqywg4QRQLGeQ==
+MIME-Version: 1.0
+From: MAILER-DAEMON@us-east-2.amazonses.com
+To: alexandradouglas@progynygroup.online
+Date: Sun, 29 Nov 2026 16:59:46 +0000
+Content-Type: multipart/report; report-type=delivery-status;
+	boundary="7ee0d990-2ab9-488f-a721-c4f446259ac4"
+X-MS-Exchange-Message-Is-Ndr:
+Content-Language: en-US
+Message-ID: <010f01a2283f9981-d8df4340-6e68-4aab-b01c-95752aa753c5-000000@us-east-2.amazonses.com>
+In-Reply-To:
+ <010f01a2283f8036-98029ba7-6c5f-42a4-beac-73b7455fd006-000000@us-east-2.amazonses.com>
+References:
+ <010f01a2283f8036-98029ba7-6c5f-42a4-beac-73b7455fd006-000000@us-east-2.amazonses.com>
+Subject: Undeliverable: [BOND-2026-3129] Inquiry - Continuous Customs Bond
+Auto-Submitted: auto-replied
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LY0PR17MB776458:EE_
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|50650200027|1930700014|6049299003|7049299003|3109299003|61400799027|7149299003|376014|69100299015|366016|261028144727099003|261102123227099003|3613699012|261021121427099003|261021123027099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261022115727099003|32400700002|56012099006|260925021311599003|260925021911599003|9143799003|260925022911599003|10067099003|22082099003|18002099003|16102099003|261009223027099003|6133799003|13003099007|4076899003|8096899003|4053099003|4133799003|12063799003;
+X-Microsoft-Antispam-Message-Info:
+	aJhXbCcpyWkNKS7svYNy7wk2WfUDosZWBsCJnupcvX8faOGi0A+edlmLnLqjsa7pG0GthFxrEVbueE5WP7RO9ugjX+9g2YdwJufyBRsUUorKCqp8Gl9qztS5htN1mxKE/Geuahxip6Pn+lQB7VTTMEQZqr13CN80ZI8RU+8Ymye04RtMHy/565IHSob4uMlN8J3zI+RkZXX7u0vSGd9rWi48Z2F97It7oByoEsO8YzyuuHHj3buOCboxBjZg+MvY+AJ6Bq/aynFmneq58XTycW9tBoWeIcx/J/sPWbRtTKGkqZ1bhpGIcXRIOAZvIzUBQwZUe7ND3iUAtTL9bs8xhwp96AQyqsWFY4jUwtX/qBLIkXNAILw5pQU6vvSj0SBG6jcsqHFQPo6Q/SusYDfsWdMzhXbMfIDBAOcIm+WuaZMuphdZ92oQOGTpkXiOlesngMqIQirMVvDkC1dnvoX5wlvvmD6XnTMTxps+9/zmm5fjHo5Va9v/Tt/mGUzEIb+rEHiro1y455ThHx96EVwr2+2gBQYa5hft1DRQAImEdGjWA8ykWFXi7XULc+PwPIlgfvOEDZyPvPIAiSyLsL2e4oVwoPANlQoAjjV6uzJMcOhOQSgvXAB17HuPr8ZMKZTIz7iAh386GzJNMtlGnwE08DRjY3beoiZx2At00Fum/7GaXE+sBuPA7Lk5DJPPQNeKOESvXPMjylp0LJ5U90+IwRq2mFlnK9Q2EfwcykKfvA3ku2QH1QMbNU1T/R+ukUcmm+/nzcFTx8odNM8JSRhwzK4XkfBFE3CmAgc53ubFfU3aDGqdc8m0FFnHwjuvmj36ZFYdW0hU6VHFHZuSmedDcg==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(50650200027)(1930700014)(6049299003)(7049299003)(3109299003)(61400799027)(7149299003)(376014)(69100299015)(366016)(261028144727099003)(261102123227099003)(3613699012)(261021121427099003)(261021123027099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261022115727099003)(32400700002)(56012099006)(260925021311599003)(260925021911599003)(9143799003)(260925022911599003)(10067099003)(22082099003)(18002099003)(16102099003)(261009223027099003)(6133799003)(13003099007)(4076899003)(8096899003)(4053099003)(4133799003)(12063799003);DIR:OUT;SFP:1501;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	ZhOLuZUPWUjCn5UzfG86H0rxmAl1txGzXLCWEDV6OyYr5LwbiX0gEkoi0y8TDPCBTqt+cAWIOPsOvTvaWz3JOAK9QSUw07xewJha9t89bA/buUB59Il6sN6zzRFPpTVly5FQnLF2GwJiCyqjwtbHJos5MhQqX+Cr/Z+IDNjUDDbWIq5+TY48LxVem3E/bd98fowC8l0Rkqtlf0IKa8JgxrNwCUeTJNXCFmFvUJq4CWSUkJkUGCm0bwcDxdNJS63otz20t9FAYx8CbUZIEE+mezjmjCfDnTbXADtpZ/098gALjFFW9pcihW0WUB+wzZorR9YoAPMNSComh1pJ7N+F6Q==
+X-OriginatorOrg: yourcardealerbond.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 16:59:43.9462
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-AuthSource:
+	LY0PR17MB776458.namprd17.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-Network-Message-Id:
+	76644c48-d936-4070-8194-08df4e3a2a96
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR17MB776458
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.243
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-1.74 / 15.00];
+	BAYES_HAM(-5.50)[100.00%];
+	SEM_URIBL_FRESH15(3.00)[progynygroup.online:email];
+	BAD_REP_POLICIES(2.00)[];
+	IP_REPUTATION_HAM(-0.94)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.243(-0.61)];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	BOUNCE(-0.10)[DSN];
+	ONCE_RECEIVED(0.10)[];
+	ARC_REJECT(0.10)[signature check failed: fail, {[1] = sig:microsoft.com:reject}];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	SUBJ_BOUNCE_WORDS(0.00)[];
+	RCPT_MAILCOW_DOMAIN(0.00)[progynygroup.online];
+	MIME_TRACE(0.00)[0:~,1:+,2:+,3:~,4:~,5:~,6:+];
+	RCPT_COUNT_ONE(0.00)[1];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	R_DKIM_REJECT(0.00)[yourcardealerbond.com:s=selector2];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	DKIM_TRACE(0.00)[amazonses.com:+,yourcardealerbond.com:-];
+	RCVD_COUNT_ZERO(0.00)[0];
+	R_SPF_ALLOW(0.00)[+ip4:23.251.226.243];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_NONE(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.243:from];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	MISSING_XM_UA(0.00)[];
+	FROM_NO_DN(0.00)[];
+	DKIM_MIXED(0.00)[];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(0.00)[];
+	ARC_SIGNED(0.00)[progynygroup.online:s=dkim:i=2]
+X-Rspamd-Queue-Id: 136EA117D28
+
+--7ee0d990-2ab9-488f-a721-c4f446259ac4
+Content-Type: multipart/alternative; differences=Content-Type;
+	boundary="dcfe6b97-d168-4158-8711-0ea014dd0dba"
+
+--dcfe6b97-d168-4158-8711-0ea014dd0dba
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+[https://products.office.com/en-us/CMSImages/Office365Logo_Orange.png?versi=
+on=3Db8d100a9-0a8b-8e6a-88e1-ef488fee0470]
+Your message to info@cal-surety.com couldn't be delivered.
+The group info only accepts messages from people in its organization or on =
+its allowed senders list, and your email address isn't on the list.
+010f01a2283f8036-980. . .       Office 365      info
+Sender          Action Required
+Sender not allowed
+
+How to Fix It
+It appears you aren't in the same organization as the group (or a sub-group=
+) you're sending to or your email address isn't on the group's allowed send=
+ers list. Ask the owner of the group to grant you permission to send to it,=
+ and then try again. If the group belongs to a different organization than =
+yours, contact the organization's customer service department for assistanc=
+e. If the group is in your organization and you don't know who the group ow=
+ner is, you can find it by doing the following in either Outlook on the web=
+ or Outlook:
+
+  *   Open your Sent folder and select the original message.
+  *   If you're using Outlook on the web, select the group name located on =
+the To or CC line. If you're using Outlook, double-click the group name loc=
+ated on the To or CC line.
+  *   In Outlook on the web, from the pop-up dialog box, choose Owner. In O=
+utlook, choose Contact. The owner's name is listed under Owner.
+
+The owner of the group may have intentionally chosen to restrict who can se=
+nd messages to it, and they may not want to adjust the existing restriction=
+. In this case, you'll have to contact the group members by some other mean=
+s, such as sending an email message to their individual email addresses or =
+contacting them by phone.
+
+Was this helpful? Send feedback to Microsoft<https://go.microsoft.com/fwlin=
+k/?LinkId=3D615007>.
+________________________________
+
+More Info for Email Admins
+Status code: 550 5.7.133
+
+This error occurs when the distribution group, security group, or Microsoft=
+ 365 group is configured to accept messages only from authenticated senders=
+ (senders in the same organization or those added to the group's allowed se=
+nders list).
+
+To fix the issue, the recipient's email admin or the group owner must add t=
+he sender's email address to the group's allowed senders list or change the=
+ group's delivery management setting to accept messages from senders inside=
+ and outside of the organization.
+
+Usually this issue can only be fixed by the recipient's email admin or the =
+group owner.
+
+For more information and steps to fix this error, see Fix email delivery is=
+sues for error code 5.7.133 in Office 365<https://go.microsoft.com/fwlink/p=
+/?LinkId=3D615127>.
+
+Original Message Details
+Created Date:   11/29/2026 4:59:39 PM
+Sender Address: 010f01a2283f8036-98029ba7-6c5f-42a4-beac-73b7455fd006-00000=
+0@ses.progynygroup.online
+Recipient Address:      info@cal-surety.com
+Subject:        [BOND-2026-3129] Inquiry - Continuous Customs Bond
+
+Error Details
+Error:  550 5.7.133 RESOLVER.RST.SenderNotAuthenticatedForGroup; authentica=
+tion required; Delivery restriction check failed because the sender was not=
+ authenticated when sending to this group
+Message rejected by:    LY0PR17MB776458.namprd17.prod.outlook.com
+
+Notification Details
+Sent by:        LY0PR17MB776458.namprd17.prod.outlook.com
+
+Message Hops
+HOP     TIME (UTC)      FROM    TO      WITH    RELAY TIME
+1       11/29/2026
+4:59:41 PM      e226-5.smtp-out.us-east-2.amazonses.com CO1PEPF00018862.mai=
+l.protection.outlook.com     Microsoft SMTP Server (version=3DTLS1_3, ciphe=
+r=3DTLS_AES_256_GCM_SHA384)   2 sec
+2       11/29/2026
+4:59:42 PM      CO1PEPF00018862.namprd02.prod.outlook.com       SJ0PR03CA02=
+43.outlook.office365.com     Microsoft SMTP Server (version=3DTLS1_3, ciphe=
+r=3DTLS_AES_256_GCM_SHA384)   1 sec
+3       11/29/2026
+4:59:42 PM      SJ0PR03CA0243.namprd03.prod.outlook.com LY0PR17MB776458.nam=
+prd17.prod.outlook.com       Microsoft SMTP Server (version=3DTLS1_2, ciphe=
+r=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384)    *
+
+Original Message Headers
+
+Received: from SJ0PR03CA0243.namprd03.prod.outlook.com (2603:10b6:a03:3a0::=
+8)
+ by LY0PR17MB776458.namprd17.prod.outlook.com (2603:10b6:408:3bb::13) with
+ Microsoft SMTP Server (version=3DTLS1_2,
+ cipher=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.10; Sun, 29 N=
+ov
+ 2026 16:59:42 +0000
+Received: from CO1PEPF00018862.namprd02.prod.outlook.com
+ (2603:10b6:a03:3a0:cafe::27) by SJ0PR03CA0243.outlook.office365.com
+ (2603:10b6:a03:3a0::8) with Microsoft SMTP Server (version=3DTLS1_3,
+ cipher=3DTLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; S=
+un,
+ 29 Nov 2026 16:59:42 +0000
+Authentication-Results: mx.microsoft.com 1; spf=3Dpass (sender IP is
+ 23.251.226.5) smtp.mailfrom=3Dses.progynygroup.online; dkim=3Dpass (signat=
+ure was
+ verified) header.d=3Dprogynygroup.online;dkim=3Dpass (signature was verifi=
+ed)
+ header.d=3Damazonses.com;dkim=3Dfail (signature did not verify)
+ header.d=3Dprogynygroup.online;dmarc=3Dpass action=3Dnone
+ header.from=3Dprogynygroup.online;
+Received-SPF: Pass (protection.outlook.com: domain of ses.progynygroup.onli=
+ne
+ designates 23.251.226.5 as permitted sender) receiver=3Dprotection.outlook=
+.com;
+ client-ip=3D23.251.226.5; helo=3De226-5.smtp-out.us-east-2.amazonses.com; =
+pr=3DC
+Received: from e226-5.smtp-out.us-east-2.amazonses.com (23.251.226.5) by
+ CO1PEPF00018862.mail.protection.outlook.com (10.167.249.251) with Microsof=
+t
+ SMTP Server (version=3DTLS1_3, cipher=3DTLS_AES_256_GCM_SHA384) id 15.21.6=
+88.5
+ via Frontend Transport; Sun, 29 Nov 2026 16:59:41 +0000
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+        s=3Dmgca6wxceznxagzyafhq72n3i2g6kicb; d=3Dprogynygroup.online;
+        t=3D1795971580;
+        h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encodi=
+ng:MIME-Version:Date;
+        bh=3DbFtJOCFuqj+dW/cOs80zbUJhoPl/ja7AcK4e6JZDK3s=3D;
+        b=3Da+7J+dCXmGBoqCe8IwD47DPR83FTF1oVzn7YSPQxttcYvNQxSImowIU3ZJ34+eK=
+B
+        pcqw2mMr+AYTcYbzH6DtnYnEsxxkRrhIO1VCzz3cV+cOVYiLpfXFZxiCo9YBrPwDmMy
+        zsATu0XfcE5SWrpOxHUTug/jLnjmiRWyhcCOa6XdYPBybIEZ+MZPDd6iyjxiQH30GEZ
+        elvpPU8cZdgS65gQqtzxZZ7nCI6UqLxlQXmaJdXTVDt0KEcOwgaJP8e5304cprj7hM4
+        GtLyPxpQenueHXO6iGD0AZdgTmqt3z+2ng8Ums4qtvpUsUOSYiqm/sMCydVNS7PRKpc
+        44MqO1vWTg=3D=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+        s=3Dkra23psoka5qyyh6gdejiiuof3nluwuz; d=3Damazonses.com; t=3D179597=
+1580;
+        h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encodi=
+ng:MIME-Version:Date:Feedback-ID;
+        bh=3DbFtJOCFuqj+dW/cOs80zbUJhoPl/ja7AcK4e6JZDK3s=3D;
+        b=3DYPpkSZrDv6417IcGsB0iBhpeVPULTc3prxR2YVWFIsBCulp3onZOB1pyArZ3c9s=
+R
+        qeS+5zvOQ1V74Wbp3Kuic1nPlZBDFjjFLV5/qj9QD+EOt+PgjVDrbY/w70rJqQfhLLq
+        I/u/PeiA7CVsXqc5VdghGG/nu7EScioJ9+nBwrkM=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dprogynygrou=
+p.online;
+        s=3Ddkim; t=3D1795971579; h=3Dfrom:subject:message-id:to:mime-versi=
+on:content-type:
+         content-transfer-encoding; bh=3DbFtJOCFuqj+dW/cOs80zbUJhoPl/ja7AcK=
+4e6JZDK3s=3D;
+        b=3DF2yZU9ghL2SE4rbk0ZZPlFi0xnnewcYJFy0kuubwh2KSO+rC/R08m4q2IlFDbZa=
+Sew0Tnv
+        wXZbJwwVp+tNxJJUN4JESwzpqsBXOfcxbIBEoJR9YVQ1UwE7RNezKbaCa736faRs4DI=
+wNV
+        teEz4LMgBaj+TTLaG5zL8Mqb+oh53uPUeyaCbo/8S3Td9q5EM3AFEcqN8oo1YEfgr3j=
+BFR
+        cC7zDxKtLe9rAXM1rp7N4HqWLdLYw6O+WvEez0g/8Dudl9zDwWmUnXibVKKw42tFZyY=
+QSZ
+        60XUcSOwr/uHw3LCCdhcyPwf2c1IMqlYVi2GZGZEuczR0T/sy+3K+qZehoRH8g=3D=
+=3D
+From: alexandradouglas@progynygroup.online
+To: info@cal-surety.com
+Subject: [BOND-2026-3129] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a2283f8036-98029ba7-6c5f-42a4-beac-73b7455fd006-000000@u=
+s-east-2.amazonses.com>
+Content-Type: text/plain; charset=3D"utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sun, 29 Nov 2026 16:59:39 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=3D:A=
+mazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.5
+Return-Path:
+        010f01a2283f8036-98029ba7-6c5f-42a4-beac-73b7455fd006-000000@ses.pr=
+ogynygroup.online
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: 53dbfcf4-3ecf-48d9-9900-2716faf07121:0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PEPF00018862:EE_|LY0PR17MB776458:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3b353861-a9d3-4974-994a-08df4e3a29=
+1b
+
+
+--dcfe6b97-d168-4158-8711-0ea014dd0dba
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1" />
+  <head>
+    <title>
+          DSN
+        </title>
+  </head>
+  <body style=3D"        background-color: white;      ">
+    <table style=3D"        background-color: white;         max-width: 548=
+px;         color: black;         border-spacing: 0px 0px;         padding-=
+top: 0px;         padding-bottom: 0px;        border-collapse: collapse;   =
+   " width=3D"548" cellspacing=3D"0" cellpadding=3D"0">
+      <tbody>
+        <tr>
+          <td style=3D"        text-align: left;        padding-bottom: 20p=
+x;      ">
+            <img height=3D"28" width=3D"126" style=3D"        max-width: 10=
+0%;      " src=3D"https://products.office.com/en-us/CMSImages/Office365Logo=
+_Orange.png?version=3Db8d100a9-0a8b-8e6a-88e1-ef488fee0470" />
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;        font-size: 16px;         padding-bottom: 10px;         -ms=
+-text-size-adjust: 100%;        text-align: left;      ">Your message to <s=
+pan style=3D"        color: #0072c6;      ">info@cal-surety.com</span> coul=
+dn't be delivered.<br /></td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;         font-size: 24px;         padding-top: 0px;         paddin=
+g-bottom: 20px;         text-align: center;         -ms-text-size-adjust: 1=
+00%;      ">The group <span style=3D"        color: #0072c6;      ">info</s=
+pan> only accepts messages from people in its organization or on its allowe=
+d senders list, and your email address isn't on the list.<br /></td>
+        </tr>
+        <tr>
+          <td style=3D"        padding-bottom: 15px;         padding-left: =
+0px;         padding-right: 0px;         border-spacing: 0px 0px;      ">
+            <table style=3D"        max-width: 548px;         font-weight: =
+600;        border-spacing: 0px 0px;         padding-top: 0px;         padd=
+ing-bottom: 0px;        border-collapse: collapse;      ">
+              <tbody>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        font-size: 15px;        font-weight: 600;        t=
+ext-align: left;        width: 181px;        -ms-text-size-adjust: 100%;   =
+     vertical-align: bottom;      ">
+                    <font color=3D"#ffffff">
+                      <span style=3D"color:#000000">010f01a2283f8036-980. .=
+ .</span>
+                    </font>
+                  </td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        font-size: 15px;        font-weight: 600;        t=
+ext-align: center;        width: 186px;        -ms-text-size-adjust: 100%; =
+       vertical-align: bottom;      ">
+                    <font color=3D"#ffffff">
+                      <span style=3D"color:#000000">Office 365</span>
+                    </font>
+                  </td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;         -ms-text-size-adjust: 100%;         font-size: 15=
+px;         font-weight: 600;        text-align: right;         width: 181p=
+x;         vertical-align: bottom;      ">
+                    <font color=3D"#ffffff">
+                      <span style=3D"color:#000000">info</span>
+                    </font>
+                  </td>
+                </tr>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;        text-align: left;        padding-top: 0px=
+;        padding-bottom: 0px;        vertical-align: middle;        width: =
+181px;      ">
+                    <font color=3D"#ffffff">
+                      <span style=3D"color:#000000">Sender</span>
+                    </font>
+                  </td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;        text-align: center;        padding-top: 0=
+px;        padding-bottom: 0px;        vertical-align: middle;        width=
+: 186px;      " />
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;        text-align: right;        padding-top: 0p=
+x;        padding-bottom: 0px;        vertical-align: middle;        width:=
+ 181px;      ">
+                    <font color=3D"#ffffff">
+                      <span style=3D"        color: #c00000;      ">
+                        <b>Action Required</b>
+                      </span>
+                    </font>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan=3D"3" style=3D"        padding-top:0;        =
+padding-bottom:0;        padding-left:0;        padding-right:0      ">
+                    <table cellspacing=3D"0" cellpadding=3D"0" style=3D"   =
+     border-spacing: 0px 0px;        padding-top: 0px;        padding-botto=
+m: 0px;        padding-left: 0px;        padding-right: 0px;        border-=
+collapse: collapse;      ">
+                      <tbody>
+                        <tr height=3D"10">
+                          <td width=3D"180" height=3D"10" bgcolor=3D"#ccccc=
+c" style=3D"        width: 180px;        line-height: 10px;        height: =
+10px;        font-size: 6px;        padding-top: 0;        padding-bottom: =
+0;        padding-left: 0;        padding-right: 0;      "><!--[if gte mso =
+15]>&nbsp;<![endif]--></td>
+                          <td width=3D"4" height=3D"10" bgcolor=3D"#ffffff"=
+ style=3D"        width: 4px;        line-height: 10px;        height: 10px=
+;        font-size: 6px;        padding-top: 0;        padding-bottom: 0;  =
+      padding-left: 0;        padding-right: 0;      "><!--[if gte mso 15]>=
+&nbsp;<![endif]--></td>
+                          <td width=3D"180" height=3D"10" bgcolor=3D"#ccccc=
+c" style=3D"        width: 180px;        line-height: 10px;        height: =
+10px;        font-size: 6px;        padding-top: 0;        padding-bottom: =
+0;        padding-left: 0;        padding-right: 0;      "><!--[if gte mso =
+15]>&nbsp;<![endif]--></td>
+                          <td width=3D"4" height=3D"10" bgcolor=3D"#ffffff"=
+ style=3D"        width: 4px;        line-height: 10px;        height: 10px=
+;        font-size: 6px;        padding-top: 0;        padding-bottom: 0;  =
+      padding-left: 0;        padding-right: 0;      "><!--[if gte mso 15]>=
+&nbsp;<![endif]--></td>
+                          <td width=3D"180" height=3D"10" bgcolor=3D"#c0000=
+0" style=3D"        width: 180px;        line-height: 10px;        height: =
+10px;        font-size: 6px;        padding-top: 0;        padding-bottom: =
+0;        padding-left: 0;        padding-right: 0;      "><!--[if gte mso =
+15]>&nbsp;<![endif]--></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        text-align: left;        width: 181px;        line-height: 20px;  =
+      font-weight: 400;        padding-top: 0px;        padding-left: 0px; =
+       padding-right: 0px;        padding-bottom: 0px;      " />
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        text-align: center;        width: 186px;        line-height: 20px;=
+        font-weight: 400;        padding-top: 0px;        padding-left: 0px=
+;        padding-right: 0px;        padding-bottom: 0px;      " />
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        text-align: right;        width: 181px;        line-height: 20px; =
+       font-weight: 400;        padding-top: 0px;        padding-left: 0px;=
+        padding-right: 0px;        padding-bottom: 0px;      ">
+                    <font color=3D"#ffffff">
+                      <span style=3D"        color: #c00000;      ">Sender =
+not allowed</span>
+                    </font>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"        width: 100%;        padding-top: 0px;       =
+ padding-right: 10px;        padding-left: 10px;      ">
+            <br />
+            <table style=3D"        width: 100%;        padding-right: 0px;=
+        padding-left: 0px;        padding-top: 0px;        padding-bottom: =
+0px;        background-color: #f2f5fa;        margin-left: 0px;      ">
+              <tbody>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 21px=
+;        font-weight: 500;        background-color: #f2f5fa;        padding=
+-top: 0px;        padding-bottom: 0px;        padding-left: 10px;        pa=
+dding-right: 10px;      ">How to Fix It</td>
+                </tr>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 16px=
+;        font-weight: 400;        padding-top: 0px;        padding-bottom: =
+6px;        padding-left: 10px;        padding-right: 10px;        backgrou=
+nd-color: #f2f5fa;      ">It appears you aren't in the same organization as=
+ the group (or a sub-group) you're sending to or your email address isn't o=
+n the group's allowed senders list. Ask the owner of the group to grant you=
+ permission to send to it, and then try again. If the group belongs to a di=
+fferent organization than yours, contact the organization's customer servic=
+e department for assistance. If the group is in your organization and you d=
+on't know who the group owner is, you can find it by doing the following in=
+ either Outlook on the web or Outlook:</td>
+                </tr>
+                <tr>
+                  <td style=3D"         padding-top: 0px;         padding-b=
+ottom: 0px;         padding-left: 0px;         padding-right: 0px;        b=
+order-spacing: 0px 0px;      ">
+                    <ul style=3D"        font-family: 'Segoe UI', Frutiger,=
+ Arial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 16=
+px;        font-weight: 400;        margin-left: 40px;        margin-bottom=
+: 5px;        background-color: #f2f5fa;        padding-top: 0px;        pa=
+dding-bottom: 0px;        padding-left: 6px;        padding-right: 6px;    =
+  ">
+                      <li>Open your Sent folder and select the original mes=
+sage.</li>
+                      <li>If you're using Outlook on the web, select the gr=
+oup name located on the To or CC line. If you're using Outlook, double-clic=
+k the group name located on the To or CC line.</li>
+                      <li>In Outlook on the web, from the pop-up dialog box=
+, choose Owner. In Outlook, choose Contact. The owner's name is listed unde=
+r Owner.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 16px=
+;        font-weight: 400;        padding-top: 0px;        padding-bottom: =
+6px;        padding-left: 10px;        padding-right: 10px;        backgrou=
+nd-color: #f2f5fa;      ">The owner of the group may have intentionally cho=
+sen to restrict who can send messages to it, and they may not want to adjus=
+t the existing restriction. In this case, you'll have to contact the group =
+members by some other means, such as sending an email message to their indi=
+vidual email addresses or contacting them by phone.</td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;        -ms-text-size-adjust: 100%;        font-size: 14px;       =
+ font-weight: 400;        padding-top: 10px;        padding-bottom: 0px;   =
+     padding-bottom: 4px;      ">
+            <br />
+            <em>Was this helpful? <a href=3D"https://go.microsoft.com/fwlin=
+k/?LinkId=3D615007">Send feedback to Microsoft</a>.</em>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"        -ms-text-size-adjust: 100%;        font-size=
+: 0px;        line-height: 0px;        padding-top: 0px;        padding-bot=
+tom: 0px;      ">
+            <hr />
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;        -ms-text-size-adjust: 100%;        font-size: 21px;       =
+ font-weight: 500;      ">
+            <br />More Info for Email Admins</td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;        -ms-text-size-adjust: 100%;        font-size: 14px;      "=
+>
+            <em>Status code: 550 5.7.133</em>
+            <br />
+            <br />This error occurs when the distribution group, security g=
+roup, or Microsoft 365 group is configured to accept messages only from aut=
+henticated senders (senders in the same organization or those added to the =
+group's allowed senders list).<br /><br />To fix the issue, the recipient's=
+ email admin or the group owner must add the sender's email address to the =
+group's allowed senders list or change the group's delivery management sett=
+ing to accept messages from senders inside and outside of the organization.=
+<br /><br />Usually this issue can only be fixed by the recipient's email a=
+dmin or the group owner.<br /><br />For more information and steps to fix t=
+his error, see <a href=3D"https://go.microsoft.com/fwlink/p/?LinkId=3D61512=
+7">Fix email delivery issues for error code 5.7.133 in Office 365</a>.<br /=
+><br /></td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;        -ms-text-size-adjust: 100%;        font-size: 17px;       =
+ font-weight: 500;      ">Original Message Details</td>
+        </tr>
+        <tr>
+          <td style=3D"        font-size: 14px;        line-height: 20px;  =
+      font-family: 'Segoe UI', Frutiger, Arial, sans-serif;        -ms-text=
+-size-adjust: 100%;        font-weight: 500;      ">
+            <table style=3D"        width: 100%;        border-collapse: co=
+llapse;        margin-left: 10px;      ">
+              <tbody>
+                <tr>
+                  <td valign=3D"top" style=3D"        font-family: 'Segoe U=
+I', Frutiger, Arial, sans-serif;        font-size: 14px;        -ms-text-si=
+ze-adjust: 100%;        white-space: nowrap;        font-weight: 500;      =
+  width: 140px;      ">Created Date:</td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;      ">11/29/2026 4:59:39 PM</td>
+                </tr>
+                <tr>
+                  <td valign=3D"top" style=3D"        font-family: 'Segoe U=
+I', Frutiger, Arial, sans-serif;        font-size: 14px;        -ms-text-si=
+ze-adjust: 100%;        white-space: nowrap;        font-weight: 500;      =
+  width: 140px;      ">Sender Address:</td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;      ">010f01a2283f8036-98029ba7-6c5f-42a4-beac-=
+73b7455fd006-000000@ses.progynygroup.online</td>
+                </tr>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        font-size: 14px;        -ms-text-size-adjust: 100%=
+;        white-space: nowrap;        font-weight: 500;        width: 140px;=
+      ">Recipient Address:</td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;      ">info@cal-surety.com</td>
+                </tr>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        font-size: 14px;        -ms-text-size-adjust: 100%=
+;        white-space: nowrap;        font-weight: 500;        width: 140px;=
+      ">Subject:</td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;      ">[BOND-2026-3129] Inquiry - Continuous Cus=
+toms Bond</td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;        -ms-text-size-adjust: 100%;        font-size: 17px;       =
+ font-weight: 500;      ">
+            <br />Error Details</td>
+        </tr>
+        <tr>
+          <td style=3D"        font-size: 14px;        line-height: 20px;  =
+      font-family: 'Segoe UI', Frutiger, Arial, sans-serif;        -ms-text=
+-size-adjust: 100%;        font-weight: 500;      ">
+            <table style=3D"        width: 100%;        border-collapse: co=
+llapse;        margin-left: 10px;      ">
+              <tbody>
+                <tr>
+                  <td valign=3D"top" style=3D"        font-family: 'Segoe U=
+I', Frutiger, Arial, sans-serif;        font-size: 14px;        -ms-text-si=
+ze-adjust: 100%;        white-space: nowrap;        font-weight: 500;      =
+  width: 140px;      ">Error:</td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;      ">
+                    <em>550 5.7.133 RESOLVER.RST.SenderNotAuthenticatedForG=
+roup; authentication required; Delivery restriction check failed because th=
+e sender was not authenticated when sending to this group</em>
+                  </td>
+                </tr>
+                <tr>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        font-size: 14px;        -ms-text-size-adjust: 100%=
+;        white-space: nowrap;        font-weight: 500;        width: 140px;=
+      ">Message rejected by:</td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;      ">LY0PR17MB776458.namprd17.prod.outlook.com=
+</td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sa=
+ns-serif;        -ms-text-size-adjust: 100%;        font-size: 17px;       =
+ font-weight: 500;      ">
+            <br />Notification Details</td>
+        </tr>
+        <tr>
+          <td style=3D"        font-size: 14px;        line-height: 20px;  =
+      font-family: 'Segoe UI', Frutiger, Arial, sans-serif;        -ms-text=
+-size-adjust: 100%;        font-weight: 500;      ">
+            <table style=3D"        width: 100%;        border-collapse: co=
+llapse;        margin-left: 10px;      ">
+              <tbody>
+                <tr>
+                  <td valign=3D"top" style=3D"        font-family: 'Segoe U=
+I', Frutiger, Arial, sans-serif;        font-size: 14px;        -ms-text-si=
+ze-adjust: 100%;        white-space: nowrap;        font-weight: 500;      =
+  width: 140px;      ">Sent by:</td>
+                  <td style=3D"        font-family: 'Segoe UI', Frutiger, A=
+rial, sans-serif;        -ms-text-size-adjust: 100%;        font-size: 14px=
+;        font-weight: 400;      ">
+                    <em>LY0PR17MB776458.namprd17.prod.outlook.com</em>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <br />
+    <table style=3D"width: 880px;" cellspacing=3D"0">
+      <tr>
+        <td colspan=3D"6" style=3D"        padding-top: 4px;        border-=
+bottom: 1px solid #999999;        padding-bottom: 4px;        line-height: =
+120%;        font-size: 17px;        font-family: 'Segoe UI', Frutiger, Ari=
+al, sans-serif;        -ms-text-size-adjust: 100%;        font-weight: 500;=
+      ">Message Hops</td>
+      </tr>
+      <tr>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        background-color: #f2f5fa;        border-bottom: 1p=
+x solid #999999;        white-space: nowrap;        padding: 8px;      ">HO=
+P</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        background-color: #f2f5fa;        border-bottom: 1p=
+x solid #999999;        white-space: nowrap;        padding: 8px;        wi=
+dth: 80px;      ">TIME (UTC)</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        background-color: #f2f5fa;        border-bottom: 1p=
+x solid #999999;        white-space: nowrap;        padding: 8px;      ">FR=
+OM</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        background-color: #f2f5fa;        border-bottom: 1p=
+x solid #999999;        white-space: nowrap;        padding: 8px;      ">TO=
+</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        background-color: #f2f5fa;        border-bottom: 1p=
+x solid #999999;        white-space: nowrap;        padding: 8px;      ">WI=
+TH</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        background-color: #f2f5fa;        border-bottom: 1p=
+x solid #999999;        white-space: nowrap;        padding: 8px;      ">RE=
+LAY TIME</td>
+      </tr>
+      <tr>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: center;      ">1</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;        width: 80px;      ">11/29/2026<br />4:5=
+9:41 PM</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">e226-5.smtp-out.us-east-2.amazonses.com=
+</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">CO1PEPF00018862.mail.protection.outlook=
+.com</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">Microsoft SMTP Server (version=3DTLS1_3=
+, cipher=3DTLS_AES_256_GCM_SHA384)</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">2&nbsp;sec</td>
+      </tr>
+      <tr>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: center;      ">2</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;        width: 80px;      ">11/29/2026<br />4:5=
+9:42 PM</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">CO1PEPF00018862.namprd02.prod.outlook.c=
+om</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">SJ0PR03CA0243.outlook.office365.com</td=
+>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">Microsoft SMTP Server (version=3DTLS1_3=
+, cipher=3DTLS_AES_256_GCM_SHA384)</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">1&nbsp;sec</td>
+      </tr>
+      <tr>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: center;      ">3</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;        width: 80px;      ">11/29/2026<br />4:5=
+9:42 PM</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">SJ0PR03CA0243.namprd03.prod.outlook.com=
+</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">LY0PR17MB776458.namprd17.prod.outlook.c=
+om</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">Microsoft SMTP Server (version=3DTLS1_2=
+, cipher=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384)</td>
+        <td style=3D"        font-size: 12px;        font-family: 'Segoe UI=
+', Frutiger, Arial, sans-serif;        -ms-text-size-adjust: 100%;        f=
+ont-weight: 500;        border-bottom: 1px solid #999999;        padding: 8=
+px;        text-align: left;      ">*</td>
+      </tr>
+    </table>
+    <p style=3D"        font-family: 'Segoe UI', Frutiger, Arial, sans-seri=
+f;        -ms-text-size-adjust: 100%;        font-size: 17px;        font-w=
+eight: 500;        padding-top: 4px;        padding-bottom: 0;        margi=
+n-top: 19px;        margin-bottom: 5px;      ">Original Message Headers</p>
+    <pre style=3D"        color: gray;        white-space: pre;        padd=
+ing-top: 0;        margin-top: 5px;      ">Received: from SJ0PR03CA0243.nam=
+prd03.prod.outlook.com (2603:10b6:a03:3a0::8)
+ by LY0PR17MB776458.namprd17.prod.outlook.com (2603:10b6:408:3bb::13) with
+ Microsoft SMTP Server (version=3DTLS1_2,
+ cipher=3DTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.10; Sun, 29 N=
+ov
+ 2026 16:59:42 +0000
+Received: from CO1PEPF00018862.namprd02.prod.outlook.com
+ (2603:10b6:a03:3a0:cafe::27) by SJ0PR03CA0243.outlook.office365.com
+ (2603:10b6:a03:3a0::8) with Microsoft SMTP Server (version=3DTLS1_3,
+ cipher=3DTLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; S=
+un,
+ 29 Nov 2026 16:59:42 +0000
+Authentication-Results: mx.microsoft.com 1; spf=3Dpass (sender IP is
+ 23.251.226.5) smtp.mailfrom=3Dses.progynygroup.online; dkim=3Dpass (signat=
+ure was
+ verified) header.d=3Dprogynygroup.online;dkim=3Dpass (signature was verifi=
+ed)
+ header.d=3Damazonses.com;dkim=3Dfail (signature did not verify)
+ header.d=3Dprogynygroup.online;dmarc=3Dpass action=3Dnone
+ header.from=3Dprogynygroup.online;
+Received-SPF: Pass (protection.outlook.com: domain of ses.progynygroup.onli=
+ne
+ designates 23.251.226.5 as permitted sender) receiver=3Dprotection.outlook=
+.com;
+ client-ip=3D23.251.226.5; helo=3De226-5.smtp-out.us-east-2.amazonses.com; =
+pr=3DC
+Received: from e226-5.smtp-out.us-east-2.amazonses.com (23.251.226.5) by
+ CO1PEPF00018862.mail.protection.outlook.com (10.167.249.251) with Microsof=
+t
+ SMTP Server (version=3DTLS1_3, cipher=3DTLS_AES_256_GCM_SHA384) id 15.21.6=
+88.5
+ via Frontend Transport; Sun, 29 Nov 2026 16:59:41 +0000
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+	s=3Dmgca6wxceznxagzyafhq72n3i2g6kicb; d=3Dprogynygroup.online;
+	t=3D1795971580;
+	h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME=
+-Version:Date;
+	bh=3DbFtJOCFuqj+dW/cOs80zbUJhoPl/ja7AcK4e6JZDK3s=3D;
+	b=3Da+7J+dCXmGBoqCe8IwD47DPR83FTF1oVzn7YSPQxttcYvNQxSImowIU3ZJ34+eKB
+	pcqw2mMr+AYTcYbzH6DtnYnEsxxkRrhIO1VCzz3cV+cOVYiLpfXFZxiCo9YBrPwDmMy
+	zsATu0XfcE5SWrpOxHUTug/jLnjmiRWyhcCOa6XdYPBybIEZ+MZPDd6iyjxiQH30GEZ
+	elvpPU8cZdgS65gQqtzxZZ7nCI6UqLxlQXmaJdXTVDt0KEcOwgaJP8e5304cprj7hM4
+	GtLyPxpQenueHXO6iGD0AZdgTmqt3z+2ng8Ums4qtvpUsUOSYiqm/sMCydVNS7PRKpc
+	44MqO1vWTg=3D=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; q=3Ddns/txt; c=3Drelaxed/simple;
+	s=3Dkra23psoka5qyyh6gdejiiuof3nluwuz; d=3Damazonses.com; t=3D1795971580;
+	h=3DFrom:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME=
+-Version:Date:Feedback-ID;
+	bh=3DbFtJOCFuqj+dW/cOs80zbUJhoPl/ja7AcK4e6JZDK3s=3D;
+	b=3DYPpkSZrDv6417IcGsB0iBhpeVPULTc3prxR2YVWFIsBCulp3onZOB1pyArZ3c9sR
+	qeS+5zvOQ1V74Wbp3Kuic1nPlZBDFjjFLV5/qj9QD+EOt+PgjVDrbY/w70rJqQfhLLq
+	I/u/PeiA7CVsXqc5VdghGG/nu7EScioJ9+nBwrkM=3D
+DKIM-Signature: v=3D1; a=3Drsa-sha256; c=3Drelaxed/relaxed; d=3Dprogynygrou=
+p.online;
+	s=3Ddkim; t=3D1795971579; h=3Dfrom:subject:message-id:to:mime-version:cont=
+ent-type:
+	 content-transfer-encoding; bh=3DbFtJOCFuqj+dW/cOs80zbUJhoPl/ja7AcK4e6JZDK=
+3s=3D;
+	b=3DF2yZU9ghL2SE4rbk0ZZPlFi0xnnewcYJFy0kuubwh2KSO+rC/R08m4q2IlFDbZaSew0Tnv
+	wXZbJwwVp+tNxJJUN4JESwzpqsBXOfcxbIBEoJR9YVQ1UwE7RNezKbaCa736faRs4DIwNV
+	teEz4LMgBaj+TTLaG5zL8Mqb+oh53uPUeyaCbo/8S3Td9q5EM3AFEcqN8oo1YEfgr3jBFR
+	cC7zDxKtLe9rAXM1rp7N4HqWLdLYw6O+WvEez0g/8Dudl9zDwWmUnXibVKKw42tFZyYQSZ
+	60XUcSOwr/uHw3LCCdhcyPwf2c1IMqlYVi2GZGZEuczR0T/sy+3K+qZehoRH8g=3D=3D
+From: alexandradouglas@progynygroup.online
+To: info@cal-surety.com
+Subject: [BOND-2026-3129] Inquiry - Continuous Customs Bond
+Message-ID: &lt;010f01a2283f8036-98029ba7-6c5f-42a4-beac-73b7455fd006-00000=
+0@us-east-2.amazonses.com&gt;
+Content-Type: text/plain; charset=3D"utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sun, 29 Nov 2026 16:59:39 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=3D:A=
+mazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.5
+Return-Path:
+	010f01a2283f8036-98029ba7-6c5f-42a4-beac-73b7455fd006-000000@ses.progynygr=
+oup.online
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: 53dbfcf4-3ecf-48d9-9900-2716faf07121:0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PEPF00018862:EE_|LY0PR17MB776458:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3b353861-a9d3-4974-994a-08df4e3a29=
+1b
+</pre>
+  </body>
+</html>=
+
+--dcfe6b97-d168-4158-8711-0ea014dd0dba--
+
+--7ee0d990-2ab9-488f-a721-c4f446259ac4
+Content-Type: message/delivery-status
+
+Reporting-MTA: dns;LY0PR17MB776458.namprd17.prod.outlook.com
+Received-From-MTA: dns;e226-5.smtp-out.us-east-2.amazonses.com
+Arrival-Date: Sun, 29 Nov 2026 16:59:42 +0000
+
+Final-Recipient: rfc822;info@cal-surety.com
+Action: failed
+Status: 5.7.133
+Diagnostic-Code: smtp;550 5.7.133 RESOLVER.RST.SenderNotAuthenticatedForGroup; authentication required; Delivery restriction check failed because the sender was not authenticated when sending to this group
+
+
+--7ee0d990-2ab9-488f-a721-c4f446259ac4
+Content-Type: message/rfc822
+
+Received: from SJ0PR03CA0243.namprd03.prod.outlook.com (2603:10b6:a03:3a0::8)
+ by LY0PR17MB776458.namprd17.prod.outlook.com (2603:10b6:408:3bb::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.10; Sun, 29 Nov
+ 2026 16:59:42 +0000
+Received: from CO1PEPF00018862.namprd02.prod.outlook.com
+ (2603:10b6:a03:3a0:cafe::27) by SJ0PR03CA0243.outlook.office365.com
+ (2603:10b6:a03:3a0::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
+ 29 Nov 2026 16:59:42 +0000
+Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP is
+ 23.251.226.5) smtp.mailfrom=ses.progynygroup.online; dkim=pass (signature was
+ verified) header.d=progynygroup.online;dkim=pass (signature was verified)
+ header.d=amazonses.com;dkim=fail (signature did not verify)
+ header.d=progynygroup.online;dmarc=pass action=none
+ header.from=progynygroup.online;
+Received-SPF: Pass (protection.outlook.com: domain of ses.progynygroup.online
+ designates 23.251.226.5 as permitted sender) receiver=protection.outlook.com;
+ client-ip=23.251.226.5; helo=e226-5.smtp-out.us-east-2.amazonses.com; pr=C
+Received: from e226-5.smtp-out.us-east-2.amazonses.com (23.251.226.5) by
+ CO1PEPF00018862.mail.protection.outlook.com (10.167.249.251) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
+ via Frontend Transport; Sun, 29 Nov 2026 16:59:41 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=mgca6wxceznxagzyafhq72n3i2g6kicb; d=progynygroup.online;
+	t=1795971580;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date;
+	bh=bFtJOCFuqj+dW/cOs80zbUJhoPl/ja7AcK4e6JZDK3s=;
+	b=a+7J+dCXmGBoqCe8IwD47DPR83FTF1oVzn7YSPQxttcYvNQxSImowIU3ZJ34+eKB
+	pcqw2mMr+AYTcYbzH6DtnYnEsxxkRrhIO1VCzz3cV+cOVYiLpfXFZxiCo9YBrPwDmMy
+	zsATu0XfcE5SWrpOxHUTug/jLnjmiRWyhcCOa6XdYPBybIEZ+MZPDd6iyjxiQH30GEZ
+	elvpPU8cZdgS65gQqtzxZZ7nCI6UqLxlQXmaJdXTVDt0KEcOwgaJP8e5304cprj7hM4
+	GtLyPxpQenueHXO6iGD0AZdgTmqt3z+2ng8Ums4qtvpUsUOSYiqm/sMCydVNS7PRKpc
+	44MqO1vWTg==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795971580;
+	h=From:To:Subject:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:Feedback-ID;
+	bh=bFtJOCFuqj+dW/cOs80zbUJhoPl/ja7AcK4e6JZDK3s=;
+	b=YPpkSZrDv6417IcGsB0iBhpeVPULTc3prxR2YVWFIsBCulp3onZOB1pyArZ3c9sR
+	qeS+5zvOQ1V74Wbp3Kuic1nPlZBDFjjFLV5/qj9QD+EOt+PgjVDrbY/w70rJqQfhLLq
+	I/u/PeiA7CVsXqc5VdghGG/nu7EScioJ9+nBwrkM=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=progynygroup.online;
+	s=dkim; t=1795971579; h=from:subject:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=bFtJOCFuqj+dW/cOs80zbUJhoPl/ja7AcK4e6JZDK3s=;
+	b=F2yZU9ghL2SE4rbk0ZZPlFi0xnnewcYJFy0kuubwh2KSO+rC/R08m4q2IlFDbZaSew0Tnv
+	wXZbJwwVp+tNxJJUN4JESwzpqsBXOfcxbIBEoJR9YVQ1UwE7RNezKbaCa736faRs4DIwNV
+	teEz4LMgBaj+TTLaG5zL8Mqb+oh53uPUeyaCbo/8S3Td9q5EM3AFEcqN8oo1YEfgr3jBFR
+	cC7zDxKtLe9rAXM1rp7N4HqWLdLYw6O+WvEez0g/8Dudl9zDwWmUnXibVKKw42tFZyYQSZ
+	60XUcSOwr/uHw3LCCdhcyPwf2c1IMqlYVi2GZGZEuczR0T/sy+3K+qZehoRH8g==
+From: alexandradouglas@progynygroup.online
+To: info@cal-surety.com
+Subject: [BOND-2026-3129] Inquiry - Continuous Customs Bond
+Message-ID: <010f01a2283f8036-98029ba7-6c5f-42a4-beac-73b7455fd006-000000@us-east-2.amazonses.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+Date: Sun, 29 Nov 2026 16:59:39 +0000
+Feedback-ID: ::1.us-east-2.dnBLFQvZ7DBnA5nHg3QcqhG4UiG8AnTuix0bXTff/SU=:AmazonSES
+X-SES-Outgoing: 2026.11.29-23.251.226.5
+Return-Path:
+ 010f01a2283f8036-98029ba7-6c5f-42a4-beac-73b7455fd006-000000@ses.progynygroup.online
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: 53dbfcf4-3ecf-48d9-9900-2716faf07121:0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PEPF00018862:EE_|LY0PR17MB776458:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3b353861-a9d3-4974-994a-08df4e3a291b
+
+Hello,
+
+Progyny LLC is shopping for a customs bond at the moment, and your agency cam=
+e up on our list. Could you send us a quote? Details below per our client app=
+lication:
+
+01 / BOND REQUEST
+- Service requested: New bond
+- Bond coverage: Continuous Customs Bond
+- Activity code: 1 - Importer
+- Requested bond limit: USD 50,000
+
+02 / LEGAL ENTITY & IMPORTER ID
+- Exact legal entity: Progyny LLC
+- Entity type: LLC
+- State of formation: CA
+- EIN: 43-2141509
+- Principal address: 2653 PLEASANT HILL RD, PLEASANT HILL, CA, 94523
+
+03 / CONTACTS & AUTHORIZED SIGNER
+- Authorized signer: ALEXANDRA DOUGLAS (Organizer)
+- Contact email: alexandradouglas@progynygroup.online
+- Phone: 16262715296
+
+Please reply with:
+1. Your price for this bond and the estimated processing time
+2. Your application requirements / intake checklist (entity & importer ID, co=
+ntacts & owners, merchandise & trade profile, customs operations, bond histor=
+y & compliance, and AD/CVD schedule if applicable)
+3. Documents you need from us - we have Articles of Formation, IRS EIN letter=
+ (CP575), W-9 and principal ID available
+
+Kind regards,
+ALEXANDRA DOUGLAS
+Progyny LLC
+
+--7ee0d990-2ab9-488f-a721-c4f446259ac4--

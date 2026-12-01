@@ -1,0 +1,159 @@
+Return-Path: <>
+Delivered-To: marywladkowski@underarmourco.online
+Received: from mail.pony-it.com ([172.22.1.253])
+	by e889d6655a74 with LMTP
+	id sOHMN4gAC2tk1TUAQ1DlOA
+	(envelope-from <>)
+	for <marywladkowski@underarmourco.online>; Sat, 28 Nov 2026 11:25:44 -0500
+X-Original-To: marywladkowski@underarmourco.online
+Received: from e226-244.smtp-out.us-east-2.amazonses.com (e226-244.smtp-out.us-east-2.amazonses.com [23.251.226.244])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.pony-it.com (Postcow) with ESMTPS id 772331176BC
+	for <marywladkowski@underarmourco.online>; Sat, 28 Nov 2026 11:25:44 -0500 (EST)
+Authentication-Results: mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=dSi1aoXc;
+	dkim=fail ("headers rsa verify failed") header.d=kartash.com header.s=google header.b=bCdyO0qw;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-244.smtp-out.us-east-2.amazonses.com designates 23.251.226.244 as permitted sender) smtp.helo=e226-244.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}")
+ARC-Seal: i=2; a=rsa-sha256; d=underarmourco.online; s=dkim; cv=fail;
+	t=1795883144;
+	b=BX58rHYLUHBerUfmj5IGLf6LRG8Mo+fvyjVbgsmG262v9aDOQ98Nh4ymUffRxHvjJc0Bu0
+	L6s7BtzVyuWJzzz4H6ibSNy4Jt/kE9JqvhvIGDJRdFp97xkfaQyxpe4YweGLPfc+XCgLEZ
+	Ky+cZy2I1LA3ytxmh2Ui79Nucrf/1Hm8PF1FYXeqKbO2Ykz2RYYOAYGtugCa4HAJCZ8fAY
+	rcyq8kQgp/RpF5Opoj67y8m94t4FEptqJpp79IfSL0YPgFSQeWKg2DXxi430BVZ2ZFFtWE
+	PS/Ej1tWeWFdB5KvHXnlOmgGyZrNvnoHoSPvfIu2gdHonycKH82LGtKJs6AAww==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+	d=underarmourco.online; s=dkim; t=1795883144;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=HfdUtkQhEeO2H7KFC9Z6Htk514cjvXQxwfJjS9eT43s=;
+	b=gLK2BANW+RuUal+YlNNoSQkr9tbjH5jmX3JmrBSqDzF6IW2xNV0UenzNe6RlikGadkkYAc
+	8L9RLPjnxdM+epH6oJztNxRH71nxC2QsTo1/dDTtgLkmmSsSJ2Kond1vUV+syQpGSpHB4X
+	2H2KAxlo6/3iiWdKp9lyUfrtFlyj97MAbaTsu9HVghEfjBxDOWk1wuUpsjeskingjSwhuX
+	16eLKvUrEsiNJkiGr3UibsheqR+elyWfZVohEbcM+qiGA4Ffpem95zTKMVrk2erG1SK7pK
+	OrM96Iy0WQAl0UEF5HgNEthUZv1+azGWrAy0VtJZ3J5hTlZk7bXDfO894nIN1Q==
+ARC-Authentication-Results: i=2;
+	mail.pony-it.com;
+	dkim=pass header.d=amazonses.com header.s=kra23psoka5qyyh6gdejiiuof3nluwuz header.b=dSi1aoXc;
+	dkim=fail ("headers rsa verify failed") header.d=kartash.com header.s=google header.b=bCdyO0qw;
+	dmarc=pass (policy=quarantine) header.from=amazonses.com;
+	spf=pass (mail.pony-it.com: domain of e226-244.smtp-out.us-east-2.amazonses.com designates 23.251.226.244 as permitted sender) smtp.helo=e226-244.smtp-out.us-east-2.amazonses.com;
+	arc=reject ("signature check failed: fail, {[1] = sig:google.com:reject}")
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=kra23psoka5qyyh6gdejiiuof3nluwuz; d=amazonses.com; t=1795883144;
+	h=To:From:Date:Message-ID:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=HfdUtkQhEeO2H7KFC9Z6Htk514cjvXQxwfJjS9eT43s=;
+	b=dSi1aoXcwqmXXPw3M/Ze3wumpnR4RIlh51NzcA1byK72gJW73WsJxFMOW+2DG9g/
+	Wkf0mDrP3RW7juYcSU8okDO1Hu+OHB73Hrj7lqMrx8oY2AWxWblVKhbItfKY8ugIqMR
+	AVK5+aYsVOa8kueFFJUUqNTkG7iuId/R8zOAJEaQ=
+ARC-Seal: i=1; a=rsa-sha256; t=1795883143; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KwODmaHa/OYffGa9LuRUCzO5wOnwz0AejJBWD96LYhSS0Di1rgoAFV+z5MW00k6uZA
+         fuygThMej5G2WCan5DB52H/qXezoTV1qMuJCK3Hs+fayr/6rgSLk+OrdbXprk828anyj
+         OVFJMB1y+sXLXIfw+QS1+kLUXPD479FePDKxf/br9VpqcTiYbsjsj9HCIuvXT0Or2LFw
+         Jiq6pl7P9mSBZOtM5CyrrXGByIPksia8SKAyoapjzS9v+QXLbB3vjxyD2TW5+8dyXehO
+         P15MVNnvQKItry/857o31y8nbYaqAzTJ7VdAO14945cHUIhFROMqq9xNZu9shbE0TU90
+         Lh3g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=auto-submitted:precedence:content-disposition
+         :content-transfer-encoding:mime-version:subject:message-id:date:from
+         :to:dkim-signature;
+        bh=HfdUtkQhEeO2H7KFC9Z6Htk514cjvXQxwfJjS9eT43s=;
+        fh=eiWuBdRRFPmkZn5W/qV5IQxE336i6y+FXGx6qMxm9RA=;
+        b=nhN3E3KXAi4C475bg2anQQoF3blOv/rdpg7CdsDnGX+QOFKHj5td/OwvexOLDjrH9q
+         pZDXn7GACqYCGbWgGiLPk30hNHttQGvOMUXeqpk2qdZKf3X1C5KHL+eFUVh9nPMPMevG
+         GsI1OunM3V1I6vFbYMLZqC9DKrU4yUZCo3b2Id+F8HAh170z7CUaNb/TXBAOYT2MI67H
+         c3DfkaT7+3gZigzCS/4Z4z++2Y/ZQ8n5RhjIL+58p36i6wMa8LjCxq9zc2yfeqwGNX6D
+         F1F0j2ruiBLBXEl7jHXRtuVwV3LfwNHRytOrAGY0s5vSGs9sbi3GLzq2Rntqmk+MKjV0
+         cHCA==;
+        darn=ses.underarmourco.online
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kartash.com; s=google; t=1795883143; x=1796487943; darn=ses.underarmourco.online;
+        h=auto-submitted:precedence:content-disposition
+         :content-transfer-encoding:content-type:mime-version:subject
+         :message-id:date:from:to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HfdUtkQhEeO2H7KFC9Z6Htk514cjvXQxwfJjS9eT43s=;
+        b=bCdyO0qwi6VxN0EswUn0o2LqdJop4lNOFrTMvdQNUpNsVqsVf/r4qL9EP346fnts8F
+         waq9J4ZirfhAwn4J4OGWo6pwOghDptHYUDEwH4+cyVdZHVkBxd/l6jqGP3ByJwJycllu
+         p/vHeZFk9Zq7WoDTzyi5l9L+xMFv1h9u8zDhqqRPJ5VTRVJKYw3dX4AL8SGztvDs+gzv
+         ImbNuGPd29jLRJWzBlDLwC2ccnt4VjVF3mA1jNhQGiBz5EVlWq/O0aLSu+7Ez34P8bYH
+         qT7TLlzGzOVwmFknj6WnvS7e84KCzAZwHYdogJR6cWmB5JsrnmpjAUd2eht9iM5s0Bb9
+         J2IQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795883143; x=1796487943;
+        h=auto-submitted:precedence:content-disposition
+         :content-transfer-encoding:content-type:mime-version:subject
+         :message-id:date:from:to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=HfdUtkQhEeO2H7KFC9Z6Htk514cjvXQxwfJjS9eT43s=;
+        b=00i4Rdq2oeFdKbpt5ZRUhBUJqSCMshqUpO5X3yLxmgHy6ZpDixchfF4nv/UxWhFRYL
+         igBDMlrmFHpsFeC0A6BckVvMOw3Q16z+2eKtTurM4n1xw2b9xYJkBpItgkc7JlCRCzA6
+         9f+ZTOxf8o3VwxQdAYHgHHcK/ZnuQY77RG2vATULLmyYzU6uMes12y9GPhK77yi8MlZ0
+         uOIMGi5ZoEhhOuSqXRgANmhpFcI0AKoxIdzmbcOmLct+sUKcgVbiZpCAAU/2hIZjU4E0
+         0YCl7EfSR+ri9dwSXbBPGZbhcjjxYg/hL4ws7dzkNzslcsE79yytl1ZP/W6awTgvL41i
+         7a+w==
+X-Gm-Message-State: APuU4Z+DkIP2SOd/wqeU6hcqjIZ1USlBaOON2KcrmD1RM91JtrJqCNdE
+	I2YCJtaLEO9OUT2BuIEw/nYfbw3+hMjES7zxDIjdPAb7Fwv3ZTgCNZJDCTW0yoxyMHNGpxkXEJ8
+	bfq1tdsb68kM7927Jjc1Lxs+oOrpc+6M2lJJG+ecL45KUNmgqHbkgb1cLJEOV5aJVExQ+1Q1jIM
+	0xq3eugiCZGOeOEUDq5PRYSu0rScLn91o=
+X-Gm-Gg: AZFdTZcPtcaZHn0j3Qe2UbyLRN9Q5ippq7H4Vbs404boutDgEOFaPO+pUH7K2YvZxyB
+	RpT+fFV8boaGwi1eEIJ21CzzZy0J1yoWT+qZo23cp3hxXIxQkrJbT/xA4nwegt3wwRwcZ2/BY38
+	3NB/Z+kUdKjv55i/nYG2fmZ86c5Qb23B9ovLR/596BtHC21irAda1HHq53Mx268XaUV3U+ywCbl
+	wePowHI+PUMZBm/OZIpfRHR1hhnemGf71SibaPuIsoZnF+CgMjxGqKeBv0yLLRuZ0CORkB6fAnv
+	kReFKaL/VPPwlUm7CrhhKFGoaDE5YRHYjt35l3fcgGNqvPvlS1oFy+eRKyp1P14JDtQhyA0liuI
+	uY1msNYBnclziJbqTdWY=
+X-Received: by 2002:a05:690e:4850:b0:67d:baf9:116f with SMTP id 956f58d0204a3-67df42c482bmr8942228d50.3.1795883143290;
+        Sat, 28 Nov 2026 08:25:43 -0800 (PST)
+To: marywladkowski@underarmourco.online
+From: MAILER-DAEMON@us-east-2.amazonses.com
+Date: Sat, 28 Nov 2026 16:25:43 +0000
+Message-ID: <010f01a222fa12e9-7b5fa860-1629-4d43-b3cb-48efe70e340a-000000@us-east-2.amazonses.com>
+Subject: This email address is not active Re: [BOND-2026-2206] Inquiry - Continuous Customs Bond
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Precedence: bulk
+X-Autoreply: yes
+Auto-Submitted: auto-replied
+Feedback-ID: ::1.us-east-2.c0QCJwTJKDSb6mlKpIo5IpGwsngRMRBjZtJ48k4WYjY=:AmazonSES
+X-SES-Outgoing: 2026.11.28-23.251.226.244
+X-Last-TLS-Session-Version: TLSv1.3
+X-Spamd-Result: default: False [-1.78 / 15.00];
+	IP_REPUTATION_HAM(-1.18)[asn: 16509(-0.31), country: US(-0.01), ip: 23.251.226.244(-0.86)];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(-0.50)[];
+	MIME_HTML_ONLY(0.20)[];
+	R_DKIM_ALLOW(-0.20)[amazonses.com:s=kra23psoka5qyyh6gdejiiuof3nluwuz];
+	R_SPF_ALLOW(-0.20)[+ip4:23.251.226.244:c];
+	MIME_FROM_MX_GOOD(-0.10)[feedback-smtp.us-east-2.amazonses.com];
+	ONCE_RECEIVED(0.10)[];
+	ARC_REJECT(0.10)[signature check failed: fail, {[1] = sig:google.com:reject}];
+	URIBL_BLOCKED(0.00)[amazonses.com:dkim,e226-244.smtp-out.us-east-2.amazonses.com:rdns,e226-244.smtp-out.us-east-2.amazonses.com:helo,us-east-2.amazonses.com:from_mime,us-east-2.amazonses.com:mid];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	PRECEDENCE_BULK(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCPT_MAILCOW_DOMAIN(0.00)[underarmourco.online];
+	ARC_SIGNED(0.00)[underarmourco.online:s=dkim:i=2];
+	MIME_TRACE(0.00)[0:~];
+	R_DKIM_REJECT(0.00)[kartash.com:s=google];
+	DKIM_TRACE(0.00)[amazonses.com:+,kartash.com:-];
+	DWL_DNSWL_NONE(0.00)[amazonses.com:dkim];
+	RCVD_COUNT_ZERO(0.00)[0];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_NONE(0.00)[];
+	DMARC_POLICY_ALLOW(0.00)[amazonses.com,quarantine];
+	SINGLE_SHORT_PART(0.00)[];
+	FROM_NO_DN(0.00)[];
+	ASN(0.00)[asn:16509, ipnet:23.251.226.0/24, country:US];
+	DKIM_MIXED(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[23.251.226.244:from]
+X-Rspamd-Queue-Id: 772331176BC
+
+<div dir="ltr">This email address is not active<br><br></div>
