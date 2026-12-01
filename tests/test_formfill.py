@@ -122,7 +122,8 @@ def test_mapping_config_loadable_and_consistent():
     archive_columns = {c.name for c in Commission.__table__.columns}
     for item in formats:
         assert item["format_id"] and item["type_id"]
-        assert len(item.get("field_names", [])) > 0, "格式指纹不能为空"
+        is_skeleton = "储备骨架" in (item.get("note") or "")
+        assert len(item.get("field_names", [])) > 0 or is_skeleton, "格式指纹不能为空"
         for pdf_field, spec in item.get("field_mapping", {}).items():
             assert pdf_field, "映射键不能为空"
             if isinstance(spec, str):

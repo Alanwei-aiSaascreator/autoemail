@@ -35,16 +35,20 @@ TERMINAL_STATES = ("closed", "lost", "paid")
 def _business_today() -> str:
     """批次所属的业务日期：纽约日历日（与自动发送窗口同一时区）。
 
-    历史教训：曾用 UTC 日期做节流，纽约日期换天后 UTC 还是同一天（或反之），
+    历史教训一：曾用 UTC 日期做节流，纽约日期换天后 UTC 还是同一天（或反之），
     导致纽约同一天跑了两轮批次（2026-11-28 实际发出 1402 封）。节流基准必须
     与发送窗口时区一致。
+    历史教训二：批次耗时可达数小时，开始时与写审计时可能跨纽约午夜——
+    审计 decision 必须取批次**开始时刻**的业务日期并全程复用，否则开始于
+    11-29 12:55 的批次在 11-30 00:00 后写审计会记成 11-30，把次日名额占掉，
+    次日守护判定"今日已执行"而整批跳过（2026-11-30 批次被跳，700 封未发）。
     """
     tz = ZoneInfo(settings.auto_send_timezone)
     return datetime.now(tz=tz).date().isoformat()
 
 
-def _already_ran_today(session: Session) -> bool:
-    today = _business_today()
+def _already_ran_today(session: Session, today: str | None = None) -> bool:
+    today = today or _business_today()
     return (
         session.scalar(
             select(AuditEvent.id).where(
@@ -123,7 +127,9 @@ def run_daily_batch(
     传入 ImapSmtpChannel 则直接发送询价邮件。
     """
     size = batch_size or settings.daily_inquiry_batch_size
-    if not force and _already_ran_today(session):
+    # 业务日期在批次开始时定格，全程复用（含审计），跨午夜不漂移
+    business_today = _business_today()
+    if not force and _already_ran_today(session, business_today):
         return {"ran": False, "reason": "今日已执行过批量询价"}
 
     # channel=None 意味着本批只能生成草稿不能真实发出。守护路径（actor=agent）
@@ -136,7 +142,7 @@ def run_daily_batch(
             session,
             action=BATCH_ACTION,
             actor=actor,
-            decision=f"{_business_today()}-dry-run-no-send",
+            decision=f"{business_today}-dry-run-no-send",
             reasons=["警告：守护批次未启用发送渠道，仅生成草稿未真实发出（检查 watch 是否带 --allow-auto-send）"],
         )
         session.commit()
@@ -148,7 +154,7 @@ def run_daily_batch(
             session,
             action=BATCH_ACTION,
             actor=actor,
-            decision=_business_today(),
+            decision=business_today,
             reasons=["今日无可询价委托（无文件齐全且未付款的委托）"],
         )
         session.commit()
@@ -243,7 +249,7 @@ def run_daily_batch(
             session,
             action=BATCH_ACTION,
             actor=actor,
-            decision=_business_today(),
+            decision=business_today,
             reasons=reasons or ["无新增"],
         )
     session.commit()

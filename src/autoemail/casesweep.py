@@ -11,7 +11,7 @@
 2. 比价出局超时：quoted_out 停留超过 QUOTED_OUT_STALE_DAYS 天 → lost。
 3. 询价无回音：init 停留超过 INIT_STALE_DAYS 天 → lost。
 
-每日只跑一次（watch 每轮轮询前检查，与每日询价批次同一节流模式）。
+每日只跑一次（watch 每轮轮询前检查，节流基准=纽约业务日期）。
 """
 
 from datetime import datetime, timedelta, timezone
@@ -20,6 +20,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from . import audit
+from .daily_inquiry import _business_today
 from .models import Case, TERMINAL_STATES
 from .state import transition_case
 
@@ -101,8 +102,13 @@ def run_case_sweep(session: Session, *, actor: str = "agent") -> dict:
 
 
 def maybe_run_case_sweep(session: Session, *, actor: str = "agent") -> dict | None:
-    """每日只跑一次；当天已跑过返回 None。与每日询价批次同一节流模式。"""
-    today = datetime.now(timezone.utc).date().isoformat()
+    """每日只跑一次；当天已跑过返回 None。与每日询价批次同一节流模式。
+
+    节流基准用纽约业务日期（_business_today），不能用 UTC 日期：纽约
+    11-30 晚清扫在 UTC 已是 12-01，写审计记成 12-01 会把纽约 12-01 的
+    清扫名额占掉（询价批次踩过的同款坑）。
+    """
+    today = _business_today()
     done = session.execute(
         select(audit.AuditEvent.id).where(
             audit.AuditEvent.action == SWEEP_ACTION + ".batch",

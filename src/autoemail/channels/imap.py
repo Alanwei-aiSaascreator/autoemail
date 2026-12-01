@@ -70,10 +70,23 @@ class ImapSmtpChannel:
         self.user = user or settings.imap_user
         self.password = password or settings.imap_password
         self.from_addr = from_addr or settings.from_addr or self.user
+        # fetch_since() 每批写入的 UID 列表（与返回消息同序），供 mark_seen 显式确认已读
+        self.last_fetched_uids: list[bytes] = []
 
     def fetch_since(self, cursor: str | None = None) -> list[NormalizedMessage]:
-        """拉取未读邮件。cursor 为上一次处理到的 UID。"""
+        """拉取未读邮件。cursor 为上一次处理到的 UID。
+
+        用 BODY.PEEK[] 拉取（RFC822 会隐式打上 \\Seen 已读标记）：入库提交
+        发生在拉取之后，若拉取后处理崩溃（如 2026-11-30 崩库），邮件已在
+        服务器标已读但事务回滚未入库——此后 UNSEEN 永远拉不到，代理回复
+        静默丢失。PEEK 拉取不打标，处理成功后由 mark_seen() 显式确认；
+        崩溃时邮件保持未读，下轮重拉，dedupe 哈希兜底防重复处理。
+
+        每次拉取把当批 UID 记到 self.last_fetched_uids（与消息列表同序），
+        供调用方在入库成功后调用 mark_seen() 显式确认已读。
+        """
         messages: list[NormalizedMessage] = []
+        self.last_fetched_uids = []
         with imaplib.IMAP4_SSL(self.host) as client:
             client.login(self.user, self.password)
             client.select("INBOX")
@@ -82,7 +95,7 @@ class ImapSmtpChannel:
             if status != "OK":
                 return messages
             for uid in data[0].split():
-                status, payload = client.uid("FETCH", uid, "(RFC822)")
+                status, payload = client.uid("FETCH", uid, "(BODY.PEEK[])")
                 if status != "OK":
                     continue
                 raw = next((part[1] for part in payload if isinstance(part, tuple)), None)
@@ -91,7 +104,24 @@ class ImapSmtpChannel:
                     # 原始邮件先落盘再入队：入库时按约定路径回填 Message.raw_path
                     _persist_raw(parsed.dedupe_hash, raw)
                     messages.append(parsed)
+                    self.last_fetched_uids.append(uid)
         return messages
+
+    def mark_seen(self, uids: list[bytes]) -> None:
+        """入库成功后把已处理的邮件显式标为已读（配合 BODY.PEEK 拉取）。
+
+        失败只记日志：标读失败最多导致下轮重拉，dedupe 哈希会兜底判重。
+        """
+        if not uids:
+            return
+        try:
+            with imaplib.IMAP4_SSL(self.host) as client:
+                client.login(self.user, self.password)
+                client.select("INBOX")
+                uid_set = b",".join(uids)
+                client.uid("STORE", uid_set, "+FLAGS", "(\\Seen)")
+        except Exception:  # noqa: BLE001 标读失败不影响已入库的处理结果
+            LOGGER.warning("标读失败（下轮将重拉，去重兜底）：%s", self.user, exc_info=True)
 
     def verify(self) -> tuple[bool, str]:
         """SMTP 登录预检：批量发送前确认账号密码可用，避免错误密码进入循环触发 fail2ban。"""

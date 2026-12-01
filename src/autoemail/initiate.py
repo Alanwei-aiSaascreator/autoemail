@@ -7,11 +7,13 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
 from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from . import audit
@@ -34,6 +36,8 @@ from .models import (
 from .policy.gate import AUTO_SEND, GateContext, evaluate
 from .state import transition_case
 from .followups import schedule_followup
+
+LOGGER = logging.getLogger(__name__)
 
 
 def utcnow() -> datetime:
@@ -220,15 +224,27 @@ def start_case(
     if existing is not None:
         raise ValueError(f"该委托与代理商已有活跃 case：{existing.case_no}")
 
-    case = Case(
-        case_no=_next_case_no(session),
-        commission_id=commission.id,
-        agent_id=agent.id,
-        state="init",
-        auto_mode=auto_mode,
-    )
-    session.add(case)
-    session.flush()
+    # case_no 由"读全表取最大值+1"生成，两个进程并发跑批次会撞 UNIQUE 约束。
+    # 冲突时回滚后重新取号重试（重试耗尽则抛最后一次异常，由调用方记失败）。
+    last_error: Exception | None = None
+    for _attempt in range(5):
+        case = Case(
+            case_no=_next_case_no(session),
+            commission_id=commission.id,
+            agent_id=agent.id,
+            state="init",
+            auto_mode=auto_mode,
+        )
+        session.add(case)
+        try:
+            session.flush()
+            break
+        except IntegrityError as exc:
+            session.rollback()
+            last_error = exc
+            LOGGER.warning("case_no 撞号，重取重试：%s", exc)
+    else:
+        raise last_error or RuntimeError("case_no 重试耗尽")
     subject, body = _inquiry(case.case_no, commission, recipient)
     thread = Thread(
         case_id=case.id,

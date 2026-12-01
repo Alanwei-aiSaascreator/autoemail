@@ -356,8 +356,11 @@ def cmd_mail_poll(args: argparse.Namespace) -> int:
     init_db()
     session = get_session()
     try:
-        messages = ImapSmtpChannel().fetch_since()
+        channel = ImapSmtpChannel()
+        messages = channel.fetch_since()
         summary = process_batch(session, messages, auto_send=args.allow_auto_send)
+        # PEEK 拉取不打已读标记，处理完成后显式确认（与 watch 同一语义）
+        channel.mark_seen(channel.last_fetched_uids)
         print(json.dumps(summary, ensure_ascii=False, indent=2))
         return 0
     finally:
@@ -388,6 +391,14 @@ def cmd_mail_watch(args: argparse.Namespace) -> int:
         log.error("IMAP 未配置，无法启动守护")
         print(json.dumps({"ok": False, "error": "IMAP 未配置"}, ensure_ascii=False, indent=2))
         return 1
+    # 单实例锁：双守护并发会撞 case_no、重复发送询价（2026-12-01 实际发生）
+    from .watchlock import acquire_lock, release_lock
+
+    lock_path = Path(getattr(args, "log", None) or "logs/watch.log").with_suffix(".lock")
+    if not acquire_lock(lock_path):
+        log.error("已有守护实例在运行，本实例拒绝启动（防双实例撞号/重发）")
+        print(json.dumps({"ok": False, "error": "已有守护实例在运行"}, ensure_ascii=False, indent=2))
+        return 3
     init_db()
     interval = max(args.interval, 5)
     startup = {
@@ -428,7 +439,12 @@ def cmd_mail_watch(args: argparse.Namespace) -> int:
                     except Exception as exc:  # noqa: BLE001 单个邮箱失败不影响其他
                         log.warning("邮箱 %s 轮询失败：%s", mail_channel.user, exc)
                         continue
+                    # 整批处理失败（如 LLM 崩库）时 raise 由外层捕获：不标已读，
+                    # 邮件保持未读，下轮重拉重试；已入库部分由 dedupe 判重，不会
+                    # 重复处理。（历史教训：RFC822 隐式标读 + 处理崩溃 = 永久丢信）
                     summary = process_batch(session, messages, auto_send=args.allow_auto_send)
+                    # 整批处理完成（含 duplicate 判重）才显式标已读；PEEK 拉取不打标
+                    mail_channel.mark_seen(mail_channel.last_fetched_uids)
                     processed_total += summary.get("processed", 0)
                     if summary.get("processed"):
                         summary["mailbox"] = mail_channel.user
@@ -442,10 +458,12 @@ def cmd_mail_watch(args: argparse.Namespace) -> int:
         except KeyboardInterrupt:
             log.info("守护已停止")
             print(json.dumps({"watching": False, "reason": "已停止"}, ensure_ascii=False))
+            release_lock(lock_path)
             return 0
         except Exception as exc:  # noqa: BLE001  认证失败/网络抖动，等待恢复后重试
             log.warning("轮询失败（等待重试）：%s", exc)
         time.sleep(interval)
+    release_lock(lock_path)
 
 
 def cmd_inquiry_batch(args: argparse.Namespace) -> int:
