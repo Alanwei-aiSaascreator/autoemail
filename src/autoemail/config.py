@@ -21,6 +21,10 @@ class Settings(BaseSettings):
     imap_host: str = ""
     imap_user: str = ""
     imap_password: str = ""
+    # IMAP 连接/读取超时（秒）：服务器中途挂起时 imaplib 默认无超时会永久阻塞，
+    # 导致守护进程假死（2026-12-01 21:32 冻结、12-01 批次未发）。超时后抛
+    # socket.timeout，由守护外层捕获后记日志并进入下一轮重试。
+    imap_timeout_seconds: float = 60.0
     smtp_host: str = ""
     smtp_port: int = 587
     smtp_user: str = ""

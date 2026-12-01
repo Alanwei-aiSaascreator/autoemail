@@ -87,7 +87,7 @@ class ImapSmtpChannel:
         """
         messages: list[NormalizedMessage] = []
         self.last_fetched_uids = []
-        with imaplib.IMAP4_SSL(self.host) as client:
+        with imaplib.IMAP4_SSL(self.host, timeout=settings.imap_timeout_seconds) as client:
             client.login(self.user, self.password)
             client.select("INBOX")
             criteria = "UNSEEN" if not cursor else f"UID {int(cursor) + 1}:*"
@@ -115,7 +115,7 @@ class ImapSmtpChannel:
         if not uids:
             return
         try:
-            with imaplib.IMAP4_SSL(self.host) as client:
+            with imaplib.IMAP4_SSL(self.host, timeout=settings.imap_timeout_seconds) as client:
                 client.login(self.user, self.password)
                 client.select("INBOX")
                 uid_set = b",".join(uids)
@@ -177,7 +177,7 @@ class ImapSmtpChannel:
     def _append_to_sent(self, msg: EmailMessage) -> None:
         """把已发邮件回写到发件箱的 Sent 文件夹（网页端可见）。失败不影响发送结果。"""
         try:
-            with imaplib.IMAP4_SSL(self.host) as client:
+            with imaplib.IMAP4_SSL(self.host, timeout=settings.imap_timeout_seconds) as client:
                 client.login(self.user, self.password)
                 sent_folder = "Sent"
                 status, folders = client.list()

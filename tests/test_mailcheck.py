@@ -22,7 +22,7 @@ def test_check_uses_configured_credentials(monkeypatch):
     import autoemail.mailcheck as module
 
     class Failing:
-        def __init__(self, host):
+        def __init__(self, host, **kwargs):
             raise OSError("connection refused")
 
     monkeypatch.setattr(module.imaplib, "IMAP4_SSL", Failing)

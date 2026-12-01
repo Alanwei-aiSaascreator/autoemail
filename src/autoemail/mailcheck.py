@@ -9,7 +9,7 @@ def check_imap() -> dict:
     if not (settings.imap_host and settings.imap_user and settings.imap_password):
         return {"ok": False, "error": "IMAP 未配置"}
     try:
-        with imaplib.IMAP4_SSL(settings.imap_host) as client:
+        with imaplib.IMAP4_SSL(settings.imap_host, timeout=settings.imap_timeout_seconds) as client:
             client.login(settings.imap_user, settings.imap_password)
             status, data = client.select("INBOX", readonly=True)
             total = int(data[0]) if status == "OK" and data and data[0] else None
