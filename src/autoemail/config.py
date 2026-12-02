@@ -67,7 +67,9 @@ class Settings(BaseSettings):
     llm_model: str = ""
     llm_vision_model: str = "deepseek-flash"
     llm_timeout_seconds: float = 20.0
-    llm_max_output_tokens: int = 1200
+    # 输出上限：模型是推理模型，推理 token 计入 max_tokens；上限过小会导致
+    # JSON 内容整段为空（解析失败），进而填表/分类失败（案例 BOND-2026-4796）。
+    llm_max_output_tokens: int = 4096
     llm_max_input_chars: int = 30000
     llm_intent_fallback_enabled: bool = False
     llm_draft_enabled: bool = False

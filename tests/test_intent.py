@@ -308,6 +308,54 @@ def test_premium_only_quote_still_single_amount():
     assert result.slots["amount"] == Decimal("750")
 
 
+def test_quote_amount_ignores_bond_limit_captures_premium():
+    """BOND-2026-4642 回归（报价解析根修）：正文先给 Bond 面额
+    "$50,000 continuous Customs bond"（保额，不是保费），真正的保费与
+    "premium" 跨行（"...it usually falls at $495."）——必须剔除面额、跨行捞回
+    $495，而不是把 $50,000 当成报价（此前误算 $50,000 → 超审批线 block）。"""
+    body = (
+        "Hello,\n\n"
+        "We can help with a $50,000 continuous Customs bond for your company.\n"
+        "The exact premium depends on the surety.\n"
+        "It usually falls at $495.\n"
+    )
+    result = classify_message(message(body, subject="Re: [BOND-2026-4642] Inquiry"))
+    assert result.label == "quote_reply"
+    assert result.slots["amount"] == Decimal("495")
+
+
+def test_quote_amount_reads_bare_fee_number():
+    """BOND-2026-4621 回归：保费被写成无 "$" 的光数字（"a continuous bond fee
+    of 500(50K limit)"）也要识别为报价 500，不能因为缺 $ 就漏取金额。"""
+    body = (
+        "Option 1: Annual / Continuous Bond - valid for 1 year of shipping "
+        "and a continuous bond fee of 500(50K limit).\n"
+    )
+    result = classify_message(message(body, subject="Re: [BOND-2026-4621] Inquiry"))
+    assert result.label == "quote_reply"
+    assert result.slots["amount"] == Decimal("500")
+
+
+def test_quote_amount_options_mutually_exclusive_not_summed():
+    """BOND-2026-4621 回归（方案互斥根修）：报价信给出 Option 1 年度连续保函
+    与 Option 2 单次保函（含 ISF/加急等条件费）——两方案互斥，不能求和；
+    首年支出应取 Option 1 的 $500，而不是 500+65+75+35=675。"""
+    body = (
+        "Dear Jennifer\n\n"
+        "Customs Bond:\n"
+        "Option 1: Annual / Continuous Bond - This is valid for 1 year of "
+        "shipping and a continuous bond fee of 500(50K limit)\n"
+        "Option 2: A Single Entry bond - This is valid for 1 shipment and the "
+        "single entry fee is computed based on duty charges and commercial "
+        "value. (Commercial Value + Duties x 0.65 / 100), min $65. In addition, "
+        "ISF bond of $75 will apply in order to file ISF for this shipment.\n\n"
+        "Advancement Fee: $35 (if we need to advance destination charges).\n"
+    )
+    result = classify_message(message(body, subject="Re: [BOND-2026-4621] Inquiry"))
+    assert result.label == "quote_reply"
+    assert result.slots["amount"] == Decimal("500")
+
+
 def test_quote_reply_detects_questions():
     """报价信里对方提出的问题必须被检测出来（供草稿逐题作答）。"""
     body = (

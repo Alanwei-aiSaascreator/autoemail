@@ -79,7 +79,7 @@ def enforce_signatures(session: Session, draft) -> dict:
     无手写签名的章程副本出站。
     """
     from .documents import stamp_articles_signature
-    from .signature import stamp_signature
+    from .signature import has_stamp_marker, stamp_signature
 
     report: dict[str, dict] = {}
     attachment_paths = [Path(p) for p in (draft.attachments or [])]
@@ -128,6 +128,11 @@ def enforce_signatures(session: Session, draft) -> dict:
                     report[path.name] = {"empty_fields": [], "stamped": True, "reason": "发送前兜底：章程副本已补盖 Organizer 手写签名"}
             except Exception as exc:  # noqa: BLE001
                 report[path.name] = {"empty_fields": [], "stamped": False, "reason": f"章程盖章兜底失败：{exc}"}
+            continue
+
+        # 幂等：已补盖过签名的文件直接跳过，避免重试反复盖章导致体积膨胀。
+        if has_stamp_marker(pdf_bytes):
+            report[path.name] = {"empty_fields": [], "stamped": False, "reason": "已补盖签名（幂等跳过）"}
             continue
 
         if not empty_fields:

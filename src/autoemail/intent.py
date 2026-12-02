@@ -415,58 +415,147 @@ def _extract_questions(body_text: str) -> list[str]:
     return keys
 
 
+# 报价语境关键词：金额所在行/附近出现即视为"对方在报价/收费"。
+_QUOTE_KEYWORDS = (
+    "premium", "fee", "price", "quote", "cost", "charge",
+    "service", "application:", "bond:", "报价", "价格", "费用", "服务费",
+)
+
+# Bond 面额/保额/覆盖额不是收费项（"$50,000 continuous Customs bond"、
+# "covers up to $500,000 in duties"）。报价行里必须剔除，否则会把保额当保费
+# （案例 BOND-2026-4642：$50,000 保额被当成首年支出 50000）。
+_FACE_AFTER_RE = re.compile(
+    r"\s*(?:(?:continuous|single[- ]entry|annual|customs|us\s+customs|the)\s+){0,3}"
+    r"(?:bond|ctb|coverage|face\s+value)\b",
+    re.IGNORECASE,
+)
+_FACE_BEFORE_RE = re.compile(
+    r"(?:bond\s+(?:limit|amount|value)|face\s+value|coverage|"
+    r"covers?\s+up\s+to|requested)\s*[:\-]?\s*$",
+    re.IGNORECASE,
+)
+
+# 无 "$"/币种但紧跟收费词的光数字（"continuous bond fee of 500(50K limit)"）：
+# 保费/费用常被写成光数字，不能漏（案例 BOND-2026-4621）。要求数字不与字母相连，
+# 避免把 "50K" 的 50、年限 "1 year" 的 1 误当作金额。
+_BARE_FEE_RE = re.compile(
+    r"(?:premium|fee|price|charge|cost|quote|保费|年费|费用|服务费)\s*"
+    r"(?:of|is|:)?\s*\$?(?P<amount>\d[\d,]*(?:\.\d{1,2})?)(?![\dA-Za-z])",
+    re.IGNORECASE,
+)
+
+# 二选一方案（"Option 1: 年度/连续保函 / Option 2: 单次保函"）互斥，金额不能相加：
+# 只取第一个方案（通常是年度/连续保函）的价格。案例 BOND-2026-4621：Option 1
+# 年度费 500 与 Option 2 单次费 65 + ISF 75 + 加急费 35 被误求和成 675。
+_OPTION1_RE = re.compile(r"option\s*(?:1|one|a)\b|选项\s*(?:1|一|a)", re.IGNORECASE)
+_OPTION2_RE = re.compile(r"option\s*(?:2|two|b)\b|选项\s*(?:2|二|b)", re.IGNORECASE)
+
+
+def _is_face_value(text: str, match: re.Match[str]) -> bool:
+    """金额是否为 bond 面额/保额（非收费项）。text 与 match 同源。"""
+    before = text[: match.start()]
+    after = text[match.end() : match.end() + 44]
+    if _FACE_BEFORE_RE.search(before):
+        return True
+    return bool(_FACE_AFTER_RE.match(after))
+
+
+def _find_quote_amount_near_keyword(text: str) -> tuple[Decimal | None, str]:
+    """跨行兜底：金额本身与收费词不在同一行，但附近有收费词。
+
+    例："the exact premium ... as soon as the surety responds. However, it
+    usually falls at $495."——"premium" 与 "$495" 跨行，逐行规则漏掉，
+    这里按金额前 160 字符内是否出现收费词来兜底。
+    """
+    for match in AMOUNT_RE.finditer(text):
+        if not (match.group("symbol") or match.group("currency")):
+            continue
+        if _is_face_value(text, match):
+            continue
+        before = text[max(0, match.start() - 160) : match.start()]
+        if any(word in before.lower() for word in _QUOTE_KEYWORDS):
+            return _parse_amount(match)
+    return None, "USD"
+
+
+def extract_quote_amount(text: str) -> tuple[Decimal | None, str]:
+    """对外：从文本提取报价金额（首年总支出口径）。"""
+    return _find_quote_amount(text)
+
+
 def _find_quote_amount(text: str) -> tuple[Decimal | None, str]:
     """报价邮件取"首年总支出"：逐行识别保费/服务费并求和。
 
     代理商报价常拆成多项（服务费 $100 + 保费 $600），只取第一项会把 $100
     当成全部报价，金额与历史均价对比全失真。规则：
     - premium/fee/quote/price/报价/价格 所在行都是报价项，金额全部累加；
+    - 该行的 Bond 面额/保额（"$50,000 continuous Customs bond"）不是收费项，
+      必须剔除，否则保额被当成保费；
+    - 光数字收费项（"fee of 500(50K limit)"）无 $ 也计入；
     - "X for one year / X for two years" 是期限选项：只计一年档，两年档不计
       （首年现金支出口径，与 policy/money.py 的 total_first_year 一致）；
-    - 附件名/主题行（Invoice 1042、bond face value）不算报价项。
+    - 逐行都没命中时按收费词邻近兜底（跨行报价），再退全文金额。
     """
     total = Decimal("0")
     currency = "USD"
     hit = False
+    # 二选一方案（Option 1 / Option 2）：只统计第一个方案，遇到第二个方案起
+    # 跳过（含其后的附加/条件费用），避免把互斥方案与条件费求和。
+    options_mode = bool(_OPTION1_RE.search(text) and _OPTION2_RE.search(text))
+    skip_after_option2 = False
     for line in text.splitlines():
         stripped = line.strip()
         if not stripped or len(stripped) > 400:
             continue
+        if options_mode:
+            if _OPTION2_RE.search(stripped):
+                skip_after_option2 = True
+            if skip_after_option2:
+                continue
         lowered = stripped.lower()
-        if not any(
-            word in lowered
-            for word in (
-                "premium", "fee", "price", "quote", "cost", "charge",
-                "service", "application:", "bond:", "报价", "价格", "费用", "服务费",
-            )
-        ):
+        if not any(word in lowered for word in _QUOTE_KEYWORDS):
             continue
-        # 该行的 Bond 面额（如 "$50,000 bond"）不是收费项：面额通常远大于保费
+        # 带 $/币种的金额，剔除 Bond 面额/保额
         matches = [
             match
             for match in AMOUNT_RE.finditer(stripped)
-            if match.group("symbol") or match.group("currency")
+            if (match.group("symbol") or match.group("currency"))
+            and not _is_face_value(stripped, match)
         ]
-        if not matches:
+        # 光数字收费项：紧跟收费词、无 $ 也计入（避免与带 $ 金额重复）
+        bare: list[Decimal] = []
+        for bare_match in _BARE_FEE_RE.finditer(stripped):
+            start = bare_match.start("amount")
+            if stripped[start - 1 : start] == "$":
+                continue
+            try:
+                value = Decimal(re.sub(r"[,\s]", "", bare_match.group("amount")))
+            except Exception:  # noqa: BLE001 - 异常数字不阻塞
+                continue
+            if value > 0:
+                bare.append(value)
+        if not matches and not bare:
             continue
         # 期限选项行："X for one year, Y for two years" → 只取一年档
-        term_matches = [
-            match
-            for match in matches
-            if _term_of_match(stripped, match) == 1
-        ]
+        term_matches = [match for match in matches if _term_of_match(stripped, match) == 1]
         picked = term_matches if term_matches else matches
         # "two years / 2 year term" 单独出现时整行不计（非首年支出）
         if not term_matches and re.search(r"\btwo\s+years?\b|\b2\s+years?\b", lowered):
             continue
         amount, line_currency = _sum_amounts(picked)
-        if amount is not None:
-            total += amount
+        line_total = amount if amount is not None else Decimal("0")
+        for value in bare:
+            line_total += value
+        if line_total > 0:
+            total += line_total
             if line_currency:
                 currency = line_currency
             hit = True
     if hit and total > 0:
         return total, currency
+    near_amount, near_currency = _find_quote_amount_near_keyword(text)
+    if near_amount is not None:
+        return near_amount, near_currency
     return _find_amount(text)
 
 

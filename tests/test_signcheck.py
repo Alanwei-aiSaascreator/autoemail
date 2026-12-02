@@ -216,3 +216,35 @@ def test_articles_copy_not_double_stamped(session, world, tmp_path: Path):
     assert "已含手写签名" in entry["reason"]
     assert pdf_path.read_bytes() == before
     assert _articles_signature_present(pdf_path.read_bytes()) is True
+
+
+def test_enforce_signatures_idempotent_across_retries(session, world, tmp_path: Path):
+    """R11 反复重试场景回归（附件体积膨胀根修）：同一份待发 PDF 被多次 enforce，
+    只允许盖一次章；第二次命中幂等标记直接跳过，字节不变，避免每 30s 重试反复
+    叠加图层导致附件从 KB 膨胀到几十 MB。"""
+    pdf_path = tmp_path / "form.pdf"
+    pdf_path.write_bytes(_pdf_with_sig_fields({"applicant_signature": ""}))
+
+    session.add(
+        SignatureAsset(
+            commission_id=world["commission"].id,
+            filename="sig.png",
+            mime="image/png",
+            size=len(PNG_SIG),
+            sha256="hash",
+            content=PNG_SIG,
+            authorization_note="客户本人微信授权",
+            uploaded_by="human",
+        )
+    )
+    draft = _make_draft(session, world, pdf_path)
+
+    first = enforce_signatures(session, draft)
+    assert first["form.pdf"]["stamped"] is True
+    after_first = pdf_path.read_bytes()
+
+    second = enforce_signatures(session, draft)
+    entry = second["form.pdf"]
+    assert entry["stamped"] is False
+    assert "幂等跳过" in entry["reason"]
+    assert pdf_path.read_bytes() == after_first

@@ -20,6 +20,33 @@ from .models import Commission, SignatureAsset
 
 ALLOWED_MIME = {"image/png", "image/jpeg", "image/webp"}
 
+# 幂等标记：写进 PDF 目录，标记"本文件已补盖签名"。
+# 盖章只做图片叠加、不改 acroform 域值，若不标记，重复发送前检查会永远
+# 判该域为空 → 每轮重试都重新盖章 → 文件体积暴涨。
+STAMP_MARKER = "/AutoemailSigStamped"
+
+
+def _mark_signed(writer) -> None:
+    """在 PDF 目录写入幂等标记（私有：由盖章函数调用）。"""
+    from pypdf.generic import NameObject, TextStringObject
+
+    writer._root_object[NameObject(STAMP_MARKER)] = TextStringObject("1")
+
+
+def has_stamp_marker(pdf_bytes: bytes) -> bool:
+    """该 PDF 是否已补盖过签名（幂等标记），供发送前检查跳过重复盖章。"""
+    from pypdf import PdfReader
+    from pypdf.generic import IndirectObject
+
+    try:
+        reader = PdfReader(io.BytesIO(pdf_bytes))
+        root = reader.trailer.get("/Root")
+        if isinstance(root, IndirectObject):
+            root = root.get_object()
+        return bool(root is not None and root.get(STAMP_MARKER))
+    except Exception:  # noqa: BLE001 - 损坏/异常 PDF 不视为已盖
+        return False
+
 
 def save_signature_asset(
     session: Session,
@@ -172,6 +199,7 @@ def stamp_signature(pdf_bytes: bytes, png_bytes: bytes, field_names: list[str]) 
         overlay = PdfReader(buf).pages[0]
         writer.pages[page_index].merge_page(overlay)
 
+    _mark_signed(writer)
     out = io.BytesIO()
     writer.write(out)
     return out.getvalue(), missing
@@ -214,6 +242,7 @@ def stamp_signature_at_rects(
         overlay = PdfReader(buf).pages[0]
         writer.pages[page_index].merge_page(overlay)
 
+    _mark_signed(writer)
     out = io.BytesIO()
     writer.write(out)
     return out.getvalue()

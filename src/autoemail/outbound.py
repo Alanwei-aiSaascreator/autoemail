@@ -184,17 +184,6 @@ def _consecutive_failures(session: Session, case: Case) -> int:
 
 
 def send_draft(session: Session, draft: Draft, *, channel: MessageChannel, actor: str, manual_approval: bool = False, assignment_auto_eligible: bool = True, source_message: Message | None = None) -> OutboundResult:
-    # 签名强制检查（最高优先级）：任何路径发送前，出站 PDF 有空签名域一律补盖客户签名
-    from .signcheck import enforce_signatures
-
-    sign_report = enforce_signatures(session, draft)
-    if sign_report:
-        stamped_names = [name for name, info in sign_report.items() if info.get("stamped")]
-        if stamped_names:
-            draft.notices = list(draft.notices or []) + [
-                f"发送前签名强制检查：{', '.join(stamped_names)} 已补盖客户手写签名"
-            ]
-
     case = session.get(Case, draft.case_id)
     thread = session.get(Thread, draft.thread_id)
     source = resolve_reply_source(session, draft, source_message)
@@ -243,6 +232,19 @@ def send_draft(session: Session, draft: Draft, *, channel: MessageChannel, actor
         draft.status = DRAFT_BLOCKED
         session.commit()
         return OutboundResult(draft, decision.action, reasons=decision.reasons)
+    # 签名强制检查（最高优先级）：仅在通过闸门、即将真正发送前补盖客户签名。
+    # 放在闸门之后，避免被拦下的草稿在 retry_window_blocked_drafts 每轮重放时
+    # 反复盖章，导致出站 PDF 体积暴涨（案例 BOND-2026-4519：重试 100+ 次后
+    # 附件膨胀到 50MB+）。
+    from .signcheck import enforce_signatures
+
+    sign_report = enforce_signatures(session, draft)
+    if sign_report:
+        stamped_names = [name for name, info in sign_report.items() if info.get("stamped")]
+        if stamped_names:
+            draft.notices = list(draft.notices or []) + [
+                f"发送前签名强制检查：{', '.join(stamped_names)} 已补盖客户手写签名"
+            ]
     ledger = _claim(session, draft)
     if ledger is None:
         draft.status = DRAFT_BLOCKED

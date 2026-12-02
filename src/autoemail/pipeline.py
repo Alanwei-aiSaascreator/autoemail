@@ -18,7 +18,7 @@ from .channels.imap import ImapSmtpChannel
 from .config import settings
 from .ingest.assignment import Assignment, resolve
 from .ingest.threading import store_message
-from .intent import IntentResult, classify_message
+from .intent import IntentResult, classify_message, extract_quote_amount
 from .intent_llm import classify_with_llm
 from .llm import HttpxOpenAICompatibleProvider
 from .models import Agent, Case, Commission, Draft, Message, Thread
@@ -364,6 +364,53 @@ def _process_stored(
                     f"attachments={[(a.filename, a.disposition) for a in reply_plan.attachments]}",
                 ],
             )
+
+    # 报价意图一致性收口：最终意图是 quote_reply 却没有金额时——
+    # ① LLM/规划器不提取金额：若确定性层已给出金额（对方给价），回填，
+    #    否则草稿正文会误报 "No quote amount was included"（案例
+    #    BOND-2026-4642：确定性 $495，LLM 同判 quote_reply 但金额为空）；
+    # ② 确定性层也没有：现取全文报价金额（复合信：代理报价+索要材料，
+    #    案例 BOND-2026-3992/4066）；仍取不到则该 quote_reply 不成立（无法
+    #    确认一个并不存在的报价），回退确定性意图，避免发出"未收到报价"的错误回信。
+    if intent.label == "quote_reply" and intent.slots.get("amount") is None:
+        det_amount = None
+        det_currency = "USD"
+        if deterministic_intent.label == "quote_reply":
+            det_amount = deterministic_intent.slots.get("amount")
+            det_currency = deterministic_intent.slots.get("currency") or "USD"
+        if det_amount is None:
+            det_amount, det_currency = extract_quote_amount(
+                f"{message.subject or ''}\n{message.body_text or ''}"
+            )
+        if det_amount is not None:
+            intent.slots["amount"] = det_amount
+            intent.slots.setdefault("currency", det_currency)
+            audit.record(
+                session,
+                action="intent.quote_backfill",
+                thread_id=thread.id,
+                message_id=stored.id,
+                case_id=case.id,
+                decision="quote_reply",
+                reasons=[
+                    f"amount={det_amount}",
+                    "LLM/规划器未提取金额，回填确定性报价金额",
+                ],
+            )
+        else:
+            audit.record(
+                session,
+                action="intent.quote_guard",
+                thread_id=thread.id,
+                message_id=stored.id,
+                case_id=case.id,
+                decision=deterministic_intent.label,
+                reasons=[
+                    "无金额的 quote_reply 不成立，回退确定性意图",
+                    f"deterministic={deterministic_intent.label}",
+                ],
+            )
+            intent = deterministic_intent
 
     audit.record(
         session,
