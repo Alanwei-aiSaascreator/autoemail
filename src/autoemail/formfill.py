@@ -75,11 +75,25 @@ def get_commission_data(commission_name: str) -> dict:
 def resolve_value(spec: Any, data: dict) -> tuple[Any, str | None]:
     """按映射规则算出一个字段值。返回 (值, 跳过原因)；跳过原因为 None 表示成功。
 
-    支持规则：档案列名 / {"template"} / {"const"} / {"today"} / {"client"}。
+    支持规则：档案列名 / {"template"} / {"const"} / {"today"} / {"client"} / {"check_if"}。
     {"client": "b001"} 从客户需求.pdf 的字段取值（data 中以 client_b001 前缀注入）。
+    {"check_if": {"client": "a002", "in": ["continuous"]}} 条件勾选：取值命中 in 列表
+    才勾选该框，否则跳过（对号入座勾选，条件不满足时留空，不误勾）。
     值为 None/空字符串一律跳过，不编造。
     """
     if isinstance(spec, dict):
+        if "check_if" in spec:
+            rule = spec["check_if"] or {}
+            if "client" in rule:
+                actual = data.get(f"client_{rule['client']}")
+                label = f"客户需求字段 {rule['client']}"
+            else:
+                actual = data.get(rule.get("field"))
+                label = f"档案字段 {rule.get('field')}"
+            wanted = {str(v).strip().lower() for v in (rule.get("in") or [])}
+            if actual is not None and str(actual).strip().lower() in wanted:
+                return "Yes", None
+            return None, f"勾选条件不满足（{label}={actual!r}）"
         if "const" in spec:
             return spec["const"], None
         if "today" in spec:
@@ -108,7 +122,9 @@ def resolve_value(spec: Any, data: dict) -> tuple[Any, str | None]:
 def extract_client_intake(pdf_bytes: bytes) -> dict[str, str]:
     """从客户需求采集表（client_bond_application_v1）提取客户已填的字段值。
 
-    返回 {字段名(如 b001/d019): 值}；空值字段不返回。
+    返回 {字段名(如 b001/d019): 值}；仅未勾选(/Off)与空值不返回。
+    注意：字面 "N/A"/"None" 是客户的显式作答（如「ISF 办理方 N/A」「无 DBA 填 None」），
+    必须保留，否则会丢失可填信息。
     """
     import io
 
@@ -122,7 +138,7 @@ def extract_client_intake(pdf_bytes: bytes) -> dict[str, str]:
         if value is None:
             continue
         text = str(value).strip()
-        if text and text != "/Off" and text.lower() not in {"none", "n/a"}:
+        if text and text != "/Off":
             result[name] = text
     return result
 
@@ -417,23 +433,33 @@ def _fill_core(
         stamped_bytes = output_path
 
     # 签名区（留白手写区、非 acroform 字段）：按 signature_anchor 配置把客户签名盖章
-    # 支持两种定位：{"field": 锚点字段, "gap", "height"}（签名区在锚点上方）；
-    # 或 {"page", "rect"}（签名区直接给定坐标，用于签名框在静态文本旁的情况）。
+    # 支持三种定位：{"field": 锚点字段, "gap", "height"}（签名区在锚点上方）；
+    # {"page", "rect"}（单个签名框坐标）；{"page", "rects": [[...], ...]}
+    # （同页多个留白签名区，用于客户签名需盖在多处的情况）。
     anchor = load_signature_anchor(format_id)
     if anchor is not None:
         if signature_png:
             stamped = Path(output_path).read_bytes()
             rect = anchor.get("rect")
+            rects = anchor.get("rects")
             field = anchor.get("field")
+            page = int(anchor.get("page", 0))
             if rect is not None:
                 from .signature import stamp_signature_at_rects
 
-                page = int(anchor.get("page", 0))
                 new_bytes = stamp_signature_at_rects(
                     stamped, signature_png, [(page, tuple(float(v) for v in rect))]
                 )
                 Path(output_path).write_bytes(new_bytes)
                 signature_report[f"page{page}:{rect}"] = "stamped（签名区盖章）"
+            elif rects is not None and not signature_fields:
+                # 坐标兜底仅用于"签名区是留白、映射里无 acroform 署名域"的表格
+                from .signature import stamp_signature_at_rects
+
+                targets = [(page, tuple(float(v) for v in r)) for r in rects]
+                new_bytes = stamp_signature_at_rects(stamped, signature_png, targets)
+                Path(output_path).write_bytes(new_bytes)
+                signature_report[f"page{page}:{len(targets)}处签名区"] = "stamped（签名区盖章）"
             elif field:
                 from .signature import stamp_signature_at_anchor
 
@@ -611,34 +637,62 @@ def build_flat_fields(template: dict, data: dict) -> tuple[list[dict], dict[str,
     return fields, skipped
 
 
-def _detect_flat_form(pdf_bytes: bytes) -> str | None:
-    """关键词 + 页数 + 页面尺寸三重匹配，防止同标题不同版式误用坐标。"""
+def _normalize_filename(name: str | None) -> str:
+    """把文件名归一成小写、仅含字母数字与空格的串，便于扫描件指纹匹配。"""
+    import re
+
+    stem = Path(name or "").stem.lower()
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", stem)).strip()
+
+
+def _detect_flat_form(pdf_bytes: bytes, filename: str | None = None) -> str | None:
+    """匹配平铺表模板，防止同标题不同版式误用坐标。
+
+    - 扫描件（图片型 PDF、无文字层）：按 normalized 文件名指纹 + 页数 + 页面尺寸匹配；
+    - 电子件（有文字层）：按关键词 + 页数 + 页面尺寸匹配。
+    """
     import io
 
     from pypdf import PdfReader
 
     from .ingest.pdf import extract_pdf_text
 
+    reader = PdfReader(io.BytesIO(pdf_bytes))
+
+    def _layout_ok(template: dict) -> bool:
+        expected_pages = int(template.get("page_count", 0))
+        if expected_pages and len(reader.pages) != expected_pages:
+            return False
+        expected_sizes = template.get("page_sizes") or []
+        if len(expected_sizes) != len(reader.pages):
+            return False
+        return all(
+            abs(float(page.mediabox.width) - float(size[0])) <= 1
+            and abs(float(page.mediabox.height) - float(size[1])) <= 1
+            for page, size in zip(reader.pages, expected_sizes)
+        )
+
+    templates = load_flat_templates()
+    # 1) 扫描件：无文字层，只能按文件名指纹匹配
+    norm_name = _normalize_filename(filename)
+    if norm_name:
+        for name, template in templates.items():
+            patterns = template.get("filename_patterns") or []
+            if not patterns:
+                continue
+            if all(_normalize_filename(p) in norm_name for p in patterns) and _layout_ok(template):
+                return name
+    # 2) 电子件：有文字层，按关键词匹配
     text = (extract_pdf_text(pdf_bytes) or "").lower()
     if not text:
         return None
-    reader = PdfReader(io.BytesIO(pdf_bytes))
-    for name, template in load_flat_templates().items():
+    for name, template in templates.items():
+        if template.get("filename_patterns") and not template.get("keywords"):
+            continue
         if not all(keyword.lower() in text for keyword in template.get("keywords", [])):
             continue
-        expected_pages = int(template.get("page_count", 0))
-        if expected_pages and len(reader.pages) != expected_pages:
-            continue
-        expected_sizes = template.get("page_sizes") or []
-        if len(expected_sizes) != len(reader.pages):
-            continue
-        if any(
-            abs(float(page.mediabox.width) - float(size[0])) > 1
-            or abs(float(page.mediabox.height) - float(size[1])) > 1
-            for page, size in zip(reader.pages, expected_sizes)
-        ):
-            continue
-        return name
+        if _layout_ok(template):
+            return name
     return None
 
 
@@ -675,6 +729,22 @@ def _fill_flat_form(session, case, flat_name: str, pdf_bytes: bytes, *, message_
     filled = len(fields) - cleared
     reasons = [f"平铺表 {flat_name} 坐标填表 {filled} 项，清除 {cleared} 处"]
     reasons.extend(f"{name}: {reason}" for name, reason in skipped.items())
+    # 扫描件签名区：模板给出签名锚点，且客户已上传签名图样时按坐标补盖
+    anchor = template.get("signature_anchor")
+    if anchor and anchor.get("rect"):
+        from .signature import get_signature_asset, stamp_signature_at_rects
+
+        asset = get_signature_asset(session, commission.id)
+        if asset is not None:
+            try:
+                rect = (int(anchor.get("page", 0)), tuple(float(v) for v in anchor["rect"]))
+                stamped = stamp_signature_at_rects(
+                    Path(output_path).read_bytes(), asset.content, [rect]
+                )
+                Path(output_path).write_bytes(stamped)
+                reasons.append("已按扫描件签名锚点补盖客户签名")
+            except Exception as exc:  # noqa: BLE001
+                reasons.append(f"扫描件签名补盖失败：{exc}")
     audit.record(
         session,
         action="form.auto_fill",
@@ -708,7 +778,7 @@ def auto_fill_for_case(session, case, attachment, *, message_id: int | None = No
     route = route_form(pdf_bytes)
     if not route.get("matched") or not route.get("format"):
         # 平铺表（无 acroform 字段）：先按已知平铺表坐标填，否则走未命中分流
-        flat_name = _detect_flat_form(pdf_bytes)
+        flat_name = _detect_flat_form(pdf_bytes, attachment.filename)
         if flat_name is not None:
             return _fill_flat_form(session, case, flat_name, pdf_bytes, message_id=message_id)
         return _handle_unrouted_form(

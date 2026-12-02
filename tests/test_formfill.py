@@ -91,6 +91,32 @@ def test_resolve_template_references_client_field():
     assert value == "Industrial Seals: Rubber Gaskets"
 
 
+def test_resolve_check_if_hits_returns_yes():
+    data = {**DATA, "client_a002": "Continuous"}
+    value, skip = resolve_value({"check_if": {"client": "a002", "in": ["continuous"]}}, data)
+    assert skip is None
+    assert value == "Yes"
+
+
+def test_resolve_check_if_miss_skips():
+    data = {**DATA, "client_a002": "Single Entry"}
+    value, skip = resolve_value({"check_if": {"client": "a002", "in": ["continuous"]}}, data)
+    assert value is None
+    assert "勾选条件不满足" in skip
+
+
+def test_resolve_check_if_absent_source_skips():
+    value, skip = resolve_value({"check_if": {"client": "a002", "in": ["continuous"]}}, DATA)
+    assert value is None
+    assert "勾选条件不满足" in skip
+
+
+def test_resolve_check_if_on_archive_field():
+    value, skip = resolve_value({"check_if": {"field": "dba", "in": ["ACME"]}}, {**DATA, "dba": "ACME"})
+    assert skip is None
+    assert value == "Yes"
+
+
 def test_build_field_values_splits_filled_and_skipped():
     mapping = {
         "Company Name": "legal_name",
@@ -129,9 +155,13 @@ def test_mapping_config_loadable_and_consistent():
             if isinstance(spec, str):
                 assert spec in archive_columns, f"{pdf_field} 引用的档案列 {spec} 不存在"
             elif isinstance(spec, dict):
-                assert set(spec) & {"const", "today", "template", "client", "signature"}, f"{pdf_field} 规则不合法: {spec}"
+                assert set(spec) & {"const", "today", "template", "client", "signature", "check_if"}, f"{pdf_field} 规则不合法: {spec}"
                 if spec.get("signature") is True:
                     continue
+                if "check_if" in spec:
+                    rule = spec["check_if"]
+                    assert isinstance(rule, dict) and ("client" in rule or "field" in rule), f"{pdf_field} check_if 缺少来源: {rule}"
+                    assert isinstance(rule.get("in"), list) and rule["in"], f"{pdf_field} check_if 的 in 必须是非空列表: {rule}"
                 if "template" in spec:
                     for placeholder in _placeholders(spec["template"]):
                         # client_ 前缀占位符来自客户需求采集表，非档案列
@@ -485,3 +515,51 @@ def test_save_formats_preserves_flat_templates(tmp_path, monkeypatch):
     monkeypatch.setattr(router, "FORMAT_LIBRARY", [])
     router.save_formats(path)
     assert json.loads(path.read_text(encoding="utf-8"))["flat_forms"] == [flat]
+
+
+def test_normalize_filename_strips_punctuation_and_case():
+    assert formfill._normalize_filename("POA, CUSTOMER DATA, ISF FORM.pdf") == "poa customer data isf form"
+    assert formfill._normalize_filename("Xerox Scan_12012026111736.pdf") == "xerox scan 12012026111736"
+    assert formfill._normalize_filename(None) == ""
+
+
+def test_flat_detection_matches_scanned_form_by_filename():
+    # 扫描件无文字层，只能按文件名指纹 + 页数 + 页面尺寸匹配
+    poa = _pdf_with_pages([(612, 792)] * 4)
+    assert (
+        formfill._detect_flat_form(poa, "POA, CUSTOMER DATA, ISF FORM.pdf")
+        == "redelgado_poa_bundle_v1"
+    )
+    bond = _pdf_with_pages([(612, 792)])
+    assert (
+        formfill._detect_flat_form(bond, "Xerox Scan_12012026111736.pdf")
+        == "redelgado_bond_app_scan_v1"
+    )
+    # 文件名不匹配 → 未命中
+    assert formfill._detect_flat_form(poa, "some other scan.pdf") is None
+    # 文件名匹配但页数不符 → 未命中
+    assert formfill._detect_flat_form(bond, "POA, CUSTOMER DATA, ISF FORM.pdf") is None
+
+
+def test_redelgado_scan_templates_build_fields():
+    data = {
+        **_flat_data(),
+        "phone": "15599376472",
+        "business_type": "international commodity trading",
+        "principal_full_name": "CHANRATHANA JENNIFER CHOUK",
+        "signer_title": "Organizer",
+    }
+    bond_tpl = formfill.load_flat_templates()["redelgado_bond_app_scan_v1"]
+    fields, skipped = formfill.build_flat_fields(bond_tpl, data)
+    assert skipped == {}
+    texts = [f["text"] for f in fields if f.get("text")]
+    assert "Sunrise Home Goods LLC" in texts
+    assert "CHANRATHANA JENNIFER CHOUK, Organizer" in texts
+    assert bond_tpl["signature_anchor"]["rect"] == [38, 75, 330, 97]
+
+    poa_tpl = formfill.load_flat_templates()["redelgado_poa_bundle_v1"]
+    poa_fields, poa_skipped = formfill.build_flat_fields(poa_tpl, data)
+    assert poa_skipped == {}
+    pic = next(f for f in poa_fields if f["text"] == "CHANRATHANA JENNIFER CHOUK" and f["page"] == 2)
+    assert pic["x"] == 340 and pic["y"] == 357
+

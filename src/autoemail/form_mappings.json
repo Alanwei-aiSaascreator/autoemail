@@ -2426,6 +2426,9 @@
         "BusinessAddressAll": {
           "template": "{addr_line1}, {addr_city}, {addr_state} {addr_zip}"
         },
+        "BlankTextBox1": {
+          "template": "{addr_line1}, {addr_city}, {addr_state} {addr_zip}"
+        },
         "BusinessEmailAddress": "mailbox_email",
         "BusinessPhoneNumber": "phone",
         "IndemnitorFullName": "principal_full_name",
@@ -2440,9 +2443,6 @@
           "today": "%m/%d/%Y"
         },
         "Email Address_2": "mailbox_email",
-        "ACTIVITIES TO BE CONDUCTED": {
-          "client": "a003"
-        },
         "BondAmount": {
           "client": "a004"
         },
@@ -2466,7 +2466,131 @@
         },
         "COUNTRY OF ORIGINRow2": {
           "client": "d008"
+        },
+        "fill_36": {
+          "client": "d018"
+        },
+        "fill_37": {
+          "client": "d020"
+        },
+        "fill_38": {
+          "client": "d019"
+        },
+        "fill_39": {
+          "client": "d021"
+        },
+        "NUMBER OF CUSTOMS ENTRIES": {
+          "client": "d022"
+        },
+        "NUMBER OF CUSTOMS ENTRIES_2": {
+          "client": "d023"
+        },
+        "Check Box1": {
+          "check_if": {
+            "client": "a002",
+            "in": [
+              "continuous",
+              "continuous bond"
+            ]
+          }
+        },
+        "Check Box3": {
+          "check_if": {
+            "client": "a003",
+            "in": [
+              "1 importer",
+              "activity 1",
+              "activity 1 - importer"
+            ]
+          }
+        },
+        "Check Box18": {
+          "check_if": {
+            "client": "b003",
+            "in": [
+              "llc",
+              "llp",
+              "llc/llp",
+              "llc / llp"
+            ]
+          }
+        },
+        "Check Box35": {
+          "check_if": {
+            "client": "e001",
+            "in": [
+              "general",
+              "general goods"
+            ]
+          }
+        },
+        "Check Box27": {
+          "check_if": {
+            "client": "a007",
+            "in": [
+              "no"
+            ]
+          }
+        },
+        "Check Box34": {
+          "check_if": {
+            "client": "e001",
+            "in": [
+              "general",
+              "general goods"
+            ]
+          }
+        },
+        "Check Box29": {
+          "check_if": {
+            "client": "e006",
+            "in": [
+              "n/a",
+              "na",
+              "none"
+            ]
+          }
+        },
+        "Check Box32": {
+          "check_if": {
+            "client": "e003",
+            "in": [
+              "ach"
+            ]
+          }
+        },
+        "Check Box28": {
+          "check_if": {
+            "client": "a001",
+            "in": [
+              "new"
+            ]
+          }
+        },
+        "Has your company been assessed post entry duty adjustments": {
+          "client": "f006"
+        },
+        "Has your company received US Customs Notice of Penalty or": {
+          "client": "f005"
         }
+      },
+      "signature_anchor": {
+        "page": 1,
+        "rects": [
+          [
+            58.0,
+            217.0,
+            292.0,
+            241.0
+          ],
+          [
+            58.0,
+            143.0,
+            292.0,
+            167.0
+          ]
+        ],
+        "note": "第2页两处留白签名区（Authorized Representative / Corporate Officer 的 X 横线）。坐标为 PDF 标准左下原点（同 acroform /Rect，reportlab 直接使用）；X 线实测 fitz 上原点 y≈554.6-571.8 与 628.0-645.2，转换 y=792-y。"
       },
       "note": "llm_generated：LLM 为已知类型的新格式自动生成的字段映射，以填表报告的 skipped/unmapped_fields 为线索人工校对"
     }
@@ -2720,6 +2844,67 @@
         }
       ],
       "note": "FEIN 与 Customs Assigned Number 二选一；b005 是州登记编号，禁止映射。Continuous 和 Send Via E-Mail 沿用原表正确预勾；清除与 Importer 冲突的 Other 预勾。"
+    },
+    {
+      "format_id": "redelgado_poa_bundle_v1",
+      "type_id": "customs_bond_application",
+      "scanned": true,
+      "filename_patterns": [
+        "poa customer data isf"
+      ],
+      "page_count": 4,
+      "page_sizes": [
+        [612, 792],
+        [612, 792],
+        [612, 792],
+        [612, 792]
+      ],
+      "note": "R.E. Delgado 代理发的图片扫描件：p0=CBP 5291 授权书、p1=公司/个人证明（需公证，留人工）、p2=客户资料表、p3=ISF 表（按票填写，留人工）。坐标由 200dpi 横线检测得出。",
+      "fields": [
+        {"name": "poa_grantor_name", "kind": "text", "value": "legal_name", "page": 0, "x": 70, "y": 633, "size": 10},
+        {"name": "poa_state_of_inc", "kind": "text", "value": "addr_state", "page": 0, "x": 303, "y": 604, "size": 10},
+        {"name": "poa_entity_type", "kind": "text", "value": {"const": "Limited Liability Company"}, "page": 0, "x": 421, "y": 604, "size": 8, "max_width": 140},
+        {"name": "poa_address", "kind": "text", "value": {"template": "{addr_line1}, {addr_city}, {addr_state} {addr_zip}"}, "page": 0, "x": 340, "y": 582, "size": 8, "max_width": 218},
+        {"name": "poa_witnessed_name", "kind": "text", "value": "legal_name", "page": 0, "x": 200, "y": 149, "size": 10},
+        {"name": "poa_capacity", "kind": "text", "value": "signer_title", "page": 0, "x": 95, "y": 107, "size": 9},
+        {"name": "poa_sign_date", "kind": "text", "value": {"today": "%m/%d/%Y"}, "page": 0, "x": 427, "y": 107, "size": 9},
+        {"name": "cds_business_desc", "kind": "text", "value": "business_type", "page": 2, "x": 178, "y": 565, "size": 9, "max_width": 182},
+        {"name": "cds_importer_name", "kind": "text", "value": "legal_name", "page": 2, "x": 85, "y": 521, "size": 10},
+        {"name": "cds_importer_ein", "kind": "text", "value": "ein", "page": 2, "x": 327, "y": 522, "size": 10},
+        {"name": "cds_phys_addr", "kind": "text", "value": "addr_line1", "page": 2, "x": 84, "y": 466, "size": 9},
+        {"name": "cds_phys_city", "kind": "text", "value": {"template": "{addr_city}, {addr_state} {addr_zip}"}, "page": 2, "x": 84, "y": 444, "size": 9},
+        {"name": "cds_mail_addr", "kind": "text", "value": "addr_line1", "page": 2, "x": 327, "y": 467, "size": 9},
+        {"name": "cds_mail_city", "kind": "text", "value": {"template": "{addr_city}, {addr_state} {addr_zip}"}, "page": 2, "x": 327, "y": 446, "size": 9},
+        {"name": "cds_tel", "kind": "text", "value": "phone", "page": 2, "x": 152, "y": 379, "size": 9},
+        {"name": "cds_email", "kind": "text", "value": "mailbox_email", "page": 2, "x": 119, "y": 336, "size": 9},
+        {"name": "cds_pic_name", "kind": "text", "value": "principal_full_name", "page": 2, "x": 340, "y": 357, "size": 9}
+      ],
+      "signature_anchor": {"page": 0, "rect": [325, 124, 565, 146]}
+    },
+    {
+      "format_id": "redelgado_bond_app_scan_v1",
+      "type_id": "customs_bond_application",
+      "scanned": true,
+      "filename_patterns": [
+        "xerox scan"
+      ],
+      "page_count": 1,
+      "page_sizes": [
+        [612, 792]
+      ],
+      "note": "R.E. Delgado 的 Roanoke 连续海关保证金申请表扫描件（图片型）。坐标由 200dpi 横线检测得出，扫描件有轻微倾斜。",
+      "fields": [
+        {"name": "bond_principal_name", "kind": "text", "value": "legal_name", "page": 0, "x": 118, "y": 692, "size": 10},
+        {"name": "bond_biz_llc", "kind": "check", "value": {"const": "Yes"}, "page": 0, "rect": [186, 654, 197, 664]},
+        {"name": "bond_state_of_inc", "kind": "text", "value": "addr_state", "page": 0, "x": 318, "y": 657, "size": 9},
+        {"name": "bond_phys_addr", "kind": "text", "value": "addr_line1", "page": 0, "x": 125, "y": 581, "size": 9},
+        {"name": "bond_phys_city_state_zip", "kind": "text", "value": {"template": "{addr_city}, {addr_state} {addr_zip}"}, "page": 0, "x": 125, "y": 564, "size": 9},
+        {"name": "bond_mail_addr", "kind": "text", "value": "addr_line1", "page": 0, "x": 125, "y": 547, "size": 9},
+        {"name": "bond_mail_city_state_zip", "kind": "text", "value": {"template": "{addr_city}, {addr_state} {addr_zip}"}, "page": 0, "x": 125, "y": 530, "size": 9},
+        {"name": "bond_phone", "kind": "text", "value": "phone", "page": 0, "x": 74, "y": 513, "size": 9},
+        {"name": "bond_cert_name_title", "kind": "text", "value": {"template": "{principal_full_name}, {signer_title}"}, "page": 0, "x": 35, "y": 51, "size": 9, "max_width": 300}
+      ],
+      "signature_anchor": {"page": 0, "rect": [38, 75, 330, 97]}
     }
   ]
 }
