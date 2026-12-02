@@ -149,13 +149,20 @@ def _norm_name(value: str | None) -> str:
 
 
 def classify_document(filename: str, text: str) -> str:
-    """文件名 + 内容关键词投票分类；无命中归 OTHER。"""
-    haystack = f"{filename}\n{text[:4000]}".lower()
-    best_type, best_votes = "OTHER", 0
+    """文件名 + 内容关键词投票分类；无命中归 OTHER。
+
+    文件名里的分隔符（_ -）先归一化为空格，否则 "personal_financial_statement"
+    这类下划线命名匹配不到 "financial statement" 关键词，会被误判为其他类型。
+    """
+    raw = f"{filename}\n{text[:4000]}".lower()
+    haystack = re.sub(r"[_\-]+", " ", raw)
+    best_type, best_score = "OTHER", 0
     for doc_type, keywords in DOC_TYPE_KEYWORDS.items():
-        votes = sum(1 for kw in keywords if kw in haystack)
-        if votes > best_votes:
-            best_type, best_votes = doc_type, votes
+        # 按关键词"具体度"加权：更长的短语（如 "financial statement"）优先于短词
+        # （如 "ein"），避免财务报表里的税号字样把它误判成 EIN 函。
+        score = sum(len(kw) for kw in keywords if kw in haystack)
+        if score > best_score:
+            best_type, best_score = doc_type, score
     return best_type
 
 
@@ -519,7 +526,7 @@ def review_files(
     由调用方写进草稿 notices，供人工发送前参考。
     文件缺失或全部解析失败时返回 None（无输入不虚报结论）。
     """
-    docs: list[DocItem] = []
+    local_docs: list[DocItem] = []
     for path_str in file_paths or []:
         p = Path(path_str)
         if not p.is_file():
@@ -534,15 +541,18 @@ def review_files(
                 text = p.read_text(encoding="utf-8", errors="ignore")
         except Exception:  # noqa: BLE001  解析失败按无文本层处理
             text = ""
-        docs.append(DocItem(
+        local_docs.append(DocItem(
             filename=p.name,
             doc_type=classify_document(p.name, text),
             text=text,
             size=p.stat().st_size,
         ))
-    if not docs:
+    if not local_docs:
         return None
+    # 与委托归档文件（articles/ein/id…）合并成"整包"再判定：只看我方产物跑完整性/
+    # 名称类规则会误报（如 ID 是图片、产物里本就不会含 ID）；归档缺文本层时规则自落 unverified。
     commission = session.get(Commission, case.commission_id)
+    docs = build_docs_for_commission(session, case.commission_id) + local_docs
     result = evaluate_documents(commission, docs)
     run = ComplianceRun(
         case_id=case.id,

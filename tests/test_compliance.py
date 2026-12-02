@@ -79,6 +79,18 @@ def test_classify_document():
     assert classify_document("photo.pdf", "here is a photo of our product catalog") == "OTHER"
 
 
+def test_classify_document_financial_statement_not_ein():
+    """含税号字样的个人财务报表不得被判成 EIN 函（否则 P005 会误报名称不一致）。
+
+    覆盖两个诱因：文件名用下划线（financial_statement）+ 长短语应压过短词 "ein"。
+    """
+    text = "PERSONAL FINANCIAL STATEMENT AS OF 2026\nName of Individual\nEIN 43-2272344\n"
+    assert classify_document("BOND-2026-4174_personal_financial_statement_llm_abc.pdf", text) == "FINANCIAL"
+    assert classify_document("Financial Statement (personal).pdf", text) == "FINANCIAL"
+    # 真实 EIN 函仍要认得出来
+    assert classify_document("cp575.pdf", "Employer Identification Number 12-3456789") == "EIN_LETTER"
+
+
 def test_extract_dates_marks_ambiguous_us_format():
     by_raw = {raw: (parsed, amb) for raw, parsed, amb in extract_dates("on 03/04/2026 and 2026-05-01")}
     assert by_raw["2026-05-01"][1] is False
@@ -252,6 +264,17 @@ def test_review_files_fill_origin_flags_blank_form(session, world, tmp_path):
 
 def test_review_files_returns_none_without_files(session, world):
     assert review_files(session, world["case"], [], origin="fill") is None
+
+
+def test_review_files_unions_commission_archive_docs(session, world, tmp_path):
+    """填表佐证按"整包"（委托归档 + 我方产物）判定：归档已含 articles/ein/id 时，
+    不因产物里识别不出 ID（证件是图片、无文本层）而误报 D001 缺件。"""
+    product = tmp_path / "onboarding_form.pdf"
+    product.write_bytes(b"%PDF-1.4 dummy")  # 无文本层产物 → 归 OTHER
+    run = review_files(session, world["case"], [str(product)], origin="fill")
+    assert run is not None
+    ids = {item["rule_id"] for item in run.triggered}
+    assert "D001" not in ids
 
 
 def test_draft_fill_appends_compliance_notices(session, world, tmp_path, monkeypatch):
