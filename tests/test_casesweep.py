@@ -35,9 +35,9 @@ def _make_commission(session, name):
 
 def test_sweep_closes_stale_quoted_out_and_init(session):
     commission = _make_commission(session, "Sweep Corp LLC")
-    loser = _make_case(session, commission, "BOND-SWEEP-0001", "quoted_out", entered_days_ago=8)
+    loser = _make_case(session, commission, "BOND-SWEEP-0001", "quoted_out", entered_days_ago=12)
     silent = _make_case(session, commission, "BOND-SWEEP-0002", "init", entered_days_ago=15)
-    fresh = _make_case(session, commission, "BOND-SWEEP-0003", "quoted_out", entered_days_ago=1)
+    fresh = _make_case(session, commission, "BOND-SWEEP-0003", "quoted_out", entered_days_ago=9)  # 9 天未到 10 天阈值
     session.commit()
 
     summary = run_case_sweep(session)
@@ -92,7 +92,7 @@ def test_sweep_respects_terminal_and_blocked_states(session):
 
 def test_maybe_run_sweep_runs_once_per_day(session):
     commission = _make_commission(session, "Throttle Corp LLC")
-    _make_case(session, commission, "BOND-SWEEP-0301", "quoted_out", entered_days_ago=10)
+    _make_case(session, commission, "BOND-SWEEP-0301", "quoted_out", entered_days_ago=12)
     session.commit()
 
     first = maybe_run_case_sweep(session)
