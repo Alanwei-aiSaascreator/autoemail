@@ -2318,6 +2318,157 @@
         "Title": "signer_title"
       },
       "note": "llm_generated：LLM 为已知类型的新格式自动生成的字段映射，以填表报告的 skipped/unmapped_fields 为线索人工校对"
+    },
+    {
+      "format_id": "customs_bond_application_llm_1ac6ecb7",
+      "type_id": "customs_bond_application",
+      "field_names": [
+        "ACTIVITIES TO BE CONDUCTED",
+        "BlankTextBox1",
+        "BlankTextBox2",
+        "BlankTextBox3",
+        "BondAmount",
+        "BondTermStartDate",
+        "BusinessAddressAll",
+        "BusinessDBA",
+        "BusinessEmailAddress",
+        "BusinessName",
+        "BusinessNameWithoutDBA",
+        "BusinessPhoneNumber",
+        "COUNTRY OF ORIGINRow1",
+        "COUNTRY OF ORIGINRow2",
+        "COUNTRY OF ORIGINRow3",
+        "COUNTRY OF ORIGINRow4",
+        "COUNTRY OF ORIGINRow5",
+        "Check Box1",
+        "Check Box10",
+        "Check Box11",
+        "Check Box12",
+        "Check Box13",
+        "Check Box14",
+        "Check Box15",
+        "Check Box16",
+        "Check Box17",
+        "Check Box18",
+        "Check Box19",
+        "Check Box2",
+        "Check Box20",
+        "Check Box21",
+        "Check Box22",
+        "Check Box23",
+        "Check Box24",
+        "Check Box25",
+        "Check Box26",
+        "Check Box27",
+        "Check Box28",
+        "Check Box29",
+        "Check Box3",
+        "Check Box30",
+        "Check Box31",
+        "Check Box32",
+        "Check Box33",
+        "Check Box34",
+        "Check Box35",
+        "Check Box36",
+        "Check Box37",
+        "Check Box38",
+        "Check Box39",
+        "Check Box4",
+        "Check Box40",
+        "Check Box41",
+        "Check Box42",
+        "Check Box5",
+        "Check Box6",
+        "Check Box7",
+        "Check Box8",
+        "Check Box9",
+        "Date",
+        "Dollar Amount",
+        "Email Address_2",
+        "ExecutedDate",
+        "Explanation",
+        "Explanation_2",
+        "HTS PRODUCT CLASSIFICATIONRow1",
+        "HTS PRODUCT CLASSIFICATIONRow2",
+        "HTS PRODUCT CLASSIFICATIONRow3",
+        "HTS PRODUCT CLASSIFICATIONRow4",
+        "HTS PRODUCT CLASSIFICATIONRow5",
+        "Has your company been assessed post entry duty adjustments",
+        "Has your company received US Customs Notice of Penalty or",
+        "IndemnitorFullName",
+        "IndemnitorSocialSecurityNumber",
+        "LARGEST SEATING CAPACITY",
+        "LIST AIRPORT S",
+        "NUMBER OF CUSTOMS ENTRIES",
+        "NUMBER OF CUSTOMS ENTRIES_2",
+        "NUMBER OF PLANES  MODEL",
+        "Number of bills",
+        "Number received in the last 12 months",
+        "PRIMARY DESTINATION S",
+        "PRODUCT DESCRIPTIONRow1",
+        "PRODUCT DESCRIPTIONRow2",
+        "PRODUCT DESCRIPTIONRow3",
+        "PRODUCT DESCRIPTIONRow4",
+        "PRODUCT DESCRIPTIONRow5",
+        "Print Name and Title_2",
+        "Same as Business",
+        "fill_36",
+        "fill_37",
+        "fill_38",
+        "fill_39"
+      ],
+      "page_count": 2,
+      "role": "agent_inbound",
+      "field_mapping": {
+        "BusinessName": "legal_name",
+        "BusinessDBA": "dba",
+        "BusinessNameWithoutDBA": "legal_name",
+        "BusinessAddressAll": {
+          "template": "{addr_line1}, {addr_city}, {addr_state} {addr_zip}"
+        },
+        "BusinessEmailAddress": "mailbox_email",
+        "BusinessPhoneNumber": "phone",
+        "IndemnitorFullName": "principal_full_name",
+        "IndemnitorSocialSecurityNumber": "ssn",
+        "Print Name and Title_2": {
+          "template": "{signer_name}, {signer_title}"
+        },
+        "Date": {
+          "today": "%m/%d/%Y"
+        },
+        "ExecutedDate": {
+          "today": "%m/%d/%Y"
+        },
+        "Email Address_2": "mailbox_email",
+        "ACTIVITIES TO BE CONDUCTED": {
+          "client": "a003"
+        },
+        "BondAmount": {
+          "client": "a004"
+        },
+        "BondTermStartDate": {
+          "client": "a006"
+        },
+        "PRODUCT DESCRIPTIONRow1": {
+          "client": "d002"
+        },
+        "HTS PRODUCT CLASSIFICATIONRow1": {
+          "client": "d003"
+        },
+        "COUNTRY OF ORIGINRow1": {
+          "client": "d004"
+        },
+        "PRODUCT DESCRIPTIONRow2": {
+          "client": "d006"
+        },
+        "HTS PRODUCT CLASSIFICATIONRow2": {
+          "client": "d007"
+        },
+        "COUNTRY OF ORIGINRow2": {
+          "client": "d008"
+        }
+      },
+      "note": "llm_generated：LLM 为已知类型的新格式自动生成的字段映射，以填表报告的 skipped/unmapped_fields 为线索人工校对"
     }
   ],
   "flat_forms": [
