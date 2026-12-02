@@ -89,6 +89,84 @@ def test_material_draft_empty_checklist_needs_manual(session, world):
     assert "R14" in decision.rule_ids
 
 
+def test_form_request_enumerated_items_answered_from_records(session, world):
+    """对方以清单明确列举要求、但不在 5 个固定材料键内时：对号入座作答、缺失留空，
+    绝不反问（案例 BOND-2026-2705），且走正常状态机（不置 manual_review/R14）。"""
+    from autoemail.models import CommissionIntake
+
+    commission = world["commission"]
+    session.add(
+        CommissionIntake(
+            commission_id=commission.id,
+            fields={"d001": "Industrial Seals", "d015": "China", "a006": "2026-12-01"},
+        )
+    )
+    session.commit()
+
+    message = NormalizedMessage(
+        channel="eml",
+        channel_msg_id="material-4",
+        from_addr="toni@a1surety.com",
+        subject="Re: [BOND-2026-0142] Information required",
+        body_text=(
+            "Please return the thoroughly completed and signed documents. "
+            "We also need the following details to proceed:\n"
+            "- Importer business address\n"
+            "- Authorized contact person\n"
+            "- Goods to import and country of origin\n"
+            "- Bond effective date\n"
+            "- Importer registration number\n"
+        ),
+        dedupe_hash="material-hash-4",
+    )
+    result = process_message(session, message)
+    draft = session.get(Draft, result.draft_id)
+
+    assert result.intent.label == "form_request"
+    assert draft.controlled_fields["material_keys"] == []
+    # 对号入座：掌握的数据填到对方所列项上
+    assert "1200 N Market St" in draft.body
+    assert "Wei Zhang" in draft.body
+    assert "Industrial Seals" in draft.body
+    assert "2026-12-01" in draft.body
+    # 未掌握项（注册号：state_file_no 为空）留空：不出现空值行，也不反问
+    assert "Registration number:" not in draft.body
+    assert "Could you let us know" not in draft.body
+    # 走正常状态机：不置 manual_review
+    assert draft.controlled_fields.get("manual_review") is None
+
+
+def test_form_request_prose_enumeration_answered_from_records(session, world):
+    """散文式逐项列举（案例 2705 原文形态）：行内条目也对号入座，未掌握的项留空。"""
+    commission = world["commission"]
+    commission.state_file_no = "BA20261997886"
+    session.commit()
+
+    message = NormalizedMessage(
+        channel="eml",
+        channel_msg_id="material-5",
+        from_addr="toni@a1surety.com",
+        subject="Re: [BOND-2026-0142] Application documents",
+        body_text=(
+            "Please return the thoroughly completed and signed documents. "
+            "First, please send your state business registration number, your physical "
+            "operating address, and a publicly listed company contact. For the surety's "
+            "review, please confirm what goods you plan to import, and your requested "
+            "effective date."
+        ),
+        dedupe_hash="material-hash-5",
+    )
+    result = process_message(session, message)
+    draft = session.get(Draft, result.draft_id)
+
+    assert result.intent.label == "form_request"
+    assert draft.controlled_fields["material_keys"] == []
+    assert "BA20261997886" in draft.body
+    assert "1200 N Market St" in draft.body
+    assert "Could you let us know" not in draft.body
+    assert draft.controlled_fields.get("manual_review") is None
+
+
 def test_material_draft_uses_extracted_checklist(session, world):
     """正文明确列出材料清单时，回复应优先用正文提取的材料，而非 policy 默认 POA。"""
     message = NormalizedMessage(

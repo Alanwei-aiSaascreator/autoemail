@@ -22,7 +22,7 @@ from . import audit
 from .channels.base import MessageChannel, NormalizedMessage, SendResult
 from .config import settings
 from .ingest.assignment import Assignment
-from .intent import IntentResult
+from .intent import IntentResult, extract_requested_items
 from .llm import LLMProvider
 from .llm_schemas import LLMDraftSuggestion
 from .llm_context import build_context
@@ -64,6 +64,106 @@ _LABEL_TO_KEY = {label.lower(): key for key, label in _MATERIAL_LABELS.items()}
 # 股权结构（ownership）与 AD/CVD 确认按运营标准口径直接在正文中回答。
 _AUTO_PROVIDABLE = frozenset({"application", "personal_financial", "financial_statement"})
 _ANSWERED_INLINE = frozenset({"ownership", "ad_cvd"})
+
+
+def _format_commission_address(commission: Commission) -> str | None:
+    parts = [commission.addr_line1, commission.addr_city, commission.addr_state, commission.addr_zip]
+    text = ", ".join(p for p in parts if p)
+    return text or None
+
+
+def _answer_for_item(item: str, commission: Commission, intake: dict[str, str]) -> str | None:
+    """把对方列出的单个要求项对号入座到该委托已知数据；不掌握则返回 None（留空）。"""
+    text = (item or "").lower()
+
+    def intake_first(*keys: str) -> str | None:
+        for key in keys:
+            if intake.get(key):
+                return str(intake[key])
+        return None
+
+    if re.search(r"\bein\b|federal\s+(?:tax\s+)?id|taxpayer\s+id|tax\s+id|税号", text):
+        return commission.ein
+    if re.search(r"\bdba\b|doing\s+business\s+as|trade\s+name", text):
+        return commission.dba
+    if re.search(r"entity\s+type|business\s+type|type\s+of\s+(?:entity|business)|form\s+of\s+business|公司类型", text):
+        return commission.business_type or commission.entity_type
+    if re.search(r"state\s+of\s+(?:inc|incorporation|formation)|incorporated\s+in|注册州", text):
+        return commission.state_of_inc
+    if re.search(r"(?:registration|file|entity|state)\s+(?:number|no\.?|#)|file\s+no|注册号", text):
+        return commission.state_file_no
+    if re.search(r"place\s+of\s+business|\baddress\b|located\s+at|地址", text) and not re.search(r"e-?mail", text):
+        return _format_commission_address(commission)
+    if re.search(r"\bphone\b|telephone|contact\s+number|\btel\b|电话", text):
+        return commission.phone
+    if re.search(r"contact|signer|authorized\s+(?:person|representative|signer|signatory)|signed\s+by|联系人|签字人", text):
+        if commission.signer_name:
+            title = f", {commission.signer_title}" if commission.signer_title else ""
+            return commission.signer_name + title
+        return commission.principal_full_name
+    if re.search(r"legal\s+name|company\s+name|registered\s+name|entity\s+name|business\s+name|name\s+of\s+(?:the\s+)?(?:company|entity|importer|business)|公司名称|企业名称", text):
+        return commission.legal_name
+    if re.search(r"ownership|owner|shareholder|equity|股权|股东", text):
+        from .financials import ownership_answer
+
+        return ownership_answer(commission)
+    if re.search(r"anti[- ]?dumping|countervailing|ad/?cvd|反倾销|反补贴", text):
+        from .financials import ad_cvd_answer
+
+        return ad_cvd_answer(intake)
+    if re.search(r"annual\s+(?:import\s+)?value|value\s+of\s+(?:the\s+)?(?:goods|imports)|dutiable\s+value|declared\s+value|进口额|货值", text):
+        value = intake_first("d019")
+        if not value:
+            return None
+        return value if re.search(r"usd|\$|cad", value, re.I) else f"USD {value}"
+    if re.search(r"\bgoods\b|commodit|products?|articles|merchandise|\bimport\b|货物|商品", text):
+        goods = intake_first("d001", "d002")
+        if not goods:
+            return None
+        origin = intake_first("d015", "d004")
+        return goods + (f" (country of origin: {origin})" if origin else "")
+    if re.search(r"country\s+of\s+origin|\borigin\b|原产国", text):
+        return intake_first("d015", "d004")
+    if re.search(r"dut(?:y|ies)|\btaxes\b|\bfees\b|税费", text):
+        return intake_first("d021")
+    if re.search(r"frequency|how\s+(?:often|many)|shipment|频次", text):
+        return intake_first("d017")
+    if re.search(r"port\s+of\s+entry|entry\s+port|口岸", text):
+        return intake_first("d028")
+    if re.search(r"effective\s+date|start\s+date|bond\s+start|生效日期", text):
+        return intake_first("a006")
+    if re.search(r"existing\s+bond|prior\s+bond|current\s+bond|replacing|customs\s+bond\s+before|bond\s+before", text):
+        prior = intake_first("a012")
+        if not prior:
+            return None
+        if prior.lower().startswith("rep"):
+            return "Yes — we are replacing an existing/prior U.S. customs bond"
+        if prior.lower().startswith("n"):
+            return "No — no prior U.S. customs bond"
+        return prior
+    return None
+
+
+def _answer_requested_items(
+    items: list[str], commission: Commission, intake: dict[str, str]
+) -> list[str]:
+    """对号入座：逐项作答，命中写 "项: 值"，未命中留空（不编造、不追问）。
+
+    不同措辞可能指向同一数据（如 "address"/"business address"），按值去重。
+    """
+    lines: list[str] = []
+    seen: set[str] = set()
+    for item in items:
+        value = _answer_for_item(item, commission, intake)
+        if not value:
+            continue
+        if value in seen:
+            continue
+        seen.add(value)
+        label = item.strip().rstrip(".;:;").strip()
+        lines.append(f"- {label}: {value}")
+    return lines
+
 
 DRAFT_SYSTEM_PROMPT = """You draft one professional reply email for a customs bond purchase case.
 Return only JSON matching the schema. Facts (company name, case number, amounts, materials) are provided and must be respected; never invent or change them.
@@ -234,22 +334,39 @@ def _template(
                 + f"{commission.signer_name or 'Bond Operations'}\n"
             )
         else:
-            # 无法判定清单时（对方提要求但系统提取不到"我们该交什么"）：
-            # 绝不自作主张列默认清单反问对方——那是把我们该做的事甩回给对方
-            # （案例 BOND-2026-2705：对方已给出完整材料清单并要求我们提供
-            # 核验信息，系统却回"请确认是否需要 POA/Commercial Invoice"）。
-            # 改为开放式确认收到 + 请对方明确所缺项，且强制转人工跟进。
-            fields["requested_materials"] = []
-            body = (
-                greeting
-                + "Thank you for outlining your requirements. Could you let us know "
-                "if anything else is needed from our side beyond what you have "
-                "already listed? We will prepare the requested items accordingly.\n\n"
-                + _closing
-                + "Best regards,\n"
-                + f"{commission.signer_name or 'Bond Operations'}\n"
-            )
-            fields["manual_review"] = True
+            # 系统提取不到 5 个固定材料键。此时分两种情形：
+            # 1) 对方已用清单"明确列举"了要求（案例 BOND-2026-2705 的核验信息清单）：
+            #    绝不反问对方"还需要什么"——那是把该我们做的事甩回去。改为把该委托
+            #    已掌握的数据对号入座填到对方所列的每一项上，不掌握的项留空。
+            # 2) 确实模糊、识别不到任何可对号入座的项：才开放式确认收到 + 请对方
+            #    明确所缺项，并强制转人工跟进（R14）。
+            requested_items = extract_requested_items(source.body_text or "")
+            answered = _answer_requested_items(requested_items, commission, intake_data or {})
+            fields["requested_items"] = requested_items
+            if answered:
+                fields["answered_items"] = answered
+                body = (
+                    greeting
+                    + "Thank you for your email. For your reference, here are the "
+                    f"details we have on file for {commission.legal_name}:\n\n"
+                    + "\n".join(answered)
+                    + "\n\n"
+                    + _closing
+                    + "Best regards,\n"
+                    + f"{commission.signer_name or 'Bond Operations'}\n"
+                )
+            else:
+                fields["requested_materials"] = []
+                body = (
+                    greeting
+                    + "Thank you for outlining your requirements. Could you let us know "
+                    "if anything else is needed from our side beyond what you have "
+                    "already listed? We will prepare the requested items accordingly.\n\n"
+                    + _closing
+                    + "Best regards,\n"
+                    + f"{commission.signer_name or 'Bond Operations'}\n"
+                )
+                fields["manual_review"] = True
         return "form_request", subject, body, fields
 
     if intent.label == "bond_delivered":

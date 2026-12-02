@@ -84,6 +84,76 @@ def _extract_material_requirements(body_text: str) -> list[str]:
     return materials
 
 
+# 对方以清单形式"明确列举"要求项的识别。用于 form_request：当系统提取不到 5 个
+# 固定材料键、但对方确实逐项列了要求时，应把该委托已知数据对号入座作答，而不是
+# 回一句泛泛反问（案例 BOND-2026-2705：对方用散文逐项列了核验信息）。
+_LIST_ITEM_RE = re.compile(r"^\s*(?:[-*•·]|\d{1,2}[.)])\s+(?P<text>\S.*)$")
+_REQUEST_VERB_RE = re.compile(
+    r"please\s+(?:provide|send|submit|complete|return|supply|furnish|confirm|advise|share|email|list)|"
+    r"we\s+(?:would\s+)?(?:need|require|will\s+need)|"
+    r"kindly\s+(?:provide|send|submit|confirm|advise)|"
+    r"provide\s+the\s+following|"
+    r"(?:the\s+)?following\s+(?:information|details|documents|items|data|particulars)|"
+    r"as\s+follows|"
+    r"请提供|请补充|请确认|需要以下",
+    re.IGNORECASE,
+)
+_ENUMERATED_ITEM_MAX_LEN = 240
+# 句边界：句末标点 + 空白 + 下一个大写字母（避免把 "U.S. customs" 拆开）
+_SENT_BOUNDARY_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z])")
+_ITEM_PREFIX_RE = re.compile(
+    r"^(?:and|also|then|please|kindly|your|their|our|the|a|an|what|whether|if|us|"
+    r"you've|you|of|to|for)\s+",
+    re.IGNORECASE,
+)
+
+
+def _clean_requested_item(fragment: str) -> str:
+    item = fragment.strip(" \t\r\n-–—*•·.;:：,'\"()")
+    for _ in range(3):
+        stripped = _ITEM_PREFIX_RE.sub("", item).strip()
+        if stripped == item:
+            break
+        item = stripped
+    return item.strip(" \t\r\n-–—*•·.;:：,'\"()")
+
+
+def extract_requested_items(body_text: str) -> list[str]:
+    """提取对方逐项列出的要求，去重保序；支持结构化清单与散文式行内列举。
+
+    仅在正文含请求动词时启用，避免把普通列表误当材料要求。返回原文短语，
+    供草稿层"对号入座"作答（案例 BOND-2026-2705 为散文式列举）。
+    """
+    text = body_text or ""
+    if not _REQUEST_VERB_RE.search(text):
+        return []
+
+    # 1) 结构化清单：项目符号/编号行
+    line_items: list[str] = []
+    for raw in text.splitlines():
+        match = _LIST_ITEM_RE.match(raw)
+        if not match:
+            continue
+        item = match.group("text").strip(" \t-–—*•·.;:：")
+        if item and len(item) <= _ENUMERATED_ITEM_MAX_LEN and item not in line_items:
+            line_items.append(item)
+    if line_items:
+        return line_items
+
+    # 2) 散文式行内列举：请求动词后以逗号/分号/and 分隔的条目
+    flat = re.sub(r"\s+", " ", text).strip()
+    items: list[str] = []
+    for match in _REQUEST_VERB_RE.finditer(flat):
+        tail = flat[match.end():]
+        boundary = _SENT_BOUNDARY_RE.search(tail)
+        clause = tail[: boundary.start()] if boundary else tail
+        for fragment in re.split(r",|;|\band\b", clause, flags=re.IGNORECASE):
+            item = _clean_requested_item(fragment)
+            if item and len(item) <= _ENUMERATED_ITEM_MAX_LEN and item not in items:
+                items.append(item)
+    return items
+
+
 # 「Bond 已送达」的强信号：仅在正文明确表示"已签发/交付 Bond"时才判 bond_delivered。
 # 仅凭附件名含 bond（可能是空白申请表）不足以判，避免误判。
 _BOND_DELIVERED_BODY_RE = re.compile(
