@@ -21,6 +21,7 @@ from sqlalchemy.orm import Session
 
 from . import audit
 from .channels.imap import ImapSmtpChannel
+from .compliance import format_evidence
 from .config import settings
 from .db import get_session
 from .documents import DOC_LABELS, missing_documents, save_document
@@ -307,6 +308,12 @@ def _e(value: object) -> str:
     if value is None:
         return '<span class="muted">—</span>'
     return html.escape(str(value))
+
+
+def _evidence_note(evidence: object) -> str:
+    """合规规则证据 → 可定位后缀（如"（定位：缺失=EIN_LETTER）"）；无证据返回空串。"""
+    detail = format_evidence(evidence if isinstance(evidence, dict) else None)
+    return f"（定位：{detail}）" if detail else ""
 
 
 def _fmt_dt(value: datetime | None) -> str:
@@ -2243,7 +2250,7 @@ def render_case(
                 _e(item.get("rule_id")),
                 _e(item.get("level")),
                 _e(item.get("message")),
-                _e(item.get("fix_hint")),
+                _e((item.get("fix_hint") or "") + _evidence_note(item.get("evidence"))),
                 _e(item.get("legal_basis")),
             ]
             for item in (latest.triggered or [])
@@ -2545,12 +2552,15 @@ def render_compliance(session: Session, status: str = "all", origin: str = "all"
         rule_rows = []
         for item in trig:
             level = item.get("level", "INFO")
+            detail = format_evidence(item.get("evidence"))
+            detail_html = f'<div class="fix">定位：{_e(detail)}</div>' if detail else ""
             rule_rows.append(
                 f'<div class="cmp-rule">'
                 f'<span class="sev {level.lower()}">{_e(_SEV_LABEL.get(level, level))}</span>'
                 f'<div><span class="rid">{_e(item.get("rule_id", ""))}</span> '
                 f'{_e(item.get("message", ""))}'
                 f'<div class="fix">建议：{_e(item.get("fix_hint", ""))}</div>'
+                f'{detail_html}'
                 f'<div class="basis">依据：{_e(item.get("legal_basis", ""))}</div></div>'
                 f'</div>'
             )

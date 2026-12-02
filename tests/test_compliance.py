@@ -8,8 +8,10 @@ import pytest
 from autoemail.compliance import (
     RULES_PATH,
     classify_document,
+    describe_trigger,
     extract_dates,
     extract_eins,
+    format_evidence,
     load_rule_defs,
     review_case,
     review_files,
@@ -27,6 +29,29 @@ def test_rule_defs_load_and_validate():
     assert version == "1"
     assert rules["D001"].level == "BLOCKER"
     assert rules["D007"].level == "INFO"
+
+
+# ---- 证据渲染：告警要能直接指到问题，而不是只说“缺件” ----
+
+def test_format_evidence_renders_locatable_detail():
+    assert format_evidence({"missing": ["EIN_LETTER", "REG_CERT"]}) == "缺失=EIN_LETTER、REG_CERT"
+    assert format_evidence({"legal_name": "Acme LLC", "mismatched_files": ["reg.pdf"]}) == (
+        "委托法定名称=Acme LLC；名称不符文件=reg.pdf"
+    )
+    # 无有效证据 → 空串，不产生噪音后缀
+    assert format_evidence({}) == ""
+    assert format_evidence(None) == ""
+    assert format_evidence({"missing": [], "present": ""}) == ""
+
+
+def test_describe_trigger_includes_evidence():
+    line = describe_trigger({
+        "rule_id": "D001",
+        "message": "必填文件缺失",
+        "fix_hint": "按主体类型补齐后重跑",
+        "evidence": {"missing": ["ID"]},
+    })
+    assert line == "D001（必填文件缺失；建议：按主体类型补齐后重跑；定位：缺失=ID）"
 
 
 def test_rule_defs_reject_duplicate_rule_id(tmp_path):

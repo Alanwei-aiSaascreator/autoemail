@@ -763,7 +763,7 @@ def generate_draft(
         if attachments:
             # 填表佐证（主动审查）：产物发出去之前过一遍 CBP 规则表，
             # 预警写进 notices 供人工发送前参考；不阻断草稿主链路
-            from .compliance import review_files
+            from .compliance import format_evidence, review_files
 
             try:
                 fill_run = review_files(session, case, attachments, origin="fill")
@@ -778,8 +778,11 @@ def generate_draft(
                 )
                 for item in fill_run.triggered:
                     if item.get("level") in ("BLOCKER", "WARNING"):
+                        detail = format_evidence(item.get("evidence"))
+                        suffix = f"；定位：{detail}" if detail else ""
                         notices.append(
-                            f"合规提醒 {item['rule_id']}：{item['message']}（{item['fix_hint']}）"
+                            f"合规提醒 {item['rule_id']}：{item['message']}"
+                            f"（{item['fix_hint']}）{suffix}"
                         )
             body = body.rstrip("\n") + (
                 "\n\nPlease find attached the completed documents and "

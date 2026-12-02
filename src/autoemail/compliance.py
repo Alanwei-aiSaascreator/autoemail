@@ -589,3 +589,59 @@ def review_case(
 
 def blockers_of(run: ComplianceRun) -> list[dict]:
     return [item for item in (run.triggered or []) if item.get("level") == BLOCKER]
+
+
+# 证据字段 → 中文标签：让告警直接指到"缺哪个文件 / 哪个文件名称不符"，
+# 运营不必再翻合规页逐条比对（evidence 由各规则执行器给出，这里只做通用渲染，
+# 不为任何单条规则写 if/else）。
+_EVIDENCE_LABELS = {
+    "missing": "缺失",
+    "present": "已有",
+    "files": "涉及文件",
+    "mismatched_files": "名称不符文件",
+    "legal_name": "委托法定名称",
+    "doc_type": "文件类型",
+    "limit_bytes": "大小上限(字节)",
+    "address": "地址",
+    "expiry": "到期日",
+    "days_left": "剩余天数",
+    "eins": "识别到的 EIN",
+    "detected": "识别到",
+    "refs": "识别到的单号",
+    "amounts": "识别到的金额",
+    "hs_codes": "识别到的 HS 编码",
+    "expected": "期望",
+    "actual": "实际",
+    "error": "执行异常",
+}
+
+
+def format_evidence(evidence: dict | None) -> str:
+    """把规则 evidence 渲染成可定位的一句话；无有效证据返回空串。
+
+    例：{"missing": ["EIN_LETTER", "REG_CERT"]} → "缺失=EIN_LETTER、REG_CERT"。
+    """
+    parts: list[str] = []
+    for key, val in (evidence or {}).items():
+        if val is None or val == "" or val == [] or val == {}:
+            continue
+        label = _EVIDENCE_LABELS.get(key, key)
+        if isinstance(val, (list, tuple, set)):
+            shown = "、".join(str(v) for v in val)
+        else:
+            shown = str(val)
+        parts.append(f"{label}={shown}")
+    return "；".join(parts)
+
+
+def describe_trigger(item: dict) -> str:
+    """单条触发项的可定位描述：RULE（message；建议：fix_hint；定位：evidence）。"""
+    segments = [item.get("message", "")]
+    hint = item.get("fix_hint", "")
+    if hint:
+        segments.append(f"建议：{hint}")
+    detail = format_evidence(item.get("evidence"))
+    if detail:
+        segments.append(f"定位：{detail}")
+    rid = item.get("rule_id", "")
+    return f"{rid}（{'；'.join(seg for seg in segments if seg)}）"

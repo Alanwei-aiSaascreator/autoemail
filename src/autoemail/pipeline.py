@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from . import audit
 from .bounces import detect_bounce, record_bounce
 from .channels.base import MessageChannel, NormalizedMessage
-from .compliance import blockers_of, review_case
+from .compliance import blockers_of, describe_trigger, review_case
 from .channels.imap import ImapSmtpChannel
 from .config import settings
 from .ingest.assignment import Assignment, resolve
@@ -444,10 +444,7 @@ def _process_stored(
         session.commit()
         if run.overall == "REJECT":
             commission, agent = _case_context(session, case)
-            blocker_lines = [
-                f"{item['rule_id']}（{item['message']}；建议：{item['fix_hint']}）"
-                for item in blockers_of(run)
-            ]
+            blocker_lines = [describe_trigger(item) for item in blockers_of(run)]
             notify_wecom(
                 settings.wecom_webhook,
                 build_compliance_markdown(
